@@ -29,7 +29,7 @@
 {\large Undecidability for $K$ and one ternary proper combinator\par}
 {\small Marcus Henglein\quad with OpenAI Codex\hfill\repo\par}
 
-\textbf{Theorem.} Fix $K=\lambda a b.a$. Given a finite application tree $E$ over just $t,b,x$, it is undecidable whether $K$ and $\lambda t b x.E$ form a basis. Both the number of rules and the maximum number of parameters are as small as possible.
+\textbf{Theorem.} Fix $K=\lambda a b.a$. Given a finite application tree $E$ over just $t,b,x$, it is undecidable whether $K$ and $\lambda t b x.E$ form a basis. Both the number of rules and the maximum number of parameters are as small as possible. Pages 5--6 give a direct reduction from halting at these same bounds.
 
 This is a restriction of \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's TLCA problem 6}. A proper combinator has all its binders first and a nonempty application tree on its parameters as body. It can repeat or omit parameters. A basis represents every closed pure lambda term, even one without a normal form, by an application tree of the given combinators up to $\beta$-conversion. The sheet leaves equality implicit. We use the closed $\beta$ convention of Barendregt (1984), \S8.1 and Exercise 8.5.15. See the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/sources/README.md}{source notes}. Application associates left. No $\eta$ rule is used.
 
@@ -160,4 +160,54 @@ A basis would give $X\be\lambda a b c.c\,a\,b$. Put $Z=X a b$ on fresh names. Ap
 
 {\small \lean{Packed}{Packed.with\_K}\quad \lean{Minimum}{Minimum.two}\quad \lean{BinaryBound}{BinaryBound.application\_split}\quad \lean{BinaryBridge}{BinaryBridge}\\
 Marcus Henglein directed this work. OpenAI Codex developed the argument, proof and paper. No priority claim.}
+\newpage
+\head{APPENDIX A\quad THE HALTING REDUCTION}{5}
+\sect{What if the program never stops?}
+The diagonal on page 4 uses two terminating outcomes. It does not need to predict the effect of divergence. We now give a particular translation where divergence forces an incomplete input.
+
+\textbf{Theorem.} From a deterministic Turing machine $D$ and a finite bit string $w$ we can compute a ternary proper rule $U_{D,w}$ such that
+\[
+             \{K,U_{D,w}\}\text{ is a basis}
+             \quad\Longleftrightarrow\quad D\text{ halts on }w.
+\]
+This is a many-one reduction. The translation runs once, with no call to the decision problem and no need to run $D$. We give the proof since conversion of terminating results alone cannot establish the reverse implication.
+
+\sect{A directed simulation}
+The tape is infinite both ways. The head starts at the first input position. Each instruction halts with a bit or writes a symbol, changes state and moves one cell left or right. Replace both halt answers by zero. A finite run of the original machine remains a run, and induction on any run of the modified machine recovers an original run with the same transitions.
+
+Use ordinary $S,K$ with both equations directed from left to right in any context. The following recipe constructs a closed program for each configuration. Compile auxiliary lambda expressions by bracket abstraction. For the variable itself use $S K K$, for a different variable or closed literal $p$ use $Kp$, and for an application use $S$ on the two recursive abstractions. Thus the compiled abstraction on an argument reduces to the substituted body. This is structural induction with the two directed rules. Multiple binders are abstracted from the inside out.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item Represent a finite index by $t_0=K$ and $t_{i+1}=(\lambda p a b.b\,p)t_i$. A nonempty table with first entry $v$ and remaining table $B$ is $\lambda t.t\,v\,B$. Use $K$ at the empty end. On a valid index the selector takes $v$ or recurses on $B$ with the preceding index. Two nested tables implement the transition function.
+\item Store the tape in two stacks, nearest symbol first. The right stack starts at the scanned cell. Use $K$ for the empty stack and $(\lambda a r e c.c\,a\,r)\,a\,r$ to push $a$ onto $r$. To pop $s$ with continuation $h$, use $s\,(h\,\mathit{blank}\,K)\,h$. This gives the symbol and tail, including a blank and the empty tail on an empty stack.
+\item The finite control program $F$ takes a recursive call $p$, state $q$ and stacks $l,r$. Pop $r$ to $x,r'$, then apply the instruction at $(q,x)$ to $p,l,r'$. A halt gives $N_0$. Writing $a$ and moving right gives $p\,q'\,(a::l)\,r'$. For a left move pop $l$ to $y,l'$, then return $p\,q'\,l'\,(y::a::r')$. Here $::$ is the push operation above.
+\end{itemize}
+Write $A=\lambda x.F(x x)$ compiled as $S(KF)(S I I)$ and $P=A A$. Thus $P$ first contracts a head $S$ and reduces to $F P$. The program for a configuration is $P\,q\,l\,r$. By the three calculations above every transition starts with a head $S$ contraction followed by directed reductions to the next configuration program or the halt result. No normalization of the recursive call is required. The initial program uses the start state, an empty left stack and the input symbols on the right.
+
+{\small Lean\quad \lean{HaltRun}{HaltRun.transition}\quad \lean{Turing}{Turing.simulate}\quad \lean{Halting}{Halting.iff\_halts}}
+
+\newpage
+\head{APPENDIX B\quad WHY DIVERGENCE CANNOT PASS}{6}
+\sect{Turn the marked equations into reductions}
+Use the initial program on page 5 as $M$ in the ternary construction. A halting computation gives $M=_{\CL}N_0$, so page 3 supplies a basis. Conversely suppose the pair is complete. Pages 3--4 give a single passing assignment and equation (1) on fresh names.
+
+First $k\be K$. We explain the binder argument because $\eta$ would be unsound here. For fresh $x$ suppose $p\,x\be v$, where $v$ is a normal form that is a variable or a lambda. By confluence $p\,x$ reduces to $v$. The outer application must contract, so $p$ reduces to some $\lambda y.u$. Consequently $u[x/y]\be v$, and renaming the binder gives $p\be\lambda x.v$. Apply this first to $k\,a$ on fresh $b$ with result $a$, then to $k$ on fresh $a$ with result $\lambda b.a$. Here $k$ is closed. In the entire passing assignment we can now replace $k$ by the literal $K$, keeping $G$ unchanged.
+
+Replace the marker in the interpretation of application by the closed normal form $H$ of $\rk4(K)$, namely four unused binders followed by $K$. Keep $K',S'$ as defined on page 2 with $k=K$. The interpretation of the program test remains convertible to $z$. With this marker the marked equations on fresh arguments have normal right sides
+\[
+             a,\qquad f\,x\,H\,(g\,x\,H)\,H .
+\]
+By confluence their left sides reduce to these exact terms. For the $S'$ equation at least one weak head step can be taken first. Indeed the head path must reach $f$ with four operands, while the left side starts with at least six operands. After the first step the term is still convertible to that normal form and reduces to it. Substitute arbitrary arguments only now. The first head step remains a head step under substitution and with extra arguments. Thus every transition on page 5 induces a nonempty directed reduction of the entire test, beginning with a weak head step.
+
+\sect{Count the steps to the observed name}
+If a term reaches bare $z$ in $n$ weak head steps, contracting any $\beta$-redex leaves a path of at most $n$ steps. To see this allow a parallel step, contracting any chosen redexes recursively in the body and argument before a chosen outer contraction. Parallel reduction is closed under simultaneous substitution by induction on its derivation.
+
+Induct on $n$. A bare name stays fixed. Otherwise write the first redex with its remaining arguments as $(\lambda x.B)\,A\,\vec C$. If the parallel step leaves this redex, take the corresponding head step afterwards. If it contracts the redex, skip that step. In either case the result is a parallel reduct of $B[A/x]\,\vec C$ by substitution. Apply induction. Iterating gives the claim for every finite reduction. If the reduction starts with a head step, determinism gives a strict decrease.
+
+The test reaches bare $z$ by normal order. Each nonterminal transition would strictly decrease this natural number. Hence the machine halts. This proves the equivalence. \hfill$\square$
+
+\textbf{Classification.} The problem is complete for computably enumerable sets. For hardness use the theorem with a machine that halts exactly on members. For membership enumerate trees on the input and finite conversion proofs to $K$ and $S$. Both witnesses suffice by bracket abstraction and are necessary by definition. Lean checks the two-target criterion and the total translation with its equivalence. The enumeration argument and the usual characterization of computably enumerable sets are ordinary mathematics.
+
+{\small Lean\quad \lean{HaltFresh}{HaltFresh.eraser}\quad \lean{HaltLaw}{HaltLaw.strict}\quad \lean{HaltCost}{HaltCost.decrease}\quad \lean{HaltResult}{HaltResult.terminates}}
 \end{document}
