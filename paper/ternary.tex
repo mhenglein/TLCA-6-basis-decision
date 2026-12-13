@@ -12,7 +12,7 @@
 \newcommand{\wh}{\longrightarrow_{\rm h}^{*}}
 \newcommand{\CL}{\mathrm{CL}}
 \newcommand{\code}[1]{[\![#1]\!]}
-\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\prev}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/251b8fe238d27a7a82d9bb81ab547e882f326b60/output/pdf/two-rules.pdf}{two-rule paper}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-6-basis-decision}{github.com/mhenglein/TLCA-6-basis-decision}}
 \begin{document}
@@ -29,7 +29,7 @@
 {\large Undecidability for $K$ and one ternary proper combinator\par}
 {\small Marcus Henglein\quad with OpenAI Codex\hfill\repo\par}
 
-\textbf{Theorem.} Fix $K=\lambda a b.a$. Given a finite application tree $E$ over just $t,b,x$, it is undecidable whether $K$ and $\lambda t b x.E$ form a basis. Both the number of rules and the maximum number of parameters are as small as possible. Pages 5--6 give a direct reduction from halting at these same bounds.
+\textbf{Theorem.} Fix $K=\lambda a b.a$. Given a finite application tree $E$ over just $t,b,x$, it is undecidable whether $K$ and $\lambda t b x.E$ form a basis. Both the number of rules and the maximum arity are minimal. Pages 5--6 reduce halting directly. Pages 7--8 detail the converse and bounds.
 
 This is a restriction of \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's TLCA problem 6}. A proper combinator has all its binders first and a nonempty application tree on its parameters as body. It can repeat or omit parameters. A basis represents every closed pure lambda term, even one without a normal form, by an application tree of the given combinators up to $\beta$-conversion. The sheet leaves equality implicit. We use the closed $\beta$ convention of Barendregt (1984), \S8.1 and Exercise 8.5.15. See the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/sources/README.md}{source notes}. Application associates left. No $\eta$ rule is used.
 
@@ -60,7 +60,7 @@ Define the following trees, where $J$ is the checking body on page 2 and $L_s(p,
 \]
 These abbreviations expand by finite copying. The only names in the body of $U$ are $t,b,x$. In particular neither $K$ nor $U$ occurs in it. The switch gives its first branch at $s=K$ and its second at $s=K K$.
 
-{\small Lean\quad \lean{PackedCode}{PackedCode.self}\quad \lean{PackedSwitch}{PackedSwitch.run}\quad \lean{Packed}{Packed.with\_K}}
+{\small Lean\quad \lean{PackedCode}{PackedCode.self}{60}\quad \lean{PackedSwitch}{PackedSwitch.run}{81}\quad \lean{Packed}{Packed.with\_K}{80}}
 
 \newpage
 \head{THE PROGRAM AND ITS CHECKER}{2}
@@ -108,9 +108,9 @@ Only the final test depends on $M$. The construction uses no bound on the size o
 
 For example take $I=S K K$, $N_0=K I$ and $N_1=S(S(KS)K)N_0$. For $M=_{\CL}N_0$, the last test gives $z$ under (1) and the eraser law. At $N_1$ it would require $K'\star z\be z$. Applying another $\star z$ gives $z\be z\,z\,\rk4$, impossible.
 
-\textbf{The three-rule variant.} One can separate the jobs and keep arity three. Use $K$, the checker $J$ and a fixed rule $R_0(a,b,h)=C(h\mid\step_0(a,b,h),a,b,a,b)$. In all formulas for this variant replace $\op r a$ by $r\,a$ and the application marker $\rk4$ by $k$, including in $\step_0$. Keep the five state tags unchanged. Now command $k$ executes the step. The two field commands still read $a,b$. Use $G=R_0$ and apply $J$ directly. In the converse $R_0$ exposes the final name and $J$ supplies the tests. The descent on page 4 has no switch cases. See \lean{Rank}{Rank.restricted}.
+\textbf{The three-rule variant.} One can separate the jobs and keep arity three. Use $K$, the checker $J$ and a fixed rule $R_0(a,b,h)=C(h\mid\step_0(a,b,h),a,b,a,b)$. In all formulas for this variant replace $\op r a$ by $r\,a$ and the application marker $\rk4$ by $k$, including in $\step_0$. Keep the five state tags unchanged. Now command $k$ executes the step. The two field commands still read $a,b$. Use $G=R_0$ and apply $J$ directly. In the converse $R_0$ exposes the final name and $J$ supplies the tests. See page 8 for the converse and \lean{Rank}{Rank.restricted}{72}.
 
-{\small Lean\quad \lean{PackedMachine}{PackedMachine.laws}\quad \lean{PackedProbe}{PackedProbe}\quad \lean{PackedDecision}{PackedDecision.calculation}}
+{\small Lean\quad \lean{PackedMachine}{PackedMachine.laws}{273}\quad \lean{PackedProbe}{PackedProbe}{80}\quad \lean{PackedDecision}{PackedDecision.calculation}{37}}
 
 \newpage
 \head{BOTH DIRECTIONS}{3}
@@ -132,33 +132,35 @@ for fresh $x$. This open construction suffices for bracket abstraction. Abstract
 \sect{If the input is complete}
 We use the head, cancellation and switch arguments on pp. 1, 3--4 of the \prev. A weak head step contracts only the first binder at the head with its first operand. A path to a name replays under substitution with any extra operands. Conversely a successful instance traces back to a name on the generic path. A lambda with no operands would persist. By normal order and confluence a term converting to a variable-headed normal form reaches its head with the same count.
 
-Apply a composition representative to fresh $f,g,x$. The group lemma gives a first entire rule consuming $x$ last, replacing the whole term, with earlier arguments trees over $f,g$ and the input. $K$ loses $x$, so it is $U$. Its switch on fresh holes $l,r$ must reach $r$ bare. Indeed $l=P$ exposes $x$ with six operands. An $r$ head with $q>0$ extra operands makes $D_7$ expose $x$ with $7q$ by repeated replay. All $x$ then occur inside holes giving applied $x$, even in the extra operands. None can supply bare $x$ inside $f(gx)$. An older head would have to be $f$ with one operand. Then $D_7$ also exposes $f$ with one operand. The outer operand cannot give $g x$ because all $x$ still enter through applied $x$ or through that $f$.
+\textbf{Group lemma.} Apply a representative of $\lambda f g x.f(gx)$ to fresh $f,g,x$. At a rule head contract all its binders together. There must be enough operands since a leading lambda would persist. Substitution into its applicative body leaves another tree with the unused suffix, so induction on path length justifies every group. Until consumed, $x$ occurs only as the final operand. A free head with that suffix cannot give $f(gx)$, since its only possible argument $x$ differs from $gx$. Thus some group consumes $x$ last. Its body replaces the whole term, and the earlier operands are trees over $f,g$ and the input.
+
+ $K$ loses $x$, so it is $U$. Its switch on fresh holes $l,r$ must reach $r$ bare. Indeed $l=P$ exposes $x$ with six operands. An $r$ head with $q>0$ extra operands makes $D_7$ expose $x$ with $7q$ by repeated replay. All $x$ then occur inside holes giving applied $x$, even in the extra operands. None can supply bare $x$ inside $f(gx)$. An older head would have to be $f$ with one operand. Then $D_7$ also exposes $f$ with one operand. The outer operand cannot give $g x$ because all $x$ still enter through applied $x$ or through that $f$.
 
 Thus $D_7$ gives bare $x$ and $J$ itself gives $f(gx)$. For each repeated $T[C[T[x]]]$, cancellation on page 3 of the \prev\ gives $T[z]\be z$. Its hypotheses hold because no earlier operand contains $x$ and the substitution for every hole is simultaneous. Removing the outside and inside copies leaves the next test with the original assignment. All five tests pass for the same two earlier trees $k,G$ obtained by the field expressions on $t\,t,b$. Close $f,g$ by $K$. In particular $k\,z\,(z z)\be z$ implies $k\,a\,b\be a$. On fresh $a,b$ only bare $a$ can give the required result after substitution.
 
-{\small Lean\quad \lean{PackedActual}{PackedActual.ready}\quad \lean{RankOpen}{RankOpen.enough}\quad \lean{PackedForce}{PackedForce.first}}
+{\small Lean\quad \lean{PackedActual}{PackedActual.ready}{115}\quad \lean{RankOpen}{RankOpen.enough}{46}\quad \lean{PackedForce}{PackedForce.first}{20}}
 
 \newpage
 \head{DESCENT AND OPTIMALITY}{4}
 \sect{Why a program returning one is impossible}
 For any passing assignment by closed input trees trace $\pa G a b\,h=G(G\,k\,a)b\,h$ on fresh $a,b,h$. The first test forces head $h$ with six operands. Either older head gives applied $z$. More than six leaves $z$ applied. With fewer, append the missing operands to the test equation. Only the left side would give bare $z$. Minimize the length $N$ of this generic path over all passing assignments.
 
-The expression before $h$ is itself a tree on the input and the two names. The first group consuming $h$ costs at least one step and uses $U$, since $K$ loses $h$. Use the same switch analysis, now seeking exactly six operands. An older head cannot work. A left head gives $P$ bare. For a right head with $q>0$, $D_7$ exposes $h$ with $7q>6$ operands. More precisely trace the whole switch instance with $P,D_7$ replaced by holes. Only the $P$ hole can supply the required head. It may occur inside an extra operand, but must be entered bare. A bare right head instead yields a path from $J(t\,t,b',h)$ of length less than $N$, where $t,b'$ are the saved earlier operands. Tracing through $D_7$ costs no extra steps because it reaches $h$ bare.
+The expression before $h$ is itself a tree on the input and the two names. The first group consuming $h$ costs at least one step and uses $U$, since $K$ loses $h$. Use the same switch analysis, now seeking exactly six operands. An older head cannot work. A left head gives $P$ bare. For a right head with $q>0$, $D_7$ exposes $h$ with $7q>6$ operands. More precisely trace the whole switch instance with $P,D_7$ replaced by holes. Only the $P$ hole can supply the required head. It may occur inside an extra operand, but must be entered bare. A bare right head instead yields a path from $J(t\,t,b',h)$ of length less than $N$, where $t,b'$ are the saved earlier operands. Tracing back through $D_7\wh h$ cannot increase the length (page 7).
 
 In this last case close the older names by $K$, keeping $h$ free. All fields of the checker remain actual input trees. For each block $T^7[C[T^7[h]]]$ let $q$ be the count when $T$ exposes its hole. This path exists by tracing the outside. By replay on $T^i[h]$ each new copy adds exactly $q$ operands. Tracing $T^7[C[y]]$ on a fresh hole gives a count $d$ with $d+7q=6$. Hence $q=0$. Strip the block and continue. Thus the new fields pass all tests. The checker with older names closed is an instance of the first test, hence of the new generic path. That path replays as a prefix and is strictly shorter than $N$, a contradiction.
 
-Consequently the generic expression converts to $R(A,B,h)$ for terms in the older names. The two field tests give $A[z,z z]\be z$ and $B[z z,z]\be z$. The fresh-name argument on page 3 forces $A\be a$, $B\be b$, proving (1). The example on page 2 excludes one.
+Consequently the generic expression converts to $R(A,B,h)$ with $A=t(t\,t), B=b'$ in the older names. The two field tests give $A[z,z z]\be z$ and $B[z z,z]\be z$. The fresh-name argument on page 3 forces $A\be a$, $B\be b$, proving (1). The example on page 2 excludes one.
 
 A decider now gives a total computable bit $d(i)$ for the input made from $X_i N_i$, where $X_i$ enumerates closed $S,K$ trees and $N_{i+1}=S(S(KS)K)N_i$. Return one for a basis. As in the \prev, \href{https://www.cs.ox.ac.uk/files/339/revised.pdf\#page=8}{Abramsky, Theorem 3.1} gives $X_e$ representing $d$. Either value of $d(e)$ contradicts the two cases. Lean checks the binary Turing argument directly.
 
 \sect{The two lower bounds}
 Craig's singleton bound is proved on page 1 of the \prev. For arity we give the closed $\beta$ argument for \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/basis-result-in-combinatory-logic/306DF60857C5A842C9793FBBAA4A2970}{Legrand's bound} (1988). On tagged trees of unary and binary rules count whole head contractions. A tree exposes a name if it reaches that head, or reaches a binary rule with one stored argument which recursively exposes the name. Entering storage is free. At most one name is exposed by determinism and the single stored argument.
 
-If $p q$ exposes a name within $m$ contractions, one side does too. Induct on $m$. A step in $p$ replays and lowers the bound. A name head or bare binary rule is immediate. Otherwise a unary or stored binary rule contracts. Its result is a tree over the supplied arguments. By the smaller bound and structural induction some supplied argument exposes the name. A stored one gives exposure by $p$. At zero cost only the immediate cases apply.
+If $p q$ exposes a name within $m$ contractions, one side does so within the same bound. Induct on $m$. A step in $p$ replays and lowers the bound. A name head or bare binary rule is immediate. Otherwise a unary or stored binary rule contracts. Its result is a tree over the supplied arguments. By the smaller bound and structural induction some supplied argument exposes the name. A stored one gives exposure by $p$. At zero cost only the immediate cases apply.
 
 A basis would give $X\be\lambda a b c.c\,a\,b$. Put $Z=X a b$ on fresh names. Apply $Z$ separately to both binary projections, adjoining them just for the test. Whole groups follow the head paths to $a,b$. Neither projection alone exposes a name. Thus the same $Z$ exposes both, impossible. \hfill$\square$
 
-{\small \lean{Packed}{Packed.with\_K}\quad \lean{Minimum}{Minimum.two}\quad \lean{BinaryBound}{BinaryBound.application\_split}\quad \lean{BinaryBridge}{BinaryBridge}\\
+{\small \lean{Packed}{Packed.with\_K}{80}\quad \lean{Minimum}{Minimum.two}{51}\quad \lean{BinaryBound}{BinaryBound.application\_split}{237}\quad \lean{BinaryBridge}{BinaryBridge}{188}\\
 Marcus Henglein directed this work. OpenAI Codex developed the argument, proof and paper. No priority claim.}
 \newpage
 \head{APPENDIX A\quad THE HALTING REDUCTION}{5}
@@ -185,7 +187,7 @@ Use ordinary $S,K$ with both equations directed from left to right in any contex
 \end{itemize}
 Write $A=\lambda x.F(x x)$ compiled as $S(KF)(S I I)$ and $P=A A$. Thus $P$ first contracts a head $S$ and reduces to $F P$. The program for a configuration is $P\,q\,l\,r$. By the three calculations above every transition starts with a head $S$ contraction followed by directed reductions to the next configuration program or the halt result. No normalization of the recursive call is required. The initial program uses the start state, an empty left stack and the input symbols on the right.
 
-{\small Lean\quad \lean{HaltRun}{HaltRun.transition}\quad \lean{Turing}{Turing.simulate}\quad \lean{Halting}{Halting.iff\_halts}}
+{\small Lean\quad \lean{HaltRun}{HaltRun.transition}{134}\quad \lean{Turing}{Turing.simulate}{157}\quad \lean{Halting}{Halting.iff\_halts}{51}}
 
 \newpage
 \head{APPENDIX B\quad WHY DIVERGENCE CANNOT PASS}{6}
@@ -205,9 +207,56 @@ If a term reaches bare $z$ in $n$ weak head steps, contracting any $\beta$-redex
 
 Induct on $n$. A bare name stays fixed. Otherwise write the first redex with its remaining arguments as $(\lambda x.B)\,A\,\vec C$. If the parallel step leaves this redex, take the corresponding head step afterwards. If it contracts the redex, skip that step. In either case the result is a parallel reduct of $B[A/x]\,\vec C$ by substitution. Apply induction. Iterating gives the claim for every finite reduction. If the reduction starts with a head step, determinism gives a strict decrease.
 
-The test reaches bare $z$ by normal order. Each nonterminal transition would strictly decrease this natural number. Hence the machine halts. This proves the equivalence. \hfill$\square$
+\textbf{Apply the count to the whole test.} Write $T(C)=\code{M_C K}\star z$ with the normal marker, where $M_C$ is the program for configuration $C$. Each directed computation step lifts through a marked context by closure of reduction under application. For $C\to C'$ the first $S$ step is in head position, even with the extra $K,z$ and their markers. We have
+\[
+ T(C)\longrightarrow_{\rm h} V\longrightarrow_\beta^* T(C').
+\]
+Let $n(T)$ be the length of the deterministic path to bare $z$ when it exists. If $n(T(C))=m$, the first step is forced. Thus $n(V)=m-1$, and the projection argument gives $n(T(C'))\le m-1$, even for contractions inside arguments later erased. Only the first step has to be a head step. Initially the fifth test converts to $z$, so this length exists by normal order. Induction on it proves a finite halt. \hfill$\square$
 
 \textbf{Classification.} The problem is complete for computably enumerable sets. For hardness use the theorem with a machine that halts exactly on members. For membership enumerate trees on the input and finite conversion proofs to $K$ and $S$. Both witnesses suffice by bracket abstraction and are necessary by definition. Lean checks the two-target criterion and the total translation with its equivalence. The enumeration argument and the usual characterization of computably enumerable sets are ordinary mathematics.
 
-{\small Lean\quad \lean{HaltFresh}{HaltFresh.eraser}\quad \lean{HaltLaw}{HaltLaw.strict}\quad \lean{HaltCost}{HaltCost.decrease}\quad \lean{HaltResult}{HaltResult.terminates}}
+{\small Lean\quad \lean{HaltFresh}{HaltFresh.eraser}{65}\quad \lean{HaltLaw}{HaltLaw.strict}{106}\quad \lean{HaltCost}{HaltCost.decrease}{60}\quad \lean{HaltResult}{HaltResult.terminates}{36}}
+\newpage
+\head{APPENDIX C\quad THE CONVERSE IN DETAIL}{7}
+\sect{What survives substitution?}
+Write $T\Downarrow_n v\,\vec W$ when $n$ successive weak head steps reach a free head $v$ with operands $\vec W$. For a simultaneous substitution $\sigma$ and a suffix $\vec V$, the same $n$ steps on $T\sigma\,\vec V$ reach $(v\sigma)\,(\vec W\sigma)\,\vec V$. Induct on $n$. The head redex stays a redex, and contracting it commutes with capture-free substitution. Conversely, if $T\sigma$ reaches a free head, trace back with \emph{no} suffix. Each step on $T$ consumes one step of that path until a free head appears. A leading unapplied lambda would survive substitution and stop the instance. Thus $T$ reaches some free head in at most the given length. This argument includes substitution into every copy of every operand.
+
+\textbf{Readback.} Suppose $T$ has free names among $a_1,\ldots,a_m$. Send $a_j$ to $z$ and every other name to $z\,z$. If the instance converts to bare $z$, trace back to $a_i\,\vec W$. Replay would give $z$ with $|\vec W|+[i\ne j]$ operands, so $i=j$ and the list is empty. Hence $T\wh a_j$. This applies to $k\,a\,b$ and later to each saved field separately.
+
+\textbf{Protection.} Let $C$ be any term on $f,g$ and holes filled by terms reaching $x$ with positive counts or $f$ with one operand. No such instance converts to $x$. Tracing back gives an older name or a hole, and replay cannot remove a suffix from an exposed name. Nor can it give $g\,x$. Only the older $g$ can supply that head with one operand. By confluence this operand must convert to $x$, yet it is another such instance. If all holes expose applied $x$, the same reasoning excludes $f(gx)$.
+
+\textbf{The switch.} Trace $L_s(l,r)$ on fresh holes to $v\,\vec W$, $q=|\vec W|$. When $v=r$, replay on $P,D_i$ gives $D_i$ followed by $\vec W[P/l,D_i/r]$. Starting at $D_0=x$, induction gives $D_i$ head $x$ with $iq$ operands. All the extra operands stay on the right even when they duplicate either hole. For $q>0$ the \emph{whole} outer switch is a context in $P,D_7$, both exposing applied $x$. Protection excludes composition. In the six-operand test replace $x$ by $h$. Trace that whole context on two holes. An older name cannot give $h$, and $D_7$ would give at least $7q>6$ operands. Only the bare $P$ hole works. This yields conversion to $P$ itself, even when found in a copied operand. If $v$ is older in the composition case, $v=f,q=1$. Replay gives the same head and count for $D_7$. Protection then excludes $g\,x$ in the outer operand.
+
+\sect{The shorter path}
+Save $t,b'$ \emph{before} reduction at the group consuming $h$. In the bare right case trace the checker on a fresh hole back from its instance on $D_7\wh h$. Its head must be the hole with six operands. Thus using $h$ directly costs at most $N-j$, where the group and its predecessors cost $j>0$. Substitute $K$ for $a,b$. Replay keeps $h$, the count and the length. All fields from $t\,t,b'$ are now closed input trees.
+
+For $T^7[C[T^7[h]]]$, replay as for $D_i$ gives the inner count $7q$. Trace $T^7[C[y]]$ using one fresh $y$ for all those copies. Its only possible head is $y$, with $d+7q=6$. Hence $q=0$. Strip the outer copies by replay and trace through the bare inner copies. This gives $C[h]$ with count six. Induct over the blocks. The resulting assignment $k',G'$ passes. The unstripped checker is the first test at some hole value $w$, hence is exactly $G'(G'k'(w\,w))(w\,w)({k'}^6(w))$. The new generic path replays as a prefix of this path by determinism. Its length is at most $N-j<N$.
+
+In every remaining case the body reached is $P=R(A,B,h)$, with $A=t(t\,t)$ and $B=b'$ on $a,b$. The two field equations on page 4 now give $A\wh a$ and $B\wh b$ by readback.
+
+\textbf{Cancellation used on page 3.} From $T[C[T[x]]]\be f(gx)$, substitution and confluence make $T$ injective modulo $\beta$. Trace $T[y]$ to its head. An older head must be $f$ with one operand, but then the outer operand receives $x$ only through $T[x]$ headed by $f$. Protection excludes $g\,x$. For head $y$ with $q>0$ operands put $V=\lambda u_1\ldots u_q.T[y]$ on unused binders. Replay gives $T[V]\be T[y]$, so $V\be y$ by injectivity, impossible. Thus $T[y]\wh y$.
+\newpage
+\head{APPENDIX D\quad ARITY AND THE FIXED TRIPLE}{8}
+\sect{The arity obstruction under closed $\beta$}
+A raw tree has leaves that are names or tagged unary and binary proper rules. Tags record the original syntax. A whole head step replaces a saturated head rule by its body with the first one or two operands substituted, retaining any suffix. This step is deterministic. The following inductive clauses define exposure of a name $v$ at cost $m$.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}
+\item A tree headed by $v$, with any operands, exposes $v$ at cost zero.
+\item If $u$ exposes $v$ at cost $m$, then so does $D\,u$ for a binary rule $D$.
+\item If $t$ takes a whole step to $u$ and $u$ exposes $v$ at cost $m$, then $t$ exposes $v$ at cost $m+1$.
+\end{itemize}
+The clauses are disjoint on the outer shape of the head and its argument count. A bare rule exposes nothing. Induction on one derivation against another gives uniqueness of the name. In the second case compare the same stored operand, in the third the same reduct.
+
+\textbf{Application.} If $p\,q$ exposes $v$ within $m$ steps, then $p$ or $q$ exposes $v$ within $m$. At each bound this implies the same for a leaf of any application tree by structural induction, taking designated subtrees as leaves. Prove both statements by induction on the bound, proving application first.
+
+If $p$ steps to $p'$, the first step must give $p'q$. Use the smaller bound there and, if necessary, prepend the step on $p$. A name head of $p$ supplies itself. For bare binary $p$, storage gives exposure by $q$. Otherwise $p$ is unary with no operands or binary with one stored operand $u$. The required step gives a body built from $q$ or from $u,q$. Apply the smaller bound's leaf statement. If $u$ supplies the name, storage gives it in $p$ at no extra cost. At bound zero the step cases are impossible.
+
+\textbf{Bridge.} Interpret tags by their closed lambda terms. A whole step interprets as exactly one or two head steps, by substitution in each leaf of the body. Conversely a path to a bare name cannot stop partway through a group, where an unapplied lambda would remain. Induction on the path length therefore recovers a whole-step path and hence exposure. Use the same raw $Z=X\,a\,b$ from page 4 in both tests. Adjoin the two literal tags $\lambda u v.u$ and $\lambda u v.v$ as \emph{external} arguments. Conversion of $X$ gives $Z$ on these arguments convertible to $a$ and $b$ respectively. The lemma holds on the enlarged alphabet. Neither bare tag exposes anything. No representation or replacement of either tag by a basis tree is needed. This proves the contradiction.
+
+\sect{Checking the three-rule variant}
+Use the replacements on page 2 throughout, including in the checker. The step inside $R_0$ uses $h$ in place of $k$, so its body has only $a,b,h$. The checker has only $k,b,x$. Its outermost test starts with $\ell(b)$, so its leftmost leaf is $b$ whereas $R_0$ starts with $h$. Both differ in arity from $K$. With $G=R_0$ and $k=K$, commands $\rk1,\rk2$ recover the two fields, and command $k$ returns $\step_0(a,b,k)$. Thus the five displayed cases give the same marked laws. At zero use $J\,K\,(R_0\,R_0\,(R_0\,f\,g))$ for the open abstraction step.
+
+For composition only $J$ can consume $x$ last. Apply the same cancellation to its saved inputs. Minimize the path for $G\,a\,b\,h$. If $J$ consumes $h$, close its two saved inputs directly. Page 7 gives the shorter path since the first test now starts $G'(w\,w)(w\,w)({k'}^6(w))$. Otherwise $R_0$ consumes $h$ and readback recovers its two saved inputs. Thus the applied law holds, excluding one. The diagonal applies unchanged.
+
+{\small Lean\quad \lean{BinaryBridge}{BinaryBridge.incomplete}{188}\quad \lean{RankForce}{RankForce.recover}{76}\quad \lean{Rank}{Rank.restricted}{72}}
 \end{document}
