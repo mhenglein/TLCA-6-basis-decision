@@ -497,7 +497,9 @@
       "evidence": [
         "notes/2026-12-13-bare.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-bare.md"
+      ]
     },
     {
       "id": "E006",
@@ -511,9 +513,12 @@
       ],
       "evidence": [
         "experiments/bare.py",
-        "experiments/manifest.json"
+        "experiments/manifest.json",
+        "results/bare.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-bare.md"
+      ]
     }
   ]
 }

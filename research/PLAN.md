@@ -48,3 +48,7 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 ## After bare values
 
 [C018](claims/C018.md) covers arities zero and one for the same operation, and in fact zero and any one positive arity. Next try one and two. A partial projection may already hold the argument it will return. Test any proposal against its exact number of ignored operands. A bare value that sends arguments can reveal its identity, but two occurrences of the same partial function still have to agree wherever their behavior is forced.
+
+The [one- and two-argument control](questions/Q002.md) forces U to supply one and two arguments at once. Try recording two kinds of shortened calls. If the selected argument has already arrived, count how many later arguments must be supplied before it emerges. If it has yet to arrive, try a version of C018's test that also recovers the stored early arguments. Any finite summary must justify reuse on every occurrence and build a common closed assignment.
+
+[Issue 25](https://github.com/mhenglein/TLCA-6-basis-decision/issues/25) gives a proposed test for the case where every shorter use is missing the selected argument. This is a condition on candidate solutions, not a rejection criterion for unrestricted inputs.
