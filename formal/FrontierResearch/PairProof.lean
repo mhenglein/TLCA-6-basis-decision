@@ -106,7 +106,7 @@ theorem recover {a : Row} {u : Body 6} {b : Body 5} {slot : V 4 → V 5}
     have bound := Timed.bound p shape (q.subst δ)
     have hk : K ∈ input u := .tail _ (.head _)
     have closed : ∀ i, Built (input u) (σ' i) := fun i => Last.closed hk (args _)
-    exact ih m' (by omega) σ' closed ok w q newHead
+    exact ih m' (Nat.lt_of_le_of_lt bound (Nat.lt_of_le_of_lt le lt)) σ' closed ok w q newHead
 
 /-- A representation extends from leaves to every closed tree. -/
 theorem transfer {A B : List Rule} (h : ∀ r ∈ A, Represents B r.term)

@@ -85,12 +85,12 @@ theorem six_only {p d : T (n+1)} (hp : Spine (X n) p 6)
     obtain ⟨w,e,f⟩ := carry s (σ := env p d) hd
     obtain ⟨_,wpath,r⟩ := expose ((steps_conv e.steps).symm.trans (steps_conv rest.steps)) h
     have eq := (same_spine f wpath r).2
-    omega
+    exact (Nat.not_le_of_lt big (eq ▸ Nat.le_add_right b k)).elim
   | some i =>
     cases i with
     | none =>
       have c := (same_spine (s.substitute (σ := env p d) hp) rest h).2
-      have zero : k = 0 := by omega
+      have zero : k = 0 := Nat.add_left_cancel (show 6 + k = 6 + 0 from c)
       subst k
       cases s
       exact steps_conv (a.substitute (env p d)).steps
@@ -146,12 +146,15 @@ theorem split_six {c : T (n+2)} {p j : T (n+1)} (hp : Spine (X n) p 6)
       have hd := repeat_count p (c := c) (k := k+1) ⟨_,a,s⟩ 7
       unfold gate at *
       rw [expand] at q ⊢
-      exact six_only hp hd (by omega) q.path h
+      have large : 6 < (k+1)*7 := by
+        rw [Nat.succ_mul]
+        exact Nat.le_add_left 7 _
+      exact six_only hp hd large q.path h
   | some i =>
     cases i with
     | none =>
       have e := (same_spine (s.substitute (σ := σ) hp) rest h).2
-      have z : k = 0 := by omega
+      have z : k = 0 := Nat.add_left_cancel (show 6 + k = 6 + 0 from e)
       subst k
       cases s
       exact .inl (steps_conv (a.substitute σ).steps)

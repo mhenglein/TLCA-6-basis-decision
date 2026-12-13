@@ -23,6 +23,12 @@ import FrontierResearch.TriadRows
 import FrontierResearch.TriadWriter
 import FrontierResearch.TriadSelect
 import FrontierResearch.Triad
+import FrontierResearch.Minimum
+import FrontierResearch.PairBuild
+import FrontierResearch.PairProof
+import FrontierResearch.PairShield
+import FrontierResearch.PairTrace
+import FrontierResearch.Pair
 
 #print axioms FrontierResearch.k_one
 #print axioms FrontierResearch.k_two
@@ -475,3 +481,58 @@ import FrontierResearch.Triad
 #print axioms FrontierResearch.Triad.arity
 #print axioms FrontierResearch.Triad.obstruction
 #print axioms FrontierResearch.Triad.restricted
+#print axioms FrontierResearch.Minimum.final
+#print axioms FrontierResearch.Minimum.last_step
+#print axioms FrontierResearch.Minimum.projection
+#print axioms FrontierResearch.Minimum.two
+#print axioms FrontierResearch.Minimum.at_most_one
+#print axioms FrontierResearch.Minimum.singleton
+#print axioms FrontierResearch.Minimum.sharp
+#print axioms FrontierResearch.PairBuild.preserve_old
+#print axioms FrontierResearch.PairBuild.put_run
+#print axioms FrontierResearch.PairBuild.put_lift
+#print axioms FrontierResearch.PairBuild.put_composed
+#print axioms FrontierResearch.PairBuild.sel_run
+#print axioms FrontierResearch.PairBuild.nest_run
+#print axioms FrontierResearch.PairBuild.run
+#print axioms FrontierResearch.PairBuild.sel_k
+#print axioms FrontierResearch.PairBuild.sel_kk
+#print axioms FrontierResearch.PairBuild.nest_kk
+#print axioms FrontierResearch.PairBuild.intact
+#print axioms FrontierResearch.PairBuild.apply_first
+#print axioms FrontierResearch.PairBuild.simulate
+#print axioms FrontierResearch.PairProof.first
+#print axioms FrontierResearch.PairProof.recover
+#print axioms FrontierResearch.PairProof.transfer
+#print axioms FrontierResearch.PairShield.compare_heads
+#print axioms FrontierResearch.PairShield.no_x
+#print axioms FrontierResearch.PairShield.peel
+#print axioms FrontierResearch.PairShield.no_gx
+#print axioms FrontierResearch.PairShield.force_right
+#print axioms FrontierResearch.PairTrace.expand
+#print axioms FrontierResearch.PairTrace.carry
+#print axioms FrontierResearch.PairTrace.repeat_count
+#print axioms FrontierResearch.PairTrace.right_path
+#print axioms FrontierResearch.PairTrace.six_only
+#print axioms FrontierResearch.PairTrace.remaining
+#print axioms FrontierResearch.PairTrace.back_right
+#print axioms FrontierResearch.PairTrace.split_six
+#print axioms FrontierResearch.Pair.apply_two
+#print axioms FrontierResearch.Pair.iterate
+#print axioms FrontierResearch.Pair.combine
+#print axioms FrontierResearch.Pair.joint
+#print axioms FrontierResearch.Pair.six
+#print axioms FrontierResearch.Pair.fixed
+#print axioms FrontierResearch.Pair.distinct
+#print axioms FrontierResearch.Pair.size
+#print axioms FrontierResearch.Pair.arity
+#print axioms FrontierResearch.Pair.include_triple
+#print axioms FrontierResearch.Pair.zero
+#print axioms FrontierResearch.Pair.one
+#print axioms FrontierResearch.Pair.separates
+#print axioms FrontierResearch.Pair.positive
+#print axioms FrontierResearch.Pair.negative
+#print axioms FrontierResearch.Pair.writer
+#print axioms FrontierResearch.Pair.obstruction
+#print axioms FrontierResearch.Pair.with_K
+#print axioms FrontierResearch.Pair.restricted
