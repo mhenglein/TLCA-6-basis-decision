@@ -243,8 +243,10 @@ $\{1,3\}$ raises the count to 166. A binary tree has one fewer application
 than leaves. Since each set has at
 most three entries, the output has linear size in nodes. Writing it out
 with indexed names takes polynomial time. This proves NP-hardness under
-$\beta$. Decidability and membership in NP are left open. No claim of
-priority is made.
+$\beta$ for these four-rule inputs. A
+\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/output/pdf/ternary.pdf}{later paper}
+proves the general problem undecidable even for $K$ and one ternary rule.
+We make no priority claim.
 
 \sect{Verification and sources}
 Lean checks the first use of $x$ (\newproof{Consume.lean\#L140}{required}),
@@ -262,5 +264,5 @@ check the declared axioms and replay the kernel checks.
 \leanlink{FrontierResearch/Parallel.lean\#L206}{common}.\\
 {[2]} P. Selinger, \href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus}, Corollary 4.2.\\
 {[3]} H. Barendregt and E. Barendsen, \href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Introduction to Lambda Calculus}, Theorem 4.22.\\
-{[4]} T. J. Schaefer, \href{https://doi.org/10.1145/800133.804350}{The Complexity of Satisfiability Problems}, STOC 1978, p. 217, NP1.}
+{[4]} T. J. Schaefer, \href{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf\#page=2}{The Complexity of Satisfiability Problems}, \href{https://doi.org/10.1145/800133.804350}{STOC 1978}, p. 217, NP1.}
 \end{document}

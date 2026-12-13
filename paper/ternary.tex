@@ -194,7 +194,7 @@ Write $A=\lambda x.F(x x)$ compiled as $S(KF)(S I I)$ and $P=A A$. Thus $P$ firs
 \sect{Turn the marked equations into reductions}
 Use the initial program on page 5 as $M$ in the ternary construction. A halting computation gives $M=_{\CL}N_0$, so page 3 supplies a basis. Conversely suppose the pair is complete. Pages 3--4 give a single passing assignment and equation (1) on fresh names.
 
-First $k\be K$. We explain the binder argument because $\eta$ would be unsound here. For fresh $x$ suppose $p\,x\be v$, where $v$ is a normal form that is a variable or a lambda. By confluence $p\,x$ reduces to $v$. The outer application must contract, so $p$ reduces to some $\lambda y.u$. Consequently $u[x/y]\be v$, and renaming the binder gives $p\be\lambda x.v$. Apply this first to $k\,a$ on fresh $b$ with result $a$, then to $k$ on fresh $a$ with result $\lambda b.a$. Here $k$ is closed. In the entire passing assignment we can now replace $k$ by the literal $K$, keeping $G$ unchanged.
+By readback (page 7), $k\,z\,(z\,z)\be z$ forces $k\,a\,b\wh a$ for independent fresh $a,b$. We deduce $k\be K$ without $\eta$. For fresh $x$ suppose $p\,x\be v$, where $v$ is a normal form that is a variable or a lambda. By confluence $p\,x$ reduces to $v$. The outer application must contract, so $p$ reduces to some $\lambda y.u$. Consequently $u[x/y]\be v$, and renaming the binder gives $p\be\lambda x.v$. Apply this first to $k\,a$ on fresh $b$ with result $a$, then to $k$ on fresh $a$ with result $\lambda b.a$. Here $k$ is closed. In the entire passing assignment we can now replace $k$ by the literal $K$, keeping $G$ unchanged.
 
 Replace the marker in the interpretation of application by the closed normal form $H$ of $\rk4(K)$, namely four unused binders followed by $K$. Keep $K',S'$ as defined on page 2 with $k=K$. The interpretation of the program test remains convertible to $z$. With this marker the marked equations on fresh arguments have normal right sides
 \[
@@ -247,7 +247,7 @@ A raw tree has leaves that are names or tagged unary and binary proper rules. Ta
 \end{itemize}
 The clauses are disjoint on the outer shape of the head and its argument count. A bare rule records nothing. Induction on one derivation against another gives uniqueness of the name. In the second case compare the same stored operand. In the third compare the same reduct.
 
-\textbf{Erasure matters.} For $D=\lambda p q.q$, the tree $D\,a$ records $a$ by the storage clause, although $D\,a\be\lambda q.q$. The clause inspects raw syntax. It makes no prediction that the stored argument will be used. With a further operand $b$, the saturated tree $D\,a\,b$ instead records $b$, supplied by its right child. The bridge below is only from reduction to a record.
+\textbf{Erasure matters.} For $D=\lambda p q.q$, the tree $D\,a$ records $a$ by the storage clause, although $D\,a\be\lambda q.q$. The clause inspects raw syntax. It makes no prediction that the stored argument will be used. With a further operand $b$, the saturated tree $D\,a\,b$ instead records $b$, supplied by its right child. The bridge below goes only from reduction to a record.
 
 \textbf{Application.} If $p\,q$ records $v$ within $m$ steps, then $p$ or $q$ records $v$ within $m$. At each bound this implies the same for a leaf of any application tree by structural induction, taking designated subtrees as leaves. Prove both statements by induction on the bound, proving application first.
 
@@ -258,7 +258,7 @@ If $p$ steps to $p'$, the first step must give $p'q$. Use the smaller bound ther
 \sect{Checking the three-rule variant}
 Use the replacements on page 2 throughout, including in the checker. The step inside $R_0$ uses $h$ in place of $k$, so its body has only $a,b,h$. The checker has only $k,b,x$. Its outermost test starts with $\ell(b)$, so its leftmost leaf is $b$ whereas $R_0$ starts with $h$. Both differ in arity from $K$. With $G=R_0$ and $k=K$, commands $\rk1,\rk2$ recover the two fields, and command $k$ returns $\step_0(a,b,k)$. Thus the five displayed cases give the same marked laws. At zero use $J\,K\,(R_0\,R_0\,(R_0\,f\,g))$ for the open abstraction step.
 
-For composition only $J$ can consume $x$ last. Apply the same cancellation to its saved inputs. Minimize the path for $G\,a\,b\,h$. If $J$ consumes $h$, close its two saved inputs directly. Page 7 gives the shorter path since the first test now starts $G'(w\,w)(w\,w)({k'}^6(w))$. Otherwise $R_0$ consumes $h$ and readback recovers its two saved inputs. Thus the applied law holds, excluding one. The diagonal applies unchanged.
+There are two different paths. On the composition path to $f(gx)$ only $J$ can consume $x$ last. $K$ discards it and $R_0$ gives head $x$. Cancellation gives a passing assignment. Now minimize the path for $G\,a\,b\,h$ to head $h$ with six operands. Here either $J$ or $R_0$ can consume $h$. For $J$ close its two saved inputs directly. Page 7 gives the shorter path since the first test now starts $G'(w\,w)(w\,w)({k'}^6(w))$. For $R_0$ readback recovers its two saved inputs. Thus the applied law holds, excluding one. The diagonal applies unchanged.
 
 {\small Lean\quad \lean{BinaryBridge}{BinaryBridge.incomplete}{188}\quad \lean{RankForce}{RankForce.recover}{76}\quad \lean{Rank}{Rank.restricted}{72}}
 \end{document}

@@ -100,12 +100,13 @@ This set is complete for $\beta\eta$. Equality matters. The empty set has
 no expressions. The singleton $\{\lambda x.x\}$ passes the selector test
 but every expression reduces to the identity by induction, so it too fails.
 
-\sect{What remains}
+\sect{What the search decides}
 
 Enumerate all pairs of expressions and finite $\beta$-reduction traces by
 increasing total encoding length. Check the traces locally against $S,K$.
-Church--Rosser and the theorem guarantee success on every basis. Rejection
-of every nonbasis, or a reduction proving this impossible, remains open here.
+Church--Rosser and the theorem guarantee success on every basis. The
+\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/output/pdf/ternary.pdf}{later undecidability proof}
+shows that no algorithm can always decide both answers, even for $K$ and one ternary rule.
 The linear and affine decisions in [2] change both the inputs and the target.
 
 {\small
