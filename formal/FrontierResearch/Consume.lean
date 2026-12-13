@@ -5,13 +5,13 @@ Only the head moves. Its unapplied operands remain literal application trees. -/
 namespace FrontierResearch.Consume
 open T Parallel Head Cancel
 
-/-- Exactly the finite application trees on B and two older names. -/
-inductive Tree (B : List Rule) : T 2 → Prop
-  | name (i : V 2) : Tree B (var i)
+/-- Exactly the finite application trees on B and d older names. -/
+inductive Tree {d : Nat} (B : List Rule) : T d → Prop
+  | name (i : V d) : Tree B (var i)
   | atom {r : Rule} (h : r ∈ B) : Tree B (sub Empty.elim r.term)
   | ap {s a} : Tree B s → Tree B a → Tree B (s ⬝ a)
 
-theorem from_closed (h : Built B p) : Tree B (sub Empty.elim p) := by
+theorem from_closed (h : Built B p) : Tree (d := d) B (sub Empty.elim p) := by
   induction h with
   | atom h => exact .atom h
   | ap _ _ f a => exact .ap f a
@@ -28,37 +28,37 @@ theorem tail_close (t : T n) (p : TailOf B t) : TailOf B (close n t) := by
 
 /-- Only the left spine can contain a partially contracted rule.
 Every stored argument and every argument on the right is a literal tree. -/
-inductive Running (B : List Rule) : T 2 → Prop
-  | name (i : V 2) : Running B (var i)
-  | head {b : T (n+1)} {σ : V n → T 2} :
+inductive Running {d : Nat} (B : List Rule) : T d → Prop
+  | name (i : V d) : Running B (var i)
+  | head {b : T (n+1)} {σ : V n → T d} :
       TailOf B b → (∀ i, Tree B (σ i)) → Running B (lam (sub (liftSub σ) b))
   | ap {s a} : Running B s → Tree B a → Running B (s ⬝ a)
 
-theorem body_tree (b : Body n) {σ : V n → T 2} (args : ∀ i, Tree B (σ i)) :
+theorem body_tree (b : Body n) {σ : V n → T d} (args : ∀ i, Tree B (σ i)) :
     Tree B (sub σ b.term) := by
   induction b with
   | leaf => exact args _
   | fork _ _ f a => exact .ap f a
 
-theorem start {s : T 2} (p : Tree B s) : Running B s := by
+theorem start {s : T d} (p : Tree B s) : Running B s := by
   induction p with
   | name i => exact .name i
   | ap _ a f _ => exact .ap f a
   | @atom r h =>
-    have aux : ∀ u : T 0, TailOf B u → Running B (sub Empty.elim u) := by
+    have aux : ∀ u : T 0, TailOf B u → Running (d := d) B (sub Empty.elim u) := by
       intro u tail
       cases tail with
       | binder t => exact .head t (fun i => Empty.elim i)
       | body b mem => exact (no_nullary ⟨0,b⟩ rfl).elim
     exact aux _ (tail_close r.body.term (TailOf.body r.body h))
 
-theorem resume {t : T n} (tail : TailOf B t) {σ : V n → T 2}
+theorem resume {t : T n} (tail : TailOf B t) {σ : V n → T d}
     (args : ∀ i, Tree B (σ i)) : Running B (sub σ t) := by
   cases tail with
   | body b _ => exact start (body_tree b args)
   | binder h => exact .head h args
 
-theorem advance {s t} (p : Move s t) (h : Running B s) : Running B t := by
+theorem advance {s t : T d} (p : Move s t) (h : Running B s) : Running B t := by
   induction p with
   | left _ ih =>
     cases h with
@@ -139,7 +139,7 @@ def composition : T 0 :=
 
 theorem required (h : Complete B) : TakesLast B := by
   obtain ⟨p, hp, eq⟩ := h composition
-  apply extract_last (.ap (.ap (from_closed hp) (.name none)) (.name (some none)))
+  apply extract_last (.ap (.ap (from_closed (d := 2) hp) (.name (d := 2) none)) (.name (d := 2) (some none)))
   have e := conv_substitute eq (Empty.elim : V 0 → T 2)
   refine (Conv.ap (conv_substitute (.ap (.ap e (.refl _)) (.refl _)) keep) (.refl _)).trans ?_
   let b : T 3 := var (some (some none)) ⬝ (var (some none) ⬝ var none)
