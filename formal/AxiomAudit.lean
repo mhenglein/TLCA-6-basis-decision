@@ -1,3 +1,13 @@
+import FrontierResearch.Amplify
+import FrontierResearch.Diagonal
+import FrontierResearch.Force
+import FrontierResearch.Last
+import FrontierResearch.Machine
+import FrontierResearch.Numerals
+import FrontierResearch.Rules
+import FrontierResearch.Tests
+import FrontierResearch.Timed
+import FrontierResearch.Verdict
 import FrontierResearch.Encoding
 import FrontierResearch.Guard
 import FrontierResearch.Consume
@@ -198,3 +208,136 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Encoding.names_length
 #print axioms FrontierResearch.Encoding.arity
 #print axioms FrontierResearch.Encoding.leaves
+#print axioms FrontierResearch.Amplify.fill1_fill1
+#print axioms FrontierResearch.Amplify.fill1_ap
+#print axioms FrontierResearch.Amplify.fill1_refl
+#print axioms FrontierResearch.Amplify.fill1_wk
+#print axioms FrontierResearch.Amplify.put_test
+#print axioms FrontierResearch.Amplify.layer_test
+#print axioms FrontierResearch.Amplify.outer
+#print axioms FrontierResearch.Amplify.left_hit
+#print axioms FrontierResearch.Amplify.as_args
+#print axioms FrontierResearch.Amplify.as_spine
+#print axioms FrontierResearch.Amplify.add_hit
+#print axioms FrontierResearch.Amplify.count_unique
+#print axioms FrontierResearch.Amplify.factor
+#print axioms FrontierResearch.Amplify.inner
+#print axioms FrontierResearch.Amplify.iter_hit
+#print axioms FrontierResearch.Amplify.path_zero
+#print axioms FrontierResearch.Amplify.strip_block
+#print axioms FrontierResearch.Amplify.seven_hit
+#print axioms FrontierResearch.Amplify.wrap_block
+#print axioms FrontierResearch.Amplify.rows
+#print axioms FrontierResearch.Amplify.extract
+#print axioms FrontierResearch.Diagonal.Eqv.app_right
+#print axioms FrontierResearch.Diagonal.Eqv.app2
+#print axioms FrontierResearch.Diagonal.Eqv.app3
+#print axioms FrontierResearch.Diagonal.eval_eqv
+#print axioms FrontierResearch.Diagonal.Conv.marked_left
+#print axioms FrontierResearch.Diagonal.Conv.marked_right
+#print axioms FrontierResearch.Diagonal.eval_i_law
+#print axioms FrontierResearch.Diagonal.eval_b_law
+#print axioms FrontierResearch.Diagonal.eval_num_zero_law
+#print axioms FrontierResearch.Diagonal.eval_num_one_law
+#print axioms FrontierResearch.Diagonal.no_z_application
+#print axioms FrontierResearch.Diagonal.program_zero
+#print axioms FrontierResearch.Diagonal.program_one_not
+#print axioms FrontierResearch.Diagonal.cl_i
+#print axioms FrontierResearch.Diagonal.cl_b
+#print axioms FrontierResearch.Diagonal.numeral_zero
+#print axioms FrontierResearch.Diagonal.numeral_one
+#print axioms FrontierResearch.Diagonal.unpair_pair
+#print axioms FrontierResearch.Diagonal.unpair_fst_lt
+#print axioms FrontierResearch.Diagonal.unpair_snd_lt
+#print axioms FrontierResearch.Diagonal.decode_encode
+#print axioms FrontierResearch.Diagonal.encode_surjective
+#print axioms FrontierResearch.Diagonal.no_representation
+#print axioms FrontierResearch.Diagonal.no_representation_on_code
+#print axioms FrontierResearch.Force.arguments
+#print axioms FrontierResearch.Force.closed_sub
+#print axioms FrontierResearch.Force.apply_generic
+#print axioms FrontierResearch.Force.one_position
+#print axioms FrontierResearch.Force.first_arg
+#print axioms FrontierResearch.Force.base_change
+#print axioms FrontierResearch.Force.count_delay
+#print axioms FrontierResearch.Force.six
+#print axioms FrontierResearch.Force.body_ext
+#print axioms FrontierResearch.Force.specialize
+#print axioms FrontierResearch.Force.restore
+#print axioms FrontierResearch.Force.leaf_impossible
+#print axioms FrontierResearch.Force.generic_time
+#print axioms FrontierResearch.Force.probe_time
+#print axioms FrontierResearch.Force.force
+#print axioms FrontierResearch.Last.final_move
+#print axioms FrontierResearch.Last.first
+#print axioms FrontierResearch.Last.closed
+#print axioms FrontierResearch.Last.close_body
+#print axioms FrontierResearch.Machine.dispatch
+#print axioms FrontierResearch.Machine.branch
+#print axioms FrontierResearch.Machine.a_law
+#print axioms FrontierResearch.Machine.b_law
+#print axioms FrontierResearch.Machine.d_law
+#print axioms FrontierResearch.Machine.e_law
+#print axioms FrontierResearch.Machine.send
+#print axioms FrontierResearch.Machine.k_law
+#print axioms FrontierResearch.Machine.s_law
+#print axioms FrontierResearch.Numerals.compact
+#print axioms FrontierResearch.Numerals.apply_two
+#print axioms FrontierResearch.Numerals.iterate
+#print axioms FrontierResearch.Numerals.convert
+#print axioms FrontierResearch.Numerals.transfer
+#print axioms FrontierResearch.Rules.thirteen
+#print axioms FrontierResearch.Rules.fifteen
+#print axioms FrontierResearch.Rules.has
+#print axioms FrontierResearch.Rules.hasK
+#print axioms FrontierResearch.Rules.stack_all
+#print axioms FrontierResearch.Rules.table_all
+#print axioms FrontierResearch.Rules.arities
+#print axioms FrontierResearch.Rules.members
+#print axioms FrontierResearch.Rules.guarded
+#print axioms FrontierResearch.Rules.same_tests
+#print axioms FrontierResearch.Rules.yes
+#print axioms FrontierResearch.Rules.recover
+#print axioms FrontierResearch.Tests.run_feed
+#print axioms FrontierResearch.Tests.sub_call
+#print axioms FrontierResearch.Tests.supply
+#print axioms FrontierResearch.Tests.selects
+#print axioms FrontierResearch.Tests.specialize_call
+#print axioms FrontierResearch.Tests.check_proj
+#print axioms FrontierResearch.Tests.every
+#print axioms FrontierResearch.Tests.slot
+#print axioms FrontierResearch.Tests.lookup_q
+#print axioms FrontierResearch.Tests.lookup_r
+#print axioms FrontierResearch.Tests.run_single
+#print axioms FrontierResearch.Tests.certify
+#print axioms FrontierResearch.Tests.run_leading
+#print axioms FrontierResearch.Tests.run_copy
+#print axioms FrontierResearch.Tests.read_data
+#print axioms FrontierResearch.Tests.extra_ok
+#print axioms FrontierResearch.Tests.checks
+#print axioms FrontierResearch.Tests.literal_data
+#print axioms FrontierResearch.Tests.literal_rule
+#print axioms FrontierResearch.Tests.erase_all
+#print axioms FrontierResearch.Tests.head_ok
+#print axioms FrontierResearch.Tests.copy_ok
+#print axioms FrontierResearch.Tests.literal_pass
+#print axioms FrontierResearch.Timed.path
+#print axioms FrontierResearch.Timed.measure
+#print axioms FrontierResearch.Timed.subst
+#print axioms FrontierResearch.Timed.shorter
+#print axioms FrontierResearch.Timed.back
+#print axioms FrontierResearch.Timed.bound
+#print axioms FrontierResearch.Verdict.size
+#print axioms FrontierResearch.Verdict.arity
+#print axioms FrontierResearch.Verdict.occurrences
+#print axioms FrontierResearch.Verdict.blocks
+#print axioms FrontierResearch.Verdict.meaning
+#print axioms FrontierResearch.Verdict.implement
+#print axioms FrontierResearch.Verdict.calculation
+#print axioms FrontierResearch.Verdict.zero
+#print axioms FrontierResearch.Verdict.one
+#print axioms FrontierResearch.Verdict.separates
+#print axioms FrontierResearch.Verdict.positive
+#print axioms FrontierResearch.Verdict.negative
+#print axioms FrontierResearch.Verdict.undecidable
+#print axioms FrontierResearch.Verdict.any_composition

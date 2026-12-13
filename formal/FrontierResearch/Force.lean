@@ -68,7 +68,8 @@ theorem one_position [DecidableEq (V n)] (i : V n) (s : T n)
       rw [choose,if_neg e]
       exact .push .base
     have bad := ((head.substitute (σ := choose i) p).bare rest).1
-    omega
+    rw [Nat.add_comm] at bad
+    exact (Nat.succ_ne_zero _ bad).elim
 
 def delay (e : T 1) : Nat → T 1
   | 0 => z
@@ -136,7 +137,8 @@ theorem six {g : T 0} {e : T 1} (erase : Erases e) (ok : Conv (probe g e) z) :
   | some i =>
     have bad : Spine (n := 1) none (σ (some i)) 1 := .push .base
     have eq := ((head.substitute (σ := σ) bad).bare rest).1
-    omega
+    rw [Nat.add_comm] at eq
+    exact (Nat.succ_ne_zero _ eq).elim
   | none =>
     have eq := count_delay e erase (args_sub head σ) (steps_conv rest.steps) .base
     change r = 6 at eq

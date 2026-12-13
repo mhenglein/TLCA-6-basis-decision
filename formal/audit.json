@@ -1290,6 +1290,870 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.fill1_fill1",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.fill1_ap",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Amplify.fill1_refl",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.fill1_wk",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.put_test",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.layer_test",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.outer",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.left_hit",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.as_args",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Amplify.as_spine",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Amplify.add_hit",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.count_unique",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.factor",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.inner",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.iter_hit",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.path_zero",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Amplify.strip_block",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.seven_hit",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.wrap_block",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Amplify.rows",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Amplify.extract",
+      "module": "FrontierResearch.Amplify",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.Eqv.app_right",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.Eqv.app2",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.Eqv.app3",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.eval_eqv",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.Conv.marked_left",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.Conv.marked_right",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.eval_i_law",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.eval_b_law",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.eval_num_zero_law",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.eval_num_one_law",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.no_z_application",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.program_zero",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.program_one_not",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.cl_i",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.cl_b",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.numeral_zero",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.numeral_one",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.unpair_pair",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.unpair_fst_lt",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.unpair_snd_lt",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.decode_encode",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.encode_surjective",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Diagonal.no_representation",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Diagonal.no_representation_on_code",
+      "module": "FrontierResearch.Diagonal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.arguments",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Force.closed_sub",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.apply_generic",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.one_position",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.first_arg",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.base_change",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Force.count_delay",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.six",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.body_ext",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Force.specialize",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.restore",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.leaf_impossible",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.generic_time",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.probe_time",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Force.force",
+      "module": "FrontierResearch.Force",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Last.final_move",
+      "module": "FrontierResearch.Last",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Last.first",
+      "module": "FrontierResearch.Last",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Last.closed",
+      "module": "FrontierResearch.Last",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Last.close_body",
+      "module": "FrontierResearch.Last",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Machine.dispatch",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.branch",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.a_law",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.b_law",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.d_law",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.e_law",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.send",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.k_law",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Machine.s_law",
+      "module": "FrontierResearch.Machine",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Numerals.compact",
+      "module": "FrontierResearch.Numerals",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Numerals.apply_two",
+      "module": "FrontierResearch.Numerals",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Numerals.iterate",
+      "module": "FrontierResearch.Numerals",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Numerals.convert",
+      "module": "FrontierResearch.Numerals",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Numerals.transfer",
+      "module": "FrontierResearch.Numerals",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Rules.thirteen",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Rules.fifteen",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Rules.has",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Rules.hasK",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Rules.stack_all",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Rules.table_all",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Rules.arities",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Rules.members",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Rules.guarded",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Rules.same_tests",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Rules.yes",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Rules.recover",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.run_feed",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.sub_call",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.supply",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.selects",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.specialize_call",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.check_proj",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.every",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.slot",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.lookup_q",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.lookup_r",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.run_single",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.certify",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.run_leading",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.run_copy",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.read_data",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.extra_ok",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Tests.checks",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.literal_data",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.literal_rule",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.erase_all",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.head_ok",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.copy_ok",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Tests.literal_pass",
+      "module": "FrontierResearch.Tests",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Timed.path",
+      "module": "FrontierResearch.Timed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Timed.measure",
+      "module": "FrontierResearch.Timed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Timed.subst",
+      "module": "FrontierResearch.Timed",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Timed.shorter",
+      "module": "FrontierResearch.Timed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Timed.back",
+      "module": "FrontierResearch.Timed",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Timed.bound",
+      "module": "FrontierResearch.Timed",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.size",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.arity",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.occurrences",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.blocks",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.meaning",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Verdict.implement",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Verdict.calculation",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Verdict.zero",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.one",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.separates",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.positive",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.negative",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.undecidable",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Verdict.any_composition",
+      "module": "FrontierResearch.Verdict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
