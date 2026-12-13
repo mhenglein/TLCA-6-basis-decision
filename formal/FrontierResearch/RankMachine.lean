@@ -45,7 +45,7 @@ abbrev snd (k p : T 1) := p ⬝ selector k 2
 abbrev start (k g : T 1) := state (@T.ap 1) k g
 abbrev core (k a b : T 1) := step (@T.ap 1) k (fst k a) (snd k a) b
 
-theorem first_of_five {k : T 1} (ek : Erases k) (a b c d e : T 1) :
+theorem first_of_five {k : T n} (ek : Erases k) (a b c d e : T n) :
     Conv (c5 k a b c d e) a := by
   let x := k ⬝ (k ⬝ (k ⬝ (k ⬝ a)))
   let y := (k ⬝ k) ⬝ ((k ⬝ k) ⬝ ((k ⬝ k) ⬝ b))

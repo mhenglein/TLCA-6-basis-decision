@@ -6,7 +6,7 @@ namespace FrontierResearch.TriadSelect
 open FrontierResearch
 open T Force
 
-def selector (k : T 1) : Nat → T 1
+def selector (k : T n) : Nat → T n
   | 0 => k
   | n+1 => k ⬝ selector k n
 
@@ -71,7 +71,7 @@ def c4 (s a b c d : T 1) : T 1 :=
   let b3 := e3 ⬝ c
   (s ⬝ b1 ⬝ b2 ⬝ b3 ⬝ d) ⬝ s
 
-def c5 (s a b c d e : T 1) : T 1 :=
+def c5 (s a b c d e : T n) : T n :=
   let b1 := s ⬝ (s ⬝ (s ⬝ (s ⬝ a)))
   let e2 := s ⬝ s
   let b2 := e2 ⬝ (e2 ⬝ (e2 ⬝ b))
@@ -90,55 +90,55 @@ theorem c5_eq_outTerm (t v w x h : T 1) :
     c5 h (pTerm t v w x h) t v w x = outTerm t v w x h := by
   rfl
 
-theorem app1 {a b : T 1} (p : Conv a b) (c : T 1) :
+theorem app1 {a b : T n} (p : Conv a b) (c : T n) :
     Conv (a ⬝ c) (b ⬝ c) :=
   .ap p (.refl _)
 
-theorem app2 {a b : T 1} (p : Conv a b) (c d : T 1) :
+theorem app2 {a b : T n} (p : Conv a b) (c d : T n) :
     Conv (a ⬝ c ⬝ d) (b ⬝ c ⬝ d) :=
   .ap (.ap p (.refl _)) (.refl _)
 
-theorem app3 {a b : T 1} (p : Conv a b) (c d e : T 1) :
+theorem app3 {a b : T n} (p : Conv a b) (c d e : T n) :
     Conv (a ⬝ c ⬝ d ⬝ e) (b ⬝ c ⬝ d ⬝ e) :=
   .ap (.ap (.ap p (.refl _)) (.refl _)) (.refl _)
 
-theorem app4 {a b : T 1} (p : Conv a b) (c d e f : T 1) :
+theorem app4 {a b : T n} (p : Conv a b) (c d e f : T n) :
     Conv (a ⬝ c ⬝ d ⬝ e ⬝ f) (b ⬝ c ⬝ d ⬝ e ⬝ f) :=
   .ap (.ap (.ap (.ap p (.refl _)) (.refl _)) (.refl _)) (.refl _)
 
-theorem app5 {a b : T 1} (p : Conv a b) (c d e f g : T 1) :
+theorem app5 {a b : T n} (p : Conv a b) (c d e f g : T n) :
     Conv (a ⬝ c ⬝ d ⬝ e ⬝ f ⬝ g) (b ⬝ c ⬝ d ⬝ e ⬝ f ⬝ g) :=
   .ap (.ap (.ap (.ap (.ap p (.refl _)) (.refl _)) (.refl _)) (.refl _)) (.refl _)
 
-theorem sel0 {k : T 1} (ek : Erases k) (a b : T 1) :
+theorem sel0 {k : T n} (ek : Erases k) (a b : T n) :
     Conv (selector k 0 ⬝ a ⬝ b) a := by
   simpa [selector] using ek a b
 
-theorem sel1 {k : T 1} (ek : Erases k) (a b c : T 1) :
+theorem sel1 {k : T n} (ek : Erases k) (a b c : T n) :
     Conv (selector k 1 ⬝ a ⬝ b ⬝ c) b := by
   have q : Conv (selector k 1 ⬝ a) k := by
     simpa [selector] using ek k a
   exact (app2 q b c).trans (ek b c)
 
-theorem sel2 {k : T 1} (ek : Erases k) (a b c d : T 1) :
+theorem sel2 {k : T n} (ek : Erases k) (a b c d : T n) :
     Conv (selector k 2 ⬝ a ⬝ b ⬝ c ⬝ d) c := by
   have q : Conv (selector k 2 ⬝ a) (selector k 1) := by
     simpa [selector] using ek (selector k 1) a
   exact (app3 q b c d).trans (sel1 ek b c d)
 
-theorem sel3 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
+theorem sel3 {k : T n} (ek : Erases k) (a b c d e : T n) :
     Conv (selector k 3 ⬝ a ⬝ b ⬝ c ⬝ d ⬝ e) d := by
   have q : Conv (selector k 3 ⬝ a) (selector k 2) := by
     simpa [selector] using ek (selector k 2) a
   exact (app4 q b c d e).trans (sel2 ek b c d e)
 
-theorem sel4 {k : T 1} (ek : Erases k) (a b c d e f : T 1) :
+theorem sel4 {k : T n} (ek : Erases k) (a b c d e f : T n) :
     Conv (selector k 4 ⬝ a ⬝ b ⬝ c ⬝ d ⬝ e ⬝ f) e := by
   have q : Conv (selector k 4 ⬝ a) (selector k 3) := by
     simpa [selector] using ek (selector k 3) a
   exact (app5 q b c d e f).trans (sel3 ek b c d e f)
 
-theorem c5_read1 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
+theorem c5_read1 {k : T n} (ek : Erases k) (a b c d e : T n) :
     Conv (c5 (selector k 1) a b c d e) b := by
   let s := selector k 1
   let b1 := s ⬝ (s ⬝ (s ⬝ (s ⬝ a)))
@@ -160,7 +160,7 @@ theorem c5_read1 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
     simpa [e2] using sel1 ek s b s
   exact (app3 q0 b4 e s).trans (q1.trans (q2.trans q3))
 
-theorem c5_read2 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
+theorem c5_read2 {k : T n} (ek : Erases k) (a b c d e : T n) :
     Conv (c5 (selector k 2) a b c d e) c := by
   let s := selector k 2
   let b1 := s ⬝ (s ⬝ (s ⬝ (s ⬝ a)))
@@ -179,7 +179,7 @@ theorem c5_read2 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
     simpa [e3] using sel2 ek s s c s
   exact (app2 q0 e s).trans (q1.trans q2)
 
-theorem c5_read3 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
+theorem c5_read3 {k : T n} (ek : Erases k) (a b c d e : T n) :
     Conv (c5 (selector k 3) a b c d e) d := by
   let s := selector k 3
   let b1 := s ⬝ (s ⬝ (s ⬝ (s ⬝ a)))
@@ -198,7 +198,7 @@ theorem c5_read3 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
     simpa [e4] using sel3 ek s s s d s
   exact q0'.trans (q1.trans q2)
 
-theorem c5_read4 {k : T 1} (ek : Erases k) (a b c d e : T 1) :
+theorem c5_read4 {k : T n} (ek : Erases k) (a b c d e : T n) :
     Conv (c5 (selector k 4) a b c d e) e := by
   let s := selector k 4
   let b1 := s ⬝ (s ⬝ (s ⬝ (s ⬝ a)))

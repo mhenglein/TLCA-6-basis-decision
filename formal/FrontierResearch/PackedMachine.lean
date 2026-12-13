@@ -60,19 +60,19 @@ def body : Body 3 :=
 def stepBody : Body 3 :=
   step Body.fork (.leaf (some (some none))) (.leaf (some none)) (.leaf none)
 
-theorem step_sub (a b k : T 1) :
+theorem step_sub (a b k : T n) :
     sub (cons k (cons b (cons a Empty.elim))) stepBody.term =
       step T.ap a b k := by
   rfl
 
-def Act (k g : T 1) : Prop :=
+def Act (k g : T n) : Prop :=
   ∀ a b h, Conv (g ⬝ (g ⬝ k ⬝ a) ⬝ b ⬝ h) (program T.ap a b h)
 
-theorem step_congr {a a' b b' k k' : T 1}
+theorem step_congr {a a' b b' k k' : T n}
     (ha : Conv a a') (hb : Conv b b') (hk : Conv k k') :
     Conv (step T.ap a b k) (step T.ap a' b' k') := by
-  let σ : V 3 → T 1 := cons k (cons b (cons a Empty.elim))
-  let τ : V 3 → T 1 := cons k' (cons b' (cons a' Empty.elim))
+  let σ : V 3 → T n := cons k (cons b (cons a Empty.elim))
+  let τ : V 3 → T n := cons k' (cons b' (cons a' Empty.elim))
   have e : ∀ i, Conv (σ i) (τ i) := by
     intro i
     cases i with
@@ -86,7 +86,7 @@ theorem step_congr {a a' b b' k k' : T 1}
         | some i => exact Empty.elim i
   simpa [σ, τ, step_sub] using (Force.body_ext stepBody e)
 
-theorem power_congr {f g x : T 1} (h : Conv f g) :
+theorem power_congr {f g x : T n} (h : Conv f g) :
     ∀ n, Conv (power T.ap f n x) (power T.ap g n x) := by
   intro n
   induction n with
@@ -94,42 +94,42 @@ theorem power_congr {f g x : T 1} (h : Conv f g) :
   | succ n ih =>
     exact .ap h ih
 
-theorem h_self {k : T 1} (law : Erases k) :
+theorem h_self {k : T n} (law : Erases k) :
     Conv (selector k 1 ⬝ selector k 1) k := by
   simpa [selector] using law k (selector k 1)
 
-theorem h_two {k : T 1} (law : Erases k) :
+theorem h_two {k : T n} (law : Erases k) :
     Conv (selector k 2 ⬝ selector k 2) (selector k 1) := by
   simpa [selector] using law (selector k 1) (selector k 2)
 
-theorem h_three {k : T 1} (law : Erases k) :
+theorem h_three {k : T n} (law : Erases k) :
     Conv (selector k 2 ⬝ selector k 2 ⬝ selector k 2) k := by
   have q : Conv (selector k 2 ⬝ selector k 2 ⬝ selector k 2)
       (selector k 1 ⬝ selector k 2) :=
     .ap (h_two law) (.refl _)
   exact q.trans (by simpa [selector] using law k (selector k 2))
 
-theorem erase_three {k a d e h : T 1} (law : Erases k) :
+theorem erase_three {k a d e h : T n} (law : Erases k) :
     Conv ((power T.ap k 3 a) ⬝ d ⬝ e ⬝ h) a := by
   change Conv (k ⬝ (k ⬝ (k ⬝ a)) ⬝ d ⬝ e ⬝ h) a
   exact (app2 (law (k ⬝ (k ⬝ a)) d) e h).trans
     ((app1 (law (k ⬝ a) e) h).trans (law a h))
 
-theorem erase_two {k b e h : T 1} (law : Erases k) :
+theorem erase_two {k b e h : T n} (law : Erases k) :
     Conv ((power T.ap k 2 b) ⬝ e ⬝ h) b := by
   change Conv (k ⬝ (k ⬝ b) ⬝ e ⬝ h) b
   exact (app1 (law (k ⬝ b) e) h).trans (law b h)
 
-theorem choice_eq_c5 (s a b c d e : T 1) :
+theorem choice_eq_c5 (s a b c d e : T n) :
     choice T.ap s a b c d e = TriadSelect.c5 s a b c d e := by
   rfl
 
-theorem choice0 {k : T 1} (law : Erases k) (a b c d e : T 1) :
+theorem choice0 {k : T n} (law : Erases k) (a b c d e : T n) :
     Conv (choice T.ap (selector k 0) a b c d e) a := by
   rw [choice_eq_c5]
   simpa [selector] using (RankMachine.first_of_five law a b c d e)
 
-theorem marker {k : T 1} (law : Erases k) :
+theorem marker {k : T n} (law : Erases k) :
     Conv (selector k 4 ⬝ selector k 4 ⬝ selector k 4 ⬝
       selector k 4 ⬝ selector k 4) k := by
   let h := selector k 4
@@ -144,7 +144,7 @@ theorem marker {k : T 1} (law : Erases k) :
   exact (app3 q₁ h h h).trans
     ((app2 q₂ h h).trans ((app1 q₃ h).trans q₄))
 
-theorem at_four {k a b : T 1} (law : Erases k) :
+theorem at_four {k a b : T n} (law : Erases k) :
     Conv (program T.ap a b (selector k 4)) (step T.ap a b k) := by
   let h := selector k 4
   let hp := h ⬝ h ⬝ h ⬝ h ⬝ h
@@ -158,7 +158,7 @@ theorem at_four {k a b : T 1} (law : Erases k) :
         (step T.ap a b hp) h)
   exact q.trans (step_congr (.refl _) (.refl _) (marker law))
 
-theorem read1 {k : T 1} (law : Erases k) (a b : T 1) :
+theorem read1 {k : T n} (law : Erases k) (a b : T n) :
     Conv (program T.ap a b (selector k 1)) a := by
   let h := selector k 1
   let w := h ⬝ h
@@ -177,7 +177,7 @@ theorem read1 {k : T 1} (law : Erases k) (a b : T 1) :
       (erase_three (a := a) (d := D) (e := E) (h := h) law)
   exact q.trans bb
 
-theorem read2 {k : T 1} (law : Erases k) (a b : T 1) :
+theorem read2 {k : T n} (law : Erases k) (a b : T n) :
     Conv (program T.ap a b (selector k 2)) b := by
   let h := selector k 2
   let w := h ⬝ h
@@ -200,24 +200,24 @@ theorem read2 {k : T 1} (law : Erases k) (a b : T 1) :
       (erase_two (b := b) (e := E) (h := h) law)
   exact q.trans cc
 
-abbrev pair (k g a b : T 1) := twice T.ap g k a ⬝ b
-abbrev start (k g : T 1) := state T.ap k g
-abbrev mark (k : T 1) := tag T.ap k 4
-abbrev fst (k a : T 1) := a ⬝ tag T.ap k 1
-abbrev snd (k a : T 1) := a ⬝ tag T.ap k 2
+abbrev pair (k g a b : T n) := twice T.ap g k a ⬝ b
+abbrev start (k g : T n) := state T.ap k g
+abbrev mark (k : T n) := tag T.ap k 4
+abbrev fst (k a : T n) := a ⬝ tag T.ap k 1
+abbrev snd (k a : T n) := a ⬝ tag T.ap k 2
 
-theorem first {k g : T 1} (law : Erases k) (act : Act k g) (a b : T 1) :
+theorem first {k g : T n} (law : Erases k) (act : Act k g) (a b : T n) :
     Conv (fst k (pair k g a b)) a :=
   (act a b (selector k 1)).trans (read1 law a b)
 
-theorem second {k g : T 1} (law : Erases k) (act : Act k g) (a b : T 1) :
+theorem second {k g : T n} (law : Erases k) (act : Act k g) (a b : T n) :
     Conv (snd k (pair k g a b)) b :=
   (act a b (selector k 2)).trans (read2 law a b)
 
 def commandBody : Body 4 := command Body.fork (.leaf Machine.j₁) (.leaf Machine.j₂)
   (.leaf Machine.j₃) (.leaf Machine.j₄)
 
-theorem dispatch {k g : T 1} (law : Erases k) (act : Act k g) (i : Nat) (d b : T 1) :
+theorem dispatch {k g : T n} (law : Erases k) (act : Act k g) (i : Nat) (d b : T n) :
     Conv (start k g i d ⬝ b ⬝ mark k) (command T.ap k (tag T.ap k i) d b) := by
   let t := tag T.ap k i
   let a := pair k g t d
@@ -231,21 +231,21 @@ theorem dispatch {k g : T 1} (law : Erases k) (act : Act k g) (i : Nat) (d b : T
   | some none => exact second law act t d
   | some (some none) => exact first law act t d
 
-theorem twice_congr {k g r a b : T 1} (p : Conv g r) (q : Conv a b) :
+theorem twice_congr {k g r a b : T n} (p : Conv g r) (q : Conv a b) :
     Conv (twice T.ap g k a) (twice T.ap r k b) :=
   .ap p (.ap (.ap p (.refl _)) q)
 
-theorem start_congr {k g r a b : T 1} (i : Nat) (p : Conv g r) (q : Conv a b) :
+theorem start_congr {k g r a b : T n} (i : Nat) (p : Conv g r) (q : Conv a b) :
     Conv (start k g i a) (start k r i b) :=
   twice_congr p (.ap (twice_congr p (.refl _)) q)
 
-theorem codeK {k g : T 1} (law : Erases k) (act : Act k g) (x y : T 1) :
+theorem codeK {k g : T n} (law : Erases k) (act : Act k g) (x y : T n) :
     Conv (start k g 0 g ⬝ x ⬝ mark k ⬝ y ⬝ mark k) x := by
   have p : Conv (start k g 0 g ⬝ x ⬝ mark k) (start k g 1 x) :=
     (dispatch law act 0 g x).trans (choice0 law _ _ _ _ _)
   exact (app2 p y _).trans ((dispatch law act 1 x y).trans (TriadSelect.c5_read1 law _ _ _ _ _))
 
-theorem stepS {k g : T 1} (law : Erases k) (act : Act k g) (f x : T 1) :
+theorem stepS {k g : T n} (law : Erases k) (act : Act k g) (f x : T n) :
     Conv (start k g 3 (pair k g g f) ⬝ x ⬝ mark k)
       (start k g 4 (pair k g f x)) := by
   let l := fst k (pair k g g f)
@@ -256,7 +256,7 @@ theorem stepS {k g : T 1} (law : Erases k) (act : Act k g) (f x : T 1) :
   have a := first law act g f
   exact p.trans (start_congr 4 a (.ap (twice_congr a (second law act g f)) (.refl _)))
 
-theorem codeS {k g : T 1} (law : Erases k) (act : Act k g) (f b x : T 1) :
+theorem codeS {k g : T n} (law : Erases k) (act : Act k g) (f b x : T n) :
     Conv (start k g 2 g ⬝ f ⬝ mark k ⬝ b ⬝ mark k ⬝ x ⬝ mark k)
       (f ⬝ x ⬝ mark k ⬝ (b ⬝ x ⬝ mark k) ⬝ mark k) := by
   let m := mark k
@@ -270,7 +270,7 @@ theorem codeS {k g : T 1} (law : Erases k) (act : Act k g) (f b x : T 1) :
   exact ((app2 q x m).trans r).trans (.ap (.ap (app2 (first law act f b) x m)
     (app2 (second law act f b) x m)) (.refl _))
 
-theorem laws {k g : T 1} (law : Erases k) (act : Act k g) :
+theorem laws {k g : T n} (law : Erases k) (act : Act k g) :
     Laws (start k g 0 g) (start k g 2 g) (mark k) :=
   ⟨codeK law act,codeS law act⟩
 

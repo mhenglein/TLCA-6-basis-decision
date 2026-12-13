@@ -17,14 +17,14 @@ inductive CL where
   | ap (f a : CL)
 deriving DecidableEq, Repr
 
-def marked (H a b : T 1) : T 1 := a ⬝ b ⬝ H
+def marked (H a b : T n) : T n := a ⬝ b ⬝ H
 
 def eval (K' S' H : T 1) : CL → T 1
   | .k => K'
   | .s => S'
   | .ap f a => marked H (eval K' S' H f) (eval K' S' H a)
 
-def Laws (K' S' H : T 1) : Prop :=
+def Laws (K' S' H : T n) : Prop :=
   (∀ a b, Conv (marked H (marked H K' a) b) a) ∧
   (∀ f g x,
     Conv (marked H (marked H (marked H S' f) g) x)

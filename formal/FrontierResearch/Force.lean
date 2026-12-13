@@ -75,7 +75,7 @@ def delay (e : T 1) : Nat → T 1
   | 0 => z
   | n+1 => e ⬝ delay e n
 
-def Erases (e : T 1) := ∀ a b, Conv (e ⬝ a ⬝ b) a
+def Erases (e : T n) := ∀ a b, Conv (e ⬝ a ⬝ b) a
 
 theorem first_arg {u t : T 1} (p : Args u t (n+1)) : ∃ a, Args (u ⬝ a) t n := by
   induction n generalizing t with

@@ -33,7 +33,7 @@ theorem dispatch (data : Data σ) (act : Act (wk (σ Tests.g))) (t u v w x : T 1
   let p := sub (cons (H σ) args) payload.term
   exact (act args (H σ)).trans (data.six mark (pack6 p args))
 
-def four (a b c d : T 1) : V 4 → T 1 :=
+def four (a b c d : T n) : V 4 → T n :=
   cons d (cons c (cons b (cons a Empty.elim)))
 
 theorem branch (data : Data σ) (act : Act (wk (σ Tests.g))) (j : V 4)
