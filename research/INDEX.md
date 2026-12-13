@@ -38,13 +38,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C007: Two consecutive blocks suffice for composition](../research/claims/C007.md) (established)
   - Owner: unassigned
-  - Next: Test interleaved words with I,K,T present.
+  - Next: See C008 for an extension to interleaved words.
+
+- [C008: A strictly longest final run gives composition](../research/claims/C008.md) (established)
+  - Owner: unassigned
+  - Next: Test tied final runs such as p p q p q.
 
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
   - Owner: unassigned
   - Next: Compare any extension to the same five controls.
+
+- [E002: Replay the longest-run identities](../experiments/records/E002.md) (completed)
+  - Owner: unassigned
+  - Next: Check tied runs under any new construction.
 
 ## Questions
 

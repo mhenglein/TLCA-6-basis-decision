@@ -175,7 +175,7 @@
       "status": "established",
       "path": "research/claims/C007.md",
       "owner": "",
-      "next_step": "Test interleaved words with I,K,T present.",
+      "next_step": "See C008 for an extension to interleaved words.",
       "depends_on": [
         "C003"
       ],
@@ -202,6 +202,43 @@
       ],
       "reviews": [
         "reviews/2026-12-13-words.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "A strictly longest final run gives composition",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "",
+      "next_step": "Test tied final runs such as p p q p q.",
+      "depends_on": [
+        "C003",
+        "C007"
+      ],
+      "evidence": [
+        "notes/2026-12-13-interleave.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-interleave.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Replay the longest-run identities",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "",
+      "next_step": "Check tied runs under any new construction.",
+      "depends_on": [
+        "C008",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/word_runs.py",
+        "experiments/manifest.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-interleave.md"
       ]
     }
   ]
