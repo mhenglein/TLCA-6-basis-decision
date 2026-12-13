@@ -12,6 +12,7 @@
 \newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
 \newcommand{\red}{\longrightarrow_\beta^*}
 \newcommand{\beq}{=_\beta}
+\newcommand{\newproof}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/16e52c8fa91b00e1e1549714f12d955e80f28214/formal/FrontierResearch/#1}{\texttt{#2}}}
 \newcommand{\leanlink}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/0f88a17927e5c1e2abc5d2b390855bd585f10fac/formal/#1}{\texttt{#2}}}
 \begin{document}
 \header{RESEARCH NOTE}{1}
@@ -44,7 +45,7 @@ many times. An expression over an input set is a finite nonempty application
 tree with leaves from that set. The set is complete if every closed pure lambda
 term has a $\beta$-convertible expression, including terms with no normal form.
 The \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{original problem sheet}
-leaves equality implicit. We use $\beta$ alone, up to bound names.
+leaves equality implicit. We use $\beta$ alone, up to renaming bound variables. No result for $\beta\eta$ follows. In particular, our argument will use the fact that a leading lambda cannot disappear by reduction.
 
 For sufficiency we will exhibit $S=\lambda a b x.a\,x\,(b\,x)$. Together with
 $K$ it suffices by bracket abstraction [1]. For necessity we test a different
@@ -53,19 +54,26 @@ representative to fresh $f,g$. This gives an expression $P$ over the input and
 $f,g$ with $P x\beq f(gx)$ for fresh $x$.
 
 \sect{Where the last argument enters}
-By Church--Rosser and leftmost normalization [2,3], leftmost outermost reduction
-reaches $f(gx)$. While exposing the head, group contractions into whole rules.
-A head rule must have at least as many arguments as binders. Otherwise a
-leading lambda remains. All these binders contract before we enter any
-argument. Because the body is applicative, the result is again an application
-tree, with any extra arguments appended.
+By Church--Rosser and leftmost normalization [2,3], leftmost outermost
+reduction reaches $f(gx)$. Call one \emph{group} the successive contractions
+of all binders of one input rule at the head. The first use of $x$ means
+the first group that takes an argument containing $x$.
 
-Until a step uses $x$, it stays the unique final argument, with everything
-preceding it free of $x$. It must be used. Otherwise the permanent head $f$
-would still have $x$ as its last argument, which cannot normalize to $gx$.
-At first use, $x$ fills the \emph{last} parameter with no extra arguments.
-Neither $I$ nor $T$ can do this since they expose $x$ as the permanent head.
-$K$ loses $x$. Thus $J$ must perform this step. We now design its body.
+\textbf{Invariant.} At each group boundary up to that first use, the term is
+$Q x$, where $Q$ is an application tree over \emph{unreduced} input rules
+and $f,g$. Initially $Q=P$. A free head would be permanent. To give the
+required normal form it would have to be $f$ with one argument, but that
+argument would still be $x$. So the head is a rule. It has enough arguments
+for all its binders, since a leading lambda cannot survive. Leftmost reduction
+contracts these binders before entering any argument. Intermediate lambdas
+are inside this group. If $x$ is still an extra argument, substitution into
+the applicative rule body yields another tree of exactly the indicated kind.
+Even a returned argument of $K$ is such an unreduced tree. Extra arguments
+remain in order, with $x$ last. This proves the invariant by induction.
+
+Since the reduction terminates, some group takes $x$. It fills the last
+parameter with no extra arguments. Both $I$ and $T$ would expose $x$ as
+the permanent head, and $K$ would lose it. Thus $J$ performs this group.
 
 \newpage
 \header{FORCING THE TESTS}{2}
@@ -92,13 +100,22 @@ $R[u]=\lambda y_1\ldots y_k.u$ with fresh binders. Then $A\,R[u]\red u$.
 Taking $u=A z$ and using injectivity gives $R[A z]\beq z$, impossible
 because the lambda persists. A bare $z$ proves the claim.
 
-Any other head must be $f$ with one argument, say $A z\red f V$.
-Use that reduction outside and in every inner copy of $A x$. In the
-argument of the outer $f$, every $x$ now lies inside a subterm headed by
-the free variable $f$. This property survives reduction. The subterm
-cannot contract at its head, and an enclosing contraction copies it or
-discards it whole. Yet the required normal argument $g x$ has no such
-protection. Church--Rosser excludes this last case, proving (1).
+Any other head must be $f$ with one argument, say $A z\red f V$. Choose
+$z$ fresh also for $C$. Write $V[M]$ for substitution of $M$ for $z$ in $V$.
+Reduce the outer call, then the inner calls in every inserted argument.
+This gives
+\[
+ A(C[A x])\red f\big(V[C[f(V[x])]]\big).
+\]
+Inspect only the \emph{argument} of the displayed outer $f$. There, every
+free $x$ occurs inside an additional application $f W$. This is because
+$A$ and $C$ contain no free $x$. The property survives each contraction
+in the argument. A redex inside $f W$ preserves its free head. A redex
+containing $f W$ copies or drops it whole, and substitution avoids capture.
+In particular, if it substitutes an argument containing $x$, each copied
+$x$ keeps its own enclosing $f W$. A disjoint redex has no effect. By
+Church--Rosser the argument must reduce to $g x$. This has a surviving
+$x$ with no enclosing $f W$ at all, a contradiction. This proves (1).
 
 \sect{A single rule for many equations}
 Let $A_i[z]$ be applicative terms over parameters $\vec u$ and the indicated
@@ -115,12 +132,13 @@ the same argument.
 assignment of closed expressions over them to $\vec u$ makes
 $A_i[z]\beq z$ for every $i$, with $z$ fresh.
 
-At the first use of $J$ described on page 1, all earlier arguments
-are free of $x$, even if they contain $J$. Under this assignment apply (1)
-to the outermost pair, using $A=\lambda z.A_1[z]$. It forces $A_1[z]\beq z$.
-Substitution removes the pair by conversion. Repeat inside, forcing every
-$A_i[z]\beq z$ on the same assignment. Any remaining free $f,g$ in the
-assignment can be replaced by $I$.
+At the first use of $x$, the earlier arguments are free of $x$ even if
+they contain $J$. Fix this assignment, including the values of $a,b$.
+Whenever $U_i[x]\beq f(gx)$, take $A=\lambda z.A_i[z]$ and
+$C[-]=U_{i+1}[-]$ in (1). Neither contains any other free $x$.
+Thus $A_i[z]\beq z$ and substitution gives $U_{i+1}[x]\beq f(gx)$.
+Induction starting at $U_1$ proves all tests on this same assignment.
+Replace any remaining free $f,g$ by $I$.
 
 Conversely, supply closed expressions satisfying all equations to $J$.
 Under the last three binders each test acts as identity by substitution.
@@ -129,8 +147,10 @@ The result converts to $S$ itself. This proves both directions.
 \newpage
 \header{THE REDUCTION}{3}
 \sect{One argument in total}
-Schaefer's problem NP1 [4] gives sets of at most three elements. Is there a
-subset of their union meeting every set exactly once? For each element $i$
+Schaefer's NP-complete problem NP1 [4, p.~217, left column] asks for
+a subset meeting each of a finite family of sets in exactly one element.
+Each set has size at most three. Use the union as the ground set and
+enumerate each member set without repetition. For each element $i$
 use two parameters $F_i,G_i$. Use one more parameter $E$. The following
 are the tests $A_i[z]$ of page 2, each required to convert to $z$.
 \begin{enumerate}
@@ -141,41 +161,89 @@ are the tests $A_i[z]$ of page 2, each required to convert to $z$.
 For $\{i,j,k\}$ use $F_i(F_j(F_k(E z)))$. The empty set gives $E z$.
 \end{enumerate}
 
-\textbf{Read a selection from any basis.}
-Expose the head of $E u v$ for fresh $u,v$. As in (1), its head steps
-persist upon substituting $z$ and $z z$. Only $u$ with no arguments can
-give the required bare $z$. Thus $E z v\red z$ for fresh $v$.
-A root contraction must occur since otherwise $v$ stays appended.
-Rename the binder it exposes to $v$ and perform the rest under that
-binder. This gives $E z\beq\lambda v.z=K z$ up to conversion.
+\textbf{The first test forces an eraser.}
+Expose the head of $E u v$ on distinct fresh $u,v$. Its head steps are still
+head steps after $u:=z$ and $v:=z z$. Since the resulting term normalizes
+to $z$, these steps cannot continue forever or end at a leading lambda.
+A free head other than $u,v$ cannot become $z$, and head $v$ would give
+$z$ already applied to an argument. The only possibility is $u$ with
+zero arguments. Substituting $z$ for $u$ now gives $E z v\red z$.
 
-On a fresh $y$, each $F_i y$ must reach head $y$ with some fixed number
-$k_i\ge0$ of arguments. Divergence, a leading lambda or a different free
-head would persist upon substituting $G_i z$, contradicting test 2.
-On any input $M$ the same head prefix therefore gives $M$ with $k_i$
-arguments. In a sequence these counts add. Expose each inner input in
-turn, keeping the arguments already appended. Their contents do not matter.
+We need $E z$ itself. There must be a root contraction of the application
+to the fresh $v$, as otherwise $v$ remains appended. Before that contraction
+only $E z$ changes. Rename its exposed binder to $v$. The remaining
+reduction then runs on the body, and we can perform it under the binder.
+Thus $E z\red\lambda v.z$. This argument uses no extensionality.
 
-Test 3 now gives $K z$ with $\sum_{i\in S'} k_i$ arguments for each set
-$S'$. With zero arguments a lambda remains. With two or more the free $z$
-still has an argument. Thus the sum is one. Select exactly the elements
-with count one.
+\textbf{The second test fixes a count.}
+Run the head steps of $F_i y$ on fresh $y$. Substitution of $G_i z$ for
+$y$ preserves every step until a variable or leading lambda appears.
+As before, only the head $y$ can work. Write
+\[
+ F_i y\red y M_1\cdots M_{k_i}.
+\]
+Now substitute \emph{any} $N$ for $y$ in this finite trace. It reaches $N$
+with $k_i$ arguments without inspecting $N$. For a chain, do this first at
+the outside. Inductively reduce the next $N$ in function position, keeping
+all previously appended arguments on the right by congruence. This adds
+the counts. The $M_j$ may contain $y$ and need not normalize.
 
-\textbf{Build a basis from a selection.} Set $E=K$. Take $(F_i,G_i)=(I,I)$
-off the selection and $(T I,K)$ on it. Since $(T I)(K z)\red z$, all
-three tests hold. Page 2 gives $S$. For example $\{1,2\},\{2,3\}$ admit
-the choice $2$. Adding $\{1,3\}$ makes the three sums impossible, since
-their total would be odd but equal to $2(k_1+k_2+k_3)$.
+\textbf{The third test reads the selection.}
+We obtain $K z$ up to conversion, with $\sum_{i\in S'} k_i$ arguments for
+each set $S'$. With zero arguments a lambda remains. With two or more
+the free $z$ still has an argument. Thus the sum is one. Selecting exactly
+the elements of count one meets every set exactly once.
 
-\textbf{Size.} With $n$ elements the arity is $2n+4$. Each linear test adds
-one outer and two inner copies of constant size, preserving two occurrences
-of $x$. Only test 1 duplicates its placeholder, at the outermost stage.
-It increases size by at most a constant factor plus a constant. With indexed names we can write the full tree in polynomial time. Schaefer proved NP1 NP-complete [4]. This proves NP-hardness.
-Decidability remains open in this argument.
+\newpage
+\header{EXAMPLES AND SCOPE}{4}
+\sect{Building the converse}
+Given a selection, set $E=K$. Take $(F_i,G_i)=(I,I)$ off the selection
+and $(T I,K)$ on it. The first test returns $z$ because $K$ drops $z z$.
+The second tests reduce by identity or by
+\[
+ (T I)(K z) \red (K z) I \red z.
+\]
+Every third test has exactly one selected operation and otherwise only
+identities. All these assignments are closed expressions using just the
+three fixed rules. By page 2, supplying them to $J$ gives $S$ under its
+last three binders.
 
+\sect{A worked instance}
+For $\{1,2\},\{2,3\}$ select just $2$. The two set tests reduce as follows.
+\begin{align*}
+ F_1(F_2(E z)) &= I((T I)(K z)) \red (K z) I \red z,\\
+ F_2(F_3(E z)) &= (T I)(I(K z)) \red (K z) I \red z.
+\end{align*}
+Adding $\{1,3\}$ makes a solution impossible. The required sums would
+give $2(k_1+k_2+k_3)=3$. This excludes \emph{every} possible assignment,
+including expressions that use $J$ itself. An empty member set also
+fails, since it would require $K z\beq z$. With no sets, only the
+eraser test remains and the empty choice works.
+
+\sect{Size and conclusion}
+For $n$ elements the arity of $J$ is $2n+4$. Starting from two occurrences
+of $x$, each test of kind 2 or 3 preserves that count and adds only one
+outer copy and two inner copies of constant size. Only test 1 duplicates
+its placeholder. We apply this last in the construction, at the outside,
+so the size increases by at most a constant factor plus a constant.
+The fully expanded tree has linear size in the number of sets and elements.
+With indexed names we can write the entire output in polynomial time.
+
+This proves NP-hardness of the proper basis problem under $\beta$. It
+does not decide whether a total algorithm exists or whether the problem
+belongs to NP. No claim of priority is made.
+
+\sect{Verification and sources}
+Lean checks the head and count arguments via
+\newproof{Head.lean\#L213}{expose}, \newproof{Head.lean\#L283}{trace},
+\newproof{Counts.lean\#L258}{read\_tests} and
+\newproof{Counts.lean\#L264}{write\_tests}. These last two cover the
+equations on pages 3 and 4. The passage to a single rule on pages 1 and 2
+and the complexity bound remain ordinary mathematical proofs.
+\par
 {\small
 {[1]} Lean checks \leanlink{FrontierResearch.lean\#L177}{criterion} and
-\leanlink{FrontierResearch/Parallel.lean\#L206}{common}. The lower bound is an ordinary proof.\\
+\leanlink{FrontierResearch/Parallel.lean\#L206}{common}.\\
 {[2]} P. Selinger, \href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus}, Corollary 4.2.\\
 {[3]} H. Barendregt and E. Barendsen, \href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Introduction to Lambda Calculus}, Theorem 4.22.\\
 {[4]} T. J. Schaefer, \href{https://doi.org/10.1145/800133.804350}{The Complexity of Satisfiability Problems}, STOC 1978, p. 217, NP1.}
