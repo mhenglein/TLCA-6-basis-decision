@@ -160,6 +160,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Resolve the four smallest surviving cases outside the positive construction.
 
+- [C038: Necessary shapes for simply typable single-repeat candidates](../research/claims/C038.md) (established)
+  - Owner: unassigned
+  - Next: Resolve the overlap without counting candidates as bases.
+
+- [C039: The sharp arity bound survives βη but the class of bases changes](../research/claims/C039.md) (established)
+  - Owner: unassigned
+  - Next: Test the converse of the machine reduction with latent binders.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -210,4 +218,12 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Start with exchange and composition for the two residual shapes in both orders.
+  - Next: Test exchange for A (B x x) in both orders. Its composition test already succeeds.
+
+- [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
+  - Owner: unassigned
+  - Next: Test exchange for A (B x x) and separate witness typing from primitive typing.
+
+- [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
+  - Owner: unassigned
+  - Next: Try to replace exact head counts with a measure stable under η.

@@ -1069,7 +1069,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Start with exchange and composition for the two residual shapes in both orders.",
+      "next_step": "Test exchange for A (B x x) in both orders. Its composition test already succeeds.",
       "depends_on": [
         "C035",
         "C036",
@@ -1081,6 +1081,78 @@
       ],
       "reviews": [
         "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "Necessary shapes for simply typable single-repeat candidates",
+      "status": "established",
+      "path": "research/claims/C038.md",
+      "owner": "",
+      "next_step": "Resolve the overlap without counting candidates as bases.",
+      "depends_on": [
+        "C005",
+        "C037"
+      ],
+      "evidence": [
+        "notes/2026-12-13-simple.md",
+        "notes/2026-12-13-simple-check.py"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-variants.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "The sharp arity bound survives βη but the class of bases changes",
+      "status": "established",
+      "path": "research/claims/C039.md",
+      "owner": "",
+      "next_step": "Test the converse of the machine reduction with latent binders.",
+      "depends_on": [
+        "C021",
+        "C032"
+      ],
+      "evidence": [
+        "notes/2026-12-13-eta.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-variants.md"
+      ]
+    },
+    {
+      "id": "Q005",
+      "title": "Does individual simple typing of the primitives change decidability?",
+      "status": "open",
+      "path": "research/questions/Q005.md",
+      "owner": "",
+      "next_step": "Test exchange for A (B x x) and separate witness typing from primitive typing.",
+      "depends_on": [
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-13-simple.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-variants.md"
+      ]
+    },
+    {
+      "id": "Q006",
+      "title": "Is the closed βη basis problem decidable?",
+      "status": "open",
+      "path": "research/questions/Q006.md",
+      "owner": "",
+      "next_step": "Try to replace exact head counts with a measure stable under η.",
+      "depends_on": [
+        "C039"
+      ],
+      "evidence": [
+        "notes/2026-12-13-eta.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-variants.md"
       ]
     }
   ]

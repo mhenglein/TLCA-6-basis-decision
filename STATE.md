@@ -12,6 +12,8 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [One repeated parameter](research/questions/Q004.md) is open. [C035](research/claims/C035.md) proves on paper that only one occurrence count has to grow. [C036](research/claims/C036.md) gives a Lean criterion for a shared replacement tree. [C037](research/claims/C037.md) gives a necessary position for a repeated last parameter. For two copies of that parameter, four of the sixty labelled bodies are still unclassified. See the [review and checks](reviews/2026-12-13-single.md) and the [753-declaration replay](results/block.json). These results are separate from the manuscript.
 
+[C038](research/claims/C038.md) narrows the [individually simply typable case](research/questions/Q005.md) when two parameters occur once. [C039](research/claims/C039.md) proves the arity bound for [βη](research/questions/Q006.md) and gives a proper pair on which the two conventions differ. These two arguments are on paper. Neither gives a decision result for the corresponding variant. See the [readings, public release checks and gaps](reviews/2026-12-13-variants.md).
+
 ## Sharp bounds and halting
 
 - [C031](research/claims/C031.md) uses three rules of arities 3, 2 and 3. [C033](research/claims/C033.md) combines two of their roles in a single ternary rule. The first operand selects which part of the rule runs and carries data for the computation.

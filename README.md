@@ -6,7 +6,7 @@
 
 **Both bounds are sharp.** [Craig’s theorem](formal/FrontierResearch/Minimum.lean#L51) rules out a single proper combinator. [Legrand’s bound](formal/FrontierResearch/BinaryBridge.lean#L188) rules out any number of rules if each takes at most two arguments. We prove undecidability at both limits together. The [first release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) used thirteen rules.
 
-**Scope.** This answers [Statman’s question](https://tlca.di.unito.it/opltlca/problem6.pdf) for all closed pure lambda terms under β-conversion. The sheet leaves equality implicit. We follow Barendregt. Broda and Damas solved the linear and affine cases for their respective targets. See [sources, credit and limits](sources/README.md). The proof is complete for this convention. We make no claim about βη or historical priority.
+**Scope.** This answers [Statman’s question](https://tlca.di.unito.it/opltlca/problem6.pdf) for all closed pure lambda terms under β-conversion. The sheet leaves equality implicit. We follow Barendregt. Broda and Damas solved the linear and affine cases for their respective targets. See [sources, credit and limits](sources/README.md). The proof is complete for this convention. We make no claim about decidability under βη or historical priority.
 
 ## What does the theorem say?
 
@@ -21,6 +21,8 @@ Positive instances are recognizable. Search for expressions representing S and K
 ## What if only one argument repeats?
 
 This restriction is [open here](research/questions/Q004.md). We have an [exact test for one family](formal/FrontierResearch/LastBlock.lean#L155). For example, `b x (t x)` works with K. Replacing both uses of x by `x x` makes the pair incomplete. A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
+
+[Further tests](reviews/2026-12-13-variants.md) cover simple types for each rule and the effect of adding η-conversion. Both decision questions remain open here.
 
 ## Check the proof
 
