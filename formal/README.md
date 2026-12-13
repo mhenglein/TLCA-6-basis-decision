@@ -1,31 +1,11 @@
-# Optional Lean lane
+# Standalone proof
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
-
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+With Lean 4.33.1 and Python 3.12 available, run from the repository root
 
 ```sh
-python3 scripts/check_formal.py
+python3.12 scripts/check_formal.py
 ```
 
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
+No Mathlib or external Lake packages. This builds [the module](FrontierResearch.lean), compares [the printed axioms](AxiomAudit.lean) with [the exact inventory](audit.json) and replays it using leanchecker. The function extensionality in the variable-environment identities uses Quot.sound.
 
-When adding a reviewed formal claim:
-
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
-
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+Read `Rule`, `Built`, `Conv`, `Complete`, then `criterion`. The proof concerns closed β-conversion. It does not formalize an enumerator, Church-Rosser, or the decision problem's resolution.
