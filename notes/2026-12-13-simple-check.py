@@ -97,6 +97,10 @@ def shapes(n):
 
 assert typable((("t", "x"), ("b", "x")))
 assert not typable(("t", "t"))
+assert not typable((("t", ("b", "x")), "t"))
+minimal = {("t", (("b", "x"), "t")), (("b", ("t", "x")), "t"),
+           (("t", ("t", "x")), "b"), ("t", (("t", "x"), "b"))}
+assert set(shapes(2)) == minimal and all(map(typable, minimal))
 assert not typable((("t", "b"), ("t", "x")))
 for n in range(2, 6):
     grammar = set(shapes(n))
