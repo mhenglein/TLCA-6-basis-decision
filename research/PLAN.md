@@ -10,3 +10,7 @@ Keep failed examples and outstanding obligations in the [index](INDEX.md). Check
 ## After the first check
 
 [C003](claims/C003.md) leaves simultaneous realization of two contexts. Look for an invariant of the argument path in these two cases. Try to disprove sufficiency by constructing two incompatible uses of the same parameter. Separately [issue 7](https://github.com/mhenglein/TLCA-6-basis-decision/issues/7) covers the nonempty Lean negative control.
+
+## After the position test
+
+The [three-rule counterexample](claims/C005.md) satisfies both scans. A successful leaf needs to survive all the surrounding applications. Try tracking irreversible variable heads together with the path of the leaf.

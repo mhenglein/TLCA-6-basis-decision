@@ -15,3 +15,5 @@ OpenAlex returned one citing work for W2019758361 (item 5). Searches for “basi
 OpenAlex W1985231917 identifies the 1993 DOI. Its citing-works query returned eleven titles, including fixed-point work, against a displayed count of fourteen. A further query for the 1986 paper was rate-limited. The ScienceDirect full-text request yielded HTML without the article. These limitations prevent a full citation audit.
 
 For the parallel proof, see Selinger §4.4, especially Lemmas 4.8 and 4.9 on pp. 35-36. The Lean development proves the triangle and diamond arguments for β alone. It omits the η rule and η clauses of the development function. No result about a larger relation is used to infer confluence of a smaller relation.
+
+7. Henk Barendregt and Erik Barendsen, [Introduction to Lambda Calculus](https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf), revised March 2000, p. 30, Theorem 4.22. Used for normalizing leftmost reduction in [C005](../research/claims/C005.md). SHA-256 `1f2e29228d8ec74616ff17d36ea172c8f5ba3f484f56eb2b4f616ac0b8ba5723`. The notes cite Barendregt (1984) Theorem 13.2.2 for the proof.

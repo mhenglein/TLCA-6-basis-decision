@@ -28,6 +28,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test inputs passing the selector condition against the two open tests.
 
+- [C005: The last argument must be able to leave its final position](../research/claims/C005.md) (supported)
+  - Owner: unassigned
+  - Next: Track the applied head surrounding a nested copy.
+
 ## Experiments
 
 No records yet.

@@ -13,3 +13,7 @@ The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA
 ## Formal negative controls
 
 [C004](research/claims/C004.md) checks the selector obstruction and the singleton identity in Lean. [Fresh replay](results/parallel.json) covers all 46 named theorems at [fa67fcf](https://github.com/mhenglein/TLCA-6-basis-decision/tree/fa67fcf82a767ab5ff96d86021d7350a28a7447b). See [issue 7](https://github.com/mhenglein/TLCA-6-basis-decision/issues/7) for the integration and scope release.
+
+## Partial rejection test
+
+[C005](research/claims/C005.md) excludes some candidates for the open composition test by inspecting the last argument. It also gives a set passing both scans that cannot realize composition. [Issue 8](https://github.com/mhenglein/TLCA-6-basis-decision/issues/8) records review and integration.
