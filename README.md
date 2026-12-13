@@ -10,7 +10,7 @@ Lean also proves that [identity alone fails and a selector is necessary](researc
 
 The [next reduction](notes/2026-12-13-two-open.md) leaves two searches after checking for a selector, an omitted argument and a copied argument. Can we construct expressions P and Q such that P x reduces to x a and Q x reduces to f (g x)? The names a, f and g are available to the respective expressions, but x is supplied only at the end.
 
-A [finite table procedure](research/claims/C012.md) decides one restricted class. The [direct chain replay](experiments/records/E004.md) checks composition for p p q p q. Both are partial results.
+A [finite table procedure](research/claims/C012.md) decides one restricted class. The [direct chain replay](experiments/records/E004.md) checks composition for p p q p q. A [limit on finite identity tests](research/claims/C015.md) explains why the same approach cannot force the exact flip. These are partial results.
 
 ## Verify
 

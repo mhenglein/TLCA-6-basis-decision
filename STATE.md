@@ -31,3 +31,7 @@ The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA
 With I,K,T given, a rule acting as p (p (q (q x))) makes a basis, while p (q (p (q x))) does not. See the [rejection proof](research/claims/C006.md), [construction](research/claims/C007.md), [replay](experiments/records/E001.md) and [review](reviews/2026-12-13-words.md). The exact problem is still open here. [Issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12) asks about interleaving, including p q p q q.
 
 [C008](research/claims/C008.md) also handles interleavings with a strictly longest final run, including p q p q q. See [E002](experiments/records/E002.md). The tied case p p q p q lies outside those tests. [C014](research/claims/C014.md) supplies a witness checked by [E004](experiments/records/E004.md). See the [combined review](reviews/2026-12-13-tables.md) and [four-experiment receipt](results/tie.json).
+
+## Finite observations
+
+[C015](research/claims/C015.md) rules out uniquely forcing the flip or any proper non-projection by finite identity tests on arbitrary closed assignments. This is an ordinary argument. The remaining possibility is to constrain only what a computation needs at reachable states. It is still unknown here how to enforce such behavior with proper rules.

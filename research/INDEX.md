@@ -68,6 +68,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Study the residual composition constraints after deleting equal ends.
 
+- [C015: Finite identity tests determine exactly the projections among proper terms](../research/claims/C015.md) (established)
+  - Owner: unassigned
+  - Next: Constrain reachable transitions without demanding a unique operator.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -94,7 +98,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Test whether finite identity equations can force non-projection behavior.
+  - Next: Force behavior on reachable data without exact specification of a non-projection.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

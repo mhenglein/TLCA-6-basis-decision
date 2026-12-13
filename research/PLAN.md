@@ -34,3 +34,7 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 [C013](claims/C013.md) now checks the instantiated contexts. The next formal step is to extract a whole last-argument consumption from the head path on an arbitrary tree of rules.
 
 [C014](claims/C014.md) handles a tied final run. For [Q001](questions/Q001.md), investigate constraints retained after deleting matching ends. Test p q q p p q with the remaining q p constrained by p q acting as identity.
+
+## After finite identity tests
+
+[C015](claims/C015.md) rules out unique specification of a non-projection in the proposed test language. For [Q002](questions/Q002.md), isolate the exact head behavior used in a candidate simulation. Test whether every successful assignment has it on all reachable states. Alternatively, for [Q001](questions/Q001.md) decide whether the two remaining context tests admit a finite search bound even with nested unknowns. Neither obligation is discharged by the non-uniqueness argument.

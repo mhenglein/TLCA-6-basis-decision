@@ -34,10 +34,11 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Test whether finite identity equations can force non-projection behavior.",
+      "next_step": "Force behavior on reachable data without exact specification of a non-projection.",
       "depends_on": [],
       "evidence": [
-        "sources/README.md"
+        "sources/README.md",
+        "notes/2026-12-13-probe.md"
       ],
       "reviews": []
     },
@@ -400,6 +401,25 @@
       ],
       "reviews": [
         "reviews/2026-12-13-tables.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Finite identity tests determine exactly the projections among proper terms",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "",
+      "next_step": "Constrain reachable transitions without demanding a unique operator.",
+      "depends_on": [
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "notes/2026-12-13-probe.md",
+        "formal/FrontierResearch/Head.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-probe.md"
       ]
     }
   ]
