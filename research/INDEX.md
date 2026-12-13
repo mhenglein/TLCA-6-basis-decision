@@ -8,7 +8,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A001: Finite target reduction](../research/approaches/A001.md) (completed)
   - Owner: unassigned
-  - Next: See C003 for the remaining decision problem.
+  - Next: C001 supplies the positive certificate used in C027.
 
 ## Claims
 
@@ -22,7 +22,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C003: Two open witnesses and three finite checks](../research/claims/C003.md) (established)
   - Owner: unassigned
-  - Next: Decide the two remaining tests or prove undecidability.
+  - Next: By C025 the two open tests together have no total decision procedure.
 
 - [C004: A selector is necessary and identity alone fails](../research/claims/C004.md) (established)
   - Owner: unassigned
@@ -42,7 +42,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C008: A strictly longest final run gives composition](../research/claims/C008.md) (established)
   - Owner: unassigned
-  - Next: Test tied final runs such as p p q p q.
+  - Next: C014 handles the tied final run p p q p q.
 
 - [C009: Simultaneous identity equations in one proper rule](../research/claims/C009.md) (established)
   - Owner: unassigned
@@ -54,7 +54,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C011: NP-hardness with I, K, T and one further rule](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: Go beyond fixed capacities in the equation tests.
+  - Next: See C025 for a fixed number of rules with an undecidable problem.
 
 - [C012: A decision algorithm for finite projection tables](../research/claims/C012.md) (established)
   - Owner: unassigned
@@ -70,7 +70,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C015: Finite identity tests determine exactly the projections among proper terms](../research/claims/C015.md) (established)
   - Owner: unassigned
-  - Next: Constrain reachable transitions without demanding a unique operator.
+  - Next: C025 forces the needed applied behavior over actual input trees.
 
 - [C016: Nested identity tests with one arity per operation are NP-complete](../research/claims/C016.md) (established)
   - Owner: unassigned
@@ -94,23 +94,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C021: The input rule taking the final variable in Lean](../research/claims/C021.md) (established)
   - Owner: unassigned
-  - Next: Decide the remaining search for correlated earlier trees.
+  - Next: C025 rules out a decision procedure for the unrestricted basis problem.
 
 - [C022: The proper rule for simultaneous identity equations in Lean](../research/claims/C022.md) (established)
   - Owner: unassigned
-  - Next: Force or rule out an unbounded computation over actual input trees.
+  - Next: C025 uses a shortest generic path to force one operation.
 
 - [C023: The four-rule exact-one reduction and exact size in Lean](../research/claims/C023.md) (established)
   - Owner: unassigned
-  - Next: Separate the unbounded witness problem from the finite size of the input.
+  - Next: The unbounded problem is settled separately in C025.
 
 - [C024: A simultaneous restriction on solutions over the checking input](../research/claims/C024.md) (established)
   - Owner: unassigned
-  - Next: Determine which positions of a repeated final name admit the same descent.
+  - Next: C025 excludes a use of the checking rule by bounding its suffix counts.
 
-- [C025: A candidate undecidability proof by forcing one rule](../research/claims/C025.md) (supported)
+- [C025: Undecidability for thirteen proper combinators](../research/claims/C025.md) (established)
   - Owner: unassigned
-  - Next: Verify the repeated guard, the two marker equations, the diagonal and their connection to the source.
+  - Next: Use C026 for the full Turing proof and C027 for the many-one corollary.
+
+- [C026: Direct Turing undecidability on binary proper inputs](../research/claims/C026.md) (established)
+  - Owner: unassigned
+  - Next: No decision gap remains. The proof does not establish a minimum number of rules.
+
+- [C027: Many-one completeness for the computably enumerable sets](../research/claims/C027.md) (established)
+  - Owner: unassigned
+  - Next: Ordinary corollary. A formal many-one classification is separate from C026.
 
 ## Experiments
 
@@ -148,14 +156,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Questions
 
-- [Q001: Can simultaneous abstraction be decided?](../research/questions/Q001.md) (open)
+- [Q001: Can simultaneous abstraction be decided?](../research/questions/Q001.md) (resolved)
   - Owner: unassigned
-  - Next: Check the proposed diagonal obstruction in C025.
+  - Next: See C003 and C025. Separate component tests may have different behavior.
 
-- [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
+- [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (resolved)
   - Owner: unassigned
-  - Next: Check the proposed diagonal obstruction in C025.
+  - Next: See C027 for a direct reduction from halting.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned
-  - Next: See Q001 for the unresolved algorithm.
+  - Next: See C025 for the general decision question.

@@ -1,18 +1,26 @@
 # Research state
 
-13 December 2026. A [candidate negative answer](research/claims/C025.md) to the [original question](research/problem.md) is under review. We work under β-conversion. [Source access](sources/README.md) is incomplete.
+13 December 2026. **The basis problem for finite proper combinators is undecidable under β-conversion.** [Read the paper](output/pdf/undecidability.pdf) and [the Lean theorem](formal/FrontierResearch/Turing.lean#L201). The [problem](research/problem.md) includes erasure, copying, unbounded finite arity, the empty set and all closed pure targets. The TLCA sheet leaves the equality convention implicit. See the [evidence for using β](sources/README.md). No claim about βη or priority is intended.
 
-- [C001](research/claims/C001.md) gives the two closed witnesses. [Lean](formal/FrontierResearch.lean) checks both directions. Read the [paper](output/pdf/two-targets.pdf) and [review](reviews/2026-12-13-witness.md).
-- [C002](research/claims/C002.md) and [C003](research/claims/C003.md) reduce the problem further in ordinary mathematics. It remains to decide the two open tests on inputs that pass the three syntax checks, or prove this impossible.
-- [Q002](research/questions/Q002.md) records a counterexample to exposing hidden helpers as primitives.
+## Result and verification
 
-## Current verification
+- [C025](research/claims/C025.md) proves the obstruction for thirteen rules with twelve fixed. It uses [C022](research/claims/C022.md) to force a single assignment over the input, then a shortest computation to recover an applied operation. There are separate [positive and negative controls](formal/FrontierResearch/Verdict.lean#L74).
+- [C026](research/claims/C026.md) certifies the direct machine result. Lean proves that no Turing machine can decide even this restricted family on the literal binary syntax of the inputs. It verifies the syntax writer and every finite halting run.
+- [Clean replay](results/verdict.json) at [8347065](https://github.com/mhenglein/TLCA-6-basis-decision/tree/83470657b94adbfdff45285c2d40b41be272204c) covers 379 theorems, all 23 modules and eight experiments. See the [axiom readback](results/verdict-axioms.txt), [kernel result](results/verdict-formal.txt), [proof guide](formal/README.md) and [independent reviews](reviews/2026-12-13-verdict.md).
+- [Q001](research/questions/Q001.md) has a negative answer in general. [C027](research/claims/C027.md) answers [Q002](research/questions/Q002.md) separately. The ordinary [halting reduction](notes/2026-12-13-halting.md) shows completeness for the computably enumerable sets. It needs only the two terminating output cases of the construction.
 
-The [proof draft](notes/2026-12-13-interpreter.md) uses a shortest generic computation and a list containing seven consecutive copies of each test. [Two readers](reviews/2026-12-13-interpreter.md) checked the argument and requested the clarifications now in the draft. There is no priority claim. The existing formal replay covers the lower bound. The new formal proof is in progress, starting at [issues 37](https://github.com/mhenglein/TLCA-6-basis-decision/issues/37), [38](https://github.com/mhenglein/TLCA-6-basis-decision/issues/38), [39](https://github.com/mhenglein/TLCA-6-basis-decision/issues/39) and [40](https://github.com/mhenglein/TLCA-6-basis-decision/issues/40). Earlier entries below record the state reached at their respective milestones.
+The [source audit](sources/README.md) is incomplete for the 1986 and 1993 Statman papers and the full 2022 chapter. No earlier full resolution was verified in the material checked. The result does not depend on a priority claim. Check [issue status](https://github.com/mhenglein/TLCA-6-basis-decision/issues) before taking any new work.
+
+## Earlier milestones
+
+The entries below describe what was known at the time of each attempt. Later milestones supersede references to outstanding work.
+
+- [C001](research/claims/C001.md) gives the two closed witnesses. [Lean](formal/FrontierResearch.lean) checks both directions. See the [paper](output/pdf/two-targets.pdf) and [review](reviews/2026-12-13-witness.md).
+- [C002](research/claims/C002.md) and [C003](research/claims/C003.md) give equivalent open tests in ordinary mathematics. An algorithm for all such tests would contradict C025.
 
 ## Lower bound and formal scope
 
-[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. Lean now checks the [first consumption of x](research/claims/C021.md), [both directions of simultaneous testing](research/claims/C022.md) and [the concrete reduction and its size](research/claims/C023.md). The last step uses the [count equations](research/claims/C010.md). The [paper](output/pdf/lower-bound.pdf) includes the remaining ordinary arguments about polynomial time and the starting problem. See the [independent reviews](reviews/2026-12-13-encoding.md) and the [193-theorem replay](results/encoding.json). The proposed diagonal proof builds on the checking theorem. Its additional steps still require verification.
+[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. Lean now checks the [first consumption of x](research/claims/C021.md), [both directions of simultaneous testing](research/claims/C022.md) and [the concrete reduction and its size](research/claims/C023.md). The last step uses the [count equations](research/claims/C010.md). The [paper](output/pdf/lower-bound.pdf) includes the remaining ordinary arguments about polynomial time and the starting problem. See the [independent reviews](reviews/2026-12-13-encoding.md) and the [193-theorem replay](results/encoding.json). The diagonal proof builds on the checking theorem.
 
 ## Tests on one unknown
 
@@ -32,13 +40,13 @@ The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA
 
 ## Repeated arguments
 
-With I,K,T given, a rule acting as p (p (q (q x))) makes a basis, while p (q (p (q x))) does not. See the [rejection proof](research/claims/C006.md), [construction](research/claims/C007.md), [replay](experiments/records/E001.md) and [review](reviews/2026-12-13-words.md). The exact problem is still open here. [Issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12) asks about interleaving, including p q p q q.
+With I,K,T given, a rule acting as p (p (q (q x))) makes a basis, while p (q (p (q x))) does not. See the [rejection proof](research/claims/C006.md), [construction](research/claims/C007.md), [replay](experiments/records/E001.md) and [review](reviews/2026-12-13-words.md). [Issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12) asks about interleaving, including p q p q q.
 
 [C008](research/claims/C008.md) also handles interleavings with a strictly longest final run, including p q p q q. See [E002](experiments/records/E002.md). The tied case p p q p q lies outside those tests. [C014](research/claims/C014.md) supplies a witness checked by [E004](experiments/records/E004.md). See the [combined review](reviews/2026-12-13-tables.md) and [four-experiment receipt](results/tie.json).
 
 ## Finite observations
 
-[C015](research/claims/C015.md) rules out uniquely forcing the flip or any proper non-projection by finite identity tests on arbitrary closed assignments. This is an ordinary argument. The remaining possibility is to constrain only what a computation needs at reachable states. It is still unknown here how to enforce such behavior with proper rules.
+[C015](research/claims/C015.md) rules out uniquely forcing the flip or any proper non-projection by finite identity tests on arbitrary closed assignments. This is an ordinary argument. The remaining possibility is to constrain only what a computation needs at reachable states. C025 later used membership in the input trees to do this.
 
 ## Nested identity equations
 
@@ -56,7 +64,7 @@ The [clean replay](results/ranked.json) covers all five experiments. The [review
 
 ## Counting arguments
 
-[C020](research/claims/C020.md) permits arbitrary nested erasers and projection leaves with fixed arity for each unknown. This handles K z and K (K z) in [Q002](research/questions/Q002.md) after eliminating forced projections. The [proof](notes/2026-12-13-delays.md) also supplies proper inputs with matching answers. [E008](experiments/records/E008.md) checks the counts and the constructed lambda assignments. C019 and C020 are separate results. A partially supplied unknown that calls an operand with its own computed argument still needs a consistent treatment. The transfer from arbitrary input sets to a decidable problem also remains open.
+[C020](research/claims/C020.md) permits arbitrary nested erasers and projection leaves with fixed arity for each unknown. This handles K z and K (K z) in [Q002](research/questions/Q002.md) after eliminating forced projections. The [proof](notes/2026-12-13-delays.md) also supplies proper inputs with matching answers. [E008](experiments/records/E008.md) checks the counts and the constructed lambda assignments. C019 and C020 are separate results. A partially supplied unknown that calls an operand with its own computed argument still needs a consistent treatment. C025 rules out an effective transfer of all inputs to any decidable problem.
 
 The [review](reviews/2026-12-13-delays.md) covers both the count bound and the direct transfer. The [clean replay](results/delays.json) covers eight experiments.
 

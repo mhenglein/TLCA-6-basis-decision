@@ -7,7 +7,7 @@
       "status": "completed",
       "path": "research/approaches/A001.md",
       "owner": "",
-      "next_step": "See C003 for the remaining decision problem.",
+      "next_step": "C001 supplies the positive certificate used in C027.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
@@ -18,26 +18,34 @@
     {
       "id": "Q001",
       "title": "Can simultaneous abstraction be decided?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Check the proposed diagonal obstruction in C025.",
-      "depends_on": [],
+      "next_step": "See C003 and C025. Separate component tests may have different behavior.",
+      "depends_on": [
+        "C003",
+        "C025"
+      ],
       "evidence": [
         "sources/README.md",
         "notes/2026-12-13-payload.md",
-        "notes/2026-12-13-interpreter.md"
+        "notes/2026-12-13-interpreter.md",
+        "output/pdf/undecidability.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-verdict.md"
+      ]
     },
     {
       "id": "Q002",
       "title": "Can a halting test be enforced by proper combinators?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Check the proposed diagonal obstruction in C025.",
-      "depends_on": [],
+      "next_step": "See C027 for a direct reduction from halting.",
+      "depends_on": [
+        "C027"
+      ],
       "evidence": [
         "sources/README.md",
         "notes/2026-12-13-probe.md",
@@ -47,9 +55,12 @@
         "notes/2026-12-13-stages.md",
         "notes/2026-12-13-delays.md",
         "notes/2026-12-13-payload.md",
-        "notes/2026-12-13-interpreter.md"
+        "notes/2026-12-13-interpreter.md",
+        "notes/2026-12-13-halting.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-verdict.md"
+      ]
     },
     {
       "id": "C001",
@@ -94,7 +105,7 @@
       "status": "established",
       "path": "research/claims/C003.md",
       "owner": "",
-      "next_step": "Decide the two remaining tests or prove undecidability.",
+      "next_step": "By C025 the two open tests together have no total decision procedure.",
       "depends_on": [
         "C002",
         "C004"
@@ -112,7 +123,7 @@
       "status": "resolved",
       "path": "research/questions/Q003.md",
       "owner": "",
-      "next_step": "See Q001 for the unresolved algorithm.",
+      "next_step": "See C025 for the general decision question.",
       "depends_on": [
         "C003"
       ],
@@ -221,7 +232,7 @@
       "status": "established",
       "path": "research/claims/C008.md",
       "owner": "",
-      "next_step": "Test tied final runs such as p p q p q.",
+      "next_step": "C014 handles the tied final run p p q p q.",
       "depends_on": [
         "C003",
         "C007"
@@ -300,7 +311,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "Go beyond fixed capacities in the equation tests.",
+      "next_step": "See C025 for a fixed number of rules with an undecidable problem.",
       "depends_on": [
         "C009",
         "C010",
@@ -421,7 +432,7 @@
       "status": "established",
       "path": "research/claims/C015.md",
       "owner": "",
-      "next_step": "Constrain reachable transitions without demanding a unique operator.",
+      "next_step": "C025 forces the needed applied behavior over actual input trees.",
       "depends_on": [
         "C009",
         "C010"
@@ -614,7 +625,7 @@
       "status": "established",
       "path": "research/claims/C021.md",
       "owner": "",
-      "next_step": "Decide the remaining search for correlated earlier trees.",
+      "next_step": "C025 rules out a decision procedure for the unrestricted basis problem.",
       "depends_on": [
         "C001",
         "C010",
@@ -638,7 +649,7 @@
       "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
-      "next_step": "Force or rule out an unbounded computation over actual input trees.",
+      "next_step": "C025 uses a shortest generic path to force one operation.",
       "depends_on": [
         "C001",
         "C013",
@@ -662,7 +673,7 @@
       "status": "established",
       "path": "research/claims/C023.md",
       "owner": "",
-      "next_step": "Separate the unbounded witness problem from the finite size of the input.",
+      "next_step": "The unbounded problem is settled separately in C025.",
       "depends_on": [
         "C010",
         "C022"
@@ -687,7 +698,7 @@
       "status": "established",
       "path": "research/claims/C024.md",
       "owner": "",
-      "next_step": "Determine which positions of a repeated final name admit the same descent.",
+      "next_step": "C025 excludes a use of the checking rule by bounding its suffix counts.",
       "depends_on": [
         "C010",
         "C015",
@@ -704,11 +715,11 @@
     },
     {
       "id": "C025",
-      "title": "A candidate undecidability proof by forcing one rule",
-      "status": "supported",
+      "title": "Undecidability for thirteen proper combinators",
+      "status": "established",
       "path": "research/claims/C025.md",
       "owner": "",
-      "next_step": "Verify the repeated guard, the two marker equations, the diagonal and their connection to the source.",
+      "next_step": "Use C026 for the full Turing proof and C027 for the many-one corollary.",
       "depends_on": [
         "C010",
         "C021",
@@ -716,10 +727,74 @@
       ],
       "evidence": [
         "notes/2026-12-13-interpreter.md",
-        "sources/README.md"
+        "sources/README.md",
+        "formal/FrontierResearch/Timed.lean",
+        "formal/FrontierResearch/Last.lean",
+        "formal/FrontierResearch/Force.lean",
+        "formal/FrontierResearch/Amplify.lean",
+        "formal/FrontierResearch/Tests.lean",
+        "formal/FrontierResearch/Rules.lean",
+        "formal/FrontierResearch/Machine.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/Numerals.lean",
+        "formal/FrontierResearch/Verdict.lean",
+        "paper/undecidability.tex",
+        "output/pdf/undecidability.pdf",
+        "results/verdict.json",
+        "results/verdict-axioms.txt",
+        "results/verdict-formal.txt",
+        "formal/audit.json"
       ],
       "reviews": [
-        "reviews/2026-12-13-interpreter.md"
+        "reviews/2026-12-13-interpreter.md",
+        "reviews/2026-12-13-verdict.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Direct Turing undecidability on binary proper inputs",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "",
+      "next_step": "No decision gap remains. The proof does not establish a minimum number of rules.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Bracket.lean",
+        "formal/FrontierResearch/Quotation.lean",
+        "formal/FrontierResearch/Binary.lean",
+        "formal/FrontierResearch/Turing.lean",
+        "formal/FrontierResearch/Verdict.lean",
+        "formal/README.md",
+        "results/verdict.json",
+        "results/verdict-axioms.txt",
+        "results/verdict-formal.txt",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-verdict.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "Many-one completeness for the computably enumerable sets",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "",
+      "next_step": "Ordinary corollary. A formal many-one classification is separate from C026.",
+      "depends_on": [
+        "C001",
+        "C025"
+      ],
+      "evidence": [
+        "notes/2026-12-13-halting.md",
+        "sources/README.md",
+        "formal/FrontierResearch/Verdict.lean",
+        "formal/FrontierResearch.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-verdict.md"
       ]
     }
   ]

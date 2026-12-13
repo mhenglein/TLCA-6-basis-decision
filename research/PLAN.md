@@ -1,5 +1,13 @@
 # Research plan
 
+## Current outcome
+
+13 December 2026. [C025](claims/C025.md) answers the β decision problem negatively. [C026](claims/C026.md) checks the full Turing statement on explicit finite inputs. There is no remaining mathematical step for that scope. The [paper](../output/pdf/undecidability.pdf), [proof guide](../formal/README.md) and [review](../reviews/2026-12-13-verdict.md) describe the result and its boundaries.
+
+Remaining bibliographic work is to verify the Statman papers not available in full. No priority conclusion depends on treating an unsuccessful search as evidence of absence. A possible separate mathematical question is the smallest total number of rules sufficient for undecidability. No minimality claim follows from the construction.
+
+## Historical plan and tests
+
 13 December 2026. First prove [A001](approaches/A001.md) in both directions. A proof gives a positive search and isolates the negative side. Check equality against further primary texts before claiming a solution.
 
 - For [Q001](questions/Q001.md), begin with the last variable. Track which copies can be erased or made identical. Require a termination proof and realization of every accepting state.
@@ -76,3 +84,11 @@ For [Q002](questions/Q002.md), consider a single binary G used also at one argum
 ## Checking the diagonal argument
 
 [C025](claims/C025.md) proposes a full negative answer. First prove extraction for a target with six arguments by repeating **each** row seven times. Retain the strict length decrease when replacing a discarded assignment with a new one. Check the exact proper rule, every projection and both directions of the translation. Prove the two marked laws at arbitrary operand terms, then the contradiction on the index of a putative decider. Verify the source of numeral representability and distinguish ordinary computability theory from the kernel-checked statements. Run a clean replay and commission a fresh reading of the paper before calling the solution verified.
+
+## Verification of the decision result
+
+The proposed sevenfold repetition, strict descent and applied laws all worked. See the [combined replay](../results/verdict.json). The first diagonal uses CL numeral representability in ordinary mathematics. For a direct machine proof, [issue 46](https://github.com/mhenglein/TLCA-6-basis-decision/issues/46) instead used quotation of SK syntax and a binary input writer. [Issue 47](https://github.com/mhenglein/TLCA-6-basis-decision/issues/47) simulated a Turing machine on those strings. Both proofs start with the same two output cases. Neither assumes any behavior for divergent programs.
+
+## A direct halting corollary
+
+[Issue 49](https://github.com/mhenglein/TLCA-6-basis-decision/issues/49) also resolves [Q002](questions/Q002.md) in ordinary mathematics. Interleave recognition of a given input with a search for a certificate for the generated set. On a single fixed program index, the certificate cannot finish first. [C027](claims/C027.md) gives the resulting many-one classification. The direct Turing proof does not depend on this corollary.
