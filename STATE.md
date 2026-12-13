@@ -45,3 +45,7 @@ The [clean replay](results/ranked.json) covers all five experiments. The [review
 ## Bare and applied operations
 
 [C018](research/claims/C018.md) resolves the preceding case of a bare symbol and its unary application. In fact the equation algorithm allows zero and any single positive arity per operation. A different translation now handles the earlier four-row counterexample. See [the proof](notes/2026-12-13-bare.md), [E006](experiments/records/E006.md), the [review](reviews/2026-12-13-bare.md) and the [six-experiment replay](results/bare.json). The next unsupported case has two positive arities, such as F a and F a b. Even an algorithm for arbitrary identity equations would still have to be related to arbitrary proper inputs.
+
+## Shorter calls
+
+[C019](research/claims/C019.md) permits many positive arities when every shorter use is still waiting for the operand that will be selected. This is a restriction on solutions. See [E007](experiments/records/E007.md) and the [counterexample](notes/2026-12-13-stages.md) to using rejection for unrestricted inputs. An already supplied selected operand still needs separate analysis.

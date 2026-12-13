@@ -52,3 +52,7 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 The [one- and two-argument control](questions/Q002.md) forces U to supply one and two arguments at once. Try recording two kinds of shortened calls. If the selected argument has already arrived, count how many later arguments must be supplied before it emerges. If it has yet to arrive, try a version of C018's test that also recovers the stored early arguments. Any finite summary must justify reuse on every occurrence and build a common closed assignment.
 
 [Issue 25](https://github.com/mhenglein/TLCA-6-basis-decision/issues/25) gives a proposed test for the case where every shorter use is missing the selected argument. This is a condition on candidate solutions, not a rejection criterion for unrestricted inputs.
+
+## Calls made in stages
+
+[C019](claims/C019.md) supplies the requested early-argument test. The next case includes K z, whose first operand is already determined. Try counting pending arguments through a constructor D(t) = K t. For the translation, try a single final identity marker at each operation node. Marking every application can double the number of arguments sent to a waiting value.

@@ -34,14 +34,15 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Handle one and two positive arguments on the same operation.",
+      "next_step": "Analyze a shorter call with a selected operand already present.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
         "notes/2026-12-13-probe.md",
         "notes/2026-12-13-transition.md",
         "notes/2026-12-13-flip.md",
-        "notes/2026-12-13-bare.md"
+        "notes/2026-12-13-bare.md",
+        "notes/2026-12-13-stages.md"
       ],
       "reviews": []
     },
@@ -507,7 +508,7 @@
       "status": "completed",
       "path": "experiments/records/E006.md",
       "owner": "",
-      "next_step": "Exercise cases with two different positive arities.",
+      "next_step": "See E007 for a test of multiple positive arities.",
       "depends_on": [
         "C018"
       ],
@@ -519,6 +520,40 @@
       "reviews": [
         "reviews/2026-12-13-bare.md"
       ]
+    },
+    {
+      "id": "C019",
+      "title": "Recovering arguments supplied before the selected input",
+      "status": "supported",
+      "path": "research/claims/C019.md",
+      "owner": "",
+      "next_step": "Handle a leading eraser holding its operand.",
+      "depends_on": [
+        "C018",
+        "C016",
+        "C009"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stages.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E007",
+      "title": "Read arguments stored in shorter calls",
+      "status": "completed",
+      "path": "experiments/records/E007.md",
+      "owner": "",
+      "next_step": "Test counts of pending arguments at multiple nested erasers.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "experiments/stages.py",
+        "experiments/bare.py",
+        "experiments/manifest.json"
+      ],
+      "reviews": []
     }
   ]
 }
