@@ -232,9 +232,14 @@ theorem realize (k : α → Nat) (xs : List α) :
       exact ⟨fun h => .trans (identity m) (ih.1 h), fun h => .trans (identity m) (ih.2 h)⟩
     · constructor
       · intro h
-        omega
+        exact (e (Nat.eq_zero_of_add_eq_zero_right h)).elim
       · intro h
-        have zero : (is.map k).sum = 0 := by omega
+        have zero : (is.map k).sum = 0 := by
+          cases eq : k i with
+          | zero => exact (e eq).elim
+          | succ a =>
+            rw [eq, Nat.succ_add] at h
+            exact Nat.eq_zero_of_add_eq_zero_left (Nat.succ.inj h)
         exact .trans (.ap (.refl _) (ih.1 zero)) (selected _ e)
 
 /-- Exact-one constraints over a finite set of indexed elements. For every
