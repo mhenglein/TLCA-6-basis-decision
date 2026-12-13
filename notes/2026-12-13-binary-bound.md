@@ -8,6 +8,8 @@ Use raw applicative trees with leaves A,B or tagged proper rules of arity one an
 
 Say a tree exposes a name at cost m if it reaches that variable head in m rule contractions, or it reaches a binary rule storing one argument and the stored argument recursively exposes that name at the remaining cost. Charge zero for entering a stored argument. This is an inductive relation requiring a finite derivation. A bare operator has no exposed name. Determinism of the tagged head steps and the unique stored argument imply that at most one name is exposed, by induction on a derivation against any other derivation.
 
+The [paper](../output/pdf/ternary.pdf) calls this relation “records” to distinguish it from evaluation. If D = λp q.q then D a records a by the storage clause even though it reduces to the identity. The only bridge we need is [a path to a bare name implies a record](../formal/FrontierResearch/BinaryBridge.lean#L103). The converse is false. At D a b the stored case no longer applies. Its record is b by a whole contraction and comes from the right child.
+
 ## Application lemma
 
 If p q exposes a name at cost at most m, then p or q exposes it at cost at most m. Induct on m, with the consequence that an arbitrary application tree on designated leaves exposing the name has some leaf exposing it at no greater cost, by structural induction.
