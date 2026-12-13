@@ -136,7 +136,7 @@
     {
       "id": "C005",
       "title": "The last argument must be able to leave its final position",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C005.md",
       "owner": "",
       "next_step": "Track the applied head surrounding a nested copy.",
