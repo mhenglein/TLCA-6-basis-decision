@@ -1,3 +1,4 @@
+import FrontierResearch.Encoding
 import FrontierResearch.Guard
 import FrontierResearch.Consume
 import FrontierResearch.Cancel
@@ -175,3 +176,25 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Guard.bad_application
 #print axioms FrontierResearch.Guard.absent
 #print axioms FrontierResearch.Guard.repeat_parameter
+#print axioms FrontierResearch.Encoding.pack_er
+#print axioms FrontierResearch.Encoding.pack_left
+#print axioms FrontierResearch.Encoding.pack_right
+#print axioms FrontierResearch.Encoding.pack_ok
+#print axioms FrontierResearch.Encoding.listed
+#print axioms FrontierResearch.Encoding.clause_test
+#print axioms FrontierResearch.Encoding.decode
+#print axioms FrontierResearch.Encoding.include_fixed
+#print axioms FrontierResearch.Encoding.encode
+#print axioms FrontierResearch.Encoding.reduction
+#print axioms FrontierResearch.Encoding.empty_collection
+#print axioms FrontierResearch.Encoding.empty_member
+#print axioms FrontierResearch.Encoding.singleton_member
+#print axioms FrontierResearch.Encoding.repeated_member
+#print axioms FrontierResearch.Encoding.cost_put
+#print axioms FrontierResearch.Encoding.cost_cons
+#print axioms FrontierResearch.Encoding.clause_cost
+#print axioms FrontierResearch.Encoding.clause_rows
+#print axioms FrontierResearch.Encoding.all_rows
+#print axioms FrontierResearch.Encoding.names_length
+#print axioms FrontierResearch.Encoding.arity
+#print axioms FrontierResearch.Encoding.leaves
