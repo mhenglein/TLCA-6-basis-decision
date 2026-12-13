@@ -43,6 +43,14 @@ import FrontierResearch.PackedActual
 import FrontierResearch.PackedMachine
 import FrontierResearch.PackedDecision
 import FrontierResearch.Packed
+import FrontierResearch.BinaryBound
+import FrontierResearch.BinaryBridge
+import FrontierResearch.HaltCost
+import FrontierResearch.HaltRun
+import FrontierResearch.HaltFresh
+import FrontierResearch.HaltLaw
+import FrontierResearch.HaltResult
+import FrontierResearch.Halting
 
 #print axioms FrontierResearch.k_one
 #print axioms FrontierResearch.k_two
@@ -683,3 +691,104 @@ import FrontierResearch.Packed
 #print axioms FrontierResearch.Packed.obstruction
 #print axioms FrontierResearch.Packed.with_K
 #print axioms FrontierResearch.Packed.restricted
+#print axioms FrontierResearch.BinaryBound.NameHead.unique
+#print axioms FrontierResearch.BinaryBound.headName_iff
+#print axioms FrontierResearch.BinaryBound.HeadStep.no_name
+#print axioms FrontierResearch.BinaryBound.NameHead.no_rule
+#print axioms FrontierResearch.BinaryBound.NameHead.no_stored
+#print axioms FrontierResearch.BinaryBound.HeadStep.no_rule
+#print axioms FrontierResearch.BinaryBound.HeadStep.no_stored
+#print axioms FrontierResearch.BinaryBound.HeadStep.unique
+#print axioms FrontierResearch.BinaryBound.Exposes.unique
+#print axioms FrontierResearch.BinaryBound.application_exposes
+#print axioms FrontierResearch.BinaryBound.body_exposes
+#print axioms FrontierResearch.BinaryBound.application_split
+#print axioms FrontierResearch.BinaryBound.body_split
+#print axioms FrontierResearch.BinaryBound.app_tree_leaf
+#print axioms FrontierResearch.BinaryBound.no_exposes_rule
+#print axioms FrontierResearch.BinaryBound.not_two_exposures
+#print axioms FrontierResearch.BinaryBound.identity_exposes
+#print axioms FrontierResearch.BinaryBound.first_projection_exposes
+#print axioms FrontierResearch.BinaryBound.second_projection_exposes
+#print axioms FrontierResearch.BinaryBound.imported_controls
+#print axioms FrontierResearch.BinaryBridge.interp_fill
+#print axioms FrontierResearch.BinaryBridge.take
+#print axioms FrontierResearch.BinaryBridge.unary
+#print axioms FrontierResearch.BinaryBridge.binary
+#print axioms FrontierResearch.BinaryBridge.replay
+#print axioms FrontierResearch.BinaryBridge.sim
+#print axioms FrontierResearch.BinaryBridge.classify
+#print axioms FrontierResearch.BinaryBridge.suffix
+#print axioms FrontierResearch.BinaryBridge.varHead
+#print axioms FrontierResearch.BinaryBridge.stuck
+#print axioms FrontierResearch.BinaryBridge.exposes
+#print axioms FrontierResearch.BinaryBridge.no_body
+#print axioms FrontierResearch.BinaryBridge.raw_rule
+#print axioms FrontierResearch.BinaryBridge.raw_tree
+#print axioms FrontierResearch.BinaryBridge.apply_target
+#print axioms FrontierResearch.BinaryBridge.projection
+#print axioms FrontierResearch.BinaryBridge.impossible
+#print axioms FrontierResearch.BinaryBridge.incomplete
+#print axioms FrontierResearch.BinaryBridge.control
+#print axioms FrontierResearch.HaltCost.project
+#print axioms FrontierResearch.HaltCost.parallel
+#print axioms FrontierResearch.HaltCost.nonincrease
+#print axioms FrontierResearch.HaltCost.extend
+#print axioms FrontierResearch.HaltCost.left
+#print axioms FrontierResearch.HaltCost.decrease
+#print axioms FrontierResearch.HaltRun.Red.app_right
+#print axioms FrontierResearch.HaltRun.Red.app2
+#print axioms FrontierResearch.HaltRun.Red.app3
+#print axioms FrontierResearch.HaltRun.cl_i
+#print axioms FrontierResearch.HaltRun.beta
+#print axioms FrontierResearch.HaltRun.beta1
+#print axioms FrontierResearch.HaltRun.beta2
+#print axioms FrontierResearch.HaltRun.beta3
+#print axioms FrontierResearch.HaltRun.beta4
+#print axioms FrontierResearch.HaltRun.beta5
+#print axioms FrontierResearch.HaltRun.fetch
+#print axioms FrontierResearch.HaltRun.take_cell
+#print axioms FrontierResearch.HaltRun.move_left
+#print axioms FrontierResearch.HaltRun.lookup
+#print axioms FrontierResearch.HaltRun.open_loop
+#print axioms FrontierResearch.HaltRun.execute
+#print axioms FrontierResearch.HaltRun.transition
+#print axioms FrontierResearch.HaltFresh.name
+#print axioms FrontierResearch.HaltFresh.bind
+#print axioms FrontierResearch.HaltFresh.stops
+#print axioms FrontierResearch.HaltFresh.direct
+#print axioms FrontierResearch.HaltFresh.must_bind
+#print axioms FrontierResearch.HaltFresh.close_arg
+#print axioms FrontierResearch.HaltFresh.eraser
+#print axioms FrontierResearch.HaltFresh.closed
+#print axioms FrontierResearch.HaltFresh.implements
+#print axioms FrontierResearch.HaltLaw.cap_mark
+#print axioms FrontierResearch.HaltLaw.cap_normal
+#print axioms FrontierResearch.HaltLaw.normal_apply
+#print axioms FrontierResearch.HaltLaw.pair_normal
+#print axioms FrontierResearch.HaltLaw.target_normal
+#print axioms FrontierResearch.HaltLaw.laws
+#print axioms FrontierResearch.HaltLaw.sub_steps
+#print axioms FrontierResearch.HaltLaw.sub_strict
+#print axioms FrontierResearch.HaltLaw.sub_op
+#print axioms FrontierResearch.HaltLaw.excess
+#print axioms FrontierResearch.HaltLaw.strict
+#print axioms FrontierResearch.HaltResult.run_red
+#print axioms FrontierResearch.HaltResult.run_begin
+#print axioms FrontierResearch.HaltResult.advance
+#print axioms FrontierResearch.HaltResult.terminates
+#print axioms FrontierResearch.HaltResult.eval_mark
+#print axioms FrontierResearch.HaltResult.observation
+#print axioms FrontierResearch.HaltResult.halts
+#print axioms FrontierResearch.HaltResult.accepts_zero
+#print axioms FrontierResearch.Halting.forward
+#print axioms FrontierResearch.Halting.back
+#print axioms FrontierResearch.Halting.distinct
+#print axioms FrontierResearch.Halting.iff_halts
+#print axioms FrontierResearch.Halting.no_stop
+#print axioms FrontierResearch.Halting.positive
+#print axioms FrontierResearch.Halting.negative
+#print axioms FrontierResearch.Halting.moves
+#print axioms FrontierResearch.PackedProbe.restore_eq
+#print axioms FrontierResearch.PackedProbe.realize
+#print axioms FrontierResearch.PackedForce.recover_eq
