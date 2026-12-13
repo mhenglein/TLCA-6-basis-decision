@@ -18,6 +18,7 @@
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4b2619191d8dfd9ed0854d2c628a78ebd1e34f62/formal/#1}{\texttt{#2}}}
 \newcommand{\sources}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4b2619191d8dfd9ed0854d2c628a78ebd1e34f62/sources/README.md}{source notes}}
 \begin{document}
+\fontsize{10.3}{12.25}\selectfont
 \head{THE DECISION QUESTION}{1}
 {\LARGE\bfseries Undecidability of the proper combinator\\[2pt]basis problem\par}
 \smallskip
@@ -38,9 +39,15 @@ For example, $N_0 f x=x$ while $N_1 f x=f\,x$. Supplying $K$ and a fresh $z$ giv
 An input tree may use any rule. Seven copies of each check force a shortest computation to use one particular rule. Five extra outputs reveal its arguments.
 
 \sect{Head computations}
-A weak head step contracts the head redex on the application spine, without descending under a lambda or into an operand. We write $\wh$ for zero or more such steps.
+Every term has exactly one of three forms $\lambda u.P$, $v\,\vec R$ with variable $v$, or $(\lambda u.P)\,Q\,\vec R$, where $\vec R$ may be empty. Only the third takes a weak head step, to $P[Q/u]\,\vec R$. Write $\wh$ for any number of these deterministic steps.
 
-\textbf{Tracing.} If an instance under substitution reaches a variable head in $m$ steps, the original reaches some variable head in at most $m$ steps. An exposed variable suffices immediately. A bare leading lambda would persist. Otherwise both terms have the same head redex. Substitution commutes with contracting it by capture avoidance. Induct on $m$. Conversely, any given path replays step for step under substitution and with extra operands on the right, since each contracted lambda remains in place. After these steps the new head may allow more work. If it remains a variable, determinism gives exactly the old length.
+\textbf{Replay.} Rename $u$ fresh for a capture-avoiding substitution $\sigma$. Each step remains a head step since
+\[
+ ((\lambda u.P)\,Q\,\vec R)\sigma\longrightarrow_{\rm h}(P\sigma)[Q\sigma/u]\,\vec R\sigma=(P[Q/u]\,\vec R)\sigma .
+\]
+Extra operands at the right stay untouched. Induction therefore replays any path with the same length. If the final variable head stays a variable, no further head step is possible.
+
+\textbf{Tracing.} If $T\sigma$ reaches a variable head in $m$ steps, $T$ reaches some variable head in at most $m$. In the first form the lambda would persist. The second suffices immediately. In the third, replay forces the very first step, so $m>0$ and induction on $m-1$ applies to the contractum.
 
 \textbf{Exposure.} If $t\be v\,t_1\ldots t_k$ for a variable $v$, then $t$ reaches head $v$ with exactly $k$ operands, even if the $t_i$ loop. Replace $v$ by $\lambda u_1\ldots u_k.w$ for fresh $w$. The instance converts to $w$ and reaches it by Church--Rosser and leftmost normalization. Trace back. Only $v$ can lead to $w$. Fewer operands leave a lambda and more leave $w$ applied. See \href{https://arxiv.org/abs/0804.3434}{Selinger}, Cor.~4.2, and \href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Barendregt and Barendsen}, Thm.~4.22.
 
@@ -67,9 +74,13 @@ Start with $a\,x\,(b\,x)$ for three new parameters. For each test in reverse lis
 
 Thus a group takes $x$ in the last slot with no excess. Erasing $x$ loses it and exposing $x$ fixes the wrong head. So the group uses $J$. Its earlier operands are literal trees free of $x$. They give one assignment for all tests, still allowed to contain $f,g$.
 
-\textbf{Cancellation.} Suppose $A[C[A[x]]]\be f(gx)$, with no independent $x$ in either context. Then $A$ is injective modulo $\beta$. Indeed $A[u]\be A[v]$ implies $f(gu)\be f(gv)$ by substitution, and both free heads cancel by confluence. Trace the outer copy back to $A[s]$ on fresh $s$. Its head must be $s$ or $f$. If it is $s$ with $q>0$ arguments, put $R=\lambda y_1\ldots y_q.A[s]$ with fresh binders. Then $A[R]\be A[s]$. Injectivity gives $R\be s$, impossible for a leading lambda.
+\textbf{Cancellation.} Suppose $A[C[A[x]]]\be f(gx)$, with no independent $x$ in either context. Then $A$ is injective modulo $\beta$. Indeed $A[u]\be A[v]$ implies $f(gu)\be f(gv)$ by substitution, and both free heads cancel by confluence. Trace the outer copy back to $A[s]$ on fresh $s$. Its head must be $s$ or $f$, since any other free head would persist. If it is $s$ with $q>0$ arguments, put $R=\lambda y_1\ldots y_q.A[s]$ with fresh binders. Then $A[R]$ exposes $R$ with $q$ arguments, hence $A[R]\be A[s]$. Injectivity gives $R\be s$, impossible for a leading lambda.
 
-If the head is $f$, it has one operand. Reduce the outer and every inner copy to this shape. Every $x$ in the resulting operand of the outer $f$ now lies inside an application headed by the free $f$. A contraction above it copies or erases the whole subterm. A contraction inside it preserves the free head. So this operand cannot reduce to $gx$, contrary to confluence. The only remaining case is $A[s]\wh s$. Remove both copies and repeat. Every test passes. Closing $f,g$ by the input $K$ yields literal closed trees, as required.
+If the head is $f$, replay and confluence force exactly one operand, say $A[s]\wh f\,U$. Reduce the outer copy and every inner copy to this shape. The term is now $f\,V$. Inside $V$, every free $x$ lies in a subterm $f\,W$ from an inner copy, since $x$ entered only through those copies.
+
+This property persists under every contraction within $V$. Rename all binders away from $x,f$. A redex inside a protecting $f\,W$ lies inside $W$, so the free head survives. For a redex $(\lambda y.P)\,Q$ outside all such subterms, each free $x$ of $P$ or $Q$ already lies within one in that same part. Substituting $Q$ for $y$ preserves those in $P$ and copies or erases those in $Q$ whole. Thus $V$ cannot reduce to $g\,x$, yet confluence with the normal form $f(gx)$ requires it.
+
+Only $A[s]\wh s$ remains. Remove both copies by replay and repeat. Every test passes. Closing $f,g$ by the input $K$ yields literal closed trees.
 
 \textbf{Example.} A list consisting of $k\,z\,(z\,z)$ passes with $k=K$. For this list $J K\be S$. A list consisting only of $z\,z$ can never pass. In that case even repeated uses of $J$ in an input tree cannot give a basis with $K$.
 
@@ -81,7 +92,6 @@ Let $W(y_1,\ldots,y_r)$ have only the displayed free names. Fix a slot $j$ and r
 \newpage
 \head{WHY SEVEN COPIES SUFFICE}{3}
 \sect{Recovering the intended operation}
-\begingroup\fontsize{10.3}{12.25}\selectfont\setlength{\parskip}{4pt}
 Write $\sel{r}{j}=\lambda u_1\ldots u_r.u_j$. Alongside $J$ take $K$, all four projections of arity four, all six of arity six, and the following rule $R$ with its abbreviation expanded.
 \[
 \begin{aligned}
@@ -114,7 +124,6 @@ Each block is $A^7[C[A^7[h]]]$ by associativity of substitution. Only $h$ is fre
 The first outer copy is test 1 for $\tau$. Its path on $s$ to bare $s$ took at most $L-j$ steps by tracing the suffix. Renaming $s$ to $z$ and applying the count argument gives a generic path for $T_\tau$ of length at most $L-j<L$. This contradicts minimality.
 
 \textbf{Read back $R$.} The five earlier trees $W_i$ may each use \emph{all} five names but cannot use $h$. Replay the same prefix through $R$ with $y_i:=v_i$ and $h:=r_{j+1}$ as in test 3. The selector picks $W_j(v_1,\ldots,v_5)$ from the six outputs. This converts to $z$, so page 2 gives $W_j\wh y_j$. Doing this for every $j$ and substituting arbitrary terms gives the applied equation of $R$ for $G_\sigma$.
-\endgroup
 
 {\small Lean\quad \lean{FrontierResearch/Last.lean\#L23}{Last.first}\quad \lean{FrontierResearch/Amplify.lean\#L226}{Amplify.extract}\quad \lean{FrontierResearch/Force.lean\#L191}{Force.restore}\quad \lean{FrontierResearch/Force.lean\#L273}{Force.force}}
 
@@ -150,9 +159,11 @@ Use $I=S K K$ and a composition term $B_0$ satisfying $B_0 f g x=f(gx)$ in $\CL$
 If $M=_{\CL}N_0$, this gives $z$ on the literal assignment. The checking lemma proves completeness. If $M=_{\CL}N_1$, completeness would give the shortest assignment. The same test then gives $K^*\star z$. It cannot convert to $z$. Applying both sides to $z$ by $\star$ would give $z\be z\,z\,H$. This proves both implications on page 1.
 
 \sect{Why there is no decider}
-Effectively enumerate the closed trees as $X_0,X_1,\ldots$ and build the input for $M=X_e N_e$. The list has fixed length. Filling each hole by literal copying terminates, even though the expanded tree is very large. Only the program depends on $e$. The checking rule has twelve shared parameters and three more binders. All bodies use only application and bound names.
+List the closed $S,K$ trees as $X_0,X_1,\ldots$, for example by size and then lexicographically in prefix notation. Given $e$, build the input for $M=X_e N_e$. Filling each hole by literal copying terminates, even though the expanded tree is very large. Only the program depends on $e$. The checking rule has twelve shared parameters and three more binders. All bodies use only application and bound names. These thirteen rules are distinct by arity, body shape or selected slot. In particular $R$ is the only six-argument rule whose body is an application.
 
-A decider would give a total recursive function $d(e)$ returning one for complete, zero otherwise. By \href{https://www.cs.ox.ac.uk/files/339/revised.pdf#page=8}{Abramsky, \emph{A Structural Approach to Reversible Computation}, \S3, Theorem 3.1}, some closed tree represents $d$ on these numerals in equational $\CL$. This applies equally to the compact choice $B_0=S(K S)K$. Indeed $N_n\,(S B'_0)\,(K I)$ yields the numeral for $n$ built with $B'_0$, by induction. Bracket abstraction gives closed converters both ways, so programs transfer by composition.
+A decider would give a total recursive function $d(e)$ returning one for complete, zero otherwise. By \href{https://www.cs.ox.ac.uk/files/339/revised.pdf#page=8}{Abramsky, \emph{A Structural Approach to Reversible Computation}, \S3, Theorem 3.1}, some closed tree represents $d$ on these numerals in equational $\CL$. Any free names in a representing term can be replaced by $K$ throughout, preserving every such equation.
+
+This applies equally to the compact choice $B_0=S(K S)K$. For any composition term $B_0$, the two defining equations give $N_n f x=f^n(x)$ by induction. Thus $N_n\,(S B'_0)\,(K I)$ yields exactly the numeral for $n$ built with $B'_0$. Bracket abstraction gives closed converters both ways, so programs transfer by composition.
 
 Take the representing tree's index $e$. Then $X_e N_e=_{\CL}N_{d(e)}$. Zero implies completeness and one implies incompleteness. Either answer contradicts the definition of $d$. \hfill$\square$
 
