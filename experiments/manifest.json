@@ -3,7 +3,19 @@
   "experiments": [
     {
       "id": "E001",
-      "command": ["{python}", "experiments/word.py"],
+      "command": [
+        "{python}",
+        "experiments/word.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
+    },
+    {
+      "id": "E002",
+      "command": [
+        "{python}",
+        "experiments/word_runs.py"
+      ],
       "timeout_seconds": 60,
       "mode": "acceptance"
     }

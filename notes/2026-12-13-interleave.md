@@ -4,7 +4,7 @@
 
 ## Claim and example
 
-Let the input contain I, K and T, with I x = x, K x y = x and T y x = x y. Suppose a chain on the last parameter x projects to a word on two earlier parameters p,q of the form
+Let the input contain I, K and T, with I x = x, K x y = x and T y x = x y. Suppose a chain on the last parameter x projects to a word on two distinct earlier parameters p,q of the form
 
     p q^(b₁) p q^(b₂) … p q^(bₘ),
 
@@ -34,7 +34,7 @@ If U acts as K^r V, obtain V T^d for any d ≥ 0. Take u a power of m with u > d
 
     W(L⟨j⟩(U), T^u).
 
-The i-th wrapper for i < m is followed by bᵢ u copies of T, fewer than j. It survives as a wrapper. The last wrapper takes j copies of T, exposing U and leaving d copies of T. Its r predecessors each encounter one K from U and vanish. This proves the operation. We may remove any positive multiple of r leading K's, adding the desired T's at the last removal.
+The i-th wrapper for i < m is followed by bᵢ u copies of T, fewer than j. Its residual depth j-bᵢ u is positive, so it survives as one wrapper. The last wrapper takes j copies of T, exposing U and leaving d copies of T. Its r predecessors each encounter one K from U and vanish. This proves the operation. We may remove any positive multiple of r leading K's, adding the desired T's at the last removal.
 
 ## 2. Prepare repeated wrappers
 
@@ -68,7 +68,7 @@ Taking F = L(U) and instead appending C+1+d copies of T proves that for any avai
 
 ## 4. Append P and K
 
-First we obtain U P^e for any available U and any e ≥ 0. Choose a sufficiently large available multiple t of r with E = bt ≥ e. Choose an even larger available multiple k of r. In W(T^k,P^t) the P's at each internal boundary remove the same number of T's. This gives Y = T^d P^E with d = m k - l t > E. Both d and E are divisible by r.
+First we obtain U P^e for any available U and any e ≥ 0. Choose a sufficiently large available multiple t of r with E = bt ≥ e. Choose an available multiple k of r larger than every bᵢ t and large enough that m k - l t > E. In W(T^k,P^t) the P's at each internal boundary remove the same number of T's. This gives Y = T^d P^E with d = m k - l t > E. Both d and E are divisible by r.
 
 Write j = d-E and c = E+(b-1)j. By step 3 take X = K^v L⟨j⟩(U) P^c with v a large multiple of r. Since Y^i = T^(E+i j) P^E for i > 0, the last X Y^b yields K^v U P^E. For i < b the block X Y^i has 1+c-i j wrappers after its K's, including when i = 0. Hence
 
@@ -90,7 +90,7 @@ Again step 1 removes the prefix. The first T of Y exposes U. We have obtained U 
 
 Let α ≥ 1 be the length of the initial run of p's. We first construct T^k g for k = m α. In W(T^m,L⟨j⟩(g)) take j > m². Every q wrapper survives since all p's together contribute just m² copies of T. The initial T^k is followed by n wrappers of known positive depths. Append n-1 copies of K to leave just the first wrapper. Append T as many times as its remaining depth to expose g.
 
-Set c = r-1 and v = (α-1)r. Step 3 now gives the following two words, the second by wrapping the representative for K^v T^k g.
+Set c = r-1 and v = (α-1)r. Step 3 now gives the following two words, the second by wrapping the representative obtained from step 3 with U acting as T^k g and d = 0.
 
     F = L⟨k-c⟩(f) P^c,      G = L(K^v T^k g).
 

@@ -18,3 +18,7 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 ## After matching blocks
 
 [C006](claims/C006.md) rejects repeated whole words. [C007](claims/C007.md) accepts two successive nonempty blocks with I,K,T and copying. For [issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12) test p q p q q. An arbitrary substitution of lambda terms for p,q can only rule a rule out or suggest a construction. A positive proof must build the arguments from the input.
+
+## After the longest-run test
+
+[C008](claims/C008.md) handles p q p q q. Try p p q p q, where the two q runs tie. Separately, [issue 13](https://github.com/mhenglein/TLCA-6-basis-decision/issues/13) uses the cancellation lemma to force several identity equations in one rule.
