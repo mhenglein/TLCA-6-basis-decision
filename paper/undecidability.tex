@@ -5,7 +5,7 @@
 \usepackage[colorlinks=true,urlcolor=ink,pdftitle={Undecidability of the proper combinator basis problem}]{hyperref}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
 \newcommand{\head}[2]{{\small\color{ink}TLCA 6\quad/\quad #1\hfill 13 December 2026\quad/\quad #2}\par\vspace{2pt}}
@@ -20,12 +20,12 @@
 \begin{document}
 \head{THE DECISION QUESTION}{1}
 {\LARGE\bfseries Undecidability of the proper combinator\\[2pt]basis problem\par}
-\medskip
+\smallskip
 \textbf{Theorem.} Under untyped $\beta$-conversion, no algorithm decides whether an arbitrary finite set of proper combinators is combinatorially complete. This already holds for sets of thirteen rules of arity at most fifteen, of which twelve are fixed.
 
 A proper rule is a closed term $\lambda x_1\ldots x_n.M$ with $M$ a nonempty application tree on the bound names. Each parameter may occur zero, one or many times. Application associates to the left. An input tree is a finite nonempty application tree whose leaves are input rules. Completeness means that every closed pure lambda term, even one with no normal form, is $\beta$-convertible to some input tree.
 
-\href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's question} leaves equality implicit. We use the convention of Barendregt, \emph{The Lambda Calculus} (1984), \S8.1 and Exercise 8.5.15, with bound names identified up to renaming. We use no $\eta$ rule. The known undecidability for possibly improper normal inputs allows internal lambdas. The linear and affine results of \href{https://doi.org/10.1017/S0956796897002888}{Broda and Damas} concern restricted inputs and targets. See the \sources.
+\href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's question} leaves equality implicit. We use the convention of Barendregt, \emph{The Lambda Calculus} (1984), \S8.1 and Exercise 8.5.15, with bound names identified up to renaming. We use no $\eta$ rule. The known result for possibly improper normal inputs allows internal lambdas. The linear and affine results of \href{https://doi.org/10.1017/S0956796897002888}{Broda and Damas} concern restricted inputs and targets. See the \sources.
 
 \sect{How to reverse an answer}
 Write $K\,u\,v=u$ and $S\,f\,g\,x=f\,x\,(g\,x)$. In equational combinatory logic ($\CL$) these are the defining equations. We construct an input from each closed $S,K$ tree $M$. For the combinatory Church numerals $N_0,N_1$ it has the following behavior.
@@ -33,16 +33,22 @@ Write $K\,u\,v=u$ and $S\,f\,g\,x=f\,x\,(g\,x)$. In equational combinatory logic
  M=_{\CL}N_0\ \Longrightarrow\ \text{complete},
  \qquad M=_{\CL}N_1\ \Longrightarrow\ \text{incomplete}.
 \]
-For example, $N_0 f x=x$ while $N_1 f x=f\,x$. Supplying $K$ and a fresh $z$ gives $z$ in the first case and $Kz$ in the second. Only the first passes an identity test. We will implement this calculation with an extra argument at each application. A decider could then answer a question about a program run on its own index. Page 4 derives the contradiction using just these two terminating cases.
+For example, $N_0 f x=x$ while $N_1 f x=f\,x$. Supplying $K$ and a fresh $z$ gives $z$ in the first case and $Kz$ in the second. Only the first passes an identity test. We will implement this calculation with an extra argument at each application. Page 4 applies a hypothetical decider to its own index. Only these two terminating cases matter.
 
-The difficulty is that an application tree may use \emph{any} of the rules. We make one rule check a list of equations. Repeating each check seven times forces a short computation to use a particular second rule. Five extra outputs of that rule reveal the five arguments it received.
+An input tree may use any rule. Seven copies of each check force a shortest computation to use one particular rule. Five extra outputs reveal its arguments.
 
 \sect{Head computations}
 A weak head step contracts the head redex on the application spine, without descending under a lambda or into an operand. We write $\wh$ for zero or more such steps.
 
-\textbf{Tracing.} If an instance under substitution reaches a variable head in $m$ steps, the original reaches some variable head in at most $m$ steps. A free head suffices immediately. A leading lambda with no operands would persist. Otherwise the same head contraction occurs in both terms, and induction applies. Conversely each step up to the first variable head replays under substitution and with extra operands on the right. Weak head steps are deterministic.
+\textbf{Tracing.} If an instance under substitution reaches a variable head in $m$ steps, the original reaches some variable head in at most $m$ steps. An exposed variable suffices immediately. A bare leading lambda would persist. Otherwise both terms have the same head redex. Substitution commutes with contracting it by capture avoidance. Induct on $m$. Conversely, any given path replays step for step under substitution and with extra operands on the right, since each contracted lambda remains in place. After these steps the new head may allow more work. If it remains a variable, determinism gives exactly the old length.
 
 \textbf{Exposure.} If $t\be v\,t_1\ldots t_k$ for a variable $v$, then $t$ reaches head $v$ with exactly $k$ operands, even if the $t_i$ loop. Replace $v$ by $\lambda u_1\ldots u_k.w$ for fresh $w$. The instance converts to $w$ and reaches it by Church--Rosser and leftmost normalization. Trace back. Only $v$ can lead to $w$. Fewer operands leave a lambda and more leave $w$ applied. See \href{https://arxiv.org/abs/0804.3434}{Selinger}, Cor.~4.2, and \href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Barendregt and Barendsen}, Thm.~4.22.
+
+\textbf{Adding counts.} If $A[s]\wh s\,U_1\ldots U_q$ and $B[t]\wh t\,V_1\ldots V_d$, replay gives
+\[
+ A[B[t]]\wh B[t]\,U'_1\ldots U'_q\wh t\,V_1\ldots V_d\,U'_1\ldots U'_q,
+\]
+where $U'_i=U_i[B[t]/s]$. Repeated holes change operands but never this sum $d+q$.
 
 {\small Lean\quad \lean{FrontierResearch/Head.lean\#L213}{Head.expose}\quad \lean{FrontierResearch/Head.lean\#L283}{Head.trace}\quad \lean{FrontierResearch/Timed.lean\#L52}{Timed.bound}}
 
@@ -67,11 +73,15 @@ If the head is $f$, it has one operand. Reduce the outer and every inner copy to
 
 \textbf{Example.} A list consisting of $k\,z\,(z\,z)$ passes with $k=K$. For this list $J K\be S$. A list consisting only of $z\,z$ can never pass. In that case even repeated uses of $J$ in an input tree cannot give a basis with $K$.
 
+\sect{A projection test used below}
+Let $W(y_1,\ldots,y_r)$ have only the displayed free names. Fix a slot $j$ and replace $y_j$ by $z$, every other $y_i$ by $p=z\,z$. If the result converts to $z$, then $W\wh y_j$. Indeed, trace the instance's path to $z$ back to $W\wh y_i\,U_1\ldots U_q$. Replay that prefix. For $i\ne j$ it leaves $z$ with $1+q$ arguments. For $i=j$ it leaves $q$. Only the second case with $q=0$ works. Thus the single test forces the indicated projection on arbitrary arguments by substitution. It allows $W$ to mention all the $y_i$.
+
 {\small Lean\quad \lean{FrontierResearch.lean\#L177}{criterion}\quad \lean{FrontierResearch/Cancel.lean\#L237}{Cancel.cancel}\quad \lean{FrontierResearch/Guard.lean\#L165}{Guard.guard\_iff}}
 
 \newpage
 \head{WHY SEVEN COPIES SUFFICE}{3}
 \sect{Recovering the intended operation}
+\begingroup\fontsize{10.3}{12.25}\selectfont\setlength{\parskip}{4pt}
 Write $\sel{r}{j}=\lambda u_1\ldots u_r.u_j$. Alongside $J$ take $K$, all four projections of arity four, all six of arity six, and the following rule $R$ with its abbreviation expanded.
 \[
 \begin{aligned}
@@ -79,7 +89,7 @@ Write $\sel{r}{j}=\lambda u_1\ldots u_r.u_j$. Alongside $J$ take $K$, all four p
  R\,t\,u\,v\,w\,x\,h&=h\,P(t,u,v,w,x)\,t\,u\,v\,w\,x .
 \end{aligned}
 \]
-The checking lemma applies. Use twelve shared parameters $k,q_1,\ldots,q_4,r_1,\ldots,r_6,G$ for $K$, the two projection families in slot order, and $R$. Put $p=z z$ and $D(t)=k\,t$. Include these tests, with \textbf{seven consecutive copies of each}, including the last one.
+All helpers meet the checking lemma. Use twelve shared parameters $k,q_1,\ldots,q_4,r_1,\ldots,r_6,G$ for $K$, the two projection families in slot order, and $R$. Put $p=z z$ and $D(t)=k\,t$. Include these tests, with \textbf{seven consecutive copies of each}, including the last one.
 \begin{enumerate}
 \setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
 \item $G\,p\,p\,p\,p\,p\,(D^6(z))$.
@@ -87,15 +97,24 @@ The checking lemma applies. Use twelve shared parameters $k,q_1,\ldots,q_4,r_1,\
 \item For $1\le j\le5$, take $G\,v_1\ldots v_5\,r_{j+1}$, with $v_j=z$ and all other $v_i=p$.
 \item The program test on page 4.
 \end{enumerate}
-The projection tests force the indicated applied equations. Trace back to distinct fresh inputs. Only the intended one can be exposed, with no arguments, since $p$ retains an argument on $z$. Replay with arbitrary inputs. Assigning the corresponding rules passes tests 1 to 3. In particular $D^6(z)$ discards exactly six operands.
+Assigning the corresponding rules passes tests 1 to 3 by contraction. Conversely, in any passing assignment, apply the projection test on page 2 to each parameter in step 2 on fresh inputs. In particular $k\,a\,b\be a$ for arbitrary $a,b$.
 
-\textbf{Choose a shortest path.} Assume completeness. Every passing assignment over the input makes $G\,y_1\ldots y_5\,h$ on fresh names reach $h$ with six operands. Indeed the first test rules out the $y_i$ by $p$. Too many operands leave an application of $z$. If too few gave $z$, appending the missing operands would give both $z$ and an application of $z$. Minimize this generic head length over passing assignments. By first consumption (page 2), some rule takes $h$ as its last argument with no excess. No earlier free head is possible. A projection would lose $h$ or return it bare. This leaves $J$ and $R$.
+\textbf{Count.} For a passing assignment $\sigma$, write $T_\sigma=G_\sigma\,y_1\ldots y_5\,h$ on six fresh names. Its instance with $y_i:=p$ and $h:=D^6(z)$ reaches $z$ by test 1. Trace that path back to $T_\sigma$. A head $y_i$ would leave $z$ applied to at least one operand. Thus
+\[
+ T_\sigma\wh h\,U_1\ldots U_r,\qquad D^6(z)\,U'_1\ldots U'_r\be z
+\]
+by replay, where primes denote this instance. With six operands the left side converts to $z$ by the $k$ law. If $r>6$, we get $z$ with extra operands. If $r<6$, append $6-r$ copies of $z$ to both sides. The left gives $z$, the right gives $z$ applied. Both contradict confluence. Thus $r=6$, and tracing bounds the generic length by the head length of test 1.
 
-\textbf{Exclude $J$.} If $J$ takes $h$, substitute $K$ for all $y_i$. The entire path replays with unchanged length and head count. The earlier operands now give a new closed input-tree assignment. The contractum is the wrapped list on $h$ under that assignment. Each block has form $A^7[C[A^7[h]]]$ by associativity of hole substitution, including repeated holes. There is no other $h$.
+\textbf{Shortest path.} Completeness gives a passing assignment over the input. Choose one minimizing the length $L$ above. Until $h$ is consumed, the term is $Q\,h$ with $Q$ a tree on the rules and the five $y_i$, by page 2. An earlier free head would be a $y_i$. Hence a rule takes $h$ last, with no excess. A projection loses $h$ or returns it bare. Only $J$ and $R$ remain.
 
-Trace the outermost copy back to $A[s]$. Only $s$ is free, so it appears with some $q$ operands. Hence $A^7[h]$ reaches $h$ with $7q$. Separately trace back to $A^7[C[s]]$, which reaches $s$ with some $d$. Substitution and determinism give $d+7q=6$. Thus $q=0$. Each outer copy strips by replay. Trace the remainder back to $C[s]$. Its head is $s$ with six arguments since the inner block adds zero. Repeat on the remaining blocks. Every new test therefore passes. The path for the first new test is bounded by the suffix after $J$ by tracing the outermost copy. Its generic path is no longer, by tracing again. The steps consuming $J$ give a strict decrease, a contradiction.
+\textbf{Exclude $J$.} Suppose the path uses $j>0$ steps through this group, ending with the contraction of $J$ on $h$. Replace all $y_i$ by $K$. Page 1 replays all $L$ steps exactly since the head $h$ stays free. The fourteen earlier operands of $J$ become closed input trees. Take the first twelve as $\tau$ and use the remaining two for $a,b$. The suffix of length $L-j$ now starts at the list wrapped on $h$ with those values and ends at $h$ with six operands.
 
-\textbf{Read back $R$.} This leaves $R$ with five earlier trees $W_i$ in the $y_i$ alone. Replay this one prefix on each test in step 3. The projection selects $W_j$, unchanged by the choice of the last input. The projection argument now gives $W_j\wh y_j$ for every $j$. Substitution yields the applied equation of $R$ for $G$ on all six arguments.
+Each block is $A^7[C[A^7[h]]]$ by associativity of substitution. Only $h$ is free. Trace back to $A[s]$ on fresh $s$, obtaining head $s$ with $q$ operands. Then $A^7[h]$ contributes $7q$ by page 1. Also trace back to $A^7[C[s]]$, obtaining $s$ with $d$ operands. Adding counts gives $d+7q=6$, so $q=0$. Strip the outer copies by replay. Trace the rest to $C[s]$. Its count is six since the inner block adds zero. Induct through the blocks. Thus $\tau$ passes every test.
+
+The first outer copy is test 1 for $\tau$. Its path on $s$ to bare $s$ took at most $L-j$ steps by tracing the suffix. Renaming $s$ to $z$ and applying the count argument gives a generic path for $T_\tau$ of length at most $L-j<L$. This contradicts minimality.
+
+\textbf{Read back $R$.} The five earlier trees $W_i$ may each use \emph{all} five names but cannot use $h$. Replay the same prefix through $R$ with $y_i:=v_i$ and $h:=r_{j+1}$ as in test 3. The selector picks $W_j(v_1,\ldots,v_5)$ from the six outputs. This converts to $z$, so page 2 gives $W_j\wh y_j$. Doing this for every $j$ and substituting arbitrary terms gives the applied equation of $R$ for $G_\sigma$.
+\endgroup
 
 {\small Lean\quad \lean{FrontierResearch/Last.lean\#L23}{Last.first}\quad \lean{FrontierResearch/Amplify.lean\#L226}{Amplify.extract}\quad \lean{FrontierResearch/Force.lean\#L191}{Force.restore}\quad \lean{FrontierResearch/Force.lean\#L273}{Force.force}}
 
