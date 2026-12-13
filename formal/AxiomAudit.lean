@@ -1,3 +1,7 @@
+import FrontierResearch.Binary
+import FrontierResearch.Bracket
+import FrontierResearch.Quotation
+import FrontierResearch.Turing
 import FrontierResearch.Amplify
 import FrontierResearch.Diagonal
 import FrontierResearch.Force
@@ -341,3 +345,56 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Verdict.negative
 #print axioms FrontierResearch.Verdict.undecidable
 #print axioms FrontierResearch.Verdict.any_composition
+#print axioms FrontierResearch.Binary.write_bits
+#print axioms FrontierResearch.Binary.fixed
+#print axioms FrontierResearch.Binary.Prints.cat
+#print axioms FrontierResearch.Binary.Prints.join
+#print axioms FrontierResearch.Binary.tree_const
+#print axioms FrontierResearch.Binary.Builds.fork
+#print axioms FrontierResearch.Binary.substitution
+#print axioms FrontierResearch.Binary.Builds.put
+#print axioms FrontierResearch.Binary.wraps
+#print axioms FrontierResearch.Binary.fold_code
+#print axioms FrontierResearch.Binary.build_code
+#print axioms FrontierResearch.Binary.build_program
+#print axioms FrontierResearch.Binary.task_rows
+#print axioms FrontierResearch.Binary.task_build
+#print axioms FrontierResearch.Binary.writer
+#print axioms FrontierResearch.Binary.build_tape
+#print axioms FrontierResearch.Binary.impossible
+#print axioms FrontierResearch.Binary.index_injective
+#print axioms FrontierResearch.Binary.unary_prefix
+#print axioms FrontierResearch.Binary.body_prefix
+#print axioms FrontierResearch.Binary.rule_prefix
+#print axioms FrontierResearch.Binary.list_prefix
+#print axioms FrontierResearch.Binary.faithful
+#print axioms FrontierResearch.Binary.distinct
+#print axioms FrontierResearch.Bracket.beta
+#print axioms FrontierResearch.Bracket.beta1
+#print axioms FrontierResearch.Bracket.beta2
+#print axioms FrontierResearch.Bracket.beta3
+#print axioms FrontierResearch.Bracket.beta4
+#print axioms FrontierResearch.Bracket.beta5
+#print axioms FrontierResearch.Quotation.read
+#print axioms FrontierResearch.Quotation.constant
+#print axioms FrontierResearch.Quotation.Good.ap
+#print axioms FrontierResearch.Quotation.identity
+#print axioms FrontierResearch.Quotation.recursor
+#print axioms FrontierResearch.Quotation.twice
+#print axioms FrontierResearch.Quotation.quoted
+#print axioms FrontierResearch.Quotation.diagonal
+#print axioms FrontierResearch.Turing.fetch
+#print axioms FrontierResearch.Turing.take_cell
+#print axioms FrontierResearch.Turing.start_stack
+#print axioms FrontierResearch.Turing.move_left
+#print axioms FrontierResearch.Turing.lookup
+#print axioms FrontierResearch.Turing.unfold_fix
+#print axioms FrontierResearch.Turing.execute
+#print axioms FrontierResearch.Turing.simulate
+#print axioms FrontierResearch.Turing.computes
+#print axioms FrontierResearch.Turing.obstruction
+#print axioms FrontierResearch.Turing.restricted
+#print axioms FrontierResearch.Turing.undecidable
+#print axioms FrontierResearch.Turing.first_bit
+#print axioms FrontierResearch.Turing.empty_control
+#print axioms FrontierResearch.Turing.sk_control
