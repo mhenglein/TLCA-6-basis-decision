@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=22mm,right=22mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{134965}
+\usepackage[colorlinks=true,urlcolor=ink,pdfauthor={Marcus Henglein},pdftitle={Undecidability at the smallest rule and arity bounds}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\newcommand{\head}[2]{{\small\color{ink}TLCA 6\quad/\quad #1\hfill 13 December 2026\quad/\quad #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\be}{=_{\beta}}
+\newcommand{\wh}{\longrightarrow_{\rm h}^{*}}
+\newcommand{\CL}{\mathrm{CL}}
+\newcommand{\code}[1]{[\![#1]\!]}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/251b8fe238d27a7a82d9bb81ab547e882f326b60/output/pdf/two-rules.pdf}{two-rule paper}}
+\newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-6-basis-decision}{github.com/mhenglein/TLCA-6-basis-decision}}
+\begin{document}
+\fontsize{10.9}{13.4}\selectfont
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\newcommand{\op}[2]{M_{#1}(#2)}
+\newcommand{\pa}[3]{[#2,#3]_{#1}}
+\newcommand{\st}[3]{Q_{#1}(#2,#3)}
+\newcommand{\step}{\mathrm{step}}
+\newcommand{\rk}[1]{\tau_{#1}}
+\head{THE SHARP BOUNDS}{1}
+{\LARGE\bfseries Is one more rule enough?\par}
+{\large Undecidability for $K$ and one ternary proper combinator\par}
+{\small Marcus Henglein\quad with OpenAI Codex\hfill\repo\par}
+
+\textbf{Theorem.} Fix $K=\lambda a b.a$. Given a finite application tree $E$ over just $t,b,x$, it is undecidable whether $K$ and $\lambda t b x.E$ form a basis. Both the number of rules and the maximum number of parameters are as small as possible.
+
+This is a restriction of \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's TLCA problem 6}. A proper combinator has all its binders first and a nonempty application tree on its parameters as body. It can repeat or omit parameters. A basis represents every closed pure lambda term, even one without a normal form, by an application tree of the given combinators up to $\beta$-conversion. The sheet leaves equality implicit. We use the closed $\beta$ convention of Barendregt (1984), \S8.1 and Exercise 8.5.15. See the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/sources/README.md}{source notes}. Application associates left. No $\eta$ rule is used.
+
+\textbf{Examples at the bound.} Taking $E=t\,x\,(b\,x)$ gives $S$. The pair $S,K$ is complete by bracket abstraction. Taking $E=t$ gives two projections. A tree of projections applied to fresh names can only discard or return a name with its remaining suffix. It cannot build a nested argument $g\,x$ in $f(g\,x)$.
+
+\sect{How the first argument does two jobs}
+A candidate basis has to do two jobs. It must evaluate a program and make that program's tests unavoidable. The \prev\ gave these jobs a separate switch argument. Here the same argument carries the switch and the data. The key identity will be
+\[
+                 (U\,K\,f)(U\,K\,f)\be K(K(K K))
+\]
+for every $f$. Thus self-application of the code for $f$ reveals a fixed selector. Applying the code to that selector returns $f$.
+
+For any $k$ with $k\,p\,q\be p$, define $\rk0(k)=k$ and $\rk{i+1}(k)=k\,\rk i(k)$. Write $\rk i$ when $k$ is clear. Thus $\rk i$ discards $i$ inputs before acting as $k$. Write $e^j(v)$ for $j$ nested uses of $e$, starting with $e^0(v)=v$. The evaluator below has two data inputs and a final command $h$. Put $w=h\,h$, $v=w\,h$, $u=v\,h$ and set
+\[
+\begin{split}
+ F(a)&=(a\,a\,a)^{12}(a),\\
+ R(a,b,h)&= h\,F(a)\,(w^3(a))\,(v^2(b))\,(u\,b)\,\step(a,b,u\,h)\,h .
+\end{split}
+\]
+Here $h$ takes six operands. At $h=\rk1,\rk2,\rk3,\rk4$ the results are $a,b,b,\step(a,b,k)$. For example $\rk1$ consumes the first three operands and returns $w^3(a)$. Then $w\be k$ erases the last three. At $\rk4$ we have $u\,h\be k$. The fifth slot runs the program on page 2.
+
+Define the following trees, where $J$ is the checking body on page 2 and $L_s(p,q)=s\,(s\,p)\,q\,s$.
+\[
+\begin{array}{ll}
+ y=t\,t,\quad e=y\,y,\quad s=e\,e\,y, & P=R(t\,y,b,x),\\
+ D_0=x,\quad D_{i+1}=L_s(P,D_i), & U\,t\,b\,x=L_s(P,J(t\,t,b,D_7)).
+\end{array}
+\]
+These abbreviations expand by finite copying. The only names in the body of $U$ are $t,b,x$. In particular neither $K$ nor $U$ occurs in it. The switch gives its first branch at $s=K$ and its second at $s=K K$.
+
+{\small Lean\quad \lean{PackedCode}{PackedCode.self}\quad \lean{PackedSwitch}{PackedSwitch.run}\quad \lean{Packed}{Packed.with\_K}}
+
+\newpage
+\head{THE PROGRAM AND ITS CHECKER}{2}
+\sect{The five states}
+For a supplied $k,G$, put
+\[
+ \op r a=r\,(r\,k\,a),\quad \pa r a b=\op r a\,b,\quad
+ \st r i d=\op r{\pa r{\rk i}d},\quad p\star q=p\,q\,\rk4 .
+\]
+In these definitions and the next display $k$ is a parameter. Put $\ell(p)=p\,\rk1$ and $r'(p)=p\,\rk2$. Suppose $k$ acts as the eraser and
+\[
+                  \pa G a b\,h\be R(a,b,h)\qquad\text{for all }a,b,h.                 \tag{1}
+\]
+Then $\ell,r'$ recover the two fields of $[a,b]_G$. This hypothesis will first be realized, then forced.
+
+For $C(t\mid Y_0,\ldots,Y_4)$ form $t\,B_0\,B_1\,B_2\,B_3\,B_4\,t$ with $B_i=E_i^{4-i}(Y_i)$ and $E_i$ the left-associated application of $i+1$ copies of $t$. At $t=\rk i$ the first $i+2$ arguments give $B_i$. Since $E_i\be k$, the remaining $4-i$ arguments are erased. Define $\step(a,b,k)$ as $C(\ell(a)\mid Y_0,\ldots,Y_4)$, putting $d=r'(a)$, $f=\ell(d)$, $g=r'(d)$ and
+\[
+\begin{array}{lll}
+Y_0=\st d 1 b,& Y_1=d,&Y_2=\st d 3{\pa d d b},\\
+Y_3=\st f 4{\pa f g b},&&Y_4=(f\star b)\star(g\star b).
+\end{array}
+\]
+Thus $\st G i d\star b$ executes case $i$. Indeed the first argument to $R$ is $[\rk i,d]_G$. With $K'=\st G 0 G$ and $S'=\st G 2 G$ we get, successively,
+\[
+\begin{aligned}
+ K'\star a&\be \st G 1 a,& K'\star a\star b&\be a,\\
+ S'\star a&\be\st G 3{\pa G G a},&
+ S'\star a\star b&\be\st G 4{\pa G a b},\\
+ S'\star a\star b\star c&\be (a\star c)\star(b\star c).
+\end{aligned}
+\]
+So replacing $K,S$ and application by $K',S',\star$ respects equational combinatory logic. Write $\code M$ for this interpretation of a closed $S,K$ program.
+
+\sect{Five tests with a shared assignment}
+For a hole $z$, put $p=z\,z$. Each of these expressions must convert to $z$.
+\[
+ \pa G p p\,(k^6(z)),\qquad k\,z\,p,\qquad
+ \pa G z p\,\rk1,\qquad \pa G p z\,\rk2,\qquad \code{M K}\star z .
+\]
+Start with $H[x]=f\,x\,(g\,x)$. For each test $T$ in reverse order, repeat $H[x]\gets T[H[T[x]]]$ seven times, replacing every occurrence of the hole. Call the resulting tree $H(k,G,f,g,x)$. To make the three-input checker set
+\[
+ J(k,b,x)=H(k,\ell(b),\ell(r'(b)),r'(r'(b)),x).
+\]
+Only the final test depends on $M$. The construction uses no bound on the size of its body.
+
+For example take $I=S K K$, $N_0=K I$ and $N_1=S(S(KS)K)N_0$. For $M=_{\CL}N_0$, the last test gives $z$ under (1) and the eraser law. At $N_1$ it would require $K'\star z\be z$. Applying another $\star z$ gives $z\be z\,z\,\rk4$, impossible.
+
+\textbf{The three-rule variant.} One can separate the jobs and keep arity three. Use $K$, the checker $J$ and a fixed rule $R_0(a,b,h)=C(h\mid\step_0(a,b,h),a,b,a,b)$. In all formulas for this variant replace $\op r a$ by $r\,a$ and the application marker $\rk4$ by $k$, including in $\step_0$. Keep the five state tags unchanged. Now command $k$ executes the step. The two field commands still read $a,b$. Use $G=R_0$ and apply $J$ directly. In the converse $R_0$ exposes the final name and $J$ supplies the tests. The descent on page 4 has no switch cases. See \lean{Rank}{Rank.restricted}.
+
+{\small Lean\quad \lean{PackedMachine}{PackedMachine.laws}\quad \lean{PackedProbe}{PackedProbe}\quad \lean{PackedDecision}{PackedDecision.calculation}}
+
+\newpage
+\head{BOTH DIRECTIONS}{3}
+\sect{If the program returns zero}
+Take $k=K,G=U$. At $t=K$, $s\be K$ and $t\,y=\rk2$. Thus $B=U K a$ satisfies $B\,h\be R(\rk2,a,h)$. As $\rk2\,\rk2\,\rk2\be K$, the first operand $F(\rk2)$ reduces to $\rk{14}$. Therefore
+\[
+ B\,B\be B\,\rk{14}\,W_1\cdots W_5
+       \be \rk{14}\,\rk{14}\,V_1\cdots V_5\,W_1\cdots W_5
+       \be \rk3.
+\]
+The actual ten terms $V_i,W_i$ are irrelevant. There are eleven erasures. At $t=B$ this gives $y\be\rk3$, $e\be\rk2$, $s\be K$ and $t\,y\be B\,\rk3\be a$. Hence $U\,(U K a)\,b\,h\be R(a,b,h)$, proving (1).
+
+At $t=K K$ one finds $y\be K$, $s\be K K$. All seven inner switches disappear. So $U(K K)b\be\lambda x.J(K,b,x)$ by conversion under the last binder. All five tests pass on $K,U$ for zero. For open input trees $f,g$, choose $b=\pa U U{\pa U f g}$. Its three fields are $U,f,g$. Substitution removes every passing test and gives
+\[
+                 U(K K)b\be\lambda x.f\,x\,(g\,x)
+\]
+for fresh $x$. This open construction suffices for bracket abstraction. Abstract a tree over $x$ by induction. For a constant or older name $a$ use $K a$. For $x$ use the displayed construction on $K,K$, obtaining the identity. For an application use it on the two abstractions already obtained. Induction over lambda terms now represents every closed target.
+
+\sect{If the input is complete}
+We use the head, cancellation and switch arguments on pp. 1, 3--4 of the \prev. A weak head step contracts only the first binder at the head with its first operand. A path to a name replays under substitution with any extra operands. Conversely a successful instance traces back to a name on the generic path. A lambda with no operands would persist. By normal order and confluence a term converting to a variable-headed normal form reaches its head with the same count.
+
+Apply a composition representative to fresh $f,g,x$. The group lemma gives a first entire rule consuming $x$ last, replacing the whole term, with earlier arguments trees over $f,g$ and the input. $K$ loses $x$, so it is $U$. Its switch on fresh holes $l,r$ must reach $r$ bare. Indeed $l=P$ exposes $x$ with six operands. An $r$ head with $q>0$ extra operands makes $D_7$ expose $x$ with $7q$ by repeated replay. All $x$ then occur inside holes giving applied $x$, even in the extra operands. None can supply bare $x$ inside $f(gx)$. An older head would have to be $f$ with one operand. Then $D_7$ also exposes $f$ with one operand. The outer operand cannot give $g x$ because all $x$ still enter through applied $x$ or through that $f$.
+
+Thus $D_7$ gives bare $x$ and $J$ itself gives $f(gx)$. For each repeated $T[C[T[x]]]$, cancellation on page 3 of the \prev\ gives $T[z]\be z$. Its hypotheses hold because no earlier operand contains $x$ and the substitution for every hole is simultaneous. Removing the outside and inside copies leaves the next test with the original assignment. All five tests pass for the same two earlier trees $k,G$ obtained by the field expressions on $t\,t,b$. Close $f,g$ by $K$. In particular $k\,z\,(z z)\be z$ implies $k\,a\,b\be a$. On fresh $a,b$ only bare $a$ can give the required result after substitution.
+
+{\small Lean\quad \lean{PackedActual}{PackedActual.ready}\quad \lean{RankOpen}{RankOpen.enough}\quad \lean{PackedForce}{PackedForce.first}}
+
+\newpage
+\head{DESCENT AND OPTIMALITY}{4}
+\sect{Why a program returning one is impossible}
+For any passing assignment by closed input trees trace $\pa G a b\,h=G(G\,k\,a)b\,h$ on fresh $a,b,h$. The first test forces head $h$ with six operands. Either older head gives applied $z$. More than six leaves $z$ applied. With fewer, append the missing operands to the test equation. Only the left side would give bare $z$. Minimize the length $N$ of this generic path over all passing assignments.
+
+The expression before $h$ is itself a tree on the input and the two names. The first group consuming $h$ costs at least one step and uses $U$, since $K$ loses $h$. Use the same switch analysis, now seeking exactly six operands. An older head cannot work. A left head gives $P$ bare. For a right head with $q>0$, $D_7$ exposes $h$ with $7q>6$ operands. More precisely trace the whole switch instance with $P,D_7$ replaced by holes. Only the $P$ hole can supply the required head. It may occur inside an extra operand, but must be entered bare. A bare right head instead yields a path from $J(t\,t,b',h)$ of length less than $N$, where $t,b'$ are the saved earlier operands. Tracing through $D_7$ costs no extra steps because it reaches $h$ bare.
+
+In this last case close the older names by $K$, keeping $h$ free. All fields of the checker remain actual input trees. For each block $T^7[C[T^7[h]]]$ let $q$ be the count when $T$ exposes its hole. This path exists by tracing the outside. By replay on $T^i[h]$ each new copy adds exactly $q$ operands. Tracing $T^7[C[y]]$ on a fresh hole gives a count $d$ with $d+7q=6$. Hence $q=0$. Strip the block and continue. Thus the new fields pass all tests. The checker with older names closed is an instance of the first test, hence of the new generic path. That path replays as a prefix and is strictly shorter than $N$, a contradiction.
+
+Consequently the generic expression converts to $R(A,B,h)$ for terms in the older names. The two field tests give $A[z,z z]\be z$ and $B[z z,z]\be z$. The fresh-name argument on page 3 forces $A\be a$, $B\be b$, proving (1). The example on page 2 excludes one.
+
+A decider now gives a total computable bit $d(i)$ for the input made from $X_i N_i$, where $X_i$ enumerates closed $S,K$ trees and $N_{i+1}=S(S(KS)K)N_i$. Return one for a basis. As in the \prev, \href{https://www.cs.ox.ac.uk/files/339/revised.pdf\#page=8}{Abramsky, Theorem 3.1} gives $X_e$ representing $d$. Either value of $d(e)$ contradicts the two cases. Lean checks the binary Turing argument directly.
+
+\sect{The two lower bounds}
+Craig's singleton bound is proved on page 1 of the \prev. For arity we give the closed $\beta$ argument for \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/basis-result-in-combinatory-logic/306DF60857C5A842C9793FBBAA4A2970}{Legrand's bound} (1988). On tagged trees of unary and binary rules count whole head contractions. A tree exposes a name if it reaches that head, or reaches a binary rule with one stored argument which recursively exposes the name. Entering storage is free. At most one name is exposed by determinism and the single stored argument.
+
+If $p q$ exposes a name within $m$ contractions, one side does too. Induct on $m$. A step in $p$ replays and lowers the bound. A name head or bare binary rule is immediate. Otherwise a unary or stored binary rule contracts. Its result is a tree over the supplied arguments. By the smaller bound and structural induction some supplied argument exposes the name. A stored one gives exposure by $p$. At zero cost only the immediate cases apply.
+
+A basis would give $X\be\lambda a b c.c\,a\,b$. Put $Z=X a b$ on fresh names. Apply $Z$ separately to both binary projections, adjoining them just for the test. Whole groups follow the head paths to $a,b$. Neither projection alone exposes a name. Thus the same $Z$ exposes both, impossible. \hfill$\square$
+
+{\small \lean{Packed}{Packed.with\_K}\quad \lean{Minimum}{Minimum.two}\quad \lean{BinaryBound}{BinaryBound.application\_split}\quad \lean{BinaryBridge}{BinaryBridge}\\
+Marcus Henglein directed this work. OpenAI Codex developed the argument, proof and paper. No priority claim.}
+\end{document}
