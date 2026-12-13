@@ -1,8 +1,8 @@
 # TLCA 6. Can we recognize a combinator basis?
 
-**The problem is NP-hard under closed β-conversion**, even with I,K,T and one further proper rule. The [four-page proof](output/pdf/lower-bound.pdf) reduces a selection problem to shared identity equations. Lean checks [both directions for the equations](research/claims/C010.md). Lean also checks [extraction of every instantiated test](research/claims/C013.md). The [whole-rule argument](research/claims/C009.md) remains an ordinary proof. See the [review](reviews/2026-12-13-guards.md).
+**The proper basis problem is NP-hard under closed β-conversion**, even with I,K,T and one additional rule. The [four-page proof](output/pdf/lower-bound.pdf) turns an exact-one selection problem into four explicit proper combinators. [Lean checks the reduction in both directions](formal/FrontierResearch/Encoding.lean#L150), including [the exact number of leaves](formal/FrontierResearch/Encoding.lean#L246). The starting NP-completeness result and the polynomial-time writing argument remain outside Lean.
 
-The full decision question remains open here. A finite set is complete exactly when it represents S and K. Lean checks this classical criterion.
+**Decidability remains open here.** The [classical S,K criterion](formal/FrontierResearch.lean#L177) gives a search that eventually finds witnesses on every complete input. A general negative answer still needs a stopping rule or a proof that no algorithm can decide all cases.
 
 [Two-target paper](output/pdf/two-targets.pdf) · [Lean proof](formal/FrontierResearch.lean) · [Problem](research/problem.md) · [Sources](sources/README.md) · [Review](reviews/2026-12-13-witness.md)
 
@@ -16,6 +16,6 @@ A [finite table procedure](research/claims/C012.md) decides one restricted class
 
 ## Verify
 
-With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [133-theorem replay](results/tables.json). Run `python3.12 scripts/check.py --experiments` for the [eight experiments](experiments/manifest.json). See the [fresh replay](results/delays.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
+With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. Run `python3.12 scripts/check.py --experiments` for the [eight experiments](experiments/manifest.json). See the [fresh replay](results/delays.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
 
 [State](STATE.md) · [Index](research/INDEX.md) · [Plan](research/PLAN.md) · [Contributing](CONTRIBUTING.md)

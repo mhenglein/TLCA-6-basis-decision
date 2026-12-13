@@ -46,11 +46,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C009: Simultaneous identity equations in one proper rule](../research/claims/C009.md) (established)
   - Owner: unassigned
-  - Next: Extract the substituted list from an arbitrary composition witness in Lean.
+  - Next: See C022 for formal verification with the helper condition.
 
 - [C010: Head exposure and the exact-one equations](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: Link the count equations to the proper syntax of the checking rule.
+  - Next: See C023 for the instantiated encoding and size formula.
 
 - [C011: NP-hardness with I, K, T and one further rule](../research/claims/C011.md) (established)
   - Owner: unassigned
@@ -62,7 +62,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C013: Matched-context cancellation and list extraction in Lean](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: Formalize the first consumption of the last argument by a whole rule.
+  - Next: See C021 for the consuming rule and C022 for the whole list.
 
 - [C014: The tied chain p p q p q supplies composition](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -91,6 +91,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C020: Nested equations with erasers and projection constants](../research/claims/C020.md) (established)
   - Owner: unassigned
   - Next: Allow a binary operation to pass a computed argument when its first operand is already present.
+
+- [C021: The input rule taking the final variable in Lean](../research/claims/C021.md) (supported)
+  - Owner: unassigned
+  - Next: Decide the remaining search for correlated earlier trees.
+
+- [C022: The proper rule for simultaneous identity equations in Lean](../research/claims/C022.md) (supported)
+  - Owner: unassigned
+  - Next: Force or rule out an unbounded computation over actual input trees.
+
+- [C023: The four-rule exact-one reduction and exact size in Lean](../research/claims/C023.md) (supported)
+  - Owner: unassigned
+  - Next: Separate the unbounded witness problem from the finite size of the input.
 
 ## Experiments
 

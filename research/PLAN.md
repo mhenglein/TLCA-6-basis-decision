@@ -62,3 +62,9 @@ The [one- and two-argument control](questions/Q002.md) forces U to supply one an
 [C020](claims/C020.md) keeps raw argument counts by using a marked implementation of ordinary application. A full call can act on the first operand it selected by sending it an expression in the other operands. At one argument this expression may still depend on a missing second argument. First isolate one such binary G with all other symbols of fixed arity. Test whether any finite procedure for G a knows when a surrounding call has supplied too few arguments, and whether the same argument payload can be realized at every occurrence. Test full and partial self-use before extending to several names.
 
 For the connection to proper inputs, [issue 29](https://github.com/mhenglein/TLCA-6-basis-decision/issues/29) concerns the rule that first consumes the last free name in the composition test.
+
+## After the checked lower bound
+
+[C021](claims/C021.md), [C022](claims/C022.md) and [C023](claims/C023.md) discharge the formal steps above through the four-rule reduction. Neither unused parameters nor repeated variables can change the first-consumption invariant. The size formula concerns generated inputs, not successful witnesses.
+
+For [Q002](questions/Q002.md), consider a single binary G used also at one argument. If its head first exposes the first operand on two inputs, that operand can receive an expression in the second input. Test an operation with a constant message, one returning the second operand as its message, and one whose first input is already exposed at one argument. A candidate contraction must explain whether a later operand is used in a message or remains as an excess argument. For [Q001](questions/Q001.md) the separate question is how to enforce tree membership in these simultaneous tests.

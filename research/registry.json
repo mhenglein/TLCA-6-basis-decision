@@ -42,7 +42,8 @@
         "notes/2026-12-13-transition.md",
         "notes/2026-12-13-flip.md",
         "notes/2026-12-13-bare.md",
-        "notes/2026-12-13-stages.md"
+        "notes/2026-12-13-stages.md",
+        "notes/2026-12-13-delays.md"
       ],
       "reviews": []
     },
@@ -253,7 +254,7 @@
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
-      "next_step": "Extract the substituted list from an arbitrary composition witness in Lean.",
+      "next_step": "See C022 for formal verification with the helper condition.",
       "depends_on": [
         "C001",
         "C005",
@@ -273,7 +274,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "Link the count equations to the proper syntax of the checking rule.",
+      "next_step": "See C023 for the instantiated encoding and size formula.",
       "depends_on": [
         "C004"
       ],
@@ -354,7 +355,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "Formalize the first consumption of the last argument by a whole rule.",
+      "next_step": "See C021 for the consuming rule and C022 for the whole list.",
       "depends_on": [
         "C010"
       ],
@@ -599,6 +600,62 @@
       "reviews": [
         "reviews/2026-12-13-delays.md"
       ]
+    },
+    {
+      "id": "C021",
+      "title": "The input rule taking the final variable in Lean",
+      "status": "supported",
+      "path": "research/claims/C021.md",
+      "owner": "",
+      "next_step": "Decide the remaining search for correlated earlier trees.",
+      "depends_on": [
+        "C001",
+        "C010",
+        "C013"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Consume.lean",
+        "notes/2026-12-13-consume.md",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C022",
+      "title": "The proper rule for simultaneous identity equations in Lean",
+      "status": "supported",
+      "path": "research/claims/C022.md",
+      "owner": "",
+      "next_step": "Force or rule out an unbounded computation over actual input trees.",
+      "depends_on": [
+        "C001",
+        "C013",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Guard.lean",
+        "notes/2026-12-13-guardrule.md",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C023",
+      "title": "The four-rule exact-one reduction and exact size in Lean",
+      "status": "supported",
+      "path": "research/claims/C023.md",
+      "owner": "",
+      "next_step": "Separate the unbounded witness problem from the finite size of the input.",
+      "depends_on": [
+        "C010",
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Encoding.lean",
+        "notes/2026-12-13-encoding.md",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

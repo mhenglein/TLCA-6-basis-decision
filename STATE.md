@@ -8,7 +8,7 @@
 
 ## Lower bound and formal scope
 
-[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. [C009](research/claims/C009.md) forces simultaneous identity tests. [C010](research/claims/C010.md) verifies the resulting exact-one equations and head exposure in Lean. [C013](research/claims/C013.md) checks list extraction under a fixed assignment. The passage from an arbitrary application tree to those instantiated tests remains an ordinary proof. See the [paper](output/pdf/lower-bound.pdf), [independent review](reviews/2026-12-13-guards.md) and [clean replay of 133 theorems](results/tables.json). The main gap is still an unbounded computation or a terminating decision algorithm.
+[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. Lean now checks the [first consumption of x](research/claims/C021.md), [both directions of simultaneous testing](research/claims/C022.md) and [the concrete reduction and its size](research/claims/C023.md). The last step uses the [count equations](research/claims/C010.md). The [paper](output/pdf/lower-bound.pdf) includes the remaining ordinary arguments about polynomial time and the starting problem. A proof for arbitrary proper inputs is still missing.
 
 ## Tests on one unknown
 
