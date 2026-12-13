@@ -1,8 +1,8 @@
 import FrontierResearch.Head
 
-/-! A focused formalization attempt for the repeated-context cancellation
-lemma. The final theorem is kept below the elementary substitution and head
-lemmas while the protection argument is developed. -/
+/-! Cancel a repeated context on the path to f (g x).
+The newest free variable of each context marks all its holes. Filling the
+context preserves both older names. There is no linearity restriction. -/
 namespace FrontierResearch.Cancel
 open T Parallel Head
 
@@ -108,118 +108,213 @@ theorem conv_substitute {s t : T m} (h : Conv s t) (σ : V m → T n) :
   exact Conv.trans (steps_conv (steps_substitute left σ))
     (Conv.symm (steps_conv (steps_substitute right σ)))
 
-/- The placeholder for the repeated function must be distinct from the x
-argument. Embed a three-name context (z,f,g) into context four (z,x,f,g). -/
-def embedρ : V 3 → V 4
-  | none => none
-  | some none => some (some none)
-  | some (some none) => some (some (some none))
+theorem fill_steps (a : T 3) {u v : T 3} (h : Steps u v) :
+    Steps (fill a u) (fill a v) := by
+  induction h with
+  | refl => exact .refl _
+  | more p _ ih =>
+    refine .more ?_ ih
+    unfold fill
+    apply (Step.refl a).substitute
+    intro i
+    cases i with
+    | none => exact p
+    | some => exact .refl _
 
-def embed (a : T 3) : T 4 := ren embedρ a
+theorem fill_conv (a : T 3) {u v : T 3} (h : Conv u v) :
+    Conv (fill a u) (fill a v) := by
+  obtain ⟨_, p, q⟩ := common h
+  exact (steps_conv (fill_steps a p)).trans (steps_conv (fill_steps a q)).symm
 
-abbrev zv4 : V 4 := none
-abbrev xv4 : V 4 := some none
-abbrev fv4 : V 4 := some (some none)
-abbrev gv4 : V 4 := some (some (some none))
-abbrev z4 : T 4 := var zv4
-abbrev x4 : T 4 := var xv4
-abbrev f4 : T 4 := var fv4
-abbrev g4 : T 4 := var gv4
+abbrev target := f ⬝ (g ⬝ x)
 
-def fill4 (a t : T 4) : T 4 :=
-  sub (cons t (fun i => var (some i))) a
+/-- A cannot identify two arguments. We only need the case with one argument x. -/
+theorem recover {a c m : T 3} (eq : Conv (fill a (fill c a)) target)
+    (e : Conv (fill a m) a) : Conv m x := by
+  have h : Conv (fill (fill a (fill c a)) m) (f ⬝ (g ⬝ m)) :=
+    conv_substitute eq (cons m keep)
+  rw [← fill_fill, ← fill_fill] at h
+  have r := h.symm.trans ((fill_conv a (fill_conv c e)).trans eq)
+  exact conv_head_cancel (conv_head_cancel r)
 
-def fill4σ (t : T 4) : V 4 → T 4 := cons t (fun i => var (some i))
+/-- Ignore exactly k arguments before returning the given open term. -/
+def pad : Nat → T 3 → T 3
+  | 0, a => a
+  | k+1, a => pad k (lam (wk a))
 
-def matched (a c : T 3) : T 4 :=
-  fill4 (embed a) (fill4 (embed c) (fill4 (embed a) x4))
+theorem pad_succ (k : Nat) (a : T 3) :
+    pad (k+1) a = lam (wk (pad k a)) := by
+  induction k generalizing a with
+  | zero => rfl
+  | succ k ih => exact ih (lam (wk a))
 
-def target : T 4 := f4 ⬝ (g4 ⬝ x4)
+theorem ignore_arg (a b : T 3) : Conv (lam (wk a) ⬝ b) a := by
+  have h : plug (wk a) b = a := by
+    unfold plug wk
+    erw [sub_ren]
+    change sub (fun i => var (id i)) a = a
+    rw [sub_renaming, ren_id]
+  have p := beta_conv (b := wk a) (a := b)
+  rw [h] at p
+  exact p
 
-theorem fill4_var (t : T 4) : fill4 (var none) t = t := rfl
+theorem eat_pad {v k} (p : Spine (n := 3) none v k) (a : T 3) :
+    Conv (fill v (pad k a)) a := by
+  induction p generalizing a with
+  | base => exact .refl _
+  | push _ ih =>
+    exact .trans (.ap (ih (lam (wk a))) (.refl _)) (ignore_arg _ _)
 
-theorem fill4_old (i : V 3) :
-    fill4 (var (some i) : T 4) t = @var 4 (some i) := rfl
+theorem no_extra {a c v : T 3} {k} (eq : Conv (fill a (fill c a)) target)
+    (path : Path a v) (head : Spine (n := 3) none v (k+1)) : False := by
+  have h : Conv (fill a (pad (k+1) a)) a :=
+    (steps_conv (path.substitute (cons (pad (k+1) a) keep)).steps).trans (eat_pad head a)
+  have r := expose_name (recover eq h)
+  rw [pad_succ] at r
+  cases r with
+  | more step _ => cases step
 
-theorem fill4_fill4 (a b t : T 4) :
-    fill4 a (fill4 b t) = fill4 (fill4 a b) t := by
-  unfold fill4
-  rw [sub_sub]
-  congr 1
-  funext i
-  cases i <;> rfl
+theorem same_spine {i j : V n} {v w : T n} {k l}
+    (h : Spine i v k) (p : Path v w) (e : Spine j w l) : i = j ∧ k = l := by
+  cases p with
+  | more move _ => exact (h.stuck move).elim
+  | refl =>
+    induction h generalizing l with
+    | base => cases e; exact ⟨rfl, rfl⟩
+    | push _ ih =>
+      cases e with
+      | push q =>
+        obtain ⟨rfl, rfl⟩ := ih q
+        exact ⟨rfl, rfl⟩
 
-theorem fill4_refl (a : T 4) : fill4 a z4 = a := by
-  unfold fill4
-  have e : cons z4 (fun i => var (some i)) =
-      (fun i => var (id i) : V 4 → T 4) := by
-    funext i
-    cases i <;> rfl
-  rw [e, sub_renaming]
-  change ren id a = a
-  exact ren_id _
-
-theorem matched_sub (a c : T 3) :
-    matched a c = sub (fill4σ (fill4 (embed c) (fill4 (embed a) x4)))
-      (embed a) := rfl
-
-theorem target_spine : Spine fv4 target 1 := .push .base
-
-theorem trace_matched {a c : T 3}
-    (h : Conv (matched a c) target) :
-    ∃ v j k u, Path (embed a) v ∧ Spine j v k ∧
-      Path (sub (fill4σ (fill4 (embed c) (fill4 (embed a) x4))) v) u ∧
-      Spine fv4 u 1 := by
-  obtain ⟨u, path, head⟩ := expose h target_spine
-  rw [matched_sub] at path
-  obtain ⟨v, j, k, source, spine, residual⟩ := trace path head
-  exact ⟨v, j, k, u, source, spine, residual, head⟩
-
-theorem ren_no_spine {n : Nat} (a : T n) (ρ : V n → V 4)
-    (hρ : ∀ v, ρ v ≠ xv4) : ∀ k, ¬ Spine xv4 (ren ρ a) k := by
-  induction a with
-  | var v =>
-    intro k
-    intro h
-    have e := (Spine.bare h (.refl _)).2
-    exact hρ v e.symm
-  | ap a b ia ib =>
-    intro k
-    intro h
-    cases h with
-    | push h => exact ia ρ hρ _ h
-  | lam b ih =>
-    intro k
-    intro h
-    cases h
-
-theorem embed_no_x (a : T 3) :
-    ∀ k, ¬ Spine xv4 (embed a) k := by
-  apply ren_no_spine a embedρ
-  intro v
-  cases v with
+/-- A placeholder replaced by f v can never reappear as a bare head. -/
+theorem protected_x (q v : T 3) : ¬ Conv (fill q (f ⬝ v)) x := by
+  intro eq
+  obtain ⟨_, j, k, _, head, rest⟩ := trace (σ := cons (f ⬝ v) keep)
+    (s := q) (expose_name eq) .base
+  cases j with
   | none =>
-    simp only [embedρ, xv4]
-    intro h
-    cases h
-  | some v =>
-    cases v with
-    | none =>
-      simp only [embedρ, xv4]
-      intro h
-      cases h
-    | some v =>
-      cases v with
-      | none =>
-        simp only [embedρ, xv4]
-        intro h
-        cases h
-      | some v => exact Empty.elim v
+    have e : Spine (n := 3) (some none) (cons (f ⬝ v) keep none) 1 := .push .base
+    have bad := ((head.substitute (σ := cons (f ⬝ v) keep) e).bare rest).2
+    cases bad
+  | some i =>
+    have e : Spine (n := 3) (some i) (cons (f ⬝ v) keep (some i)) 0 := .base
+    have bad := ((head.substitute (σ := cons (f ⬝ v) keep) e).bare rest).2
+    cases bad
 
-theorem zero_head_gives_identity {a c : T 3}
-    {v u : T 4} (source : Path (embed a) v)
-    (spine : Spine zv4 v 0) : Path (embed a) z4 := by
-  cases spine
-  exact source
+/-- For the same substitution a g head must come from g itself. -/
+theorem protected_g (q v : T 3) : ¬ Conv (fill q (f ⬝ v)) (g ⬝ x) := by
+  intro eq
+  obtain ⟨_, path, dest⟩ := expose eq (.push .base)
+  obtain ⟨w, j, k, source, head, rest⟩ := trace (σ := cons (f ⬝ v) keep) (s := q) path dest
+  cases j with
+  | none =>
+    have e : Spine (n := 3) (some none) (cons (f ⬝ v) keep none) 1 := .push .base
+    have bad := (same_spine (head.substitute (σ := cons (f ⬝ v) keep) e) rest dest).1
+    cases bad
+  | some i =>
+    have e : Spine (n := 3) (some i) (cons (f ⬝ v) keep (some i)) 0 := .base
+    obtain ⟨index, arity⟩ := same_spine (head.substitute (σ := cons (f ⬝ v) keep) e) rest dest
+    rw [Nat.zero_add] at arity
+    cases index
+    cases arity
+    cases head with
+    | @push _ a _ h =>
+      cases h
+      have p := steps_conv (source.substitute (cons (f ⬝ v) keep)).steps
+      exact protected_x a v (conv_head_cancel (p.symm.trans eq))
+
+theorem no_f {a c v : T 3} (eq : Conv (fill a (fill c a)) target)
+    (path : Path a (f ⬝ v)) : False := by
+  have outer := steps_conv (path.substitute (cons (fill c a) keep)).steps
+  have e : Conv (fill v (fill c a)) (g ⬝ x) :=
+    conv_head_cancel (n := 3) (i := some none) (outer.symm.trans eq)
+  rw [fill_fill] at e
+  exact protected_g (fill v c) v ((fill_conv _ (steps_conv path.steps)).symm.trans e)
+
+/-- Cancellation for arbitrary repeated contexts. Only the newest variable
+is substituted. All occurrences of it, including under lambdas, are holes. -/
+theorem cancel {a c : T 3} (eq : Conv (fill a (fill c a)) (f ⬝ (g ⬝ x))) :
+    Path a x := by
+  obtain ⟨_, path, dest⟩ := expose eq (.push .base)
+  obtain ⟨u, j, k, source, head, rest⟩ := trace (σ := cons (fill c a) keep) (s := a) path dest
+  cases j with
+  | none =>
+    cases k with
+    | zero => cases head; exact source
+    | succ => exact (no_extra eq source head).elim
+  | some i =>
+    have e : Spine (n := 3) (some i) (cons (fill c a) keep (some i)) 0 := .base
+    obtain ⟨index, arity⟩ := same_spine (head.substitute (σ := cons (fill c a) keep) e) rest dest
+    rw [Nat.zero_add] at arity
+    cases index
+    cases arity
+    cases head with
+    | push h => cases h; exact (no_f eq source).elim
+
+/-- Each test appears outside the rest and at every hole of the rest. -/
+def wrap : List (T 3) → T 3 → T 3
+  | [], b => b
+  | a :: as, b => fill a (fill (wrap as b) a)
+
+def Pass (as : List (T 3)) : Prop := ∀ a ∈ as, Path a x
+
+theorem strip_one {a : T 3} (h : Path a x) (b : T 3) :
+    Conv (fill a (fill b a)) b := by
+  have outer : Conv (fill a (fill b a)) (fill b a) :=
+    steps_conv (h.substitute (cons (fill b a) keep)).steps
+  have inner := fill_conv b (steps_conv h.steps)
+  rw [fill_refl] at inner
+  exact outer.trans inner
+
+/-- Successful tests leave any inner expression unchanged up to conversion. -/
+theorem strip_all {as : List (T 3)} (h : Pass as) (b : T 3) :
+    Conv (wrap as b) b := by
+  induction as with
+  | nil => exact .refl _
+  | cons a as ih =>
+    exact (strip_one (h a (.head _)) (wrap as b)).trans (ih fun t ht => h t (.tail _ ht))
+
+/-- Extract every test from the very same instance. -/
+theorem extract {as : List (T 3)} {b : T 3} (h : Conv (wrap as b) target) :
+    Pass as := by
+  induction as with
+  | nil => intro t ht; cases ht
+  | cons a as ih =>
+    have pa : Path a x := cancel (c := wrap as b) h
+    have rest := ih ((strip_one pa (wrap as b)).symm.trans h)
+    intro t ht
+    cases ht with
+    | head => exact pa
+    | tail _ e => exact rest t e
+
+theorem wrap_iff (as : List (T 3)) (b : T 3) :
+    Conv (wrap as b) (f ⬝ (g ⬝ x)) ↔ Pass as ∧ Conv b (f ⬝ (g ⬝ x)) := by
+  constructor
+  · intro h
+    have p := extract h
+    exact ⟨p, (strip_all p b).symm.trans h⟩
+  · rintro ⟨p, q⟩
+    exact (strip_all p b).trans q
+
+/-- Two occurrences of the hole, including one under a binder. -/
+theorem repeated_hole : Conv (wrap [lam (wk x) ⬝ x] target) target := by
+  apply strip_all
+  intro t ht
+  cases ht with
+  | head => exact expose_name (ignore_arg x x)
+  | tail _ e => cases e
+
+theorem applied_hole (b : T 3) : ¬ Conv (wrap [x ⬝ x] b) target := by
+  intro h
+  have p := extract h (x ⬝ x) (.head _)
+  have e : Spine (n := 3) none (x ⬝ x) 1 := .push .base
+  cases (e.bare p).1
+
+theorem missing_hole (b : T 3) : ¬ Conv (wrap [f] b) target := by
+  intro h
+  have p := extract h f (.head _)
+  have e : Spine (n := 3) (some none) f 0 := .base
+  cases (e.bare p).2
 
 end FrontierResearch.Cancel
