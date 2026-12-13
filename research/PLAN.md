@@ -14,3 +14,7 @@ Keep failed examples and outstanding obligations in the [index](INDEX.md). Check
 ## After the position test
 
 The [three-rule counterexample](claims/C005.md) satisfies both scans. A successful leaf needs to survive all the surrounding applications. Try tracking irreversible variable heads together with the path of the leaf.
+
+## After matching blocks
+
+[C006](claims/C006.md) rejects repeated whole words. [C007](claims/C007.md) accepts two successive nonempty blocks with I,K,T and copying. For [issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12) test p q p q q. An arbitrary substitution of lambda terms for p,q can only rule a rule out or suggest a construction. A positive proof must build the arguments from the input.

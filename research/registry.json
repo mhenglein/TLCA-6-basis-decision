@@ -139,7 +139,7 @@
       "status": "established",
       "path": "research/claims/C005.md",
       "owner": "",
-      "next_step": "Track the applied head surrounding a nested copy.",
+      "next_step": "Use the stronger exclusion of repeated blocks in C006.",
       "depends_on": [
         "C003"
       ],
@@ -149,6 +149,59 @@
       ],
       "reviews": [
         "reviews/2026-12-13-spine.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "Matching blocks obstruct composition",
+      "status": "established",
+      "path": "research/claims/C006.md",
+      "owner": "",
+      "next_step": "Test overlapping factors and side arguments.",
+      "depends_on": [
+        "C003",
+        "C005"
+      ],
+      "evidence": [
+        "notes/2026-12-13-powers.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-words.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "Two consecutive blocks suffice for composition",
+      "status": "established",
+      "path": "research/claims/C007.md",
+      "owner": "",
+      "next_step": "Test interleaved words with I,K,T present.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "notes/2026-12-13-word.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-words.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Two repeated blocks and a missing flip",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "",
+      "next_step": "Compare any extension to the same five controls.",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [
+        "experiments/word.py",
+        "experiments/manifest.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-words.md"
       ]
     }
   ]

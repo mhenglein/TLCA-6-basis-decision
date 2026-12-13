@@ -17,3 +17,7 @@ The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA
 ## Partial rejection test
 
 [C005](research/claims/C005.md) excludes some candidates for the open composition test by inspecting the last argument. It also gives a set passing both scans that cannot realize composition. [Issue 8](https://github.com/mhenglein/TLCA-6-basis-decision/issues/8) records review and integration.
+
+## Repeated arguments
+
+With I,K,T given, a rule acting as p (p (q (q x))) makes a basis, while p (q (p (q x))) does not. See the [rejection proof](research/claims/C006.md), [construction](research/claims/C007.md), [replay](experiments/records/E001.md) and [review](reviews/2026-12-13-words.md). The exact problem is still open here. [Issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12) asks about interleaving, including p q p q q.

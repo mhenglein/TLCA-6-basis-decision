@@ -30,11 +30,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C005: The last argument must be able to leave its final position](../research/claims/C005.md) (established)
   - Owner: unassigned
-  - Next: Track the applied head surrounding a nested copy.
+  - Next: Use the stronger exclusion of repeated blocks in C006.
+
+- [C006: Matching blocks obstruct composition](../research/claims/C006.md) (established)
+  - Owner: unassigned
+  - Next: Test overlapping factors and side arguments.
+
+- [C007: Two consecutive blocks suffice for composition](../research/claims/C007.md) (established)
+  - Owner: unassigned
+  - Next: Test interleaved words with I,K,T present.
 
 ## Experiments
 
-No records yet.
+- [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
+  - Owner: unassigned
+  - Next: Compare any extension to the same five controls.
 
 ## Questions
 
