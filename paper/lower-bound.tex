@@ -1,30 +1,53 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{164664}
-\usepackage[colorlinks=true,urlcolor=ink,pdftitle={A lower bound for the proper combinator basis problem}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\pagestyle{empty}
-\newcommand{\header}[2]{{\small\color{ink} TLCA 6 \quad / \quad #1\hfill 13 December 2026 \quad / \quad #2}\par\vspace{3pt}}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={A lower bound for the proper combinator basis problem}}
 \newcommand{\red}{\longrightarrow_\beta^*}
 \newcommand{\beq}{=_\beta}
 \newcommand{\newproof}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4a9904b02d137954b60350b3cced2e2ecb30e269/formal/FrontierResearch/#1}{\texttt{#2}}}
 \newcommand{\leanlink}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4a9904b02d137954b60350b3cced2e2ecb30e269/formal/#1}{\texttt{#2}}}
+
+\title{A lower bound for the proper combinator basis problem}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\header{RESEARCH NOTE}{1}
-{\LARGE\bfseries A lower bound for the proper combinator\\[2pt] basis problem\par}
-\medskip
-\textbf{Theorem.} Under untyped $\beta$-conversion, deciding whether a finite set of
+\maketitle
+\begin{abstract}
+We reduce the problem of meeting each set of a finite family exactly
+once to the basis problem for proper combinators. The reduction holds
+with three fixed rules and one additional rule whose finite arity
+grows with the ground set. Its central step recovers a consistent choice from arbitrary expressions over the
+input rules. The resulting NP-hardness bound holds under untyped
+$\beta$-conversion.
+\end{abstract}
+
+\section{The decision problem}\label{sec:problem}
+\begin{theorem}\label{th:hard}
+Under untyped $\beta$-conversion, deciding whether a finite set of
 proper combinators is complete is NP-hard. This holds even when the input consists
 of the three fixed rules
 \[
  I=\lambda x.x,\qquad K=\lambda a x.a,\qquad T=\lambda a x.x\,a
 \]
 and one additional proper rule $J$ of unbounded arity.
+\end{theorem}
 
 The reduction encodes a choice of elements meeting each of several sets exactly
 once. Each element gets an operation that attaches a fixed number of arguments
@@ -38,7 +61,7 @@ For example, three possible inputs to the count test give
 \]
 Only the middle result is $z$. No evaluation of $u$ or $v$ is needed.
 
-\sect{What the question asks}
+\subsection{Conventions}
 A proper combinator is a closed term $\lambda x_1\ldots x_n.M$ with a nonempty
 application tree $M$ over its parameters. A parameter can occur zero, one or
 many times. An expression over an input set is a finite nonempty application
@@ -48,18 +71,25 @@ The \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{original problem sheet}
 leaves equality implicit. We use $\beta$ alone, up to renaming bound variables. No result for $\beta\eta$ follows. In particular, our argument will use the fact that a leading lambda cannot disappear by reduction.
 
 For sufficiency we will exhibit $S=\lambda a b x.a\,x\,(b\,x)$. Together with
-$K$ it suffices by bracket abstraction [1]. For necessity we test a different
+$K$ it suffices by bracket abstraction (see \cref{sec:lean}). For necessity we test a different
 term. If the input is complete, represent $\lambda f g x.f(gx)$ and apply the
 representative to fresh $f,g$. This gives an expression $P$ over the input and
 $f,g$ with $P x\beq f(gx)$ for fresh $x$.
 
-\sect{Where the last argument enters}
-By Church--Rosser and leftmost normalization [2,3], leftmost outermost
+\section{Where the last argument enters}
+By Church--Rosser and leftmost normalization
+\cite[Cor.~4.2]{selinger}, \cite[Thm.~4.22]{bb}, leftmost outermost
 reduction reaches $f(gx)$. Call one \emph{group} the successive contractions
 of all binders of one input rule at the head. The first use of $x$ means
 the first group that takes an argument containing $x$.
 
-\textbf{Invariant.} At each group boundary up to that first use, the term is
+\begin{lemma}\label{lem:first}
+In the computation of $P x$ above, the first group consuming $x$
+is an application of $J$ without surplus arguments.
+\end{lemma}
+
+\begin{proof}
+At each group boundary up to that first use, the term is
 $Q x$, where $Q$ is an application tree over \emph{unreduced} input rules
 and $f,g$. Initially $Q=P$. A free head would be permanent. To give the
 required normal form it would have to be $f$ with one argument, but that
@@ -74,16 +104,18 @@ remain in order, with $x$ last. This proves the invariant by induction.
 Since the reduction terminates, some group takes $x$. It fills the last
 parameter with no extra arguments. Both $I$ and $T$ would expose $x$ as
 the permanent head, and $K$ would lose it. Thus $J$ performs this group.
+\end{proof}
 
-\newpage
-\header{FORCING THE TESTS}{2}
-\sect{Why the same test at both ends forces identity}
-Let $f,g,x$ be distinct free names. Let $A$ and the context $C[-]$ be free
-of $x$. The hole may occur any number of times. For fresh $z$ we claim
-\[
+\section{Why the same test at both ends forces identity}
+\begin{lemma}[Cancellation]\label{lem:cancel}
+Let $f,g,x$ be distinct free names. Let $A$ be a lambda term and $C[-]$
+a context, both free of $x$. Here $A\,M$ is ordinary application.
+The hole in $C[-]$ may occur any number of times. For fresh $z$ one has
+\begin{equation}\label{eq:cancel}
  A(C[A x])\beq f(gx)\qquad\Longrightarrow\qquad A z\beq z .
- \tag{1}
-\]
+\end{equation}
+\end{lemma}
+\begin{proof}
 \textbf{First, $A$ is injective modulo $\beta$.} If $A M\beq A N$, substitute
 $M$ and $N$ for $x$ in the hypothesis, avoiding capture. Congruence gives
 $f(gM)\beq f(gN)$. The two free heads cannot contract, so a common reduct
@@ -93,7 +125,7 @@ forces $M\beq N$.
 variable with its argument list. An infinite sequence of head steps would
 persist after substituting $C[A x]$ for $z$. Every step before a head is
 exposed contracts the same head redex under substitution. This contradicts
-leftmost normalization in (1). A leading lambda would also persist.
+leftmost normalization in~\eqref{eq:cancel}. A leading lambda would also persist.
 
 If the head is $z$ with $k>0$ arguments, write
 $R[u]=\lambda y_1\ldots y_k.u$ with fresh binders. Then $A\,R[u]\red u$.
@@ -115,9 +147,10 @@ containing $f W$ copies or drops it whole, and substitution avoids capture.
 In particular, if it substitutes an argument containing $x$, each copied
 $x$ keeps its own enclosing $f W$. A disjoint redex has no effect. By
 Church--Rosser the argument must reduce to $g x$. This has a surviving
-$x$ with no enclosing $f W$ at all, a contradiction. This proves (1).
+$x$ with no enclosing $f W$ at all, a contradiction. This proves~\eqref{eq:cancel}.
+\end{proof}
 
-\sect{A single rule for many equations}
+\section{A single rule for many equations}
 Let $A_i[z]$ be applicative terms over parameters $\vec u$ and the indicated
 placeholder, for $1\le i\le s$. Use distinct new names $a,b,x$. Define
 \[
@@ -128,14 +161,16 @@ Brackets substitute in \emph{all} positions. Expand literally, with no internal
 abstractions. In particular the two occurrences of $x$ in $U_{s+1}$ receive
 the same argument.
 
-\textbf{Test criterion.} The four rules form a basis exactly when a single
+\begin{proposition}[Simultaneous tests]\label{prop:tests}
+The four rules form a basis exactly when a single
 assignment of closed expressions over them to $\vec u$ makes
 $A_i[z]\beq z$ for every $i$, with $z$ fresh.
-
+\end{proposition}
+\begin{proof}
 At the first use of $x$, the earlier arguments are free of $x$ even if
 they contain $J$. Fix this assignment, including the values of $a,b$.
 Whenever $U_i[x]\beq f(gx)$, take $A=\lambda z.A_i[z]$ and
-$C[-]=U_{i+1}[-]$ in (1). Neither contains any other free $x$.
+$C[-]=U_{i+1}[-]$ in~\eqref{eq:cancel}. Neither contains any other free $x$.
 Thus $A_i[z]\beq z$ and substitution gives $U_{i+1}[x]\beq f(gx)$.
 Induction starting at $U_1$ proves all tests on this same assignment.
 Replace any remaining free $f,g$ by $K$.
@@ -143,25 +178,23 @@ Replace any remaining free $f,g$ by $K$.
 Conversely, supply closed expressions satisfying all equations to $J$.
 Under the last three binders each test acts as identity by substitution.
 The result converts to $S$ itself. This proves both directions.
+\end{proof}
 
-\newpage
-\header{THE REDUCTION}{3}
-\sect{One argument in total}
-Schaefer's NP-complete problem NP1 [4, p.~217, left column] asks for
+\section{One argument in total}
+Schaefer's NP-complete problem NP1 \cite[p.~217, left column]{schaefer} asks for
 a subset meeting each of a finite family of sets in exactly one element.
 Each set has size at most three. Use the union as the ground set and
 enumerate each member set without repetition. For each element $i$
 use two parameters $F_i,G_i$. Use one more parameter $E$. The following
-are the tests $A_i[z]$ of page 2, each required to convert to $z$.
+are the tests $A_i[z]$ of \cref{prop:tests}, each required to convert to $z$.
 \begin{enumerate}
-\setlength{\itemsep}{1pt}
 \item $E\,z\,(z\,z)$, placed outermost.
 \item $F_i(G_i z)$ for each element.
 \item For each set, apply its $F_i$ in a fixed sequence to $E z$.
 For $\{i,j,k\}$ use $F_i(F_j(F_k(E z)))$. The empty set gives $E z$.
 \end{enumerate}
 
-\textbf{The first test forces an eraser.}
+\subsection{The first test forces an eraser}
 Expose the head of $E u v$ on distinct fresh $u,v$. Its head steps are still
 head steps after $u:=z$ and $v:=z z$. Since the resulting term normalizes
 to $z$, these steps cannot continue forever or end at a leading lambda.
@@ -175,7 +208,7 @@ only $E z$ changes. Rename its exposed binder to $v$. The remaining
 reduction then runs on the body, and we can perform it under the binder.
 Thus $E z\red\lambda v.z$. This argument uses no extensionality.
 
-\textbf{The second test fixes a count.}
+\subsection{The second test fixes a count}
 Run the head steps of $F_i y$ on fresh $y$. Substitution of $G_i z$ for
 $y$ preserves every step until a variable or leading lambda appears.
 As before, only the head $y$ can work. Write
@@ -188,13 +221,13 @@ the outside. Inductively reduce the next $N$ in function position, keeping
 all previously appended arguments on the right by congruence. This adds
 the counts. The $M_j$ may contain $y$ and need not normalize.
 
-\textbf{The third test reads the selection.}
+\subsection{The third test reads the selection}
 We obtain $K z$ up to conversion, with $\sum_{i\in S'} k_i$ arguments for
 each set $S'$. With zero arguments a lambda remains. With two or more
 the free $z$ still has an argument. Thus the sum is one. Selecting exactly
 the elements of count one meets every set exactly once.
 
-\sect{Building the converse}
+\subsection{Building the converse}
 Given a selection, set $E=K$. Take $(F_i,G_i)=(I,I)$ off the selection
 and $(T I,K)$ on it. The first test returns $z$ because $K$ drops $z z$.
 The second tests reduce by identity or by
@@ -203,12 +236,10 @@ The second tests reduce by identity or by
 \]
 Every third test has exactly one selected operation and otherwise only
 identities. All these assignments are closed expressions using just the
-three fixed rules. By page 2, supplying them to $J$ gives $S$ under its
+three fixed rules. By \cref{prop:tests}, supplying them to $J$ gives $S$ under its
 last three binders.
 
-\newpage
-\header{EXAMPLES AND SCOPE}{4}
-\sect{A worked instance}
+\section{A worked instance}
 For $\{1,2\},\{2,3\}$ select just $2$. The two set tests reduce as follows.
 \begin{align*}
  F_1(F_2(E z)) &= I((T I)(K z)) \red (K z) I \red z,\\
@@ -220,7 +251,7 @@ including expressions that use $J$ itself. An empty member set also
 fails, since it would require $K z\beq z$. With no sets, only the
 eraser test remains and the empty choice works.
 
-\sect{The rule for an empty family}
+\subsection{The rule for an empty family}
 For this last case let $A[t]=E\,t\,(t\,t)$ and $D=A[x]$. Write $D$ as shorthand
 for $E\,x\,(x\,x)$ at each occurrence in the fourth rule,
 \[
@@ -229,7 +260,7 @@ for $E\,x\,(x\,x)$ at each occurrence in the fourth rule,
 Supplying $E=K$ makes each $D$ reduce to $x$. The outside $K$ discards its
 second argument, leaving $a\,x\,(b\,x)$ under the remaining binders.
 
-\sect{Size and conclusion}
+\section{Size and conclusion}
 For $n$ elements let $v$ be the number of sets plus the total number of
 entries in them. The arity of $J$ is $2n+4$. Its expanded body has exactly
 $31+18n+9v$ leaves. Indeed, the middle term has four leaves, two of them
@@ -248,21 +279,37 @@ $\beta$ for these four-rule inputs. A
 proves the general problem undecidable even for $K$ and one ternary rule.
 We make no priority claim.
 
-\sect{Verification and sources}
+\section{Formal verification}\label{sec:lean}
+The bracket abstraction result is
+\leanlink{FrontierResearch.lean\#L177}{criterion}.
+The common reduct theorem is
+\leanlink{FrontierResearch/Parallel.lean\#L206}{common}.
 Lean checks the first use of $x$ (\newproof{Consume.lean\#L140}{required}),
 the cancellation step (\newproof{Cancel.lean\#L237}{cancel}), and the
 test criterion (\newproof{Guard.lean\#L173}{four\_iff}).
 The theorem \newproof{Encoding.lean\#L150}{reduction} equates completeness
 of the four rules with sum one on every input list. Lean also checks
 \newproof{Encoding.lean\#L233}{arity} and \newproof{Encoding.lean\#L246}{leaves}.
-The starting NP-completeness result [4] and the time bound are outside Lean.
-Run \texttt{python3.12 scripts/check\_formal.py} with Lean 4.33.1 to rebuild,
-check the declared axioms and replay the kernel checks.
-\par
-{\small
-{[1]} Lean checks \leanlink{FrontierResearch.lean\#L177}{criterion} and
-\leanlink{FrontierResearch/Parallel.lean\#L206}{common}.\\
-{[2]} P. Selinger, \href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus}, Corollary 4.2.\\
-{[3]} H. Barendregt and E. Barendsen, \href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Introduction to Lambda Calculus}, Theorem 4.22.\\
-{[4]} T. J. Schaefer, \href{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf\#page=2}{The Complexity of Satisfiability Problems}, \href{https://doi.org/10.1145/800133.804350}{STOC 1978}, p. 217, NP1.}
+The starting NP-completeness result \cite{schaefer} and the time bound are outside Lean.
+The verification uses Lean 4.33.1 and Python 3.12.
+From a clean checkout of the
+\href{https://github.com/mhenglein/TLCA-6-basis-decision}{repository},
+run \texttt{python3.12 scripts/check\_formal.py} to rebuild the proof,
+audit its axioms and replay it in the kernel.
+
+\paragraph{Contributions.} Marcus Henglein directed the project. OpenAI Codex developed the
+formalization and drafted the text. The internal AI checks are
+separate from external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{bb} H.~P. Barendregt and E. Barendsen.
+\href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Introduction to Lambda Calculus}.
+Theorem~4.22.
+\bibitem{schaefer} T.~J. Schaefer.
+\href{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf\#page=2}{The complexity of satisfiability problems}.
+\href{https://doi.org/10.1145/800133.804350}{STOC 1978}, p.~217, NP1.
+\bibitem{selinger} P. Selinger.
+\href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus}.
+Version 2, 2013.
+\end{thebibliography}
 \end{document}

@@ -1,6 +1,8 @@
 # Review package for the sharp basis theorem
 
-13 December 2026. [Manuscript](../output/pdf/ternary.pdf) · [Editable source](../paper/ternary.tex) · [Proof guide](../formal/README.md) · [Issue 70](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70).
+13 December 2026. [Reviewed manuscript](https://github.com/mhenglein/TLCA-6-basis-decision/blob/cafd08762f37bed268b9b2e3be9386c8dd3f7908/output/pdf/ternary.pdf) · [Reviewed source](https://github.com/mhenglein/TLCA-6-basis-decision/blob/cafd08762f37bed268b9b2e3be9386c8dd3f7908/paper/ternary.tex) · [Proof guide](../formal/README.md) · [Issue 70](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70).
+
+The page counts and hashes below refer to the version at [cafd087](https://github.com/mhenglein/TLCA-6-basis-decision/commit/cafd08762f37bed268b9b2e3be9386c8dd3f7908). See the [journal edition](2026-12-13-journal.md) for the current files and checks.
 
 This package covers the closed β claim with fixed K and one ternary proper combinator. Follow-up restrictions are separate. The [tagged version](https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.1.0/output/pdf/ternary.pdf) also describes the auxiliary three-rule result. Neither version has external peer review.
 

@@ -89,6 +89,18 @@ Independent review should check definitions, quantifiers, both directions of a
 reduction, imported theorem hypotheses, and coverage or termination. A second
 implementation that repeats the same optimization is not independent evidence.
 
+## Publication standard
+
+Apply these rules to every paper, companion, appendix and later revision.
+
+- Keep each editable `.tex` in `paper/` authoritative. Use a single-column 11 pt A4 `article` with about 30 mm margins, Latin Modern or Computer Modern text and matching mathematics. Use black text, justified paragraphs, normal indentation, a conventional title, existing byline, date, abstract, numbered sections, simple page numbers and discreet clickable links.
+- Use semantic theorem and proof environments, proper math mode, aligned displays, automatic numbering, labels, cross-references and citations. Use the AMS packages, mathtools, microtype, booktabs, hyperref and cleveref as appropriate. Use BibTeX or an equivalent structured bibliography. Include every required figure, style file and bibliography in the distribution. Allow natural pagination. Avoid decorative headers, manual page breaks, custom heading styles and repeated disclosures.
+- State the question, convention, central idea and main result early. Include examples, full arguments, historical credit, limitations and open questions where relevant. Keep the paper independently readable. Put extensive technical material in appendices or a companion. Separate mathematical proofs, formal theorems, experiments and conjectures. Keep formal links and reproduction instructions together in a verification section.
+- Check against the previous edition and the actual formal statements. Preserve hypotheses, quantifiers, negative results, dependencies, citations, authorship and AI disclosures. Do not add unsupported priority claims. Have an independent reader review the changes for readability and mathematical fidelity. Resolve substantive objections and record remaining limits.
+- Run `python3.12 paper/build.py` with Tectonic 0.17.0. Update that builder if local dependencies change. Keep each matching PDF at its established `output/pdf/` path, including `output/pdf/undecidability.pdf`. Publish the standalone `output/TLCA-6-LaTeX.zip`. Link the primary PDF, source, archive, proof and commands in the README.
+- Rebuild from clean sources and the extracted archive with bounded resources. Check the PDFs against the rebuild, inspect every rendered page, check references and formal destinations, and resolve clipping, missing glyphs, unresolved citations and significant warnings. Update affected links and distinguish earlier verification receipts by revision. Run the repository checks, publish to the public default branch through the integration workflow and verify the public files by readback.
+- Publishing the repository is separate from submitting a manuscript, posting a preprint, contacting researchers or changing authorship. Obtain separate authorization for those actions.
+
 ## Reproducibility
 
 Record commands, inputs, seeds, limits, tool versions, source hashes, and the

@@ -2,7 +2,7 @@
 
 **No. Even if we fix `K x y = x`, no algorithm can always tell whether K and a given three-argument rule form a basis.** Only the body of that rule varies. Given a machine and an input, we construct a rule that makes the pair a basis exactly when the machine halts.
 
-[Read the review manuscript (PDF)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md) · [Review record](reviews/2026-12-13-manuscript.md) · [Release v1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0)
+[Read the review manuscript (PDF)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [All sources (ZIP)](output/TLCA-6-LaTeX.zip) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md) · [Review record](reviews/2026-12-13-journal.md) · [Release v1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0)
 
 **Both bounds are sharp.** [Craig’s theorem](formal/FrontierResearch/Minimum.lean#L51) rules out a single proper combinator. [Legrand’s bound](formal/FrontierResearch/BinaryBridge.lean#L188) rules out any number of rules if each takes at most two arguments. We prove undecidability at both limits together. The [first release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) used thirteen rules.
 
@@ -56,18 +56,16 @@ See the [clean replay](results/block.json), [kernel log](results/block-formal.tx
 | Earlier lower bound | [PDF](output/pdf/lower-bound.pdf) | [LaTeX](paper/lower-bound.tex) |
 | Two-target criterion | [PDF](output/pdf/two-targets.pdf) | [LaTeX](paper/two-targets.tex) |
 
-To rebuild the PDFs in order from the repository root, use Tectonic 0.17.0 with the original timestamps.
+Build all five PDFs and the [standalone source ZIP](output/TLCA-6-LaTeX.zip) with Python 3.12 and Tectonic 0.17.0.
 
 ```sh
-SOURCE_DATE_EPOCH=1797120000 tectonic --outdir output/pdf paper/ternary.tex
-SOURCE_DATE_EPOCH=1797120000 tectonic --outdir output/pdf paper/two-rules.tex
-SOURCE_DATE_EPOCH=1797159103 tectonic --outdir output/pdf paper/undecidability.tex
-SOURCE_DATE_EPOCH=1797136120 tectonic --outdir output/pdf paper/lower-bound.tex
-SOURCE_DATE_EPOCH=1797121138 tectonic --outdir output/pdf paper/two-targets.tex
+python3.12 paper/build.py
 ```
+
+Each article contains its own bibliography. See the [build instructions](paper/README.md) and [edition checks](reviews/2026-12-13-journal.md).
 
 ## Authorship and review
 
-Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the papers. Two fresh internal readers checked the [current manuscript and formal statements](reviews/2026-12-13-manuscript.md). Earlier Codex reviews covered the [sharp bounds and reduction](reviews/2026-12-13-sharp.md), the [six-argument result](reviews/2026-12-13-pair.md) and the [original argument](reviews/2026-12-13-verdict.md). This version has had no external peer review.
+Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the papers. Two independent readers checked the [proof and formal statements](reviews/2026-12-13-manuscript.md). Separate [editorial reviews](reviews/2026-12-13-journal.md) cover the five revised papers. Earlier Codex reviews covered the [sharp bounds and reduction](reviews/2026-12-13-sharp.md), the [six-argument result](reviews/2026-12-13-pair.md) and the [original argument](reviews/2026-12-13-verdict.md). This version has had no external peer review.
 
 [Cite v1.1.0](CITATION.cff) · [Sources and limits](sources/README.md) · [Research history](STATE.md) · [Claims and experiments](research/INDEX.md) · [Issue discussions](https://github.com/mhenglein/TLCA-6-basis-decision/issues?q=is%3Aissue+is%3Aclosed) · [Contributing](CONTRIBUTING.md)

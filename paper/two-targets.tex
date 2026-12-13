@@ -1,18 +1,43 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,margin=26mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{164664}
-\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Two targets for a combinator basis}}
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4a30ff5cca430cab5abd3cfeb5bf6b7ed9908178/formal/FrontierResearch.lean\#L#1}{\texttt{#2}}}
 \newcommand{\red}{\to_\beta^*}
-\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+
+\title{Two targets for a combinator basis}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-{\small\color{ink} TLCA 6 \quad / \quad RESEARCH NOTE \hfill 13 December 2026}
+\maketitle
+\begin{abstract}
+To recognize a basis for closed untyped lambda terms under
+$\beta$-conversion, it suffices to find representatives of $S$ and $K$.
+We give the syntactic bracket abstraction proof, explain why testing
+these two rules on fresh variables suffices, and derive a necessary
+condition that fails for some $\beta\eta$-bases. The search for
+representatives need not terminate on negative instances.
+\end{abstract}
 
-{\LARGE\bfseries Two targets for a combinator basis}
-
+\section{A finite criterion}\label{sec:test}
+\begin{definition}
 A finite set $B$ of proper combinators is given. Each is a closed term
 $\lambda x_1\ldots x_n.M$ where $M$ is a nonempty application tree over the
 parameters. A parameter may be absent or repeated. There is no arity bound.
@@ -21,15 +46,23 @@ Write $B\vdash t$ when some such expression is $\beta$-convertible to $t$,
 allowing renaming of bound variables. Call $B$ complete when $B\vdash t$ for
 every closed pure lambda term $t$.
 
-\textbf{Theorem.} $B$ is complete if and only if $B\vdash S$ and $B\vdash K$, where
+\end{definition}
+
+\begin{theorem}\label{th:criterion}
+$B$ is complete if and only if $B\vdash S$ and $B\vdash K$, where
 \[
  S=\lambda f g x.f\,x\,(g\,x),\qquad K=\lambda a b.a.
 \]
+\end{theorem}
+
 Thus one can search for positive certificates. The number of targets is
 fixed, but the sizes of the two expressions are unbounded in this argument.
 
-\sect{Eliminate one binder at a time}
+\subsection{Eliminating one binder at a time}
+The argument is the syntactic form of the classical algebraic translation
+in \cite[\S5.2]{selinger}.
 
+\begin{proof}[Proof of \cref{th:criterion}]
 Necessity follows by choosing the two targets. For sufficiency first allow
 variables alongside $S,K$. For an expression $u$ define $[x]u$ by
 \[
@@ -49,35 +82,32 @@ This last term is $\lambda x.v\,w$ up to renaming. Translate a lambda term
 recursively, retaining variables and applications and using this operation
 after translating each binder's body. Congruence gives conversion at every
 step. A closed input leaves only $S,K$. Replace these by the two given
-expressions over $B$. Congruence again proves the claim. $\square$
+expressions over $B$. Congruence again proves the claim.
+\end{proof}
 
-\textbf{Example.} Let $I=SKK$ and $D=SII$. Then $D\red\lambda x.x\,x$.
+\begin{example}
+Let $I=SKK$ and $D=SII$. Then $D\red\lambda x.x\,x$.
 The expression $DD$ represents $(\lambda x.x\,x)(\lambda x.x\,x)$ even though
 this target loops. The translation recurses on syntax alone.
+\end{example}
 
-\textbf{Lean.} The proof uses \lean{137}{bracket}, \lean{154}{eliminate},
-\lean{166}{replaceSK} and \lean{177}{criterion}. At depth $n+1$, a variable
-is the newest name or one of the older $n$ names. The $\beta$ rule instantiates
-older variables simultaneously, shifting their images under a binder.
-With the identity environment this is ordinary contraction. Conversely each
-instance is one contraction by capture-free substitution.
-
-\newpage
-{\small\color{ink} TLCA 6 \quad / \quad SCOPE AND LIMITS \hfill 2}
-\sect{Which equations suffice?}
+\section{Which equations suffice?}
 
 The \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{problem sheet}
 does not specify an equality. Here conversion means untyped $\beta$-conversion.
 The next observations are ordinary mathematical arguments outside the Lean
 theorem. They use Church--Rosser in the form that conversion to a normal
-form implies reduction to it [1, Corollary 4.2].
+form implies reduction to it \cite[Cor.~4.2]{selinger}.
 
-\textbf{Fresh arguments.} Suppose $P,Q$ are closed expressions over $B$ and
+\begin{proposition}[Fresh arguments]
+Suppose $P,Q$ are closed expressions over $B$ and
 $f,g,x,a,b$ are distinct variables. It suffices to have
 \[
  P\,f\,g\,x =_\beta f\,x\,(g\,x), \qquad Q\,a\,b =_\beta a.
 \]
-Indeed, if $u\,z\red N$ with $z$ fresh for $u$ and $N$ not syntactically
+\end{proposition}
+\begin{proof}
+If $u\,z\red N$ with $z$ fresh for $u$ and $N$ not syntactically
 of the form $R\,z$, some step must contract the outer application.
 Until that step only $u$ changes. Thus $u\red\lambda z.v$ after renaming,
 and $v\red N$. Hence $u\red\lambda z.N$. Apply this argument to the
@@ -85,14 +115,20 @@ displayed normal forms, peeling off $x$ and $b$ first. Subsequent targets
 are abstractions, so the same argument applies at each earlier argument.
 Conversely the closed equations imply both displayed tests by application.
 This reasoning would fail for an arbitrary right side $R\,z$.
+\end{proof}
 
-\textbf{A negative test.} A selector is a rule whose body is a single variable.
-Every complete set has a selector. Otherwise no abstraction in any input
+\begin{proposition}[A necessary condition]
+A \emph{selector} is a rule whose body is a single variable.
+Every complete set has a selector.
+\end{proposition}
+\begin{proof}
+Otherwise no abstraction in any input
 expression has a variable as its immediate body. This property survives
 a contraction $(\lambda y.M)N\to M[N/y]$. Substitution preserves every
 nonvariable root in $M$ and copies only permitted abstractions from $N$.
 The whole replacement also has a nonvariable root because $M$ does.
 This handles a redex directly under a binder. Reduction to $K$ is impossible.
+\end{proof}
 
 In particular $\{\lambda f g x y.f\,x\,(g\,x)\,y,\ \lambda a b y.a\,y\}$
 fails the test. Yet contracting $\eta$ once in each rule yields $S,K$.
@@ -100,20 +136,39 @@ This set is complete for $\beta\eta$. Equality matters. The empty set has
 no expressions. The singleton $\{\lambda x.x\}$ passes the selector test
 but every expression reduces to the identity by induction, so it too fails.
 
-\sect{What the search decides}
+\section{What the search decides}
 
 Enumerate all pairs of expressions and finite $\beta$-reduction traces by
 increasing total encoding length. Check the traces locally against $S,K$.
-Church--Rosser and the theorem guarantee success on every basis. The
+Church--Rosser and \cref{th:criterion} guarantee success on every basis. The
 \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/output/pdf/ternary.pdf}{later undecidability proof}
 shows that no algorithm can always decide both answers, even for $K$ and one ternary rule.
-The linear and affine decisions in [2] change both the inputs and the target.
+The linear and affine decisions in \cite[Corollaries 3.8 and 4.5]{bd} change both the inputs and the target.
 
-{\small
-[1] P. Selinger, \href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus},
-v2, 2013. Section 5.2 gives the classical algebraic $S,K$ argument used here in its syntactic form.
+\section{Formal verification}
+The proof uses \lean{137}{bracket}, \lean{154}{eliminate},
+\lean{166}{replaceSK} and \lean{177}{criterion}. At depth $n+1$, a variable
+is the newest name or one of the older $n$ names. The $\beta$ rule instantiates
+older variables simultaneously, shifting their images under a binder.
+With the identity environment this is ordinary contraction. Conversely each
+instance is one contraction by capture-free substitution.
 
-[2] S. Broda and L. Damas, \href{https://doi.org/10.1017/S0956796897002888}{On combinatory complete sets of proper combinators},
-JFP 7 (1997), 593--612, Corollaries 3.8 and 4.5.
-}
+The verification uses Lean 4.33.1 and Python 3.12.
+From a clean checkout of the
+\href{https://github.com/mhenglein/TLCA-6-basis-decision}{repository},
+run \texttt{python3.12 scripts/check\_formal.py} to rebuild the proof,
+audit its axioms and replay it in the kernel.
+
+\paragraph{Contributions.} Marcus Henglein directed the project. OpenAI Codex developed the
+formalization and drafted the text. The internal AI checks are
+separate from external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{bd} S. Broda and L. Damas.
+\href{https://doi.org/10.1017/S0956796897002888}{On combinatory complete sets of proper combinators}.
+\emph{Journal of Functional Programming} 7 (1997), 593--612.
+\bibitem{selinger} P. Selinger.
+\href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus}.
+Version 2, 2013.
+\end{thebibliography}
 \end{document}

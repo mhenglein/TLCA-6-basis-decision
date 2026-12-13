@@ -20,6 +20,8 @@ Follow [issue 67](https://github.com/mhenglein/TLCA-6-basis-decision/issues/67) 
 
 ## Publication requirement
 
+[Issue 84](https://github.com/mhenglein/TLCA-6-basis-decision/issues/84) applies the permanent [publication standard](../AGENTS.md#publication-standard) to all five articles. Keep the [standalone package](../output/TLCA-6-LaTeX.zip), [build instructions](../paper/README.md) and [edition checks](../reviews/2026-12-13-journal.md) in sync with later revisions.
+
 For every paper and subsequent revision, keep editable LaTeX and all required local inputs in `paper/` and a matching compiled PDF in `output/pdf/`. Link both files directly from the [README](../README.md), with a reproducible build command. Build serially from a clean checkout, inspect the pages and links, and verify the published files on the public default branch before reporting publication. Label working results, attribution and Lean scope explicitly. Publish only this project's work.
 
 ## Historical plan and tests

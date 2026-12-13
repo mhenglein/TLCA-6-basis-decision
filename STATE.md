@@ -8,6 +8,8 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [Issue 70](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70) brings the direct proof and both lower bounds into one [review manuscript](paper/ternary.tex). See the [independent checks and reproduction record](reviews/2026-12-13-manuscript.md). The Lean statements and tagged releases are unchanged. [Issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) separately asks about two single-use parameters.
 
+[Issue 84](https://github.com/mhenglein/TLCA-6-basis-decision/issues/84) updates all five papers to the [journal format](AGENTS.md#publication-standard). See the [edition and verification record](reviews/2026-12-13-journal.md) and [standalone sources](output/TLCA-6-LaTeX.zip). The formal development, theorem statements and versions remain unchanged.
+
 ## What remains under stronger restrictions
 
 [One repeated parameter](research/questions/Q004.md) is open. [C035](research/claims/C035.md) proves on paper that only one occurrence count has to grow. [C036](research/claims/C036.md) gives a Lean criterion for a shared replacement tree. [C037](research/claims/C037.md) gives a necessary position for a repeated last parameter. [C040](research/claims/C040.md) then decides the case with no literal x x, including every simply typable body with just the last parameter repeated. Exactly two of the sixty bodies with two copies work. See the [ordinary proof and review](reviews/2026-12-13-corners.md). See the [review and checks](reviews/2026-12-13-single.md) and the [753-declaration replay](results/block.json). These results are separate from the manuscript.

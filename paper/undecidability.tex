@@ -1,15 +1,23 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,left=23mm,right=23mm,top=19mm,bottom=21mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{134965}
-\usepackage[colorlinks=true,urlcolor=ink,pdfauthor={Marcus Henglein},pdfsubject={TLCA 6, version 1.0.0},pdftitle={Undecidability of the proper combinator basis problem}]{hyperref}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\newcommand{\head}[2]{{\small\color{ink}TLCA 6\quad/\quad #1\hfill 13 December 2026\quad/\quad #2}\par\vspace{2pt}}
-\newcommand{\sect}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Undecidability of the proper combinator basis problem},pdfauthor={Marcus Henglein}}
 \newcommand{\be}{=_{\beta}}
 \newcommand{\wh}{\longrightarrow_{\rm h}^{*}}
 \newcommand{\CL}{\mathrm{CL}}
@@ -18,81 +26,96 @@
 \newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/formal/#1}{\texttt{#2}}}
 \newcommand{\sources}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/sources/README.md}{source notes}}
 \newcommand{\release}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0}{github.com/mhenglein/TLCA-6-basis-decision\quad v1.0.0}}
+
+\title{Undecidability of the proper combinator basis problem}
+\author{Marcus Henglein \quad {\normalsize with OpenAI Codex}}
+\date{13 December 2026}
+
 \begin{document}
-\fontsize{10.3}{12.25}\selectfont
-\head{THE DECISION QUESTION}{1}
-{\LARGE\bfseries Undecidability of the proper\\[1pt]combinator basis problem\par}
-{\small Marcus Henglein\quad with OpenAI Codex\hfill\release\par}
-\textbf{Theorem.} Under untyped $\beta$-conversion, no algorithm decides whether an arbitrary finite set of proper combinators is combinatorially complete. It suffices to consider thirteen distinct rules of arity at most fifteen. Twelve are fixed. Only one body varies.
+\maketitle
+\begin{abstract}
+A proper combinator binds all its variables before the first application.
+We prove that no algorithm decides whether a given finite set of such
+combinators represents every closed lambda term up to $\beta$-conversion.
+Twelve fixed rules suffice alongside a single rule with a variable body.
+Nested tests recover a common assignment from an arbitrary representation
+of composition. A shortest successful head computation then forces the
+operation that interprets the input program.
+\end{abstract}
 
-A proper rule is a closed term $\lambda x_1\ldots x_n.M$ with $M$ a nonempty application tree on the bound names. Each parameter may occur zero, one or many times. Application associates to the left. An input tree is a finite nonempty application tree whose leaves are input rules. Completeness means that every closed pure lambda term, even one with no normal form, is $\beta$-convertible to some input tree.
+\section{The decision problem}\label{sec:problem}
+\begin{theorem}\label{th:main}
+Under untyped $\beta$-conversion, no algorithm decides whether an arbitrary finite set of proper combinators is combinatorially complete. It suffices to consider thirteen distinct rules of arity at most fifteen. Twelve are fixed. Only one body varies.
+\end{theorem}
 
-\href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's question} leaves equality implicit. We use the convention of Barendregt, \emph{The Lambda Calculus} (1984), \S8.1 and Exercise 8.5.15, with bound names identified up to renaming. We use no $\eta$ rule. The known result for possibly improper normal inputs allows internal lambdas. The linear and affine results of \href{https://doi.org/10.1017/S0956796897002888}{Broda and Damas} concern restricted inputs and targets. See the \sources.
+A proper rule is a closed term $\lambda x_1\ldots x_n.M$ with $M$ a finite nonempty binary application tree on the bound names. A single variable leaf is allowed. Each parameter may occur zero, one or many times. Application associates to the left. An input tree is a finite nonempty application tree whose leaves are input rules. Completeness means that every closed pure lambda term, even one with no normal form, is $\beta$-convertible to some input tree.
 
-\sect{How to reverse an answer}
+Statman's question~\cite{tlca} leaves equality implicit. We use the convention of Barendregt~\cite[\S8.1 and Exercise~8.5.15]{bar}, with bound names identified up to renaming. We use no $\eta$ rule. The problem sheet credits Statman with undecidability for possibly improper normal inputs, which allow internal lambdas. The linear and affine results of Broda and Damas~\cite[Corollaries~3.8 and~4.5, pp.~601 and~603]{bd} concern restricted inputs and targets. See the \sources.
+
+\section{How to reverse an answer}\label{sec:answers}
 Write $K\,u\,v=u$ and $S\,f\,g\,x=f\,x\,(g\,x)$. In equational combinatory logic ($\CL$) these are the defining equations. We construct an input from each closed $S,K$ tree $M$. For the combinatory Church numerals $N_0,N_1$ it has the following behavior.
 \[
  M=_{\CL}N_0\ \Longrightarrow\ \text{complete},
  \qquad M=_{\CL}N_1\ \Longrightarrow\ \text{incomplete}.
 \]
-For example, $N_0 f x=x$ while $N_1 f x=f\,x$. Supplying $K$ and a fresh $z$ gives $z$ in the first case and $Kz$ in the second. Only the first passes an identity test. We will implement this calculation with an extra argument at each application. Page 4 applies a hypothetical decider to its own index. Only these two terminating cases matter.
+For example, $N_0 f x=x$ while $N_1 f x=f\,x$. Supplying $K$ and a fresh $z$ gives $z$ in the first case and $Kz$ in the second. Only the first passes an identity test. We will implement this calculation with an extra argument at each application. \Cref{sec:diagonal} applies a hypothetical decider to its own index. Only these two terminating cases matter.
 
 An input tree can use the checking rule itself. To rule out this shortcut, we repeat each test seven times. In a shortest successful computation this forces the choice of rule at the first use of the last argument. Five extra outputs reveal the earlier arguments.
 
-\sect{Head computations}
+\section{Head computations}\label{sec:head}
 Every term has exactly one of three forms $\lambda u.P$, $v\,\vec R$ with variable $v$, or $(\lambda u.P)\,Q\,\vec R$, where $\vec R$ may be empty. Only the third takes a weak head step, to $P[Q/u]\,\vec R$. Write $\wh$ for any number of these deterministic steps.
 
-\textbf{Replay.} Rename $u$ fresh for a capture-avoiding substitution $\sigma$. Each step remains a head step since
+\paragraph{Replay.} Rename $u$ fresh for a capture-avoiding substitution $\sigma$. Each step remains a head step since
 \[
  ((\lambda u.P)\,Q\,\vec R)\sigma\longrightarrow_{\rm h}(P\sigma)[Q\sigma/u]\,\vec R\sigma=(P[Q/u]\,\vec R)\sigma .
 \]
 Extra operands at the right stay untouched. Induction therefore replays any path with the same length. If the final variable head stays a variable, no further head step is possible.
 
-\textbf{Tracing.} If $T\sigma$ reaches a variable head in $m$ steps, $T$ reaches some variable head in at most $m$. In the first form the lambda would persist. The second suffices immediately. In the third, replay forces the very first step, so $m>0$ and induction on $m-1$ applies to the contractum.
+\paragraph{Tracing.} If $T\sigma$ reaches a variable head in $m$ steps, $T$ reaches some variable head in at most $m$. In the first form the lambda would persist. The second suffices immediately. In the third, replay forces the very first step, so $m>0$ and induction on $m-1$ applies to the contractum.
 
-\textbf{Exposure.} If $t\be v\,t_1\ldots t_k$ for a variable $v$, then $t$ reaches head $v$ with exactly $k$ operands, even if the $t_i$ loop. Replace $v$ by $\lambda u_1\ldots u_k.w$ for fresh $w$. The instance converts to $w$ and reaches it by Church--Rosser and leftmost normalization. Trace back. Only $v$ can lead to $w$. Fewer operands leave a lambda and more leave $w$ applied. See \href{https://arxiv.org/abs/0804.3434}{Selinger}, Cor.~4.2, and \href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Barendregt and Barendsen}, Thm.~4.22.
+\paragraph{Exposure.} If $t\be v\,t_1\ldots t_k$ for a variable $v$, then $t$ reaches head $v$ with exactly $k$ operands, even if the $t_i$ loop. Replace $v$ by $\lambda u_1\ldots u_k.w$ for fresh $w$. The instance converts to $w$ and reaches it by Church--Rosser and leftmost normalization. Trace back. Only $v$ can lead to $w$. Fewer operands leave a lambda and more leave $w$ applied. See Selinger~\cite[Cor.~4.2]{selinger} and Barendregt and Barendsen~\cite[Thm.~4.22]{bb}.
 
-\textbf{Adding counts.} If $A[s]\wh s\,U_1\ldots U_q$ and $B[t]\wh t\,V_1\ldots V_d$, replay gives
+\paragraph{Adding counts.} If $A[s]\wh s\,U_1\ldots U_q$ and $B[t]\wh t\,V_1\ldots V_d$, replay gives
 \[
  A[B[t]]\wh B[t]\,U'_1\ldots U'_q\wh t\,V_1\ldots V_d\,U'_1\ldots U'_q,
 \]
 where $U'_i=U_i[B[t]/s]$. Repeated holes change operands but never this sum $d+q$.
 
-{\small Lean\quad \lean{FrontierResearch/Head.lean\#L213}{Head.expose}\quad \lean{FrontierResearch/Head.lean\#L283}{Head.trace}\quad \lean{FrontierResearch/Timed.lean\#L52}{Timed.bound}}
 
-\newpage
-\head{THE CHECKING RULE}{2}
-\sect{A test list in one proper combinator}
+\section{A test list in one proper combinator}\label{sec:tests}
 A test $A[z]$ is an application tree on shared parameters and a fresh name $z$. It passes if, after one assignment of closed input trees to the parameters, it converts to $z$. Write $A[t]$ for replacement of \emph{every} hole by $t$. The hole may be absent or repeated.
 
 Start with $a\,x\,(b\,x)$ for three new parameters. For each test in reverse list order, replace the current context $C[x]$ by $A[C[A[x]]]$. Bind the shared parameters, then $a,b,x$. This is $J$. Every abbreviation denotes an expanded tree on parameters. In particular $J$ has no internal abstraction.
 
-\textbf{Checking lemma.} Suppose the input contains $J,K$ and every other rule either omits its final parameter or has it at the leftmost head of its body. The input is complete exactly when one assignment of closed input trees passes the entire list. These trees may use $J$ itself.
+\begin{lemma}[Simultaneous checking]\label{lem:check}
+Suppose the input contains $J,K$ and every other rule either omits its final parameter or has it at the leftmost head of its body. The input is complete exactly when one assignment of closed input trees passes the entire list. These trees may use $J$ itself.
+\end{lemma}
+\begin{proof}
 
-\textbf{Sufficiency.} Give $J$ the passing assignment. Substitution into $A[z]\be z$ removes each copy under the last three binders. This gives $S$. Together $S,K$ suffice by bracket abstraction. For an open expression use $S K K$ for the variable, $K t$ for any independent leaf $t$, and $S$ applied to the two abstractions for an application. Each expression reduces under its binders to the required abstraction. Eliminating innermost abstractions first proves the claim, with no normalization assumption on the target.
+\emph{Sufficiency.} Give $J$ the passing assignment. Substitution into $A[z]\be z$ removes each copy under the last three binders. This gives $S$. Together $S,K$ suffice by bracket abstraction. For an open expression use $S K K$ for the variable, $K t$ for any independent leaf $t$, and $S$ applied to the two abstractions for an application. Each expression reduces under its binders to the required abstraction. Eliminating innermost abstractions first proves the claim, with no normalization assumption on the target.
 
-\textbf{First consumption.} Completeness gives a representative of $\lambda f g x.f(gx)$. Supply fresh $f,g$ to form $P$. Then $P x\be f(gx)$. Run the head computation in groups, consuming all binders of a head rule in succession. Until $x$ is taken the whole term is $Q x$, with $Q$ an application tree on rules and $f,g$. A group using only earlier operands preserves this because the body is applicative and the operands are untouched. Too few operands would leave a lambda. An early free head would have to be $f$ with its only operand still $x$, which cannot give $f(gx)$.
+\emph{First consumption.} Completeness gives a representative of $\lambda f g x.f(gx)$. Supply fresh $f,g$ to form $P$. Then $P x\be f(gx)$. Run the head computation in groups, consuming all binders of a head rule in succession. Until $x$ is taken the whole term is $Q x$, with $Q$ an application tree on rules and $f,g$. A group using only earlier operands preserves this because the body is applicative and the operands are untouched. Too few operands would leave a lambda. An early free head would have to be $f$ with its only operand still $x$, which cannot give $f(gx)$.
 
 Thus a group takes $x$ in the last slot with no excess. Erasing $x$ loses it and exposing $x$ fixes the wrong head. So the group uses $J$. Its earlier operands are literal trees free of $x$. They give one assignment for all tests, still allowed to contain $f,g$.
 
-\textbf{Cancellation.} Suppose $A[C[A[x]]]\be f(gx)$, with no independent $x$ in either context. Then $A$ is injective modulo $\beta$. Indeed $A[u]\be A[v]$ implies $f(gu)\be f(gv)$ by substitution, and both free heads cancel by confluence. Trace the outer copy back to $A[s]$ on fresh $s$. Its head must be $s$ or $f$, since any other free head would persist. If it is $s$ with $q>0$ arguments, put $R=\lambda y_1\ldots y_q.A[s]$ with fresh binders. Then $A[R]$ exposes $R$ with $q$ arguments, hence $A[R]\be A[s]$. Injectivity gives $R\be s$, impossible for a leading lambda.
+\emph{Cancellation.} Suppose $A[C[A[x]]]\be f(gx)$, with no independent $x$ in either context. Then $A$ is injective modulo $\beta$. Indeed $A[u]\be A[v]$ implies $f(gu)\be f(gv)$ by substitution, and both free heads cancel by confluence. Trace the outer copy back to $A[s]$ on fresh $s$. Its head must be $s$ or $f$, since any other free head would persist. If it is $s$ with $q>0$ arguments, put $R=\lambda y_1\ldots y_q.A[s]$ with fresh binders. Then $A[R]$ exposes $R$ with $q$ arguments, hence $A[R]\be A[s]$. Injectivity gives $R\be s$, impossible for a leading lambda.
 
 If the head is $f$, replay and confluence force exactly one operand, say $A[s]\wh f\,U$. Reduce the outer copy and every inner copy to this shape. The term is now $f\,V$. Inside $V$, every free $x$ lies in a subterm $f\,W$ from an inner copy, since $x$ entered only through those copies.
 
 This property persists under every contraction within $V$. Rename all binders away from $x,f$. A redex inside a protecting $f\,W$ lies inside $W$, so the free head survives. For a redex $(\lambda y.P)\,Q$ outside all such subterms, each free $x$ of $P$ or $Q$ already lies within one in that same part. Substituting $Q$ for $y$ preserves those in $P$ and copies or erases those in $Q$ whole. Thus $V$ cannot reduce to $g\,x$, yet confluence with the normal form $f(gx)$ requires it.
 
 Only $A[s]\wh s$ remains. Remove both copies by replay and repeat. Every test passes. Closing $f,g$ by the input $K$ yields literal closed trees.
+\end{proof}
 
-\textbf{Example.} A list consisting of $k\,z\,(z\,z)$ passes with $k=K$. For this list $J K\be S$. A list consisting only of $z\,z$ can never pass. In that case even repeated uses of $J$ in an input tree cannot give a basis with $K$.
+\begin{example}
+A list consisting of $k\,z\,(z\,z)$ passes with $k=K$. For this list $J K\be S$. A list consisting only of $z\,z$ can never pass. In that case even repeated uses of $J$ in an input tree cannot give a basis with $K$.
+\end{example}
 
-\sect{How to test a projection}
+\section{How to test a projection}\label{sec:projection}
 Let $W(y_1,\ldots,y_r)$ have only the displayed free names. Fix a slot $j$ and replace $y_j$ by $z$, every other $y_i$ by $p=z\,z$. If the result converts to $z$, then $W\wh y_j$. Indeed, trace the instance's path to $z$ back to $W\wh y_i\,U_1\ldots U_q$. Replay that prefix. For $i\ne j$ it leaves $z$ with $1+q$ arguments. For $i=j$ it leaves $q$. Only the second case with $q=0$ works. Thus the single test forces the indicated projection on arbitrary arguments by substitution. It allows $W$ to mention all the $y_i$.
 
-{\small Lean\quad \lean{FrontierResearch.lean\#L177}{criterion}\quad \lean{FrontierResearch/Cancel.lean\#L237}{Cancel.cancel}\quad \lean{FrontierResearch/Guard.lean\#L165}{Guard.guard\_iff}}
 
-\newpage
-\head{WHY SEVEN COPIES SUFFICE}{3}
-\sect{Recovering the intended operation}
+\section{Recovering the intended operation}\label{sec:recovery}
 Write $\sel{r}{j}=\lambda u_1\ldots u_r.u_j$. Alongside $J$ take $K$, all four projections of arity four, all six of arity six, and the following rule $R$ with its abbreviation expanded.
 \[
 \begin{aligned}
@@ -100,37 +123,36 @@ Write $\sel{r}{j}=\lambda u_1\ldots u_r.u_j$. Alongside $J$ take $K$, all four p
  R\,t\,u\,v\,w\,x\,h&=h\,P(t,u,v,w,x)\,t\,u\,v\,w\,x .
 \end{aligned}
 \]
-All helpers meet the checking lemma. Use twelve shared parameters $k,q_1,\ldots,q_4,r_1,\ldots,r_6,G$ for $K$, the two projection families in slot order, and $R$. Put $p=z z$ and $D(t)=k\,t$. Include these tests, with \textbf{seven consecutive copies of each}, including the last one.
+All these rules satisfy the hypothesis of \cref{lem:check}.
+Use twelve shared parameters. Take $k$ for $K$, take $q_1,\ldots,q_4$
+and $r_1,\ldots,r_6$ for the two projection families in slot order,
+and take $G$ for $R$. Put $p=z z$ and $D(t)=k\,t$. Include these tests, with \emph{seven consecutive copies of each}, including the last one.
 \begin{enumerate}
-\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
-\item $G\,p\,p\,p\,p\,p\,(D^6(z))$.
-\item For each projection parameter, including $k$ for $K$, supply $z$ in its slot and $p$ elsewhere.
-\item For $1\le j\le5$, take $G\,v_1\ldots v_5\,r_{j+1}$, with $v_j=z$ and all other $v_i=p$.
-\item The program test on page 4.
+\item\label{test:count} $G\,p\,p\,p\,p\,p\,(D^6(z))$.
+\item\label{test:projection} For each projection parameter, including $k$ for $K$, supply $z$ in its slot and $p$ elsewhere.
+\item\label{test:readback} For $1\le j\le5$, take $G\,v_1\ldots v_5\,r_{j+1}$, with $v_j=z$ and all other $v_i=p$.
+\item The program test in \cref{sec:program}.
 \end{enumerate}
-Assigning the corresponding rules passes tests 1 to 3 by contraction. Conversely, in any passing assignment, apply the projection test on page 2 to each parameter in step 2 on fresh inputs. In particular $k\,a\,b\be a$ for arbitrary $a,b$.
+Assigning the corresponding rules passes tests~\ref{test:count} to~\ref{test:readback} by contraction. Conversely, in any passing assignment, apply the projection test in \cref{sec:projection} to each parameter in test~\ref{test:projection} on fresh inputs. In particular $k\,a\,b\be a$ for arbitrary $a,b$.
 
-\textbf{Count.} For a passing assignment $\sigma$, write $T_\sigma=G_\sigma\,y_1\ldots y_5\,h$ on six fresh names. Its instance with $y_i:=p$ and $h:=D^6(z)$ reaches $z$ by test 1. Trace that path back to $T_\sigma$. A head $y_i$ would leave $z$ applied to at least one operand. Thus
+\paragraph{Count.} For a passing assignment $\sigma$, write $T_\sigma=G_\sigma\,y_1\ldots y_5\,h$ on six fresh names. Its instance with $y_i:=p$ and $h:=D^6(z)$ reaches $z$ by test~\ref{test:count}. Trace that path back to $T_\sigma$. A head $y_i$ would leave $z$ applied to at least one operand. Thus
 \[
  T_\sigma\wh h\,U_1\ldots U_r,\qquad D^6(z)\,U'_1\ldots U'_r\be z
 \]
-by replay, where primes denote this instance. With six operands the left side converts to $z$ by the $k$ law. If $r>6$, we get $z$ with extra operands. If $r<6$, append $6-r$ copies of $z$ to both sides. The left gives $z$, the right gives $z$ applied. Both contradict confluence. Thus $r=6$, and tracing bounds the generic length by the head length of test 1.
+by replay, where primes denote this instance. With six operands the left side converts to $z$ by the $k$ law. If $r>6$, we get $z$ with extra operands. If $r<6$, append $6-r$ copies of $z$ to both sides. The left gives $z$, the right gives $z$ applied. Both contradict confluence. Thus $r=6$, and tracing bounds the generic length by the head length of test~\ref{test:count}.
 
-\textbf{Shortest path.} Completeness gives a passing assignment over the input. Among such assignments minimize the generic head length $L$ from $T_\sigma$ to $h$ with six operands, where the path stops. Until the first group consuming $h$, the term is $Q\,h$ with $Q$ a tree on the rules and the five $y_i$, by page 2. The first such group takes $h$ last with no excess. It must exist since any earlier free head $y_i$ would stop the path before $h$. A projection loses $h$ or returns it bare. Only $J$ and $R$ remain.
+\paragraph{Shortest path.} Completeness gives a passing assignment over the input. Among such assignments minimize the generic head length $L$ from $T_\sigma$ to $h$ with six operands, where the path stops. Until the first group consuming $h$, the term is $Q\,h$ with $Q$ a tree on the rules and the five $y_i$, by \cref{sec:tests}. The first such group takes $h$ last with no excess. It must exist since any earlier free head $y_i$ would stop the path before $h$. A projection loses $h$ or returns it bare. Only $J$ and $R$ remain.
 
-\textbf{Exclude $J$.} Suppose the path uses $j>0$ steps through this group, ending with the contraction of $J$ on $h$. Replace all $y_i$ by $K$. Page 1 replays all $L$ steps exactly since the head $h$ stays free. The fourteen earlier operands of $J$ become closed input trees. Take the first twelve in binder order as the shared assignment $\tau$ and the remaining two for $a,b$. The suffix of length $L-j$ now starts at the list wrapped on $h$ with those values and ends at $h$ with six operands.
+\paragraph{Exclude $J$.} Suppose the path uses $j>0$ steps through this group, ending with the contraction of $J$ on $h$. Replace all $y_i$ by $K$. The replay argument in \cref{sec:head} preserves all $L$ steps exactly since the head $h$ stays free. The fourteen earlier operands of $J$ become closed input trees. Take the first twelve in binder order as the shared assignment $\tau$ and the remaining two for $a,b$. The suffix of length $L-j$ now starts at the list wrapped on $h$ with those values and ends at $h$ with six operands.
 
-Each block is $A^7[C[A^7[h]]]$ by associativity of substitution. Only $h$ is free. Trace back to $A[s]$ on fresh $s$, obtaining head $s$ with $q$ operands. Then $A^7[h]$ contributes $7q$ by page 1. Also trace back to $A^7[C[s]]$, obtaining $s$ with $d$ operands. Adding counts gives $d+7q=6$, so $q=0$. Strip the outer copies by replay. Trace the rest to $C[s]$. Its count is six since the inner block adds zero. Induct through the blocks. Thus $\tau$ passes every test.
+Each block is $A^7[C[A^7[h]]]$ by associativity of substitution. Only $h$ is free. Trace back to $A[s]$ on fresh $s$, obtaining head $s$ with $q$ operands. Then $A^7[h]$ contributes $7q$ by \cref{sec:head}. Also trace back to $A^7[C[s]]$, obtaining $s$ with $d$ operands. Adding counts gives $d+7q=6$, so $q=0$. Strip the outer copies by replay. Trace the rest to $C[s]$. Its count is six since the inner block adds zero. Induct through the blocks. Thus $\tau$ passes every test.
 
-The first outer copy is test 1 for $\tau$. Its path on $s$ to bare $s$ took at most $L-j$ steps by tracing the suffix. Renaming $s$ to $z$ and applying the count argument gives a generic path for $T_\tau$ of length at most $L-j<L$. This contradicts minimality.
+The first outer copy is test~\ref{test:count} for $\tau$. Its path on $s$ to bare $s$ took at most $L-j$ steps by tracing the suffix. Renaming $s$ to $z$ and applying the count argument gives a generic path for $T_\tau$ of length at most $L-j<L$. This contradicts minimality.
 
-\textbf{Read back $R$.} The five earlier trees $W_i$ may each use \emph{all} five names but cannot use $h$. No $y_i$ became head before $R$, so replay the prefix through $R$ with $y_i:=v_i$ and $h:=r_{j+1}$ as in test 3. The selector picks $W_j(v_1,\ldots,v_5)$ from the six outputs. This converts to $z$, so page 2 gives $W_j\wh y_j$. Doing this for every $j$ and substituting arbitrary terms gives the applied equation of $R$ for $G_\sigma$.
+\paragraph{Read back $R$.} The five earlier trees $W_i$ may each use \emph{all} five names but cannot use $h$. No $y_i$ became head before $R$, so replay the prefix through $R$ with $y_i:=v_i$ and $h:=r_{j+1}$ as in test~\ref{test:readback}. The selector picks $W_j(v_1,\ldots,v_5)$ from the six outputs. This converts to $z$, so \cref{sec:projection} gives $W_j\wh y_j$. Doing this for every $j$ and substituting arbitrary terms gives the applied equation of $R$ for $G_\sigma$.
 
-{\small Lean\quad \lean{FrontierResearch/Last.lean\#L23}{Last.first}\quad \lean{FrontierResearch/Amplify.lean\#L226}{Amplify.extract}\quad \lean{FrontierResearch/Force.lean\#L191}{Force.restore}\quad \lean{FrontierResearch/Force.lean\#L273}{Force.force}}
 
-\newpage
-\head{THE DIAGONAL}{4}
-\sect{Application with a final projection}
+\section{Application with a final projection}
 Put $H=r_1$ and write $a\star b=a\,b\,H$, associating to the left. Use ordinary application to define the following abbreviations on the twelve parameters.
 \[
 \begin{array}{lll}
@@ -138,7 +160,7 @@ Put $H=r_1$ and write $a\star b=a\,b\,H$, associating to the left. Use ordinary 
  D'=G\,q_3\,H\,H,& E=G\,q_4\,H,&S^*=A\,(B\,E).
 \end{array}
 \]
-On both the literal assignment and the shortest passing assignment of page 3, $H$ selects $P$ out of six operands. The four $q_j$ select its four branches. Each line uses a full application of $G$.
+On both the literal assignment and the shortest passing assignment of \cref{sec:recovery}, $H$ selects $P$ out of six operands. The four $q_j$ select its four branches. Each line uses a full application of $G$.
 \[
 \begin{aligned}
  A\,c\,x\,H&\be c\,x,& B\,c\,x\,y\,H&\be c\,x\,y,\\
@@ -152,26 +174,83 @@ For example $S^*\,f\,H\be B\,E\,f$, which on $g,H$ gives $E\,f\,g$. The last pai
 \]
 For a closed $\CL$ tree $M$, replace $K,S$ by $K^*,S^*$ and applications by $\star$ to form $\code{M}$. Each $\CL$ equation is preserved by induction on its derivation, since the two axioms hold and $\star$ respects $\beta$-conversion in each operand. The resulting operations act on arbitrary terms, including the free variable $z$.
 
-\sect{The two answers}
+\section{The two answers}\label{sec:program}
 Use $I=S K K$ and a composition term $B_0$ satisfying $B_0 f g x=f(gx)$ in $\CL$. The numerals are $N_0=K I$ and $N_{n+1}=S B_0 N_n$. In particular $N_1 f x=B_0 f (N_0 f)x=f x$. Use the single program test
 \[
                          \code{M K}\star z .
 \]
-If $M=_{\CL}N_0$, this gives $z$ on the literal assignment. The checking lemma proves completeness. If $M=_{\CL}N_1$, completeness would give the shortest assignment. The same test then gives $K^*\star z$. It cannot convert to $z$. Applying both sides to $z$ by $\star$ would give $z\be z\,z\,H$. This proves both implications on page 1.
+If $M=_{\CL}N_0$, this gives $z$ on the literal assignment. \Cref{lem:check} proves completeness. If $M=_{\CL}N_1$, completeness would give the shortest assignment. The same test then gives $K^*\star z$. It cannot convert to $z$. Applying both sides to $z$ by $\star$ would give $z\be z\,z\,H$. This proves both implications in \cref{sec:answers}.
 
-\sect{The contradiction}
+\section{The contradiction}\label{sec:diagonal}
+\begin{proof}[Proof of \cref{th:main}]
 List the closed $S,K$ trees as $X_0,X_1,\ldots$, for example by size and then lexicographically in prefix notation. Given $e$, build the input for $M=X_e N_e$. Filling each hole by literal copying terminates, even though the expanded tree is very large. Only the program depends on $e$. The checking rule has twelve shared parameters and three more binders. All bodies use only application and bound names. These thirteen rules are distinct by arity, body shape or selected slot. In particular $R$ is the only six-argument rule whose body is an application.
 
-A decider would give a total recursive function $d(e)$ returning one for complete, zero otherwise. By \href{https://www.cs.ox.ac.uk/files/339/revised.pdf#page=8}{Abramsky, \emph{A Structural Approach to Reversible Computation}, \S3, Theorem 3.1}, some closed tree represents $d$ on these numerals in equational $\CL$. Any free names in a representing term can be replaced by $K$ throughout, preserving every such equation.
+A decider would give a total recursive function $d(e)$ returning one for complete, zero otherwise. By Abramsky~\cite[Theorem~3.1]{abramsky}, some closed tree represents $d$ on these numerals in equational $\CL$. Any free names in a representing term can be replaced by $K$ throughout, preserving every such equation.
 
 This applies equally to the compact choice $B_0=S(K S)K$. For any composition term $B_0$, the two defining equations give $N_n f x=f^n(x)$ by induction. Thus $N_n\,(S B'_0)\,(K I)$ yields exactly the numeral for $n$ built with $B'_0$. Bracket abstraction gives closed converters both ways, so programs transfer by composition.
 
-Take the representing tree's index $e$. Then $X_e N_e=_{\CL}N_{d(e)}$. Zero implies completeness and one implies incompleteness. Either answer contradicts the definition of $d$. \hfill$\square$
+Take the representing tree's index $e$. Then $X_e N_e=_{\CL}N_{d(e)}$. Zero implies completeness and one implies incompleteness. Either answer contradicts the definition of $d$.
+\end{proof}
 
-{\small \textbf{Verification.} Lean checks the construction, both implications and the numeral diagonal. Lean also proves \lean{FrontierResearch/Turing.lean\#L201}{Turing.undecidable} by writing the actual binary input in $\CL$ and simulating each halting run, without a representability theorem.\\
-\lean{FrontierResearch/Machine.lean\#L70}{Machine.s\_law}\quad
-\lean{FrontierResearch/Verdict.lean\#L72}{Verdict.separates}\quad
-\lean{FrontierResearch/Verdict.lean\#L89}{Verdict.undecidable}\quad \sources}
+\section{Formal verification and scope}
+Lean checks the construction, both implications and the numeral diagonal.
+The following links refer to the declarations in \release.
 
-{\small \textbf{Authorship and review.} Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the paper. Separate Codex agents conducted the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/reviews/2026-12-13-verdict.md}{internal reviews}. This version has had no external peer review.}
+\begin{description}
+\small\raggedright
+\item[Head reductions.]
+\lean{FrontierResearch/Head.lean\#L213}{Head.expose},
+\lean{FrontierResearch/Head.lean\#L283}{Head.trace} and
+\lean{FrontierResearch/Timed.lean\#L52}{Timed.bound}.
+\item[Simultaneous tests.]
+\lean{FrontierResearch.lean\#L177}{criterion},
+\lean{FrontierResearch/Cancel.lean\#L237}{Cancel.cancel} and
+\lean{FrontierResearch/Guard.lean\#L165}{Guard.guard\_iff}.
+\item[Recovering the operation.]
+\lean{FrontierResearch/Last.lean\#L23}{Last.first},
+\lean{FrontierResearch/Amplify.lean\#L226}{Amplify.extract},
+\lean{FrontierResearch/Force.lean\#L191}{Force.restore} and
+\lean{FrontierResearch/Force.lean\#L273}{Force.force}.
+\item[Interpretation and separation.]
+\lean{FrontierResearch/Machine.lean\#L70}{Machine.s\_law},
+\lean{FrontierResearch/Verdict.lean\#L72}{Verdict.separates} and
+\lean{FrontierResearch/Verdict.lean\#L89}{Verdict.undecidable}.
+\end{description}
+
+Lean also proves \lean{FrontierResearch/Turing.lean\#L201}{Turing.undecidable}
+by writing the binary input in $\CL$ and simulating each halting run.
+This last argument avoids the external representability theorem used in
+\cref{sec:diagonal}. See the \sources.
+The verification uses Lean 4.33.1 and Python 3.12.
+From a clean checkout of the
+\href{https://github.com/mhenglein/TLCA-6-basis-decision}{repository},
+run \texttt{python3.12 scripts/check\_formal.py} to rebuild the proof,
+audit its axioms and replay it in the kernel.
+
+\paragraph{Contributions and review.}
+Marcus Henglein directed the project. OpenAI Codex developed the argument,
+formalized it in Lean and drafted the paper. Separate Codex agents conducted
+the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/reviews/2026-12-13-verdict.md}{internal reviews}.
+This version has had no external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{abramsky} S. Abramsky.
+\href{https://www.cs.ox.ac.uk/files/339/revised.pdf\#page=8}{A structural approach to reversible computation}.
+Section~3, Theorem~3.1.
+\bibitem{bar} H.~P. Barendregt.
+\emph{The Lambda Calculus. Its Syntax and Semantics}.
+Revised edition, North-Holland, 1984.
+\bibitem{bb} H.~P. Barendregt and E. Barendsen.
+\href{https://www.cse.chalmers.se/research/group/logic/TypesSS05/Extra/geuvers.pdf}{Introduction to Lambda Calculus}.
+Theorem~4.22.
+\bibitem{bd} S. Broda and L. Damas.
+\href{https://doi.org/10.1017/S0956796897002888}{On combinatory complete sets of proper combinators}.
+\emph{Journal of Functional Programming} 7 (1997), 593--612.
+\bibitem{selinger} P. Selinger.
+\href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus}.
+Version 2, 2013.
+\bibitem{tlca} R. Statman.
+\href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Basis decision problem}.
+\emph{TLCA List of Open Problems}, no.~6, submitted 1993, updated 4 February 2014.
+\end{thebibliography}
 \end{document}

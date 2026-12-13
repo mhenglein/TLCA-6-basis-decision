@@ -1,12 +1,23 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,left=27mm,right=27mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs}
-\definecolor{ink}{HTML}{134965}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
- pdfauthor={Marcus Henglein},pdftitle={Undecidability for K and one ternary proper combinator}]{hyperref}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Undecidability for K and one ternary proper combinator},pdfauthor={Marcus Henglein}}
 \newcommand{\be}{=_{\beta}}
 \newcommand{\wh}{\longrightarrow_{\rm h}^{*}}
 \newcommand{\CL}{\mathrm{CL}}
@@ -20,20 +31,17 @@
 \newcommand{\rk}[1]{\tau_{#1}}
 \newcommand{\hh}{\longrightarrow_{\rm h}}
 \newcommand{\red}{\longrightarrow_{\beta}^{*}}
-\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
-\setlength{\emergencystretch}{1.5em}
-\raggedbottom
+
+\title{Undecidability for $K$ and one ternary proper combinator}
+\author{Marcus Henglein}
+\date{13 December 2026}
+
 \begin{document}
-\begin{center}
-{\LARGE\bfseries Undecidability for $K$ and one ternary\\[3pt] proper combinator\par}
-\medskip
-Marcus Henglein\quad$\cdot$\quad 13 December 2026\\[2pt]
-{\small Research manuscript\quad$\cdot$\quad\repo}
-\end{center}
+\maketitle
 \begin{abstract}
 Fix the rule that returns its first argument and discards its second.
 Given one more rule of arity three, can we decide whether the two rules
-generate every closed untyped lambda term up to beta conversion?
+generate every closed untyped lambda term up to $\beta$-conversion?
 We give a uniform construction making this question equivalent to
 halting on a given input. The variable rule has a lambda-free body
 containing only its parameters. Two rules and maximum arity three are
@@ -68,10 +76,10 @@ fixed $K$ and just the ternary body as input. No proper basis has fewer
 than two elements or maximum arity below three.
 \end{theorem}
 
-\subhead{Scope and previous results}
-Statman's TLCA problem~6 \cite{tlca} traces the question to~\cite{stat93} and asks for a decision procedure for
-arbitrary finite sets and suggests a total abstraction algorithm with
-failure on non-bases. The sheet leaves equality implicit. We take the
+\subsection{Scope and previous results}
+Statman's TLCA problem~6 \cite{tlca} traces the question to~\cite{stat93}.
+It asks for a decision procedure for arbitrary finite sets and suggests
+a total abstraction algorithm that reports failure on non-bases. The sheet leaves equality implicit. We take the
 closed basis convention of its cited text \cite[\S\S 3.2, 8.1 and
 Ex.~8.5.15]{bar}. A procedure reporting non-bases and otherwise always
 providing the requested abstractions would decide our instances.
@@ -84,14 +92,14 @@ and affine questions for their respective target calculi. Their
 Theorem~5.4 concerns extensions of a linear basis in the non-erasing
 calculus. Our target is the full pure calculus.
 
-The size bound is Craig's theorem, for which Bellot gave a proof
-\cite{bellot}. Legrand proved the rank bound \cite{legrand}. Their
+Bellot proved Craig's size bound \cite[Craig's Theorem and Lemma~1]{bellot}.
+Legrand proved the rank bound \cite[pp.~1224--1226]{legrand}. Their
 formulations ask for reductions to prescribed combinations on variables.
 Section~\ref{sec:bounds} gives proofs in our convention. The contribution
 here is the halting reduction at both bounds together. We make no
 priority claim.
 
-\subhead{The two-target criterion and two examples}
+\subsection{The two-target criterion and two examples}
 Put $S=\lambda f g x.f\,x\,(g\,x)$. Representing $K$ and $S$ is
 necessary and sufficient. For sufficiency allow free names during the
 construction. Given a tree $A$, abstract $x$ by using $I=S K K$ for
@@ -105,7 +113,7 @@ $f,g,x$, a tree of projections discards arguments or returns one
 with an unused suffix. It cannot form the argument $g\,x$ of $f(g\,x)$.
 Section~\ref{sec:head} makes this observation precise.
 
-\subhead{Proof strategy}
+\subsection{Proof strategy}
 First compile the machine to a closed $S,K$ program $M$. In the positive
 case the extra rule must both run $M$ and implement the abstraction step.
 We let one argument select between an evaluator and a sequence of tests.
@@ -172,7 +180,9 @@ For a formal parameter $k$ define $\rk0(k)=k$ and $\rk{i+1}(k)=k\,\rk i(k)$. Wri
  R(a,b,h)&= h\,F(a)\,(w^3(a))\,(v^2(b))\,(u\,b)\,\step(a,b,u\,h)\,h .
 \end{split}
 \]
-Here $h$ takes six operands. Under the law, at $h=\rk1,\rk2,\rk3,\rk4$ the results are $a,b,b,\step(a,b,k)$. For example $\rk1$ consumes the first three operands and returns $w^3(a)$. Then $w\be k$ erases the last three. At $\rk4$ we have $u\,h\be k$. More generally at $h=\rk i$ the selector discards $i$ operands, takes the next and drops one more. The selected expression absorbs the remaining $4-i$ operands. In particular $\step$ receives $k$ from its command alone.
+Here $h$ takes six operands. Under the eraser law the four commands
+$\rk1$, $\rk2$, $\rk3$ and $\rk4$ return $a$, $b$, $b$ and
+$\step(a,b,k)$, respectively. For example $\rk1$ consumes the first three operands and returns $w^3(a)$. Then $w\be k$ erases the last three. At $\rk4$ we have $u\,h\be k$. More generally at $h=\rk i$ the selector discards $i$ operands, takes the next and drops one more. The selected expression absorbs the remaining $4-i$ operands. In particular $\step$ receives $k$ from its command alone.
 
 \subsection{Five states for interpreting a program}
 For a supplied $k,G$, put
@@ -181,9 +191,9 @@ For a supplied $k,G$, put
  \st r i d=\op r{\pa r{\rk i}d},\quad p\star q=p\,q\,\rk4 .
 \]
 In these definitions and the next display $k$ is a parameter. Put $\ell(p)=p\,\rk1$ and $r'(p)=p\,\rk2$. Call $(k,G)$ a correct implementation if $k$ obeys the eraser law and
-\[
-                  \pa G a b\,h\be R(a,b,h)\qquad\text{for all }a,b,h.\tag{1}\label{eq:action}
-\]
+\begin{equation}\label{eq:action}
+  \pa G a b\,h\be R(a,b,h)\qquad\text{for all }a,b,h.
+\end{equation}
 Then $\ell,r'$ recover the two fields of $[a,b]_G$. The equalities are in open syntax, so they can be instantiated on arbitrary terms.
 
 For $C(t\mid Y_0,\ldots,Y_4)$ form $t\,B_0\,B_1\,B_2\,B_3\,B_4\,t$ with $B_i=E_i^{4-i}(Y_i)$ and $E_i$ the left-associated application of $i+1$ copies of $t$. At $t=\rk i$ the first $i+2$ arguments give $B_i$. Since $E_i\be k$, the remaining $4-i$ arguments are erased. Define $\step(a,b,k)$ as $C(\ell(a)\mid Y_0,\ldots,Y_4)$, putting $d=r'(a)$, $f=\ell(d)$, $g=r'(d)$ and
@@ -272,7 +282,7 @@ At $t=K K$ one finds $y\be K$, $s\be K K$. All seven inner switches disappear. S
 \]
 for fresh $x$. This open construction suffices for bracket abstraction. Abstract a tree over $x$ by induction. For a constant or older name $a$ use $K a$. For $x$ use the displayed construction on $K,K$, obtaining the identity. For an application use it on the two abstractions already obtained. Induction over lambda terms now represents every closed target.
 
-\subhead{Worked machine examples}
+\subsection{Worked machine examples}
 For the one-state machine that stops with bit one on every symbol,
 the modified table returns zero. On empty input the right pop supplies
 a blank and empty tail. Unfolding $P$ once and selecting the sole
@@ -295,12 +305,12 @@ operands. Once exposed, only reductions inside the operands remain
 possible, so each converts to its corresponding target. We call a
 free head with zero operands \emph{bare}.
 
-\subhead{Replay and trace}
+\subsection{Replay and trace}
 Write $T\Downarrow_n v\,\vec W$ when $n$ successive weak head steps reach a free head $v$ with operands $\vec W$. For a simultaneous substitution $\sigma$ and a suffix $\vec V$, the same $n$ steps on $T\sigma\,\vec V$ reach $(v\sigma)\,(\vec W\sigma)\,\vec V$. Induct on $n$. The head redex stays a redex, and contracting it commutes with capture-free substitution. Conversely, if $T\sigma$ reaches a free head, trace back with \emph{no} suffix. Each step on $T$ consumes one step of that path until a free head appears. A leading unapplied lambda would survive substitution and stop the instance. Thus $T$ reaches some free head in at most the given length. This argument includes substitution into every copy of every operand.
 
-\textbf{Readback.} Suppose $T$ has free names among $a_1,\ldots,a_m$. Send $a_j$ to $z$ and every other name to $z\,z$. If the instance converts to bare $z$, trace back to $a_i\,\vec W$. Replay would give $z$ with $|\vec W|+[i\ne j]$ operands, so $i=j$ and the list is empty. Hence $T\wh a_j$. This applies to $k\,a\,b$ and later to each saved field separately.
+\paragraph{Readback.} Suppose $T$ has free names among $a_1,\ldots,a_m$. Send $a_j$ to $z$ and every other name to $z\,z$. If the instance converts to bare $z$, trace back to $a_i\,\vec W$. Replay would give $z$ with $|\vec W|+[i\ne j]$ operands, so $i=j$ and the list is empty. Hence $T\wh a_j$. This applies to $k\,a\,b$ and later to each saved field separately.
 
-\subhead{Whole groups}
+\subsection{Whole groups}
 Consider an application tree of rule occurrences and names. If its
 interpretation reaches a free head and it currently has a rule at the
 head, the rule has at least its arity in operands. Otherwise a leading
@@ -452,7 +462,7 @@ is reached inside a copied operand. This again yields $W\be P$.
 We show next that this contradicts minimality.
 \end{itemize}
 
-\subhead{Why the checker would shorten the path}
+\subsection{Why the checker would shorten the path}
 Here $D_7\wh h$. Trace the checker on a fresh hole back from its instance on $D_7$. Its head must be the hole with six operands. Thus using $h$ directly costs at most $N-j$, where the group and its predecessors cost $j>0$. Substitute $K$ for $a,b$. Replay keeps $h$, the count and the length. All fields from $t\,t,b'$ are now closed input trees.
 
 For each remaining outer block $T^7[C[T^7[h]]]$ the only free name is
@@ -485,7 +495,7 @@ expose that delay or $w$ costs additional steps. The unstripped
 path therefore has length at least $N'$ and at most $N-j$.
 It follows that $N'\le N-j<N$, contradicting minimality.
 
-\subhead{Recovering the fields}
+\subsection{Recovering the fields}
 It follows that $W\be R(A,B,h)$ for some $A,B$ on $a,b$.
 The third test substitutes $a=z,b=z\,z,h=\rk1$.
 The fourth uses $a=z\,z,b=z,h=\rk2$. By the two evaluator calculations,
@@ -498,7 +508,7 @@ The implementation obtained in Section~\ref{sec:recover} satisfies
 equations. We need reductions in a particular direction, with a
 strictly positive cost at the head.
 
-\subhead{Normalize the eraser and the marker}
+\subsection{Normalize the eraser and the marker}
 By readback, $k\,z\,(z\,z)\be z$ forces $k\,a\,b\wh a$ for independent fresh $a,b$. We deduce $k\be K$ without $\eta$. For fresh $x$ suppose $p\,x\be v$, where $v$ is a normal form that is a variable or a lambda. By confluence $p\,x$ reduces to $v$. The outer application must contract, so $p$ reduces to some $\lambda y.u$. Consequently $u[x/y]\be v$, and renaming the binder gives $p\be\lambda x.v$. Apply this first to $k\,a$ on fresh $b$ with result $a$, then to $k$ on fresh $a$ with result $\lambda b.a$. Here $k$ is closed. In the entire passing assignment we can now replace $k$ by the literal $K$, keeping $G$ unchanged.
 
 Replace the marker in the interpretation of application by the closed normal form $H$ of $\rk4(K)$, namely four unused binders followed by $K$. Keep $K',S'$ as defined in Section~\ref{sec:construct} with $k=K$. The interpretation of the program test remains convertible to $z$. With this marker the marked equations on fresh arguments have normal right sides
@@ -520,7 +530,7 @@ from this parallel reduct, and we used at most one extra step.
 Iterating gives the claim for every finite reduction. If the reduction starts with a head step, determinism gives a strict decrease.
 \end{proof}
 
-\textbf{Apply the count to the whole test.} Write $T(C)=\code{M_C K}\star z$ with the normal marker, where $M_C$ is the program for configuration $C$. Each directed combinatory contraction lifts through a marked context by closure of reduction under application. For a move $C\to C'$ the first redex in
+\paragraph{Apply the count to the whole test.} Write $T(C)=\code{M_C K}\star z$ with the normal marker, where $M_C$ is the program for configuration $C$. Each directed combinatory contraction lifts through a marked context by closure of reduction under application. For a move $C\to C'$ the first redex in
 Section~\ref{sec:machine} is $S\,p\,q\,r$ followed by a list of
 operands. The interpretation of that prefix is
 $S'\,\code p\,H\,\code q\,H\,\code r\,H$.
@@ -595,22 +605,25 @@ A raw tree has leaves that are names or tagged unary and binary proper rules. Ta
 \end{itemize}
 The clauses are disjoint on the outer shape of the head and its argument count. A bare rule records nothing. Induction on one derivation against another gives uniqueness of the name. In the second case compare the same stored operand. In the third compare the same reduct.
 
-\textbf{Erasure matters.} For $D=\lambda p q.q$, the tree $D\,a$ records $a$ by the storage clause, although $D\,a\be\lambda q.q$. The clause inspects raw syntax. It makes no prediction that the stored argument will be used. With a further operand $b$, the saturated tree $D\,a\,b$ instead records $b$, supplied by its right child. The bridge below goes only from reduction to a record.
+\paragraph{Erasure matters.} For $D=\lambda p q.q$, the tree $D\,a$ records $a$ by the storage clause, although $D\,a\be\lambda q.q$. The clause inspects raw syntax. It makes no prediction that the stored argument will be used. With a further operand $b$, the saturated tree $D\,a\,b$ instead records $b$, supplied by its right child. The bridge below goes only from reduction to a record.
 
-\textbf{Application.} If $p\,q$ records $v$ within $m$ steps, then $p$ or $q$ records $v$ within $m$. At each bound this implies the same for a leaf of any application tree by structural induction, taking designated subtrees as leaves. Prove both statements by induction on the bound, proving application first.
+\paragraph{Application.} If $p\,q$ records $v$ within $m$ steps, then $p$ or $q$ records $v$ within $m$. At each bound this implies the same for a leaf of any application tree by structural induction, taking designated subtrees as leaves. Prove both statements by induction on the bound, proving application first.
 
 If $p$ steps to $p'$, the first step must give $p'q$. Use the smaller bound there and, if necessary, prepend the step on $p$. A name head of $p$ supplies itself. For bare binary $p$, the only possible clause for $p q$ requires a record in $q$. Otherwise $p$ is unary with no operands or binary with one stored operand $u$. The required step gives a body built from $q$ or from $u,q$. Apply the smaller bound's leaf statement. If $u$ supplies the name, storage gives it in $p$ at no extra cost. At bound zero the step cases are impossible.
 
-\textbf{Bridge.} Interpret tags by their closed lambda terms. A whole step interprets as exactly one or two head steps, by substitution in each leaf of the body. Conversely a path to a bare name cannot stop partway through a group, where an unapplied lambda would remain. Induction on the path length therefore recovers a whole-step path and hence a record. Apply this to both tests on the enlarged alphabet. Neither bare projection tag records anything. No representation or replacement of either tag by a basis tree is needed. By application, $Z$ itself must therefore record both names, contradicting uniqueness. This finishes Theorem~\ref{th:main}.
+\paragraph{Bridge.} Interpret tags by their closed lambda terms. A whole step interprets as exactly one or two head steps, by substitution in each leaf of the body. Conversely a path to a bare name cannot stop partway through a group, where an unapplied lambda would remain. Induction on the path length therefore recovers a whole-step path and hence a record. Apply this to both tests on the enlarged alphabet. Neither bare projection tag records anything. No representation or replacement of either tag by a basis tree is needed. By application, $Z$ itself must therefore record both names, contradicting uniqueness. This finishes Theorem~\ref{th:main}.
 
 \section{Formal scope and reproducibility}\label{sec:formal}
 The development uses Lean 4.33.1 with no external packages. Terms have
 finite variable contexts. Rules have bodies indexed by arity. Lists
 represent finite inputs, with membership governing which leaves may be
 used. Both rules of the constructed pair are distinct by arity.
-The links below point to the checked proof sources.
+The links in \cref{tab:formal} point to the checked proof sources.
 
-\begin{center}
+\begin{table}[htbp]
+\centering
+\caption{The formal statements and their dependencies.}\label{tab:formal}
+\smallskip
 \small
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -623,15 +636,17 @@ Interpreter equations & \lean{PackedMachine}{PackedMachine.laws}{273}\\
 Open abstraction & \lean{PackedActual}{PackedActual.ready}{115}\\
 Forced implementation & \lean{PackedForce}{PackedForce.recover\_eq}{53}\\
 Strict marked reductions & \lean{HaltLaw}{HaltLaw.strict}{106}\\
-Head length and termination & \lean{HaltCost}{HaltCost.decrease}{60}, \lean{HaltResult}{HaltResult.terminates}{36}\\
+Head length & \lean{HaltCost}{HaltCost.decrease}{60}\\
+Termination & \lean{HaltResult}{HaltResult.terminates}{36}\\
 Both directions for arbitrary machines & \lean{Halting}{Halting.iff\_halts}{51}\\
 No binary Turing decider on valid pairs & \lean{Packed}{Packed.with\_K}{80}\\
-Size and arity & \lean{Minimum}{Minimum.two}{51}, \lean{BinaryBridge}{BinaryBridge.incomplete}{188}\\
+Number of rules & \lean{Minimum}{Minimum.two}{51}\\
+Arity & \lean{BinaryBridge}{BinaryBridge.incomplete}{188}\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-The separate undecidability declaration uses a separate internal diagonal
+The undecidability declaration uses an internal diagonal
 argument. Its hypothesis requires a correct halting bit only on
 encodings of $[U,K]$ for every ternary body. Arity and variable indices
 are unary $1^n0$ with index zero for the innermost binder. A leaf has
@@ -653,7 +668,7 @@ From a clean checkout of \repo{} with Git and Python 3.12, run
 using a new output path. This also checks the axiom inventory and
 replays the modules in Lean's kernel.
 
-\subhead{Contributions and review}
+\subsection{Contributions and review}
 Marcus Henglein directed the project. OpenAI Codex developed the
 argument, wrote the Lean proofs and drafted this text.
 Separate AI readers provided internal checks. This manuscript has
