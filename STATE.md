@@ -1,16 +1,23 @@
 # Research state
 
-13 December 2026. **The basis problem for finite proper combinators is undecidable under β-conversion.** [Read the two-rule paper](output/pdf/two-rules.pdf) and [the Lean theorem](formal/FrontierResearch/Pair.lean#L110). The [problem](research/problem.md) includes erasure, copying, unbounded finite arity, the empty set and all closed pure targets. The TLCA sheet leaves the equality convention implicit. See the [evidence for using β](sources/README.md). No claim about βη or priority is intended.
+13 December 2026. **The basis problem is undecidable even for K and one proper rule of arity three.** [Paper](output/pdf/ternary.pdf) · [Editable LaTeX](paper/ternary.tex) · [Decision theorem](formal/FrontierResearch/Packed.lean#L80) · [Direct halting reduction](formal/FrontierResearch/Halting.lean#L51).
 
-## Current work
+The [problem](research/problem.md) allows erasure, repetition, arbitrary finite arity, the empty set and all closed pure targets. The sheet leaves equality implicit. Under the [closed β convention](sources/README.md) the decision question and both size bounds are settled here. The paper makes no claim about βη or priority. Full verification of the early Statman texts and external peer review remain outstanding.
 
-[C029](research/claims/C029.md) proves undecidability for K plus one proper rule of arity six. It uses the three rules of [C028](research/claims/C028.md). By [C030](research/claims/C030.md) two rules are necessary. See the [review](reviews/2026-12-13-pair.md), [LaTeX](paper/two-rules.tex) and [combined replay](results/pair.json) for 506 theorems and 34 modules. The release below is unchanged.
+## Sharp bounds and halting
 
-[Issue 59](https://github.com/mhenglein/TLCA-6-basis-decision/issues/59) investigates reducing the maximum arity to three. [Issue 61](https://github.com/mhenglein/TLCA-6-basis-decision/issues/61) checks the known obstruction at arity two under closed β.
+- [C031](research/claims/C031.md) uses three rules of arities 3, 2 and 3. [C033](research/claims/C033.md) combines two of their roles in a single ternary rule. The first operand selects which part of the rule runs and carries data for the computation.
+- Craig’s [singleton obstruction](research/claims/C030.md) and Legrand’s [arity bound](research/claims/C032.md) both hold for closed β. Two rules and maximum arity three are necessary even for one positive instance.
+- [C034](research/claims/C034.md) gives the equivalence with halting on a supplied machine input. The Lean reduction covers either terminal bit and excludes divergence. Enumerating positive certificates and changing the coding of finite sets are ordinary arguments. The [earlier proof](research/claims/C027.md) uses a different reduction.
+- The [independent reviews](reviews/2026-12-13-sharp.md) and [clean replay](results/sharp.json) cover the combined result. See the [740 declarations](results/sharp-axioms.txt) and [56-module kernel check](results/sharp-formal.txt). [Issue 67](https://github.com/mhenglein/TLCA-6-basis-decision/issues/67) tracks publication, verification and branch cleanup. The repository retains the attempt history, the inconclusive [direct evaluation](notes/2026-12-13-packed.md) and the [binary substitution check](notes/2026-12-13-binary-bound.md).
 
-## Result and verification
+## Earlier size results
 
-- [Version 1.0.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) packages the four-page paper, the full verification receipt for the tagged commit and checksums. [Issue 51](https://github.com/mhenglein/TLCA-6-basis-decision/issues/51) records the release checks. The Lean proof is unchanged from the earlier replay.
+[C029](research/claims/C029.md) proves undecidability for K plus one proper rule of arity six. It uses the three rules of [C028](research/claims/C028.md). See the [review](reviews/2026-12-13-pair.md), [LaTeX](paper/two-rules.tex) and [combined replay](results/pair.json) for 506 theorems and 34 modules.
+
+## Original result and verification
+
+- [Version 1.0.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) packages the four-page paper, the full verification receipt for the tagged commit and checksums. [Issue 51](https://github.com/mhenglein/TLCA-6-basis-decision/issues/51) records the release checks. The release retains the original thirteen-rule proof.
 - [C025](research/claims/C025.md) proves the obstruction for thirteen rules with twelve fixed. It uses [C022](research/claims/C022.md) to force a single assignment over the input, then a shortest computation to recover an applied operation. There are separate [positive and negative controls](formal/FrontierResearch/Verdict.lean#L74).
 - [C026](research/claims/C026.md) certifies the direct machine result. Lean proves that no Turing machine can decide even this restricted family on the literal binary syntax of the inputs. It verifies the syntax writer and every finite halting run.
 - [Earlier proof replay](results/verdict.json) at [8347065](https://github.com/mhenglein/TLCA-6-basis-decision/tree/83470657b94adbfdff45285c2d40b41be272204c) covers 379 theorems, all 23 modules and eight experiments. See the [axiom readback](results/verdict-axioms.txt), [kernel result](results/verdict-formal.txt), [proof guide](formal/README.md) and [independent reviews](reviews/2026-12-13-verdict.md).

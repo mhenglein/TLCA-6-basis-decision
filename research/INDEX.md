@@ -8,7 +8,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A001: Finite target reduction](../research/approaches/A001.md) (completed)
   - Owner: unassigned
-  - Next: C001 supplies the positive certificate used in C027.
+  - Next: C001 supplies the positive certificates used in C027 and C034.
 
 ## Claims
 
@@ -114,23 +114,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C026: Direct Turing undecidability on binary proper inputs](../research/claims/C026.md) (established)
   - Owner: unassigned
-  - Next: No decision gap remains. The proof does not establish a minimum number of rules.
+  - Next: C033 sharpens the direct Turing result in both size and arity.
 
 - [C027: Many-one completeness for the computably enumerable sets](../research/claims/C027.md) (established)
   - Owner: unassigned
-  - Next: Ordinary corollary. A formal many-one classification is separate from C026.
+  - Next: See C034 for a different, formal halting equivalence at the sharp bounds.
 
 - [C028: Undecidability with three rules of arity at most five](../research/claims/C028.md) (established)
   - Owner: unassigned
-  - Next: Reduce the maximum arity with two fixed rules.
+  - Next: C031 achieves arity three with two fixed rules.
 
 - [C029: Undecidability for K and one six-argument proper rule](../research/claims/C029.md) (established)
   - Owner: unassigned
-  - Next: Test whether arity three suffices at this size.
+  - Next: C033 reduces arity to three at this size.
 
 - [C030: A proper basis contains two distinct rules](../research/claims/C030.md) (established)
   - Owner: unassigned
-  - Next: Use the bound with C029. Check the independent arity bound.
+  - Next: Together with C032 this is the lower bound attained in C033.
+
+- [C031: Undecidability for three distinct rules of arity at most three](../research/claims/C031.md) (established)
+  - Owner: unassigned
+  - Next: The two-rule version is C033.
+
+- [C032: Every proper basis needs a rule of arity at least three](../research/claims/C032.md) (established)
+  - Owner: unassigned
+  - Next: C033 attains the lower bound with just two rules.
+
+- [C033: Undecidability for K and one ternary proper combinator](../research/claims/C033.md) (established)
+  - Owner: unassigned
+  - Next: C034 supplies the direct halting equivalence for this family.
+
+- [C034: Halting reduces to completeness with K and a single ternary rule](../research/claims/C034.md) (established)
+  - Owner: unassigned
+  - Next: Keep the machine equivalence separate from the ordinary proof enumeration.
 
 ## Experiments
 
@@ -174,7 +190,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (resolved)
   - Owner: unassigned
-  - Next: See C027 for a direct reduction from halting.
+  - Next: C027 uses certificate search. C034 checks halting directly at the sharp bounds.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

@@ -2,13 +2,16 @@
 
 ## Current outcome
 
-13 December 2026. [C025](claims/C025.md) answers the β decision problem negatively. [C026](claims/C026.md) checks the full Turing statement on explicit finite inputs. There is no remaining mathematical step for that scope. The [paper](../output/pdf/undecidability.pdf), [proof guide](../formal/README.md) and [review](../reviews/2026-12-13-verdict.md) describe the result and its boundaries.
+13 December 2026. The [paper](../output/pdf/ternary.pdf) proves undecidability for K and one ternary proper rule under closed β. The [proof guide](../formal/README.md) and [review](../reviews/2026-12-13-sharp.md) state the formal scope. No mathematical step remains for the decision problem under this convention. Further bibliographic work concerns Statman’s texts unavailable in full. No priority claim relies on absence of a search result.
 
-Remaining bibliographic work is to verify the Statman papers not available in full. No priority conclusion depends on treating an unsuccessful search as evidence of absence.
+## Results in research order
 
-## Smaller inputs
+1. [C025](claims/C025.md) and [C026](claims/C026.md) answer the original problem, including the Turing statement on explicit binary inputs.
+2. [C028](claims/C028.md) uses three rules of arity at most five. [C029](claims/C029.md) reaches two rules, the [minimum](claims/C030.md).
+3. [C031](claims/C031.md) bounds each arity by three. [C032](claims/C032.md) checks Legrand’s lower bound in closed β. [C033](claims/C033.md) realizes both minima together.
+4. [C034](claims/C034.md) checks a direct halting equivalence at those bounds. This complements [C027](claims/C027.md), which gives a separate mathematical proof of the classification.
 
-[C028](claims/C028.md) uses three rules. [C029](claims/C029.md) reaches two, the [minimum](claims/C030.md). Next bound every arity by three, check the lower bound for arity two under closed β, and formalize a many-one reduction. Distinguish any failed construction from a decision procedure.
+Follow [issue 67](https://github.com/mhenglein/TLCA-6-basis-decision/issues/67) for the combined evidence and final public file checks. Retain all earlier research records and the original public PDF path.
 
 ## Publication requirement
 

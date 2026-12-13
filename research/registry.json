@@ -7,7 +7,7 @@
       "status": "completed",
       "path": "research/approaches/A001.md",
       "owner": "",
-      "next_step": "C001 supplies the positive certificate used in C027.",
+      "next_step": "C001 supplies the positive certificates used in C027 and C034.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
@@ -42,7 +42,7 @@
       "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "See C027 for a direct reduction from halting.",
+      "next_step": "C027 uses certificate search. C034 checks halting directly at the sharp bounds.",
       "depends_on": [
         "C027"
       ],
@@ -756,7 +756,7 @@
       "status": "established",
       "path": "research/claims/C026.md",
       "owner": "",
-      "next_step": "No decision gap remains. The proof does not establish a minimum number of rules.",
+      "next_step": "C033 sharpens the direct Turing result in both size and arity.",
       "depends_on": [
         "C025"
       ],
@@ -782,7 +782,7 @@
       "status": "established",
       "path": "research/claims/C027.md",
       "owner": "",
-      "next_step": "Ordinary corollary. A formal many-one classification is separate from C026.",
+      "next_step": "See C034 for a different, formal halting equivalence at the sharp bounds.",
       "depends_on": [
         "C001",
         "C025"
@@ -803,7 +803,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "",
-      "next_step": "Reduce the maximum arity with two fixed rules.",
+      "next_step": "C031 achieves arity three with two fixed rules.",
       "depends_on": [
         "C022",
         "C025",
@@ -830,7 +830,7 @@
       "status": "established",
       "path": "research/claims/C029.md",
       "owner": "",
-      "next_step": "Test whether arity three suffices at this size.",
+      "next_step": "C033 reduces arity to three at this size.",
       "depends_on": [
         "C028",
         "C026",
@@ -859,7 +859,7 @@
       "status": "established",
       "path": "research/claims/C030.md",
       "owner": "",
-      "next_step": "Use the bound with C029. Check the independent arity bound.",
+      "next_step": "Together with C032 this is the lower bound attained in C033.",
       "depends_on": [
         "C021",
         "C001"
@@ -874,6 +874,124 @@
       ],
       "reviews": [
         "reviews/2026-12-13-pair.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "Undecidability for three distinct rules of arity at most three",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "",
+      "next_step": "The two-rule version is C033.",
+      "depends_on": [
+        "C028",
+        "C026"
+      ],
+      "evidence": [
+        "notes/2026-12-13-rank.md",
+        "notes/2026-12-13-rank-check.py",
+        "formal/FrontierResearch/RankMachine.lean",
+        "formal/FrontierResearch/RankOpen.lean",
+        "formal/FrontierResearch/RankRows.lean",
+        "formal/FrontierResearch/RankPack.lean",
+        "formal/FrontierResearch/RankForce.lean",
+        "formal/FrontierResearch/Rank.lean",
+        "paper/ternary.tex",
+        "output/pdf/ternary.pdf",
+        "results/sharp.json",
+        "results/sharp-formal.txt",
+        "results/sharp-axioms.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-sharp.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Every proper basis needs a rule of arity at least three",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "",
+      "next_step": "C033 attains the lower bound with just two rules.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "notes/2026-12-13-binary-bound.md",
+        "sources/README.md",
+        "formal/FrontierResearch/BinaryBound.lean",
+        "formal/FrontierResearch/BinaryBridge.lean",
+        "paper/ternary.tex",
+        "output/pdf/ternary.pdf",
+        "results/sharp.json",
+        "results/sharp-formal.txt",
+        "results/sharp-axioms.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-sharp.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "Undecidability for K and one ternary proper combinator",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "",
+      "next_step": "C034 supplies the direct halting equivalence for this family.",
+      "depends_on": [
+        "C029",
+        "C031",
+        "C030",
+        "C032"
+      ],
+      "evidence": [
+        "notes/2026-12-13-packed.md",
+        "notes/2026-12-13-packed-check.py",
+        "formal/FrontierResearch/PackedCode.lean",
+        "formal/FrontierResearch/PackedSwitch.lean",
+        "formal/FrontierResearch/PackedProbe.lean",
+        "formal/FrontierResearch/PackedForce.lean",
+        "formal/FrontierResearch/PackedActual.lean",
+        "formal/FrontierResearch/PackedMachine.lean",
+        "formal/FrontierResearch/PackedDecision.lean",
+        "formal/FrontierResearch/Packed.lean",
+        "paper/ternary.tex",
+        "output/pdf/ternary.pdf",
+        "results/sharp.json",
+        "results/sharp-formal.txt",
+        "results/sharp-axioms.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-sharp.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Halting reduces to completeness with K and a single ternary rule",
+      "status": "established",
+      "path": "research/claims/C034.md",
+      "owner": "",
+      "next_step": "Keep the machine equivalence separate from the ordinary proof enumeration.",
+      "depends_on": [
+        "C033",
+        "C026",
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HaltCost.lean",
+        "formal/FrontierResearch/HaltRun.lean",
+        "formal/FrontierResearch/HaltFresh.lean",
+        "formal/FrontierResearch/HaltLaw.lean",
+        "formal/FrontierResearch/HaltResult.lean",
+        "formal/FrontierResearch/Halting.lean",
+        "paper/ternary.tex",
+        "output/pdf/ternary.pdf",
+        "results/sharp.json",
+        "results/sharp-formal.txt",
+        "results/sharp-axioms.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-sharp.md"
       ]
     }
   ]
