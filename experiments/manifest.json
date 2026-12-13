@@ -36,6 +36,15 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E005",
+      "command": [
+        "{python}",
+        "experiments/ranked.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }
