@@ -61,7 +61,7 @@ At a stopped root a receive node alone cannot expose z. No return is left. Follo
 
 Only the contractions actually used have to hold. The chosen labels are instructions for a construction. There is no need to show that the resulting assignments receive the same labels on classification.
 
-List all receive symbols in the finite history as G₁,…,Gₛ. Let tagᵢ = λu₁…uₛ.uᵢ. Give Gᵢ the closed definition
+List the distinct receive symbols in the finite history, once per symbol, as G₁,…,Gₛ. Let tagᵢ = λu₁…uₛ.uᵢ. Give Gᵢ the closed definition
 
     Gᵢ d₁ … dₜ = λh.h tagᵢ d₁ … dₜ.
 
@@ -85,13 +85,17 @@ This is exactly the second contraction. The first contraction follows from the c
 
 For N nodes there are at most N contractions, at most N new names and arities at most N. Use fresh integer names and a table of pairs, without expanding the history into trees of names. A guessed sequence of labels can be checked in polynomial time by rescanning the current forest after each step. Even if the fully written lambda witnesses are large, the branch is a polynomial certificate.
 
-For hardness use [Schaefer's NP1](../sources/README.md), sets of at most three elements. For each element use a binary X with test X(z,z) = z. On two distinct free arguments the head path must select one of them with no arguments, since identifying both with z has this result. Thus X acts on all inputs as one of the two projections. Call its first choice selected. For a set, nest X(z,rest) over its elements, ending at poison. This requires at least one selection. For each distinct pair X,Y in the set require X(Y(poison,z),z) = z. This forbids selecting both. With an empty set the at-least-one test is poison. Conversely use the literal projections for any valid selection. The construction has polynomial size and proves hardness even with only binary unknowns.
+For hardness use [Schaefer's NP1](../sources/README.md), sets of at most three elements. For each element use a binary X with test X(z,z) = z. To see what this forces, take fresh distinct a,b. Trace the head path to bare z back through the substitution a := z, b := z in X a b. A free head must have been reached. Since X is closed it is either a or b. Any nonempty list of arguments on that head would still be present after identification, contradicting the bare result. So X a b reduces to a or to b, and determinism fixes which one. Substituting any two terms in this single reduction proves the same choice on all inputs.
+
+Call the first choice selected. For a set, nest X(z,rest) over its elements, ending at poison. This requires at least one selection. For each distinct pair X,Y in the set require X(Y(poison,z),z) = z. This forbids selecting both. With an empty set the at-least-one test is poison. Conversely use the literal projections for any valid selection. The construction has polynomial size and proves hardness even with only binary unknowns.
 
 This complexity statement is about the explicit equations. Expanding repeated holes in [C009](../research/claims/C009.md) can cause exponential growth. The separate [C011](../research/claims/C011.md) proof avoids this for its lower bound on bases.
 
 ## Compiling a question into proper rules
 
-Let i be a new parameter. Add the test i z = z, forcing i =β I by the fresh-argument proof of [C015](../research/claims/C015.md). Use one new parameter p_F per operation F. Translate z to z and poison to z z. Translate a call with the following left-associated expression, using an i after **each** argument.
+Write I x = x, K u v = u and T u v = v u. Let i be a new parameter. Always add the test i z = z. For a closed assignment M to i, Church-Rosser gives M z reducing to the normal form z. There must be a first root contraction, since the root was an application. Before it only M can reduce. Thus M reduces to λv.N and N[v := z] reduces to z. Rename the binder to the fresh z and replay the latter reduction under it. This gives M =β I, so i can also be replaced by I when passed as a value. This is the unary case of [C015](../research/claims/C015.md), without using η.
+
+Use one new parameter p_F per operation F. Translate z to z and poison to z z. Translate a call with the following left-associated expression, using an i after **each** argument.
 
     F(t₁,…,tₙ) ↦ p_F t₁′ i … tₙ′ i.
 
@@ -102,7 +106,9 @@ A nullary call becomes p_F. Require that each translated root convert to z. Form
     D x y h       = h x
     E i f g x h   = h (f x i (g x i) i)
 
-Each helper exposes its last parameter h at the head. It cannot be the first consumer of x in a successful reduction to f (g x), so adding them does not change the argument establishing C009.
+For clarity take the fresh external argument of the composition test to be w. Follow the saturated head groups of [C009](2026-12-13-guards.md) on a witness P w reducing to f (g w). Before the first group consuming w, the argument w is still last and all earlier arguments are w-free applicative trees. Every helper has an applicative body, so a group that uses only earlier arguments preserves this invariant. In a group that consumes w, it must occupy the **last** formal position. There are no arguments after w, and an undersupplied group would leave a leading lambda. For A,B,D,E that position is h. Each therefore leaves the permanent head w, contradicting f. For example A g w f can reduce to f (g w), but it has an argument after w and cannot arise as that first group. As before, I and T expose w and K loses w. Thus J is still the only possible first consumer and the simultaneous extraction of C009 applies unchanged.
+
+Even for the empty original forest the list for J is nonempty because it contains i z = z. Giving J the argument I then reveals S under its last three binders. The empty case uses J. The three rules I,K,T alone cannot supply composition, by the same first-consumption argument.
 
 **From completeness to solvability.** By C009 a single closed assignment to the p_F and i passes every test. Define the original operation of arity n by
 
