@@ -1,3 +1,4 @@
+import FrontierResearch.Cancel
 import FrontierResearch.Counts
 import FrontierResearch.Controls
 
@@ -101,3 +102,36 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Counts.tests_iff
 #print axioms FrontierResearch.Counts.empty_clause
 #print axioms FrontierResearch.Counts.single_clause
+#print axioms FrontierResearch.Cancel.fill_var
+#print axioms FrontierResearch.Cancel.fill_old
+#print axioms FrontierResearch.Cancel.fill_fill
+#print axioms FrontierResearch.Cancel.fill_refl
+#print axioms FrontierResearch.Cancel.fill_ap
+#print axioms FrontierResearch.Cancel.step_head_cancel
+#print axioms FrontierResearch.Cancel.steps_head_cancel_aux
+#print axioms FrontierResearch.Cancel.steps_head_cancel
+#print axioms FrontierResearch.Cancel.beta_conv
+#print axioms FrontierResearch.Cancel.step_conv
+#print axioms FrontierResearch.Cancel.steps_conv
+#print axioms FrontierResearch.Cancel.conv_head_cancel
+#print axioms FrontierResearch.Cancel.steps_substitute
+#print axioms FrontierResearch.Cancel.conv_substitute
+#print axioms FrontierResearch.Cancel.fill_steps
+#print axioms FrontierResearch.Cancel.fill_conv
+#print axioms FrontierResearch.Cancel.recover
+#print axioms FrontierResearch.Cancel.pad_succ
+#print axioms FrontierResearch.Cancel.ignore_arg
+#print axioms FrontierResearch.Cancel.eat_pad
+#print axioms FrontierResearch.Cancel.no_extra
+#print axioms FrontierResearch.Cancel.same_spine
+#print axioms FrontierResearch.Cancel.protected_x
+#print axioms FrontierResearch.Cancel.protected_g
+#print axioms FrontierResearch.Cancel.no_f
+#print axioms FrontierResearch.Cancel.cancel
+#print axioms FrontierResearch.Cancel.strip_one
+#print axioms FrontierResearch.Cancel.strip_all
+#print axioms FrontierResearch.Cancel.extract
+#print axioms FrontierResearch.Cancel.wrap_iff
+#print axioms FrontierResearch.Cancel.repeated_hole
+#print axioms FrontierResearch.Cancel.applied_hole
+#print axioms FrontierResearch.Cancel.missing_hole

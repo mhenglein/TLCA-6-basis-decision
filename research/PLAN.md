@@ -26,3 +26,11 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 ## After the lower bound
 
 [C009](claims/C009.md) can force many shared tests. [C011](claims/C011.md) encodes exact-one constraints, which still have a finite search. Test whether a family of forced equations can compare two arbitrary argument counts. A shared right inverse fails as a comparator by the example in [Q002](questions/Q002.md). In Lean, next prove the matched-context cancellation lemma by tracing the head before substitution and the spine after it.
+
+## After the projection tables and cancellation proof
+
+[C012](claims/C012.md) handles one unknown on prescribed projection rows. [Q002](questions/Q002.md) needs tests that force a non-projection, or a proof that a proposed instruction admits a simpler assignment. First test the two probes U z I = z and U (z z) (K z) = z on the flip and on the alternative λa b.b (b a). Check every additional probe against the required positive realizer.
+
+[C013](claims/C013.md) now checks the instantiated contexts. The next formal step is to extract a whole last-argument consumption from the head path on an arbitrary tree of rules.
+
+[C014](claims/C014.md) handles a tied final run. For [Q001](questions/Q001.md), investigate constraints retained after deleting matching ends. Test p q q p p q with the remaining q p constrained by p q acting as identity.

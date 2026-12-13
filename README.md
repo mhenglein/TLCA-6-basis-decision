@@ -1,6 +1,6 @@
 # TLCA 6. Can we recognize a combinator basis?
 
-**The problem is NP-hard under closed β-conversion**, even with I,K,T and one further proper rule. The [four-page proof](output/pdf/lower-bound.pdf) reduces a selection problem to shared identity equations. Lean checks [both directions for the equations](research/claims/C010.md). The step encoding them in one rule is an [ordinary proof](research/claims/C009.md). See the [review](reviews/2026-12-13-guards.md).
+**The problem is NP-hard under closed β-conversion**, even with I,K,T and one further proper rule. The [four-page proof](output/pdf/lower-bound.pdf) reduces a selection problem to shared identity equations. Lean checks [both directions for the equations](research/claims/C010.md). Lean also checks [extraction of every instantiated test](research/claims/C013.md). The [whole-rule argument](research/claims/C009.md) remains an ordinary proof. See the [review](reviews/2026-12-13-guards.md).
 
 The full decision question remains open here. A finite set is complete exactly when it represents S and K. Lean checks this classical criterion.
 
@@ -10,8 +10,10 @@ Lean also proves that [identity alone fails and a selector is necessary](researc
 
 The [next reduction](notes/2026-12-13-two-open.md) leaves two searches after checking for a selector, an omitted argument and a copied argument. Can we construct expressions P and Q such that P x reduces to x a and Q x reduces to f (g x)? The names a, f and g are available to the respective expressions, but x is supplied only at the end.
 
+A [finite table procedure](research/claims/C012.md) decides one restricted class. The [direct chain replay](experiments/records/E004.md) checks composition for p p q p q. Both are partial results.
+
 ## Verify
 
-With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [clean-source receipt](results/guards.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
+With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [133-theorem replay](results/tables.json). Run `python3.12 scripts/check.py --experiments` for the [four experiments](results/tie.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
 
 [State](STATE.md) · [Index](research/INDEX.md) · [Plan](research/PLAN.md) · [Contributing](CONTRIBUTING.md)
