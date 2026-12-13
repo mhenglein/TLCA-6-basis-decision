@@ -1,3 +1,4 @@
+import FrontierResearch.LastBlock
 import FrontierResearch.Binary
 import FrontierResearch.Bracket
 import FrontierResearch.Quotation
@@ -792,3 +793,16 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.PackedProbe.restore_eq
 #print axioms FrontierResearch.PackedProbe.realize
 #print axioms FrontierResearch.PackedForce.recover_eq
+#print axioms FrontierResearch.LastBlock.unchanged
+#print axioms FrontierResearch.LastBlock.last_head
+#print axioms FrontierResearch.LastBlock.fixed
+#print axioms FrontierResearch.LastBlock.plug_block
+#print axioms FrontierResearch.LastBlock.collision
+#print axioms FrontierResearch.LastBlock.blocked
+#print axioms FrontierResearch.LastBlock.exact_graft
+#print axioms FrontierResearch.LastBlock.delay_tree
+#print axioms FrontierResearch.LastBlock.drop
+#print axioms FrontierResearch.LastBlock.shape_complete
+#print axioms FrontierResearch.LastBlock.classification
+#print axioms FrontierResearch.LastBlock.swapped
+#print axioms FrontierResearch.LastBlock.doubled

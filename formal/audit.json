@@ -4855,6 +4855,94 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.unchanged",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.LastBlock.last_head",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.LastBlock.fixed",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.LastBlock.plug_block",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.collision",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.blocked",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.exact_graft",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.delay_tree",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.LastBlock.drop",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.LastBlock.shape_complete",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.classification",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.swapped",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LastBlock.doubled",
+      "module": "FrontierResearch.LastBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
