@@ -12,6 +12,8 @@ The [next reduction](notes/2026-12-13-two-open.md) leaves two searches after che
 
 For [nested equations with one positive arity per operation](research/claims/C018.md), solvability is NP-complete. Each function can also be passed as a value. The [proof](notes/2026-12-13-bare.md) constructs corresponding proper inputs. For `F a` and `F a b` together, [a further procedure](research/claims/C019.md) tests for solutions where the shorter call still lacks the input that F selects. [Fixed erasers and projections](research/claims/C020.md) allow a different extension that counts exactly how many arguments reach each K z.
 
+The [six-row counterexample](notes/2026-12-13-payload.md) shows why the [checking rule](research/claims/C022.md) needs actual expressions over the chosen input. All six equations have a common lambda solution. But their unmarked checking input is incomplete even with extra helpers of the permitted kinds.
+
 A [finite table procedure](research/claims/C012.md) decides one restricted class. The [direct chain replay](experiments/records/E004.md) checks composition for p p q p q. A [limit on finite identity tests](research/claims/C015.md) explains why the same approach cannot force the exact flip. These are partial results.
 
 ## Verify

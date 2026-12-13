@@ -55,3 +55,7 @@ The [clean replay](results/ranked.json) covers all five experiments. The [review
 [C020](research/claims/C020.md) permits arbitrary nested erasers and projection leaves with fixed arity for each unknown. This handles K z and K (K z) in [Q002](research/questions/Q002.md) after eliminating forced projections. The [proof](notes/2026-12-13-delays.md) also supplies proper inputs with matching answers. [E008](experiments/records/E008.md) checks the counts and the constructed lambda assignments. C019 and C020 are separate results. A partially supplied unknown that calls an operand with its own computed argument still needs a consistent treatment. The transfer from arbitrary input sets to a decidable problem also remains open.
 
 The [review](reviews/2026-12-13-delays.md) covers both the count bound and the direct transfer. The [clean replay](results/delays.json) covers eight experiments.
+
+## A limit on using the checking rule
+
+[C024](research/claims/C024.md) gives six equations with a closed lambda solution and no solution over the literal checking input. The [proof](notes/2026-12-13-payload.md) works even with further proper rules that omit their final input or put it at the head. One assignment of minimum total head length would have to pass a common restriction on all rows ending with their only z. The example violates that restriction. See [review and controls](reviews/2026-12-13-payload.md). This result is ordinary mathematics. The Lean inventory is unchanged.

@@ -104,6 +104,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Separate the unbounded witness problem from the finite size of the input.
 
+- [C024: A simultaneous restriction on solutions over the checking input](../research/claims/C024.md) (established)
+  - Owner: unassigned
+  - Next: Determine which positions of a repeated final name admit the same descent.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -142,11 +146,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q001: Can simultaneous abstraction be decided?](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Retain the forced equations when cancelling matching blocks.
+  - Next: Track the returned occurrence when earlier operands can also contain the final name.
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Handle a partial call whose selected input receives a computed argument.
+  - Next: Separate the action of a partial call from the extra arguments in its marked implementation.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

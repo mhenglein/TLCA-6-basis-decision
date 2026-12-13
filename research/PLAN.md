@@ -68,3 +68,7 @@ For the connection to proper inputs, [issue 29](https://github.com/mhenglein/TLC
 [C021](claims/C021.md), [C022](claims/C022.md) and [C023](claims/C023.md) discharge the formal steps above through the four-rule reduction. Neither unused parameters nor repeated variables can change the first-consumption invariant. The size formula concerns generated inputs, not successful witnesses.
 
 For [Q002](questions/Q002.md), consider a single binary G used also at one argument. If its head first exposes the first operand on two inputs, that operand can receive an expression in the second input. Test an operation with a constant message, one returning the second operand as its message, and one whose first input is already exposed at one argument. A candidate contraction must explain whether a later operand is used in a message or remains as an excess argument. For [Q001](questions/Q001.md) the separate question is how to enforce tree membership in these simultaneous tests.
+
+## A returned occurrence
+
+[C024](claims/C024.md) supplies both the forced computed argument and an obstruction to implementing it over the raw checking input. A test can return an occurrence of z other than the final one. Try following the occurrence that actually wins, closing the unused occurrences with K, then applying the same descent at the last group that takes it. Check what survives when that group also takes other copies or receives excess arguments. Neither the general decision question nor the marked translation for arbitrary partial calls follows from the restriction.

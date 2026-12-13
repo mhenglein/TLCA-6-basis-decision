@@ -21,10 +21,11 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Retain the forced equations when cancelling matching blocks.",
+      "next_step": "Track the returned occurrence when earlier operands can also contain the final name.",
       "depends_on": [],
       "evidence": [
-        "sources/README.md"
+        "sources/README.md",
+        "notes/2026-12-13-payload.md"
       ],
       "reviews": []
     },
@@ -34,7 +35,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Handle a partial call whose selected input receives a computed argument.",
+      "next_step": "Separate the action of a partial call from the extra arguments in its marked implementation.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
@@ -43,7 +44,8 @@
         "notes/2026-12-13-flip.md",
         "notes/2026-12-13-bare.md",
         "notes/2026-12-13-stages.md",
-        "notes/2026-12-13-delays.md"
+        "notes/2026-12-13-delays.md",
+        "notes/2026-12-13-payload.md"
       ],
       "reviews": []
     },
@@ -675,6 +677,27 @@
       ],
       "reviews": [
         "reviews/2026-12-13-encoding.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "A simultaneous restriction on solutions over the checking input",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "",
+      "next_step": "Determine which positions of a repeated final name admit the same descent.",
+      "depends_on": [
+        "C010",
+        "C015",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-payload.md",
+        "experiments/bare.py"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-payload.md"
       ]
     }
   ]
