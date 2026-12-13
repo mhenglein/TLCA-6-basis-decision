@@ -48,7 +48,7 @@
     },
     {
       "id": "C001",
-      "title": "Two closed \u03b2 witnesses",
+      "title": "Two closed β witnesses",
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
@@ -524,7 +524,7 @@
     {
       "id": "C019",
       "title": "Recovering arguments supplied before the selected input",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
       "next_step": "Handle a leading eraser holding its operand.",
@@ -536,7 +536,9 @@
       "evidence": [
         "notes/2026-12-13-stages.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-stages.md"
+      ]
     },
     {
       "id": "E007",
@@ -551,9 +553,12 @@
       "evidence": [
         "experiments/stages.py",
         "experiments/bare.py",
-        "experiments/manifest.json"
+        "experiments/manifest.json",
+        "results/stages.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-stages.md"
+      ]
     }
   ]
 }
