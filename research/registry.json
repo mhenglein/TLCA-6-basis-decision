@@ -34,20 +34,21 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Handle one and two positive arguments on the same operation.",
+      "next_step": "Handle a partial call whose selected input receives a computed argument.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
         "notes/2026-12-13-probe.md",
         "notes/2026-12-13-transition.md",
         "notes/2026-12-13-flip.md",
-        "notes/2026-12-13-bare.md"
+        "notes/2026-12-13-bare.md",
+        "notes/2026-12-13-stages.md"
       ],
       "reviews": []
     },
     {
       "id": "C001",
-      "title": "Two closed \u03b2 witnesses",
+      "title": "Two closed β witnesses",
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
@@ -507,7 +508,7 @@
       "status": "completed",
       "path": "experiments/records/E006.md",
       "owner": "",
-      "next_step": "Exercise cases with two different positive arities.",
+      "next_step": "See E007 for a test of multiple positive arities.",
       "depends_on": [
         "C018"
       ],
@@ -518,6 +519,85 @@
       ],
       "reviews": [
         "reviews/2026-12-13-bare.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Recovering arguments supplied before the selected input",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "",
+      "next_step": "Combine recovery of early operands with the exact counts in C020.",
+      "depends_on": [
+        "C018",
+        "C016",
+        "C009"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stages.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-stages.md"
+      ]
+    },
+    {
+      "id": "E007",
+      "title": "Read arguments stored in shorter calls",
+      "status": "completed",
+      "path": "experiments/records/E007.md",
+      "owner": "",
+      "next_step": "See E008 for the separate case of nested erasers.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "experiments/stages.py",
+        "experiments/bare.py",
+        "experiments/manifest.json",
+        "results/stages.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-stages.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Nested equations with erasers and projection constants",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "",
+      "next_step": "Allow a binary operation to pass a computed argument when its first operand is already present.",
+      "depends_on": [
+        "C016",
+        "C018",
+        "C009",
+        "C015"
+      ],
+      "evidence": [
+        "notes/2026-12-13-delays.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-delays.md"
+      ]
+    },
+    {
+      "id": "E008",
+      "title": "Count erasers and check the actual messages",
+      "status": "completed",
+      "path": "experiments/records/E008.md",
+      "owner": "",
+      "next_step": "Test payloads at two positive arities of one operation.",
+      "depends_on": [
+        "C020"
+      ],
+      "evidence": [
+        "experiments/delays.py",
+        "experiments/bare.py",
+        "experiments/manifest.json",
+        "results/delays.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-delays.md"
       ]
     }
   ]

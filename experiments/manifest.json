@@ -54,6 +54,24 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E007",
+      "command": [
+        "{python}",
+        "experiments/stages.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
+    },
+    {
+      "id": "E008",
+      "command": [
+        "{python}",
+        "experiments/delays.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }

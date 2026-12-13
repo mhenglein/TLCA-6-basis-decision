@@ -84,6 +84,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Handle a partial call that already has its selected operand.
 
+- [C019: Recovering arguments supplied before the selected input](../research/claims/C019.md) (established)
+  - Owner: unassigned
+  - Next: Combine recovery of early operands with the exact counts in C020.
+
+- [C020: Nested equations with erasers and projection constants](../research/claims/C020.md) (established)
+  - Owner: unassigned
+  - Next: Allow a binary operation to pass a computed argument when its first operand is already present.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -108,7 +116,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [E006: Bare functions, retained data and the marker alternatives](../experiments/records/E006.md) (completed)
   - Owner: unassigned
-  - Next: Exercise cases with two different positive arities.
+  - Next: See E007 for a test of multiple positive arities.
+
+- [E007: Read arguments stored in shorter calls](../experiments/records/E007.md) (completed)
+  - Owner: unassigned
+  - Next: See E008 for the separate case of nested erasers.
+
+- [E008: Count erasers and check the actual messages](../experiments/records/E008.md) (completed)
+  - Owner: unassigned
+  - Next: Test payloads at two positive arities of one operation.
 
 ## Questions
 
@@ -118,7 +134,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Handle one and two positive arguments on the same operation.
+  - Next: Handle a partial call whose selected input receives a computed argument.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

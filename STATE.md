@@ -45,3 +45,13 @@ The [clean replay](results/ranked.json) covers all five experiments. The [review
 ## Bare and applied operations
 
 [C018](research/claims/C018.md) resolves the preceding case of a bare symbol and its unary application. In fact the equation algorithm allows zero and any single positive arity per operation. A different translation now handles the earlier four-row counterexample. See [the proof](notes/2026-12-13-bare.md), [E006](experiments/records/E006.md), the [review](reviews/2026-12-13-bare.md) and the [six-experiment replay](results/bare.json). The next unsupported case has two positive arities, such as F a and F a b. Even an algorithm for arbitrary identity equations would still have to be related to arbitrary proper inputs.
+
+## Shorter calls
+
+[C019](research/claims/C019.md) permits many positive arities when every shorter use is still waiting for the operand that will be selected. This is a restriction on solutions. See [E007](experiments/records/E007.md) and the [counterexample](notes/2026-12-13-stages.md) to using rejection for unrestricted inputs. An already supplied selected operand still needs separate analysis.
+
+## Counting arguments
+
+[C020](research/claims/C020.md) permits arbitrary nested erasers and projection leaves with fixed arity for each unknown. This handles K z and K (K z) in [Q002](research/questions/Q002.md) after eliminating forced projections. The [proof](notes/2026-12-13-delays.md) also supplies proper inputs with matching answers. [E008](experiments/records/E008.md) checks the counts and the constructed lambda assignments. C019 and C020 are separate results. A partially supplied unknown that calls an operand with its own computed argument still needs a consistent treatment. The transfer from arbitrary input sets to a decidable problem also remains open.
+
+The [review](reviews/2026-12-13-delays.md) covers both the count bound and the direct transfer. The [clean replay](results/delays.json) covers eight experiments.
