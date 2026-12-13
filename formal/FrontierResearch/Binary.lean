@@ -196,4 +196,85 @@ theorem impossible (p : Bool → CL) (nil d : CL)
       Eqv (d ⋄ tape p nil (inputBits (Verdict.input m))) (numeral 0)) : False :=
   diagonal Verdict.separates ((constant d).ap (build_tape p nil)) yes no
 
+theorem index_injective (n : Nat) : Function.Injective (index (n := n)) := by
+  induction n with
+  | zero => intro i; exact Empty.elim i
+  | succ n ih =>
+    intro i j h
+    cases i <;> cases j <;> simp only [index, Nat.succ.injEq, Nat.succ_ne_zero,
+      Nat.zero_ne_add_one] at h
+    all_goals first | contradiction | exact congrArg Option.some (ih h) | rfl
+
+theorem unary_prefix {n m : Nat} {s t}
+    (h : bits (unary n) ++ s = bits (unary m) ++ t) : n = m ∧ s = t := by
+  induction n generalizing m with
+  | zero => cases m <;> simp [unary, bits] at h ⊢ <;> exact h
+  | succ n ih =>
+    cases m with
+    | zero => simp [unary, bits] at h
+    | succ m =>
+      simp only [unary, bits, List.cons_append, List.cons.injEq] at h
+      obtain ⟨rfl,rfl⟩ := ih h.2
+      exact ⟨rfl,rfl⟩
+
+theorem body_prefix {a b : Body n} {s t}
+    (h : bits (body variableWord a) ++ s = bits (body variableWord b) ++ t) :
+    a = b ∧ s = t := by
+  induction a generalizing b s t with
+  | leaf i =>
+    cases b with
+    | fork => simp [body, variableWord, join, bits] at h
+    | leaf j =>
+      simp [body, variableWord, bits] at h
+      obtain ⟨he, rfl⟩ := unary_prefix h
+      exact ⟨congrArg Body.leaf (index_injective n he),rfl⟩
+  | fork l r ha hb =>
+    cases b with
+    | leaf => simp [body, variableWord, join, bits] at h
+    | fork c d =>
+      simp [body, join, bits] at h
+      obtain ⟨rfl, e⟩ := ha h
+      obtain ⟨rfl, rfl⟩ := hb e
+      exact ⟨rfl,rfl⟩
+
+theorem rule_prefix {a b : Rule} {s t}
+    (h : bits (rule a) ++ s = bits (rule b) ++ t) : a = b ∧ s = t := by
+  obtain ⟨n,a⟩ := a
+  obtain ⟨m,b⟩ := b
+  simp only [rule, bits, List.append_assoc] at h
+  obtain ⟨rfl,hb⟩ := unary_prefix h
+  obtain ⟨rfl,rfl⟩ := body_prefix hb
+  exact ⟨rfl,rfl⟩
+
+theorem list_prefix {a b : List Rule} {s t}
+    (h : inputBits a ++ s = inputBits b ++ t) : a = b ∧ s = t := by
+  induction a generalizing b with
+  | nil => cases b <;> simp [inputBits, rules, join, bits] at h ⊢ <;> exact h
+  | cons a as ih =>
+    cases b with
+    | nil => simp [inputBits, rules, join, bits] at h
+    | cons b bs =>
+      simp [inputBits, rules, join, bits] at h
+      obtain ⟨rfl,hb⟩ := rule_prefix h
+      obtain ⟨rfl,rfl⟩ := ih hb
+      exact ⟨rfl,rfl⟩
+
+theorem faithful : Function.Injective inputBits := by
+  intro a b h
+  exact (list_prefix (a := a) (b := b) (s := []) (t := []) (by rw [h])).1
+
+theorem distinct (m : CL) : (Verdict.input m).Nodup := by
+  let fixedRules := (all 12).map literal
+  have tail : fixedRules.Nodup := by
+    have codes : (fixedRules.map (fun r => bits (rule r))).Nodup := by decide
+    exact List.Pairwise.of_map (S := Ne) (fun r => bits (rule r))
+      (fun _ _ h eq => h (congrArg (fun r => bits (rule r)) eq)) codes
+  apply List.nodup_cons.mpr
+  refine ⟨?_,tail⟩
+  intro h
+  have sizes : (fixedRules.map Rule.arity) = [6,2,6,6,6,6,6,6,4,4,4,4] := rfl
+  have bad : 15 ∈ fixedRules.map Rule.arity := List.mem_map_of_mem (f := Rule.arity) h
+  rw [sizes] at bad
+  exact (by decide : 15 ∉ ([6,2,6,6,6,6,6,6,4,4,4,4] : List Nat)) bad
+
 end FrontierResearch.Binary
