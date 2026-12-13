@@ -72,3 +72,7 @@ For [Q002](questions/Q002.md), consider a single binary G used also at one argum
 ## A returned occurrence
 
 [C024](claims/C024.md) supplies both the forced computed argument and an obstruction to implementing it over the raw checking input. A test can return an occurrence of z other than the final one. Try following the occurrence that actually wins, closing the unused occurrences with K, then applying the same descent at the last group that takes it. Check what survives when that group also takes other copies or receives excess arguments. Neither the general decision question nor the marked translation for arbitrary partial calls follows from the restriction.
+
+## Checking the diagonal argument
+
+[C025](claims/C025.md) proposes a full negative answer. First prove extraction for a target with six arguments by repeating **each** row seven times. Retain the strict length decrease when replacing a discarded assignment with a new one. Check the exact proper rule, every projection and both directions of the translation. Prove the two marked laws at arbitrary operand terms, then the contradiction on the index of a putative decider. Verify the source of numeral representability and distinguish ordinary computability theory from the kernel-checked statements. Run a clean replay and commission a fresh reading of the paper before calling the solution verified.

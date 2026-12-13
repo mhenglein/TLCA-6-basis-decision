@@ -1,14 +1,18 @@
 # Research state
 
-13 December 2026. The [original decision question](research/problem.md) remains unanswered here. We work under β-conversion. [Source access](sources/README.md) is incomplete.
+13 December 2026. A [candidate negative answer](research/claims/C025.md) to the [original question](research/problem.md) is under review. We work under β-conversion. [Source access](sources/README.md) is incomplete.
 
 - [C001](research/claims/C001.md) gives the two closed witnesses. [Lean](formal/FrontierResearch.lean) checks both directions. Read the [paper](output/pdf/two-targets.pdf) and [review](reviews/2026-12-13-witness.md).
 - [C002](research/claims/C002.md) and [C003](research/claims/C003.md) reduce the problem further in ordinary mathematics. It remains to decide the two open tests on inputs that pass the three syntax checks, or prove this impossible.
 - [Q002](research/questions/Q002.md) records a counterexample to exposing hidden helpers as primitives.
 
+## Current verification
+
+The [proof draft](notes/2026-12-13-interpreter.md) uses a shortest generic computation and a list containing seven consecutive copies of each test. [Two readers](reviews/2026-12-13-interpreter.md) checked the argument and requested the clarifications now in the draft. There is no priority claim. The existing formal replay covers the lower bound. The new formal proof is in progress, starting at [issues 37](https://github.com/mhenglein/TLCA-6-basis-decision/issues/37), [38](https://github.com/mhenglein/TLCA-6-basis-decision/issues/38), [39](https://github.com/mhenglein/TLCA-6-basis-decision/issues/39) and [40](https://github.com/mhenglein/TLCA-6-basis-decision/issues/40). Earlier entries below record the state reached at their respective milestones.
+
 ## Lower bound and formal scope
 
-[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. Lean now checks the [first consumption of x](research/claims/C021.md), [both directions of simultaneous testing](research/claims/C022.md) and [the concrete reduction and its size](research/claims/C023.md). The last step uses the [count equations](research/claims/C010.md). The [paper](output/pdf/lower-bound.pdf) includes the remaining ordinary arguments about polynomial time and the starting problem. See the [independent reviews](reviews/2026-12-13-encoding.md) and the [193-theorem replay](results/encoding.json). A decision result for arbitrary proper inputs is still missing.
+[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. Lean now checks the [first consumption of x](research/claims/C021.md), [both directions of simultaneous testing](research/claims/C022.md) and [the concrete reduction and its size](research/claims/C023.md). The last step uses the [count equations](research/claims/C010.md). The [paper](output/pdf/lower-bound.pdf) includes the remaining ordinary arguments about polynomial time and the starting problem. See the [independent reviews](reviews/2026-12-13-encoding.md) and the [193-theorem replay](results/encoding.json). The proposed diagonal proof builds on the checking theorem. Its additional steps still require verification.
 
 ## Tests on one unknown
 
