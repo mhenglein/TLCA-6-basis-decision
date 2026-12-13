@@ -371,8 +371,8 @@ fresh $x$, then $T[y]\wh y$ for fresh $y$.
 If $T[A]\be T[B]$, substitution gives $f(g\,A)\be f(g\,B)$.
 Confluence applied at the two free heads implies $A\be B$.
 Now trace back through the outside copy to $T[y]$. An older head
-would have to be $f$ with one operand. Then the inner $T[x]$ also
-exposes $f$ with one operand. By protection the outer operand, which
+would have to be $f$ with one operand. The generic path ends at $f\,W[y]$.
+Filling it with $x$ gives $T[x]\wh f\,W[x]$ by the same steps. By protection the outer operand, which
 receives $x$ only through $T[x]$, cannot give $g\,x$.
 If the head is $y$ with $q>0$ operands, take
 $V=\lambda u_1\ldots u_q.T[y]$ with unused binders. Replay gives
@@ -398,8 +398,8 @@ Trace back to $L_s(l,r)$ with two fresh holes. Write $q$ for the
 number of operands at its exposed head. Only $l,r,f,g$ can occur there.
 \begin{itemize}
 \item Head $l$ exposes $P$ and hence $x$ with $6+q$ operands.
-\item An older head must be $f$ with $q=1$. Replay on the same switch
-inside $D_7$ exposes $f$ with one operand there too. The outer operand
+\item An older head must be $f$ with $q=1$. If the generic endpoint is
+$f\,W[l,r]$, substituting $P,D_6$ gives $D_7\wh f\,W[P,D_6]$. The outer operand
 receives $x$ only through $P$ or $D_7$, so protection excludes $g\,x$.
 \item For head $r$, replay on $P,D_i$ gives $D_i$ followed by the
 $q$ substituted operands. Since $D_0=x$, induction gives head $x$
