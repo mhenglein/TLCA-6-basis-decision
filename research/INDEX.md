@@ -44,6 +44,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test tied final runs such as p p q p q.
 
+- [C009: Simultaneous identity equations in one proper rule](../research/claims/C009.md) (established)
+  - Owner: unassigned
+  - Next: Check the double occurrence argument in Lean.
+
+- [C010: Head exposure and the exact-one equations](../research/claims/C010.md) (established)
+  - Owner: unassigned
+  - Next: Connect the equation system to the body of the proper rule.
+
+- [C011: NP-hardness with I, K, T and one further rule](../research/claims/C011.md) (established)
+  - Owner: unassigned
+  - Next: Go beyond fixed capacities in the equation tests.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -62,7 +74,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Rule out arbitrary bypass terms.
+  - Next: Force comparison of two unbounded lengths without arbitrary arguments changing the answer.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

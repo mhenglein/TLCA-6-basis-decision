@@ -22,3 +22,7 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 ## After the longest-run test
 
 [C008](claims/C008.md) handles p q p q q. Try p p q p q, where the two q runs tie. Separately, [issue 13](https://github.com/mhenglein/TLCA-6-basis-decision/issues/13) uses the cancellation lemma to force several identity equations in one rule.
+
+## After the lower bound
+
+[C009](claims/C009.md) can force many shared tests. [C011](claims/C011.md) encodes exact-one constraints, which still have a finite search. Test whether a family of forced equations can compare two arbitrary argument counts. A shared right inverse fails as a comparator by the example in [Q002](questions/Q002.md). In Lean, next prove the matched-context cancellation lemma by tracing the head before substitution and the spine after it.

@@ -34,7 +34,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Rule out arbitrary bypass terms.",
+      "next_step": "Force comparison of two unbounded lengths without arbitrary arguments changing the answer.",
       "depends_on": [],
       "evidence": [
         "sources/README.md"
@@ -239,6 +239,68 @@
       ],
       "reviews": [
         "reviews/2026-12-13-interleave.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "Simultaneous identity equations in one proper rule",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "",
+      "next_step": "Check the double occurrence argument in Lean.",
+      "depends_on": [
+        "C001",
+        "C005",
+        "C006"
+      ],
+      "evidence": [
+        "notes/2026-12-13-guards.md",
+        "paper/lower-bound.tex"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-guards.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "Head exposure and the exact-one equations",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "",
+      "next_step": "Connect the equation system to the body of the proper rule.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Head.lean",
+        "formal/FrontierResearch/Counts.lean",
+        "results/guards.json",
+        "results/guards-formal.txt",
+        "results/guards-axioms.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-guards.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "NP-hardness with I, K, T and one further rule",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "",
+      "next_step": "Go beyond fixed capacities in the equation tests.",
+      "depends_on": [
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "paper/lower-bound.tex",
+        "output/pdf/lower-bound.pdf",
+        "sources/README.md",
+        "notes/2026-12-13-guards.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-guards.md"
       ]
     }
   ]

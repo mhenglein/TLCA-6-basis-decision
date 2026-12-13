@@ -1,8 +1,10 @@
 # TLCA 6. Can we recognize a combinator basis?
 
-**Partial result under β-conversion.** A finite set of proper combinators is complete exactly when it can represent S and K. Lean checks this classical criterion. There is no general rejection algorithm or undecidability proof here.
+**The problem is NP-hard under closed β-conversion**, even with I,K,T and one further proper rule. The [four-page proof](output/pdf/lower-bound.pdf) reduces a selection problem to shared identity equations. Lean checks [both directions for the equations](research/claims/C010.md). The step encoding them in one rule is an [ordinary proof](research/claims/C009.md). See the [review](reviews/2026-12-13-guards.md).
 
-[Two-page paper](output/pdf/two-targets.pdf) · [Lean proof](formal/FrontierResearch.lean) · [Problem](research/problem.md) · [Sources](sources/README.md) · [Review](reviews/2026-12-13-witness.md)
+The full decision question remains open here. A finite set is complete exactly when it represents S and K. Lean checks this classical criterion.
+
+[Two-target paper](output/pdf/two-targets.pdf) · [Lean proof](formal/FrontierResearch.lean) · [Problem](research/problem.md) · [Sources](sources/README.md) · [Review](reviews/2026-12-13-witness.md)
 
 Lean also proves that [identity alone fails and a selector is necessary](research/claims/C004.md).
 
@@ -10,6 +12,6 @@ The [next reduction](notes/2026-12-13-two-open.md) leaves two searches after che
 
 ## Verify
 
-With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [clean-source receipt](results/parallel.json). Build the paper with `tectonic --outdir output/pdf paper/two-targets.tex`.
+With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [clean-source receipt](results/guards.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
 
 [State](STATE.md) · [Index](research/INDEX.md) · [Plan](research/PLAN.md) · [Contributing](CONTRIBUTING.md)

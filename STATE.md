@@ -6,6 +6,10 @@
 - [C002](research/claims/C002.md) and [C003](research/claims/C003.md) reduce the problem further in ordinary mathematics. It remains to decide the two open tests on inputs that pass the three syntax checks, or prove this impossible.
 - [Q002](research/questions/Q002.md) records a counterexample to exposing hidden helpers as primitives.
 
+## Lower bound and formal scope
+
+[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. [C009](research/claims/C009.md) forces simultaneous identity tests. [C010](research/claims/C010.md) verifies the resulting exact-one equations and head exposure in Lean. The encoding of the tests by a proper rule remains a mathematical proof. See the [paper](output/pdf/lower-bound.pdf), [independent review](reviews/2026-12-13-guards.md) and [clean replay of 100 theorems](results/guards.json). The main gap is still an unbounded computation or a terminating decision algorithm.
+
 ## Integration
 
 The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA-6-basis-decision/tree/ec7c19bd1955ce8adf38f3bf2bbba313285cfdf4). See the [clean receipt](results/two-targets.json), [index](research/INDEX.md) and [issue 1](https://github.com/mhenglein/TLCA-6-basis-decision/issues/1) for integration and release. Consult the latest [issue comments](https://github.com/mhenglein/TLCA-6-basis-decision/issues) before claiming any path.
