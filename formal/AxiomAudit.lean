@@ -1,3 +1,4 @@
+import FrontierResearch.Consume
 import FrontierResearch.Cancel
 import FrontierResearch.Counts
 import FrontierResearch.Controls
@@ -135,3 +136,24 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Cancel.repeated_hole
 #print axioms FrontierResearch.Cancel.applied_hole
 #print axioms FrontierResearch.Cancel.missing_hole
+#print axioms FrontierResearch.Consume.from_closed
+#print axioms FrontierResearch.Consume.tail_close
+#print axioms FrontierResearch.Consume.body_tree
+#print axioms FrontierResearch.Consume.start
+#print axioms FrontierResearch.Consume.resume
+#print axioms FrontierResearch.Consume.advance
+#print axioms FrontierResearch.Consume.last_binder
+#print axioms FrontierResearch.Consume.early
+#print axioms FrontierResearch.Consume.first
+#print axioms FrontierResearch.Consume.extract_last
+#print axioms FrontierResearch.Consume.required
+#print axioms FrontierResearch.Consume.supply
+#print axioms FrontierResearch.Consume.composition_iff
+#print axioms FrontierResearch.Consume.keep_fixed
+#print axioms FrontierResearch.Consume.omitted
+#print axioms FrontierResearch.Consume.head_x
+#print axioms FrontierResearch.Consume.excluded
+#print axioms FrontierResearch.Consume.distinguished
+#print axioms FrontierResearch.Consume.sk_takes
+#print axioms FrontierResearch.Consume.k_cannot
+#print axioms FrontierResearch.Consume.flip_cannot
