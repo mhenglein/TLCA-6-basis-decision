@@ -1,8 +1,8 @@
 # TLCA 6. Is the proper combinator basis problem decidable?
 
-**No. Under β-conversion, no algorithm can always decide whether a finite set of proper combinators is complete.** This holds even for 13 distinct rules with at most 15 arguments each. Twelve rules stay fixed. Only one body varies.
+**No. Even with K fixed, no algorithm can decide whether adding one proper combinator makes a basis.** The other rule can always take six arguments. [Every singleton fails](formal/FrontierResearch/Minimum.lean#L51), so two rules are the fewest possible.
 
-[Four-page paper](output/pdf/undecidability.pdf) · [Lean theorem](formal/FrontierResearch/Turing.lean#L194) · [Proof guide](formal/README.md) · [Release and verification files](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0)
+[Four-page proof](output/pdf/two-rules.pdf) · [LaTeX](paper/two-rules.tex) · [Lean theorem](formal/FrontierResearch/Pair.lean#L110) · [Proof guide](formal/README.md)
 
 ## What counts as a basis?
 
@@ -16,7 +16,7 @@ We can **recognize** a basis. Search for two expressions that represent S and K,
 
 ## Why a decision procedure is impossible
 
-From a program, we construct a set that is complete if the program returns zero and incomplete if it returns one. An expression can reuse any rule, including the rule that checks the computation. Repeating each test seven times rules out that shortcut in a shortest successful computation.
+Given a program, build a rule U. If the program returns zero, {K, U} is complete. If it returns one, {K, U} is incomplete. An expression can reuse any rule, including the rule that checks the computation. Repeating each test seven times rules out that shortcut in a shortest successful computation.
 
 Now suppose a decider returns one for complete and zero for incomplete. Run it on the input constructed from its own program and index. Either answer forces the opposite conclusion.
 
@@ -27,12 +27,12 @@ The paper uses a classical theorem about representing computable functions. The 
 With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run
 
 ```sh
-git clone --branch v1.0.0 https://github.com/mhenglein/TLCA-6-basis-decision.git
+git clone --branch main https://github.com/mhenglein/TLCA-6-basis-decision.git
 cd TLCA-6-basis-decision
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 379 declarations](results/verdict-axioms.txt) and replays 23 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 506 declarations](results/pair-axioms.txt) and replays 34 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
@@ -40,16 +40,28 @@ For a clean checkout, all eight experiments and the same formal check, run the f
 python3.12 scripts/reproduce.py --formal --output ../TLCA-6-replay
 ```
 
-The [v1.0.0 release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) includes the receipt for the tagged commit and file checksums. The [earlier receipt](results/verdict.json) records the proof at [8347065](https://github.com/mhenglein/TLCA-6-basis-decision/tree/83470657b94adbfdff45285c2d40b41be272204c).
+The [clean replay](results/pair.json) and [kernel log](results/pair-formal.txt) cover the two-rule proof. The [v1.0.0 release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) preserves the earlier thirteen-rule result, verification receipt and checksums.
 
-To rebuild the [paper](paper/undecidability.tex) with Tectonic 0.17.0 and the original timestamp, run
+## Papers and editable sources
+
+| Result | Paper | Source |
+| --- | --- | --- |
+| Two rules, one fixed | [PDF](output/pdf/two-rules.pdf) | [LaTeX](paper/two-rules.tex) |
+| Original undecidability proof | [PDF](output/pdf/undecidability.pdf) | [LaTeX](paper/undecidability.tex) |
+| Earlier lower bound | [PDF](output/pdf/lower-bound.pdf) | [LaTeX](paper/lower-bound.tex) |
+| Two-target criterion | [PDF](output/pdf/two-targets.pdf) | [LaTeX](paper/two-targets.tex) |
+
+To rebuild the PDFs in order from the repository root, use Tectonic 0.17.0 with the original timestamps.
 
 ```sh
+SOURCE_DATE_EPOCH=1797120000 tectonic --outdir output/pdf paper/two-rules.tex
 SOURCE_DATE_EPOCH=1797159103 tectonic --outdir output/pdf paper/undecidability.tex
+SOURCE_DATE_EPOCH=1797136120 tectonic --outdir output/pdf paper/lower-bound.tex
+SOURCE_DATE_EPOCH=1797121138 tectonic --outdir output/pdf paper/two-targets.tex
 ```
 
 ## Authorship and review
 
-Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the paper. Separate Codex agents [reviewed the mathematics and formalization](reviews/2026-12-13-verdict.md). This version has had no external peer review.
+Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the papers. Separate Codex agents reviewed the [two-rule result](reviews/2026-12-13-pair.md) and the [original argument](reviews/2026-12-13-verdict.md). This version has had no external peer review.
 
 [How to cite](CITATION.cff) · [Sources and limits](sources/README.md) · [Research history](STATE.md) · [Claims and experiments](research/INDEX.md) · [Issue discussions](https://github.com/mhenglein/TLCA-6-basis-decision/issues?q=is%3Aissue+is%3Aclosed) · [Contributing](CONTRIBUTING.md)

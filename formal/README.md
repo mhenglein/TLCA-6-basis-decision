@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The 379 named theorems use subsets of propext and Quot.sound.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The 506 named theorems use subsets of propext and Quot.sound.
 
 1. [FrontierResearch](FrontierResearch.lean) defines the inputs, conversion, representation and the two-target criterion. Read Rule, Built, Conv, Complete, then criterion.
 2. [Parallel](FrontierResearch/Parallel.lean) gives the common-reduct theorem for this β relation.
@@ -37,6 +37,12 @@ The first-bit control moves left onto a blank and returns to the input. It answe
 
 The main results concern closed β-representation. Separate ordinary results on the four-test and two-open-test variants are outside this formal proof.
 
+## How few rules suffice?
+
+- [Triad](FrontierResearch/Triad.lean) combines [choices](FrontierResearch/TriadSelect.lean), [tests](FrontierResearch/TriadRows.lean), [descent](FrontierResearch/TriadHead.lean) and [binary output](FrontierResearch/TriadWriter.lean). With K and a fixed evaluator, only the other five-argument rule varies.
+- [PairBuild](FrontierResearch/PairBuild.lean) puts both jobs in one rule. [PairShield](FrontierResearch/PairShield.lean) forces the checking branch in a composition witness. [PairTrace](FrontierResearch/PairTrace.lean) also handles a switch that supplies extra arguments. [PairProof](FrontierResearch/PairProof.lean) excludes a shorter successful assignment. [Pair.with_K](FrontierResearch/Pair.lean#L110) leaves only the body of one six-argument rule as input.
+- [Minimum.two](FrontierResearch/Minimum.lean#L51) checks the classical size bound under the same definition. It extracts both a projection and a nonprojection. The [two-rule paper](../output/pdf/two-rules.pdf) gives the joint argument. Both families have closed zero and one controls.
+
 ## Why this model covers ordinary inputs
 
 These are elementary details of the presentation. The final Lean theorem uses the [displayed machine definition](FrontierResearch/Turing.lean#L9) and the [binary input function](FrontierResearch/Binary.lean#L41) directly. It requires correctness only on valid encodings. A parser or a translator between machine conventions is not a premise of the theorem.
@@ -47,6 +53,6 @@ The initial right list is the input, the left list is empty and all further cell
 
 **Parsing.** Read unary numbers to their first zero. Read a leaf by its zero tag and index, checking the index against the arity. A one tag in a body demands two successive subtrees. A one tag in a list demands an arity, a body and the remaining list. A zero tag in a list terminates it. Reject a missing bit, invalid index or leftover suffix. Each request for a child follows a consumed tag. This terminates on finite strings. Induction on a parsed tree gives back the consumed word on re-encoding. Conversely the constructor equations parse each encoded value and leave the suffix intact. This parser argument is ordinary mathematics. Lean proves [prefix uniqueness](FrontierResearch/Binary.lean#L249) without executing a parser.
 
-**Sets.** Suppose two lists have the same members. Induct on a [Built](FrontierResearch.lean#L73) derivation, changing the membership proof at each leaf and retaining applications. Doing this in both directions preserves all representatives, hence `Complete`. To use a decider expecting a single canonical code per set, parse, sort the individual rule codes lexicographically and remove repeats. Re-encode in the required order. This effective preprocessing preserves the question and preserves thirteen distinct entries on the restricted inputs. It would give a forbidden decider on the lists used here.
+**Sets.** Suppose two lists have the same members. Induct on a [Built](FrontierResearch.lean#L73) derivation, changing the membership proof at each leaf and retaining applications. Doing this in both directions preserves all representatives, hence `Complete`. To use a decider expecting a single canonical code per set, parse, sort the individual rule codes lexicographically and remove repeats. Re-encode in the required order. This effective preprocessing preserves the question and preserves the number of distinct entries for each restricted family. It would give a forbidden decider on the lists used here.
 
 **Negative control.** The singleton identity has code `1 10 0 0 0`. The [first-bit machine](FrontierResearch/Turing.lean#L221) accepts it, yet [identity alone fails](FrontierResearch/Controls.lean#L40). So the two successful control runs cannot be mistaken for an adequate decision test. The generated family also has a [nonempty incomplete example](FrontierResearch/Verdict.lean#L75).

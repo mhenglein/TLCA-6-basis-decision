@@ -800,10 +800,10 @@
     {
       "id": "C028",
       "title": "Undecidability with three rules of arity at most five",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C028.md",
-      "owner": "TLCA 6 bounds, issue 52",
-      "next_step": "Review and replay jointly with the two-rule proof.",
+      "owner": "",
+      "next_step": "Reduce the maximum arity with two fixed rules.",
       "depends_on": [
         "C022",
         "C025",
@@ -815,17 +815,22 @@
         "formal/FrontierResearch/TriadRows.lean",
         "formal/FrontierResearch/TriadSelect.lean",
         "formal/FrontierResearch/TriadWriter.lean",
-        "formal/FrontierResearch/Triad.lean"
+        "formal/FrontierResearch/Triad.lean",
+        "results/pair.json",
+        "results/pair-axioms.txt",
+        "results/pair-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-pair.md"
+      ]
     },
     {
       "id": "C029",
       "title": "Undecidability for K and one six-argument proper rule",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C029.md",
-      "owner": "Bounds integrator, issue 55",
-      "next_step": "Check both independent reviews and clean replay.",
+      "owner": "",
+      "next_step": "Test whether arity three suffices at this size.",
       "depends_on": [
         "C028",
         "C026",
@@ -839,17 +844,22 @@
         "formal/FrontierResearch/PairTrace.lean",
         "formal/FrontierResearch/PairShield.lean",
         "formal/FrontierResearch/PairProof.lean",
-        "formal/FrontierResearch/Pair.lean"
+        "formal/FrontierResearch/Pair.lean",
+        "results/pair.json",
+        "results/pair-axioms.txt",
+        "results/pair-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-pair.md"
+      ]
     },
     {
       "id": "C030",
       "title": "A proper basis contains two distinct rules",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C030.md",
-      "owner": "Bounds integrator, issue 57",
-      "next_step": "Check review and replay under the closed beta convention.",
+      "owner": "",
+      "next_step": "Use the bound with C029. Check the independent arity bound.",
       "depends_on": [
         "C021",
         "C001"
@@ -857,9 +867,14 @@
       "evidence": [
         "sources/README.md",
         "notes/2026-12-13-minimum.md",
-        "formal/FrontierResearch/Minimum.lean"
+        "formal/FrontierResearch/Minimum.lean",
+        "results/pair.json",
+        "results/pair-axioms.txt",
+        "results/pair-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-pair.md"
+      ]
     }
   ]
 }
