@@ -72,9 +72,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Constrain reachable transitions without demanding a unique operator.
 
-- [C016: Nested identity tests with one arity per operation are NP-complete](../research/claims/C016.md) (supported)
+- [C016: Nested identity tests with one arity per operation are NP-complete](../research/claims/C016.md) (established)
   - Owner: unassigned
   - Next: Handle a symbol used at multiple arities.
+
+- [C017: Repeated identity tests around the flip can be bypassed](../research/claims/C017.md) (established)
+  - Owner: unassigned
+  - Next: Handle the initial use of composition on an argument before the checking rule.
 
 ## Experiments
 

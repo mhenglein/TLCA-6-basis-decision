@@ -42,3 +42,5 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 ## After fixed arities
 
 [C016](claims/C016.md) resolves nested fixed-arity equations. For [Q002](questions/Q002.md), study an operation used both as a value and as a function. The proposed marker translation can change the answer on four equations. Preserve the relation between these uses. Check joint assignments over actual input rules even if arbitrary lambda solutions can be decided.
+
+[C017](claims/C017.md) excludes the proposed change to guarding the flip. For mixed arities, first try a variable used at just two consecutive arities, including zero and one. Check any rule for sharing information between the two uses against the four-equation counterexample in C016. A solution of the general equation problem would still require the separate step of constructing witnesses over the actual proper input.

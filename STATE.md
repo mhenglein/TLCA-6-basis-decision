@@ -39,3 +39,5 @@ With I,K,T given, a rule acting as p (p (q (q x))) makes a basis, while p (q (p 
 ## Nested identity equations
 
 [C016](research/claims/C016.md) gives a decision algorithm for arbitrary nesting with one arity per unknown. The explicit equations are NP-complete. A family of finite proper bases has the same decision answers by an effective translation. [E005](experiments/records/E005.md) checks the construction. The mixed-arity counterexample in the [proof](notes/2026-12-13-transition.md) prevents turning that translation directly into an algorithm for arbitrary inputs.
+
+The [clean replay](results/ranked.json) covers all five experiments. The [review](reviews/2026-12-13-transition.md) also covers [C017](research/claims/C017.md), which rules out an attempt to guard the flip in place of composition. Neither result changes the formal inventory. The first unhandled case for this approach is the relation between a bare symbol and its unary application.

@@ -39,7 +39,8 @@
       "evidence": [
         "sources/README.md",
         "notes/2026-12-13-probe.md",
-        "notes/2026-12-13-transition.md"
+        "notes/2026-12-13-transition.md",
+        "notes/2026-12-13-flip.md"
       ],
       "reviews": []
     },
@@ -426,7 +427,7 @@
     {
       "id": "C016",
       "title": "Nested identity tests with one arity per operation are NP-complete",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
       "next_step": "Handle a symbol used at multiple arities.",
@@ -439,7 +440,9 @@
         "notes/2026-12-13-transition.md",
         "sources/README.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-transition.md"
+      ]
     },
     {
       "id": "E005",
@@ -454,9 +457,29 @@
       "evidence": [
         "experiments/ranked.py",
         "experiments/projection_tables/replay.py",
-        "experiments/manifest.json"
+        "experiments/manifest.json",
+        "results/ranked.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-transition.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Repeated identity tests around the flip can be bypassed",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "",
+      "next_step": "Handle the initial use of composition on an argument before the checking rule.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "notes/2026-12-13-flip.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-transition.md"
+      ]
     }
   ]
 }
