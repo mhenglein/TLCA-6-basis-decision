@@ -1,10 +1,12 @@
 # Research state
 
-13 December 2026. **The basis problem for finite proper combinators is undecidable under β-conversion.** [Read the paper](output/pdf/undecidability.pdf) and [the Lean theorem](formal/FrontierResearch/Turing.lean#L201). The [problem](research/problem.md) includes erasure, copying, unbounded finite arity, the empty set and all closed pure targets. The TLCA sheet leaves the equality convention implicit. See the [evidence for using β](sources/README.md). No claim about βη or priority is intended.
+13 December 2026. **The basis problem for finite proper combinators is undecidable under β-conversion.** [Read the two-rule paper](output/pdf/two-rules.pdf) and [the Lean theorem](formal/FrontierResearch/Pair.lean#L110). The [problem](research/problem.md) includes erasure, copying, unbounded finite arity, the empty set and all closed pure targets. The TLCA sheet leaves the equality convention implicit. See the [evidence for using β](sources/README.md). No claim about βη or priority is intended.
 
 ## Current work
 
-[Issue 52](https://github.com/mhenglein/TLCA-6-basis-decision/issues/52) tests whether three rules suffice. [C028](research/claims/C028.md) is a proposed strengthening. The existing theorem and v1.0.0 are unchanged.
+[C029](research/claims/C029.md) proves undecidability for K plus one proper rule of arity six. It uses the three rules of [C028](research/claims/C028.md). By [C030](research/claims/C030.md) two rules are necessary. See the [review](reviews/2026-12-13-pair.md), [LaTeX](paper/two-rules.tex) and [combined replay](results/pair.json) for 506 theorems and 34 modules. The release below is unchanged.
+
+[Issue 59](https://github.com/mhenglein/TLCA-6-basis-decision/issues/59) investigates reducing the maximum arity to three. [Issue 61](https://github.com/mhenglein/TLCA-6-basis-decision/issues/61) checks the known obstruction at arity two under closed β.
 
 ## Result and verification
 

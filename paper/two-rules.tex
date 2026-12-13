@@ -5,7 +5,7 @@
 \usepackage[colorlinks=true,urlcolor=ink,pdfauthor={Marcus Henglein},pdftitle={Undecidability for K and one proper combinator}]{hyperref}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3.5pt}
 \newcommand{\head}[2]{{\small\color{ink}TLCA 6\quad/\quad #1\hfill 13 December 2026\quad/\quad #2}\par\vspace{2pt}}
 \newcommand{\sect}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
 \newcommand{\be}{=_{\beta}}
@@ -16,7 +16,7 @@
 \newcommand{\prev}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/output/pdf/undecidability.pdf}{earlier paper}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-6-basis-decision}{github.com/mhenglein/TLCA-6-basis-decision}}
 \begin{document}
-\fontsize{10.9}{13.3}\selectfont
+\fontsize{10.8}{12.9}\selectfont
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
 \head{THE BOUND}{1}
@@ -46,7 +46,9 @@ From each closed $S,K$ program $M$ we will construct both inputs. A program equa
 \sect{Why two is sharp}
 We use weak head steps, contracting $(\lambda u.A)\,B\,\vec C$ to $A[B/u]\,\vec C$. A path to a free head replays under substitution and with extra operands, by the substitution lemma at each step. Conversely, if an instance reaches a free head, trace the path back to the original term on fresh names. Before a substituted name is exposed, all steps agree. A leading lambda would persist. We count one step per contracted binder. A term convertible to a variable-headed normal form reaches the same head with the same number of arguments by normal order and confluence.
 
-On a tree of rules and names, a head path to a name consumes whole groups of binders. Indeed the body and the unreduced operands are trees, and too few operands would leave a lambda. Apply a representative of $K$ to two fresh names. The final group returning the first name bare must be a projection, since a body with a fork leaves an application. A basis must also give $f(gx)$ by applying a representative of $\lambda f g x.f(gx)$ to three fresh names. Until $x$ is consumed it is the last operand. An earlier free head cannot work with $x$ still last. The group consuming $x$ takes it last with no excess. A projection loses it or exposes it as head. This argument concerns the rules at two particular contractions, regardless of the shape of either representing tree. The last contraction for $K$ needs a rule with a one-leaf body, the other a rule with a fork. A singleton cannot contain both. This is the \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/new-proof-for-craigs-theorem/888D7384A22A933DF532B8F9115EB07F}{Craig bound}, see Barendregt (1984), Exercise 8.5.15.
+\textbf{Group lemma.} Decompose a tree as a name or rule followed by a list of operands. A name stops the path. A rule of arity $d$ with fewer than $d$ operands would leave a lambda. Otherwise contract its $d$ binders. Substitution in its applicative body gives another tree, followed by exactly the unused suffix of the list. Induction on the path length proves this at every group, including repeated uses of the same rule. Each group costs at least one step since there is no body on zero names.
+
+Apply a representative of $K$ to two fresh names. The last group returns the first name bare, so it has no unused suffix and its body is a leaf. A fork would leave an application. Now apply a representative of $\lambda f g x.f(gx)$ to fresh $f,g,x$. Until consumed, $x$ remains the final operand and occurs nowhere else. An earlier free head with $x$ still last cannot give $f(gx)$ by confluence. Thus some group takes $x$ last, with no suffix. A leaf would lose $x$ or expose it as head. This group needs a fork. One rule cannot have both shapes. This is the \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/new-proof-for-craigs-theorem/888D7384A22A933DF532B8F9115EB07F}{Craig bound}, see Barendregt (1984), Exercise 8.5.15.
 
 {\small Lean\quad \lean{Minimum}{Minimum.two}\quad \lean{PairBuild}{PairBuild.simulate}\quad \lean{Consume}{Consume.required}}
 \newpage
@@ -99,7 +101,7 @@ Passing means conversion to $z$ on a fresh name, using the same assignment throu
 \newpage
 \head{ARBITRARY EXPRESSIONS OVER THE RULES}{3}
 \sect{Why composition forces the checking branch}
-Suppose either input is complete. Apply a representative of composition to fresh $f,g,x$. At the first consumption of $x$ on page 1, $K$ loses it and $R$ exposes it. In the triple only $J$ remains. In the pair only $U$ remains. The earlier operands are literal trees on the input with at most $f,g$ free. We show that $U$ must give its $J$ branch with $x$ unchanged.
+Suppose either input is complete. Apply a representative of composition to fresh $f,g,x$. At the first consumption of $x$ on page 1, $K$ loses it and $R$ exposes it. In the triple only $J$ remains. In the pair only $U$ remains. The earlier operands are literal trees over the input and $f,g$. By the group lemma this contraction replaces the \emph{whole term} by the instantiated body. There is no surrounding head or trailing operand. Hence that body itself converts to $f(gx)$, not merely to $g\,x$.
 
 \textbf{Switch lemma.} Allow $s$ to be any term over the older names. Suppose some instance of $T_s(l,r)$ reaches a free head. On fresh $l,r$ the generic switch reaches $v\,W_1\cdots W_q$, where $v$ is $l,r$ or an older name. Indeed, until a free head appears every generic step is forced in the instance, and a leading lambda would stop it. Replay on any other branches gives precisely that prefix with simultaneous substitution into $v$ and every $W_i$. This permits arbitrarily many copies of either branch inside the $W_i$.
 
@@ -137,7 +139,7 @@ Minimize the length of this generic head path over all passing assignments by in
 \sect{Exclude the checking body}
 Let the minimum be $N$. The first consuming group and its predecessors cost $j>0$ steps. Thus the path from the checking body on $h$ costs at most $N-j$. At that group save the four operands $k',G',a',b'$ of $J$ (for $U$, omit the switch operand). These are unreduced trees on the input and the four older names by page 1. Replace those names by the input $K$, keeping $h$ free. The four resulting terms are closed input trees, since we close the saved operands before reducing them. Use the first two as the new assignment. Replay preserves the path length and the final head $h$.
 
-To see that all tests pass, induct over their seven blocks in order. Each has form $L^7[C[L^7[h]]]$ with only $h$ free. Tracing the outside exposes the hole of $L$ with some count $q$. Trace back also to $L^7[C[y]]$ on fresh $y$, treating every inner $L^7[h]$ as the same hole. It must expose $y$ with some count $d$. Replay gives $d+7q=6$. Thus $q=0$ and $L$ passes. Strip the outside by replay. The inner $L^7[h]$ reaches bare $h$, so tracing through it leaves $C[y]$ reaching $y$ with six operands. Rename $y$ to $h$ and continue, down to the empty list.
+To see that all tests pass, induct over their seven blocks in order. Each has form $L^7[C[L^7[h]]]$ with only $h$ free. Tracing the outside exposes the hole of $L$ with some count $q$. Trace back also to $L^7[C[y]]$ on fresh $y$, treating every inner $L^7[h]$ as the same hole. It must expose $y$ with some count $d$. Indeed if $L[y]\wh y\,\vec A$ with $|\vec A|=q$, then $L^{i+1}[h]\wh L^i[h]\,\vec A[L^i[h]/y]$ by the same path. Starting at $h$, induction with these extra operands gives head $h$ and count $(i+1)q$. Determinism now gives $d+7q=6$. Thus $q=0$ and $L$ passes. Strip the outside by replay. The inner $L^7[h]$ reaches bare $h$, so tracing through it leaves $C[y]$ reaching $y$ with six operands. Rename $y$ to $h$ and continue, down to the empty list.
 
 The whole closed body is an instance of its outermost test, which is the first test on $k',G'$. Thus it is itself a substitution instance of the generic computation for the new assignment. That computation reaches a variable head by the count argument. Its path replays as a prefix, so its length is at most $N-j<N$, contradicting minimality. Hence the fixed body $R$ is reached, possibly on four trees $W_i(\vec y)$. In readback test $j$, the last selector returns exactly $W_j$. Its instance gives $z$ with $y_j=z$ and all others $z\,z$. The projection argument forces $W_j\wh y_j$. Substitution gives the full applied $R$ law. Page 2 now excludes $M=_{\CL}N_1$.
 

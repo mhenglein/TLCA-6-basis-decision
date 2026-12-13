@@ -120,17 +120,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Ordinary corollary. A formal many-one classification is separate from C026.
 
-- [C028: Undecidability with three rules of arity at most five](../research/claims/C028.md) (supported)
-  - Owner: TLCA 6 bounds, issue 52
-  - Next: Review and replay jointly with the two-rule proof.
+- [C028: Undecidability with three rules of arity at most five](../research/claims/C028.md) (established)
+  - Owner: unassigned
+  - Next: Reduce the maximum arity with two fixed rules.
 
-- [C029: Undecidability for K and one six-argument proper rule](../research/claims/C029.md) (supported)
-  - Owner: Bounds integrator, issue 55
-  - Next: Check both independent reviews and clean replay.
+- [C029: Undecidability for K and one six-argument proper rule](../research/claims/C029.md) (established)
+  - Owner: unassigned
+  - Next: Test whether arity three suffices at this size.
 
-- [C030: A proper basis contains two distinct rules](../research/claims/C030.md) (supported)
-  - Owner: Bounds integrator, issue 57
-  - Next: Check review and replay under the closed beta convention.
+- [C030: A proper basis contains two distinct rules](../research/claims/C030.md) (established)
+  - Owner: unassigned
+  - Next: Use the bound with C029. Check the independent arity bound.
 
 ## Experiments
 

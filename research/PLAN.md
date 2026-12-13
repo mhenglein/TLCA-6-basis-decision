@@ -4,11 +4,15 @@
 
 13 December 2026. [C025](claims/C025.md) answers the β decision problem negatively. [C026](claims/C026.md) checks the full Turing statement on explicit finite inputs. There is no remaining mathematical step for that scope. The [paper](../output/pdf/undecidability.pdf), [proof guide](../formal/README.md) and [review](../reviews/2026-12-13-verdict.md) describe the result and its boundaries.
 
-Remaining bibliographic work is to verify the Statman papers not available in full. No priority conclusion depends on treating an unsuccessful search as evidence of absence. A possible separate mathematical question is the smallest total number of rules sufficient for undecidability. No minimality claim follows from the construction.
+Remaining bibliographic work is to verify the Statman papers not available in full. No priority conclusion depends on treating an unsuccessful search as evidence of absence.
 
 ## Smaller inputs
 
-For [C028](claims/C028.md), verify the [three-rule construction](../notes/2026-12-13-triad.md) with two fixed rules. Then try two rules, separately lower the maximum arity and formalize the many-one reduction. Distinguish a failed construction from a decision procedure.
+[C028](claims/C028.md) uses three rules. [C029](claims/C029.md) reaches two, the [minimum](claims/C030.md). Next bound every arity by three, check the lower bound for arity two under closed β, and formalize a many-one reduction. Distinguish any failed construction from a decision procedure.
+
+## Publication requirement
+
+For every paper and subsequent revision, keep editable LaTeX and all required local inputs in `paper/` and a matching compiled PDF in `output/pdf/`. Link both files directly from the [README](../README.md), with a reproducible build command. Build serially from a clean checkout, inspect the pages and links, and verify the published files on the public default branch before reporting publication. Label working results, attribution and Lean scope explicitly. Publish only this project's work.
 
 ## Historical plan and tests
 
