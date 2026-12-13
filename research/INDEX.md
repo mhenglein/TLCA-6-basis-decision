@@ -92,15 +92,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Allow a binary operation to pass a computed argument when its first operand is already present.
 
-- [C021: The input rule taking the final variable in Lean](../research/claims/C021.md) (supported)
+- [C021: The input rule taking the final variable in Lean](../research/claims/C021.md) (established)
   - Owner: unassigned
   - Next: Decide the remaining search for correlated earlier trees.
 
-- [C022: The proper rule for simultaneous identity equations in Lean](../research/claims/C022.md) (supported)
+- [C022: The proper rule for simultaneous identity equations in Lean](../research/claims/C022.md) (established)
   - Owner: unassigned
   - Next: Force or rule out an unbounded computation over actual input trees.
 
-- [C023: The four-rule exact-one reduction and exact size in Lean](../research/claims/C023.md) (supported)
+- [C023: The four-rule exact-one reduction and exact size in Lean](../research/claims/C023.md) (established)
   - Owner: unassigned
   - Next: Separate the unbounded witness problem from the finite size of the input.
 

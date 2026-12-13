@@ -8,7 +8,7 @@
 
 ## Lower bound and formal scope
 
-[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. Lean now checks the [first consumption of x](research/claims/C021.md), [both directions of simultaneous testing](research/claims/C022.md) and [the concrete reduction and its size](research/claims/C023.md). The last step uses the [count equations](research/claims/C010.md). The [paper](output/pdf/lower-bound.pdf) includes the remaining ordinary arguments about polynomial time and the starting problem. A proof for arbitrary proper inputs is still missing.
+[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. Lean now checks the [first consumption of x](research/claims/C021.md), [both directions of simultaneous testing](research/claims/C022.md) and [the concrete reduction and its size](research/claims/C023.md). The last step uses the [count equations](research/claims/C010.md). The [paper](output/pdf/lower-bound.pdf) includes the remaining ordinary arguments about polynomial time and the starting problem. See the [independent reviews](reviews/2026-12-13-encoding.md) and the [193-theorem replay](results/encoding.json). A decision result for arbitrary proper inputs is still missing.
 
 ## Tests on one unknown
 

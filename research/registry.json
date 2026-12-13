@@ -265,7 +265,8 @@
         "paper/lower-bound.tex"
       ],
       "reviews": [
-        "reviews/2026-12-13-guards.md"
+        "reviews/2026-12-13-guards.md",
+        "reviews/2026-12-13-encoding.md"
       ]
     },
     {
@@ -298,7 +299,8 @@
       "next_step": "Go beyond fixed capacities in the equation tests.",
       "depends_on": [
         "C009",
-        "C010"
+        "C010",
+        "C023"
       ],
       "evidence": [
         "paper/lower-bound.tex",
@@ -307,7 +309,8 @@
         "notes/2026-12-13-guards.md"
       ],
       "reviews": [
-        "reviews/2026-12-13-guards.md"
+        "reviews/2026-12-13-guards.md",
+        "reviews/2026-12-13-encoding.md"
       ]
     },
     {
@@ -604,7 +607,7 @@
     {
       "id": "C021",
       "title": "The input rule taking the final variable in Lean",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C021.md",
       "owner": "",
       "next_step": "Decide the remaining search for correlated earlier trees.",
@@ -616,14 +619,19 @@
       "evidence": [
         "formal/FrontierResearch/Consume.lean",
         "notes/2026-12-13-consume.md",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/encoding.json",
+        "results/encoding-axioms.txt",
+        "results/encoding-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-encoding.md"
+      ]
     },
     {
       "id": "C022",
       "title": "The proper rule for simultaneous identity equations in Lean",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
       "next_step": "Force or rule out an unbounded computation over actual input trees.",
@@ -635,14 +643,19 @@
       "evidence": [
         "formal/FrontierResearch/Guard.lean",
         "notes/2026-12-13-guardrule.md",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/encoding.json",
+        "results/encoding-axioms.txt",
+        "results/encoding-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-encoding.md"
+      ]
     },
     {
       "id": "C023",
       "title": "The four-rule exact-one reduction and exact size in Lean",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C023.md",
       "owner": "",
       "next_step": "Separate the unbounded witness problem from the finite size of the input.",
@@ -653,9 +666,16 @@
       "evidence": [
         "formal/FrontierResearch/Encoding.lean",
         "notes/2026-12-13-encoding.md",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/encoding.json",
+        "results/encoding-axioms.txt",
+        "results/encoding-formal.txt",
+        "paper/lower-bound.tex",
+        "output/pdf/lower-bound.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-encoding.md"
+      ]
     }
   ]
 }
