@@ -1,10 +1,7 @@
 import FrontierResearch.Tests
 
-/-! Selector equations for the proposed three-rule construction.
-
-The file is deliberately small and keeps the selector as an ordinary
-application tree.  It is an exploratory component of the next reduction,
-not part of the released thirteen-rule proof. -/
+/-! One eraser law suffices for all four readbacks and the four operations.
+The zero-based index n selects operand n+1 with n+2 arguments. -/
 namespace FrontierResearch.TriadSelect
 open FrontierResearch
 open T Force

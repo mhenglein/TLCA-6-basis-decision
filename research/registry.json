@@ -800,10 +800,10 @@
     {
       "id": "C028",
       "title": "Undecidability with three rules of arity at most five",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C028.md",
       "owner": "TLCA 6 bounds, issue 52",
-      "next_step": "Specialize the forced operation to selectors and verify the syntax writer.",
+      "next_step": "Review and replay jointly with the two-rule proof.",
       "depends_on": [
         "C022",
         "C025",
@@ -812,7 +812,10 @@
       "evidence": [
         "notes/2026-12-13-triad.md",
         "formal/FrontierResearch/TriadHead.lean",
-        "formal/FrontierResearch/TriadRows.lean"
+        "formal/FrontierResearch/TriadRows.lean",
+        "formal/FrontierResearch/TriadSelect.lean",
+        "formal/FrontierResearch/TriadWriter.lean",
+        "formal/FrontierResearch/Triad.lean"
       ],
       "reviews": []
     }

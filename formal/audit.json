@@ -2722,6 +2722,269 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c4_eq_pTerm",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c5_eq_outTerm",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.app1",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.app2",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.app3",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.app4",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.app5",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.sel0",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.sel1",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.sel2",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.sel3",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.sel4",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c5_read1",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c5_read2",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c5_read3",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c5_read4",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c4_op0",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c4_op1",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c4_op2",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.c4_op3",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.output_eq",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.outer_erase",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.read1",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.read2",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.read3",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.read4",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.op1",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.op2",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.op3",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadSelect.op4",
+      "module": "FrontierResearch.TriadSelect",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.shape",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.readback",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.head_ok",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.implement",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.meaning",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.calculation",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.zero",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.one",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.separates",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.positive",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.negative",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.fixed",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.distinct",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.size",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Triad.arity",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.obstruction",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Triad.restricted",
+      "module": "FrontierResearch.Triad",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }
