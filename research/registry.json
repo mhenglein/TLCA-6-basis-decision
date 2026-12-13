@@ -1069,7 +1069,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Test exchange for A (B x x) in both orders. Its composition test already succeeds.",
+      "next_step": "Test A (B x) (x x) beyond the weight bound of C040.",
       "depends_on": [
         "C035",
         "C036",
@@ -1127,7 +1127,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Test exchange for A (B x x) and separate witness typing from primitive typing.",
+      "next_step": "Use C040 for a repeated last argument. Test the four smallest earlier-repeat shapes.",
       "depends_on": [
         "C038"
       ],
@@ -1153,6 +1153,26 @@
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "Exact classification without self-application of the repeated last parameter",
+      "status": "established",
+      "path": "research/claims/C040.md",
+      "owner": "",
+      "next_step": "Try to extend the path weight to the case t (b x) (x x).",
+      "depends_on": [
+        "C036",
+        "C037",
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-13-corners.md",
+        "notes/2026-12-13-corners-check.py"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-corners.md"
       ]
     }
   ]

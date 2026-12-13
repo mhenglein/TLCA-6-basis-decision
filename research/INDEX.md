@@ -168,6 +168,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test the converse of the machine reduction with latent binders.
 
+- [C040: Exact classification without self-application of the repeated last parameter](../research/claims/C040.md) (established)
+  - Owner: unassigned
+  - Next: Try to extend the path weight to the case t (b x) (x x).
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -218,11 +222,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Test exchange for A (B x x) in both orders. Its composition test already succeeds.
+  - Next: Test A (B x) (x x) beyond the weight bound of C040.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Test exchange for A (B x x) and separate witness typing from primitive typing.
+  - Next: Use C040 for a repeated last argument. Test the four smallest earlier-repeat shapes.
 
 - [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
   - Owner: unassigned

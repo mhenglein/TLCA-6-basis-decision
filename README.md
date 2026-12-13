@@ -20,7 +20,9 @@ Positive instances are recognizable. Search for expressions representing S and K
 
 ## What if only one argument repeats?
 
-This restriction is [open here](research/questions/Q004.md). We have an [exact test for one family](formal/FrontierResearch/LastBlock.lean#L155). For example, `b x (t x)` works with K. Replacing both uses of x by `x x` makes the pair incomplete. A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
+The [general case](research/questions/Q004.md) remains open. Suppose the last argument `x` repeats, the other two occur once each and the body contains no `x x`. We give an [exact test](notes/2026-12-13-corners.md) on paper. With two copies of `x`, only `t x (b x)` and `b x (t x)` work out of all 60 bodies. Lean checks the [positive family and a substitution test](formal/FrontierResearch/LastBlock.lean#L155).
+
+A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
 [Further tests](reviews/2026-12-13-variants.md) cover simple types for each rule and the effect of adding η-conversion. Both decision questions remain open here.
 

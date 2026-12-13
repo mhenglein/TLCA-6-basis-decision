@@ -7,7 +7,7 @@
 ## Current tasks
 
 - [Review manuscript](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70). Keep the direct halting proof and both bounds self-contained. Retain [separate proof and definition reviews](../reviews/2026-12-13-manuscript.md), reproducible checks and the original scoreboard link. External submission and preprint publication are separate decisions.
-- [One repeated parameter](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69). Start with K and a ternary body using two parameters exactly once. Test the last-parameter case explicitly. [C038](claims/C038.md) narrows the individually simply typable intersection. [C039](claims/C039.md) separates β from βη. For [Q004](questions/Q004.md) and [Q005](questions/Q005.md) test exchange for A (B x x) next. For [Q006](questions/Q006.md) test whether fresh extra operands preserve the decreasing measure. Do not extend C033 or C034 to these restrictions without proof.
+- [One repeated parameter](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69). Start with K and a ternary body using two parameters exactly once. Test the last-parameter case explicitly. [C038](claims/C038.md) narrows the individually simply typable intersection. [C039](claims/C039.md) separates β from βη. [C040](claims/C040.md) settles the simply typable case with only the last parameter repeated. For [Q004](questions/Q004.md) test A (B x) (x x). For [Q005](questions/Q005.md) take an earlier repeated parameter. For [Q006](questions/Q006.md) test whether fresh extra operands preserve the decreasing measure. Do not extend C033 or C034 to these restrictions without proof.
 
 ## Results in research order
 
