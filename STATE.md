@@ -8,6 +8,10 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [Issue 70](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70) brings the direct proof and both lower bounds into one [review manuscript](paper/ternary.tex). See the [independent checks and reproduction record](reviews/2026-12-13-manuscript.md). The Lean statements and tagged releases are unchanged. [Issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) separately asks about two single-use parameters.
 
+## What remains under stronger restrictions
+
+[One repeated parameter](research/questions/Q004.md) is open. [C035](research/claims/C035.md) proves on paper that only one occurrence count has to grow. [C036](research/claims/C036.md) gives a Lean criterion for a shared replacement tree. [C037](research/claims/C037.md) gives a necessary position for a repeated last parameter. For two copies of that parameter, four of the sixty labelled bodies are still unclassified. See the [review and checks](reviews/2026-12-13-single.md) and the [753-declaration replay](results/block.json). These results are separate from the manuscript.
+
 ## Sharp bounds and halting
 
 - [C031](research/claims/C031.md) uses three rules of arities 3, 2 and 3. [C033](research/claims/C033.md) combines two of their roles in a single ternary rule. The first operand selects which part of the rule runs and carries data for the computation.

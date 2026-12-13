@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [740 audited declarations](../results/sharp-axioms.txt) across 56 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [753 audited declarations](../results/block-axioms.txt) across 57 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -58,6 +58,10 @@ The main results concern closed β-representation. Separate ordinary results on 
 [HaltRun.transition](FrontierResearch/HaltRun.lean#L134) gives directed reductions for each transition, starting with a head S step. [HaltFresh](FrontierResearch/HaltFresh.lean) recovers the eraser itself under β. [HaltLaw.strict](FrontierResearch/HaltLaw.lean#L106) preserves the first step in the marked computation. [HaltCost](FrontierResearch/HaltCost.lean) bounds the remaining head steps after contraction. [HaltResult.terminates](FrontierResearch/HaltResult.lean#L36) uses strict descent to rule out divergence. [Halting.iff_halts](FrontierResearch/Halting.lean#L51) replaces both halt answers by zero and proves the equivalence for the original machine. The list in the theorem is definitionally `Halting.input M xs`.
 
 The input map is a total Lean definition. This equivalence and the separate binary decision obstruction are checked directly. Interpreting finite tables as general algorithms, recognizing positive instances by enumeration and translating between list and set conventions are ordinary mathematics. The [controls](FrontierResearch/Halting.lean#L73) cover either halt bit, moves both ways and a machine moving forever.
+
+## A separate single-repeat family
+
+[LastBlock.exact_graft](FrontierResearch/LastBlock.lean#L81) handles simultaneous replacement of the final argument by an arbitrary tree on that argument. A non-leaf replacement cannot distinguish a variable from a suitable constant function. [LastBlock.classification](FrontierResearch/LastBlock.lean#L155) gives a total test for two padded spines with the two older arguments used once, in either order. See the [exact scope and examples](../notes/2026-12-13-last-block.md). This module is independent of the manuscript’s undecidability proof. The fixed-count modification and the broader position test are outside the Lean proof.
 
 ## Why this model covers ordinary inputs
 

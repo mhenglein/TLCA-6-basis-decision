@@ -31,7 +31,7 @@ The reader requested explicit limits. The sheet leaves equality implicit. The pr
 
 ## Reproduction
 
-The [fresh source run](../results/manuscript.json) at [3bf4bc9](https://github.com/mhenglein/TLCA-6-basis-decision/commit/3bf4bc9a38cdf47aad1131f361f1286868f493e7) used Python 3.12.5, Lean 4.33.1 and two Lean worker threads. It passed 35 tests, the eight registered experiment checks and [kernel replay](../results/manuscript-formal.txt) of all 56 modules. The audit matched [740 declarations](../results/sharp-axioms.txt) with only subsets of `propext` and `Quot.sound`. The Lean source and audit inventory match v1.1.0. This is a clean checkout using installed tools, not an installation test.
+The [fresh source run](../results/manuscript.json) at [3bf4bc9](https://github.com/mhenglein/TLCA-6-basis-decision/commit/3bf4bc9a38cdf47aad1131f361f1286868f493e7) used Python 3.12.5, Lean 4.33.1 and two Lean worker threads. It passed 35 tests, the eight registered experiment checks and [kernel replay](../results/manuscript-formal.txt) of all 56 modules. The audit matched [740 declarations](../results/sharp-axioms.txt) with only subsets of `propext` and `Quot.sound`. At that revision the Lean source and audit inventory match v1.1.0. The [current replay](../results/block.json) also covers [thirteen additional declarations](../formal/FrontierResearch/LastBlock.lean) in a separate research module. No manuscript theorem depends on them. The check uses installed tools in a clean source checkout.
 
 Run the following in a clean checkout, choosing a new path for the receipt.
 

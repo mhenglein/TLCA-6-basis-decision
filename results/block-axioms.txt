@@ -1,0 +1,753 @@
+'FrontierResearch.k_one' does not depend on any axioms
+'FrontierResearch.k_two' does not depend on any axioms
+'FrontierResearch.s_two' does not depend on any axioms
+'FrontierResearch.sub_renaming' depends on axioms: [Quot.sound]
+'FrontierResearch.ren_id' depends on axioms: [Quot.sound]
+'FrontierResearch.open_lam' depends on axioms: [Quot.sound]
+'FrontierResearch.bracket' depends on axioms: [Quot.sound]
+'FrontierResearch.eliminate' depends on axioms: [Quot.sound]
+'FrontierResearch.replaceSK' does not depend on any axioms
+'FrontierResearch.criterion' depends on axioms: [Quot.sound]
+'FrontierResearch.sk_complete' depends on axioms: [Quot.sound]
+'FrontierResearch.empty_incomplete' does not depend on any axioms
+'FrontierResearch.no_nullary' does not depend on any axioms
+'FrontierResearch.Parallel.ren_ren' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.sub_ren' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.ren_sub' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.sub_sub' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.plug_sub' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.sub_plug' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.ren_plug' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.refl' does not depend on any axioms
+'FrontierResearch.Parallel.Step.rename' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.lift_step' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.substitute' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.plug' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.triangle' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Parallel.Steps.trans' does not depend on any axioms
+'FrontierResearch.Parallel.strip' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Parallel.confluence' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Parallel.Steps.lift' does not depend on any axioms
+'FrontierResearch.Parallel.Steps.app' does not depend on any axioms
+'FrontierResearch.Parallel.common' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Controls.all_identity' does not depend on any axioms
+'FrontierResearch.Controls.normal_fixed' does not depend on any axioms
+'FrontierResearch.Controls.k_fixed' does not depend on any axioms
+'FrontierResearch.Controls.i_fixed' does not depend on any axioms
+'FrontierResearch.Controls.identity_incomplete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Controls.nonvar_sub' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_ren' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_sub' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_step' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_steps' depends on axioms: [propext]
+'FrontierResearch.Controls.body_safe' depends on axioms: [propext]
+'FrontierResearch.Controls.close_safe' depends on axioms: [propext]
+'FrontierResearch.Controls.rule_safe' depends on axioms: [propext]
+'FrontierResearch.Controls.selector_required' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Head.measure' does not depend on any axioms
+'FrontierResearch.Head.Measured.forget' does not depend on any axioms
+'FrontierResearch.Head.extend_up' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.Measured.rename' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.liftMeasured' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.extend_lift' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.Measured.substitute' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.measured_plug' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.Path.trans' does not depend on any axioms
+'FrontierResearch.Head.split' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.factor_measured' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.factor' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.commute' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.pull_path' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.Spine.backward' does not depend on any axioms
+'FrontierResearch.Head.Spine.forward' does not depend on any axioms
+'FrontierResearch.Head.reach' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.expose' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Head.expose_name' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Head.Move.step' does not depend on any axioms
+'FrontierResearch.Head.Path.steps' does not depend on any axioms
+'FrontierResearch.Head.Move.unique' does not depend on any axioms
+'FrontierResearch.Head.Move.substitute' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.Path.substitute' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.Spine.stuck' does not depend on any axioms
+'FrontierResearch.Head.cases_head' does not depend on any axioms
+'FrontierResearch.Head.trace' depends on axioms: [Quot.sound]
+'FrontierResearch.Head.Spine.substitute' does not depend on any axioms
+'FrontierResearch.Head.Spine.bare' does not depend on any axioms
+'FrontierResearch.Counts.wk0' depends on axioms: [Quot.sound]
+'FrontierResearch.Counts.count' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.projection' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.wk2' depends on axioms: [Quot.sound]
+'FrontierResearch.Counts.eraser' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.args_sub' does not depend on any axioms
+'FrontierResearch.Counts.adds_of_inverse' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.path_left' does not depend on any axioms
+'FrontierResearch.Counts.Args.combine' does not depend on any axioms
+'FrontierResearch.Counts.chain_adds' does not depend on any axioms
+'FrontierResearch.Counts.path_tail' does not depend on any axioms
+'FrontierResearch.Counts.args_expose' does not depend on any axioms
+'FrontierResearch.Counts.choose_finite' does not depend on any axioms
+'FrontierResearch.Counts.exact_one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.elementary' does not depend on any axioms
+'FrontierResearch.Counts.identity' does not depend on any axioms
+'FrontierResearch.Counts.flip' does not depend on any axioms
+'FrontierResearch.Counts.selected' does not depend on any axioms
+'FrontierResearch.Counts.inverse' does not depend on any axioms
+'FrontierResearch.Counts.realize' does not depend on any axioms
+'FrontierResearch.Counts.read_tests' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.write_tests' does not depend on any axioms
+'FrontierResearch.Counts.tests_iff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.empty_clause' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Counts.single_clause' does not depend on any axioms
+'FrontierResearch.Cancel.fill_var' does not depend on any axioms
+'FrontierResearch.Cancel.fill_old' does not depend on any axioms
+'FrontierResearch.Cancel.fill_fill' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.fill_refl' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.fill_ap' does not depend on any axioms
+'FrontierResearch.Cancel.step_head_cancel' does not depend on any axioms
+'FrontierResearch.Cancel.steps_head_cancel_aux' does not depend on any axioms
+'FrontierResearch.Cancel.steps_head_cancel' does not depend on any axioms
+'FrontierResearch.Cancel.beta_conv' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.step_conv' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.steps_conv' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.conv_head_cancel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.steps_substitute' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.conv_substitute' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.fill_steps' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.fill_conv' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.recover' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.pad_succ' does not depend on any axioms
+'FrontierResearch.Cancel.ignore_arg' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.eat_pad' depends on axioms: [Quot.sound]
+'FrontierResearch.Cancel.no_extra' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.same_spine' does not depend on any axioms
+'FrontierResearch.Cancel.protected_x' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.protected_g' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.no_f' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.cancel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.strip_one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.strip_all' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.extract' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.wrap_iff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.repeated_hole' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.applied_hole' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Cancel.missing_hole' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.from_closed' does not depend on any axioms
+'FrontierResearch.Consume.tail_close' does not depend on any axioms
+'FrontierResearch.Consume.body_tree' does not depend on any axioms
+'FrontierResearch.Consume.start' does not depend on any axioms
+'FrontierResearch.Consume.resume' does not depend on any axioms
+'FrontierResearch.Consume.advance' depends on axioms: [Quot.sound]
+'FrontierResearch.Consume.last_binder' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.early' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.extract_last' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.required' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.supply' depends on axioms: [Quot.sound]
+'FrontierResearch.Consume.composition_iff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.keep_fixed' depends on axioms: [Quot.sound]
+'FrontierResearch.Consume.omitted' depends on axioms: [Quot.sound]
+'FrontierResearch.Consume.head_x' does not depend on any axioms
+'FrontierResearch.Consume.excluded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.distinguished' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.sk_takes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.k_cannot' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Consume.flip_cannot' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.put_run' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.layer_run' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.close_tree' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.close_run' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.read' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.supply_closed' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.up_wk' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.give_lift' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.open_test' depends on axioms: [Quot.sound]
+'FrontierResearch.Guard.reveal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.write' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.guard_iff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.four_iff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.no_rows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.bad_application' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.absent' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Guard.repeat_parameter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.pack_er' does not depend on any axioms
+'FrontierResearch.Encoding.pack_left' does not depend on any axioms
+'FrontierResearch.Encoding.pack_right' does not depend on any axioms
+'FrontierResearch.Encoding.pack_ok' does not depend on any axioms
+'FrontierResearch.Encoding.listed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.clause_test' does not depend on any axioms
+'FrontierResearch.Encoding.decode' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.include_fixed' does not depend on any axioms
+'FrontierResearch.Encoding.encode' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.reduction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.empty_collection' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.empty_member' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.singleton_member' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.repeated_member' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.cost_put' does not depend on any axioms
+'FrontierResearch.Encoding.cost_cons' does not depend on any axioms
+'FrontierResearch.Encoding.clause_cost' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.clause_rows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.all_rows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.names_length' depends on axioms: [propext]
+'FrontierResearch.Encoding.arity' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Encoding.leaves' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Amplify.fill1_fill1' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.fill1_ap' does not depend on any axioms
+'FrontierResearch.Amplify.fill1_refl' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.fill1_wk' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.put_test' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.layer_test' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.outer' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.left_hit' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.as_args' does not depend on any axioms
+'FrontierResearch.Amplify.as_spine' does not depend on any axioms
+'FrontierResearch.Amplify.add_hit' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.count_unique' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Amplify.factor' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Amplify.inner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Amplify.iter_hit' depends on axioms: [Quot.sound]
+'FrontierResearch.Amplify.path_zero' does not depend on any axioms
+'FrontierResearch.Amplify.strip_block' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Amplify.seven_hit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Amplify.wrap_block' does not depend on any axioms
+'FrontierResearch.Amplify.rows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Amplify.extract' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.Eqv.app_right' does not depend on any axioms
+'FrontierResearch.Diagonal.Eqv.app2' does not depend on any axioms
+'FrontierResearch.Diagonal.Eqv.app3' does not depend on any axioms
+'FrontierResearch.Diagonal.eval_eqv' does not depend on any axioms
+'FrontierResearch.Diagonal.Conv.marked_left' does not depend on any axioms
+'FrontierResearch.Diagonal.Conv.marked_right' does not depend on any axioms
+'FrontierResearch.Diagonal.eval_i_law' does not depend on any axioms
+'FrontierResearch.Diagonal.eval_b_law' does not depend on any axioms
+'FrontierResearch.Diagonal.eval_num_zero_law' does not depend on any axioms
+'FrontierResearch.Diagonal.eval_num_one_law' does not depend on any axioms
+'FrontierResearch.Diagonal.no_z_application' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.program_zero' does not depend on any axioms
+'FrontierResearch.Diagonal.program_one_not' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.cl_i' does not depend on any axioms
+'FrontierResearch.Diagonal.cl_b' does not depend on any axioms
+'FrontierResearch.Diagonal.numeral_zero' does not depend on any axioms
+'FrontierResearch.Diagonal.numeral_one' does not depend on any axioms
+'FrontierResearch.Diagonal.unpair_pair' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.unpair_fst_lt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.unpair_snd_lt' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.decode_encode' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.encode_surjective' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Diagonal.no_representation' does not depend on any axioms
+'FrontierResearch.Diagonal.no_representation_on_code' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Force.arguments' does not depend on any axioms
+'FrontierResearch.Force.closed_sub' depends on axioms: [Quot.sound]
+'FrontierResearch.Force.apply_generic' depends on axioms: [Quot.sound]
+'FrontierResearch.Force.one_position' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Force.first_arg' depends on axioms: [propext]
+'FrontierResearch.Force.base_change' does not depend on any axioms
+'FrontierResearch.Force.count_delay' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Force.six' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Force.body_ext' does not depend on any axioms
+'FrontierResearch.Force.specialize' depends on axioms: [Quot.sound]
+'FrontierResearch.Force.restore' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Force.leaf_impossible' depends on axioms: [Quot.sound]
+'FrontierResearch.Force.generic_time' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Force.probe_time' depends on axioms: [Quot.sound]
+'FrontierResearch.Force.force' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Last.final_move' depends on axioms: [Quot.sound]
+'FrontierResearch.Last.first' depends on axioms: [Quot.sound]
+'FrontierResearch.Last.closed' depends on axioms: [Quot.sound]
+'FrontierResearch.Last.close_body' depends on axioms: [Quot.sound]
+'FrontierResearch.Machine.dispatch' does not depend on any axioms
+'FrontierResearch.Machine.branch' does not depend on any axioms
+'FrontierResearch.Machine.a_law' does not depend on any axioms
+'FrontierResearch.Machine.b_law' does not depend on any axioms
+'FrontierResearch.Machine.d_law' does not depend on any axioms
+'FrontierResearch.Machine.e_law' does not depend on any axioms
+'FrontierResearch.Machine.send' does not depend on any axioms
+'FrontierResearch.Machine.k_law' does not depend on any axioms
+'FrontierResearch.Machine.s_law' does not depend on any axioms
+'FrontierResearch.Numerals.compact' does not depend on any axioms
+'FrontierResearch.Numerals.apply_two' does not depend on any axioms
+'FrontierResearch.Numerals.iterate' does not depend on any axioms
+'FrontierResearch.Numerals.convert' does not depend on any axioms
+'FrontierResearch.Numerals.transfer' does not depend on any axioms
+'FrontierResearch.Rules.thirteen' depends on axioms: [propext]
+'FrontierResearch.Rules.fifteen' does not depend on any axioms
+'FrontierResearch.Rules.has' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rules.hasK' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rules.stack_all' does not depend on any axioms
+'FrontierResearch.Rules.table_all' does not depend on any axioms
+'FrontierResearch.Rules.arities' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rules.members' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rules.guarded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rules.same_tests' does not depend on any axioms
+'FrontierResearch.Rules.yes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rules.recover' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Tests.run_feed' does not depend on any axioms
+'FrontierResearch.Tests.sub_call' does not depend on any axioms
+'FrontierResearch.Tests.supply' depends on axioms: [Quot.sound]
+'FrontierResearch.Tests.selects' depends on axioms: [Quot.sound]
+'FrontierResearch.Tests.specialize_call' depends on axioms: [Quot.sound]
+'FrontierResearch.Tests.check_proj' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Tests.every' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Tests.slot' does not depend on any axioms
+'FrontierResearch.Tests.lookup_q' does not depend on any axioms
+'FrontierResearch.Tests.lookup_r' does not depend on any axioms
+'FrontierResearch.Tests.run_single' does not depend on any axioms
+'FrontierResearch.Tests.certify' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Tests.run_leading' does not depend on any axioms
+'FrontierResearch.Tests.run_copy' depends on axioms: [Quot.sound]
+'FrontierResearch.Tests.read_data' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Tests.extra_ok' does not depend on any axioms
+'FrontierResearch.Tests.checks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Tests.literal_data' depends on axioms: [Quot.sound]
+'FrontierResearch.Tests.literal_rule' depends on axioms: [Quot.sound]
+'FrontierResearch.Tests.erase_all' depends on axioms: [propext]
+'FrontierResearch.Tests.head_ok' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Tests.copy_ok' depends on axioms: [Quot.sound]
+'FrontierResearch.Tests.literal_pass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Timed.path' does not depend on any axioms
+'FrontierResearch.Timed.measure' does not depend on any axioms
+'FrontierResearch.Timed.subst' depends on axioms: [Quot.sound]
+'FrontierResearch.Timed.shorter' does not depend on any axioms
+'FrontierResearch.Timed.back' depends on axioms: [Quot.sound]
+'FrontierResearch.Timed.bound' depends on axioms: [Quot.sound]
+'FrontierResearch.Verdict.size' depends on axioms: [propext]
+'FrontierResearch.Verdict.arity' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.occurrences' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.blocks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.meaning' does not depend on any axioms
+'FrontierResearch.Verdict.implement' does not depend on any axioms
+'FrontierResearch.Verdict.calculation' does not depend on any axioms
+'FrontierResearch.Verdict.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.separates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.negative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.undecidable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Verdict.any_composition' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.write_bits' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.fixed' depends on axioms: [propext]
+'FrontierResearch.Binary.Prints.cat' depends on axioms: [propext]
+'FrontierResearch.Binary.Prints.join' depends on axioms: [propext]
+'FrontierResearch.Binary.tree_const' depends on axioms: [propext]
+'FrontierResearch.Binary.Builds.fork' depends on axioms: [propext]
+'FrontierResearch.Binary.substitution' does not depend on any axioms
+'FrontierResearch.Binary.Builds.put' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.wraps' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.fold_code' depends on axioms: [propext]
+'FrontierResearch.Binary.build_code' depends on axioms: [propext]
+'FrontierResearch.Binary.build_program' depends on axioms: [propext]
+'FrontierResearch.Binary.task_rows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.task_build' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.writer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.build_tape' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.impossible' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Binary.index_injective' depends on axioms: [propext]
+'FrontierResearch.Binary.unary_prefix' depends on axioms: [propext]
+'FrontierResearch.Binary.body_prefix' depends on axioms: [propext]
+'FrontierResearch.Binary.rule_prefix' depends on axioms: [propext]
+'FrontierResearch.Binary.list_prefix' depends on axioms: [propext]
+'FrontierResearch.Binary.faithful' depends on axioms: [propext]
+'FrontierResearch.Binary.distinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Bracket.beta' depends on axioms: [propext]
+'FrontierResearch.Bracket.beta1' depends on axioms: [propext]
+'FrontierResearch.Bracket.beta2' depends on axioms: [propext]
+'FrontierResearch.Bracket.beta3' depends on axioms: [propext]
+'FrontierResearch.Bracket.beta4' depends on axioms: [propext]
+'FrontierResearch.Bracket.beta5' depends on axioms: [propext]
+'FrontierResearch.Quotation.read' depends on axioms: [propext]
+'FrontierResearch.Quotation.constant' depends on axioms: [propext]
+'FrontierResearch.Quotation.Good.ap' depends on axioms: [propext]
+'FrontierResearch.Quotation.identity' depends on axioms: [propext]
+'FrontierResearch.Quotation.recursor' depends on axioms: [propext]
+'FrontierResearch.Quotation.twice' depends on axioms: [propext]
+'FrontierResearch.Quotation.quoted' depends on axioms: [propext]
+'FrontierResearch.Quotation.diagonal' depends on axioms: [propext]
+'FrontierResearch.Turing.fetch' depends on axioms: [propext]
+'FrontierResearch.Turing.take_cell' depends on axioms: [propext]
+'FrontierResearch.Turing.start_stack' depends on axioms: [propext]
+'FrontierResearch.Turing.move_left' depends on axioms: [propext]
+'FrontierResearch.Turing.lookup' depends on axioms: [propext]
+'FrontierResearch.Turing.unfold_fix' depends on axioms: [propext]
+'FrontierResearch.Turing.execute' depends on axioms: [propext]
+'FrontierResearch.Turing.simulate' depends on axioms: [propext]
+'FrontierResearch.Turing.computes' depends on axioms: [propext]
+'FrontierResearch.Turing.obstruction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Turing.restricted' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Turing.undecidable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Turing.first_bit' depends on axioms: [propext]
+'FrontierResearch.Turing.empty_control' depends on axioms: [propext]
+'FrontierResearch.Turing.sk_control' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadHead.call_tree' does not depend on any axioms
+'FrontierResearch.TriadHead.applied' depends on axioms: [Quot.sound]
+'FrontierResearch.TriadHead.six' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadHead.specialize' depends on axioms: [Quot.sound]
+'FrontierResearch.TriadHead.restore' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadHead.lost' depends on axioms: [Quot.sound]
+'FrontierResearch.TriadHead.guarded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadHead.force' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadRows.run_copy' depends on axioms: [Quot.sound]
+'FrontierResearch.TriadRows.erase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadRows.controls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadRows.literal_act' depends on axioms: [Quot.sound]
+'FrontierResearch.TriadRows.literal_erase' does not depend on any axioms
+'FrontierResearch.TriadRows.genuine' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadRows.recover' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadWriter.fold_code' depends on axioms: [propext]
+'FrontierResearch.TriadWriter.build_code' depends on axioms: [propext]
+'FrontierResearch.TriadWriter.build_program' depends on axioms: [propext]
+'FrontierResearch.TriadWriter.task_rows' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadWriter.layer_wraps' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadWriter.task_build' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadWriter.layer_build' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadWriter.writer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadWriter.no_machine' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadWriter.obstruction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.TriadSelect.c4_eq_pTerm' does not depend on any axioms
+'FrontierResearch.TriadSelect.c5_eq_outTerm' does not depend on any axioms
+'FrontierResearch.TriadSelect.app1' does not depend on any axioms
+'FrontierResearch.TriadSelect.app2' does not depend on any axioms
+'FrontierResearch.TriadSelect.app3' does not depend on any axioms
+'FrontierResearch.TriadSelect.app4' does not depend on any axioms
+'FrontierResearch.TriadSelect.app5' does not depend on any axioms
+'FrontierResearch.TriadSelect.sel0' does not depend on any axioms
+'FrontierResearch.TriadSelect.sel1' does not depend on any axioms
+'FrontierResearch.TriadSelect.sel2' does not depend on any axioms
+'FrontierResearch.TriadSelect.sel3' does not depend on any axioms
+'FrontierResearch.TriadSelect.sel4' does not depend on any axioms
+'FrontierResearch.TriadSelect.c5_read1' does not depend on any axioms
+'FrontierResearch.TriadSelect.c5_read2' does not depend on any axioms
+'FrontierResearch.TriadSelect.c5_read3' does not depend on any axioms
+'FrontierResearch.TriadSelect.c5_read4' does not depend on any axioms
+'FrontierResearch.TriadSelect.c4_op0' does not depend on any axioms
+'FrontierResearch.TriadSelect.c4_op1' does not depend on any axioms
+'FrontierResearch.TriadSelect.c4_op2' does not depend on any axioms
+'FrontierResearch.TriadSelect.c4_op3' does not depend on any axioms
+'FrontierResearch.TriadSelect.output_eq' does not depend on any axioms
+'FrontierResearch.TriadSelect.outer_erase' does not depend on any axioms
+'FrontierResearch.TriadSelect.read1' does not depend on any axioms
+'FrontierResearch.TriadSelect.read2' does not depend on any axioms
+'FrontierResearch.TriadSelect.read3' does not depend on any axioms
+'FrontierResearch.TriadSelect.read4' does not depend on any axioms
+'FrontierResearch.TriadSelect.op1' does not depend on any axioms
+'FrontierResearch.TriadSelect.op2' does not depend on any axioms
+'FrontierResearch.TriadSelect.op3' does not depend on any axioms
+'FrontierResearch.TriadSelect.op4' does not depend on any axioms
+'FrontierResearch.Triad.shape' does not depend on any axioms
+'FrontierResearch.Triad.readback' does not depend on any axioms
+'FrontierResearch.Triad.head_ok' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Triad.implement' does not depend on any axioms
+'FrontierResearch.Triad.meaning' does not depend on any axioms
+'FrontierResearch.Triad.calculation' does not depend on any axioms
+'FrontierResearch.Triad.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Triad.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Triad.separates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Triad.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Triad.negative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Triad.fixed' does not depend on any axioms
+'FrontierResearch.Triad.distinct' depends on axioms: [propext]
+'FrontierResearch.Triad.size' does not depend on any axioms
+'FrontierResearch.Triad.arity' depends on axioms: [propext]
+'FrontierResearch.Triad.obstruction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Triad.restricted' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Minimum.final' depends on axioms: [Quot.sound]
+'FrontierResearch.Minimum.last_step' depends on axioms: [Quot.sound]
+'FrontierResearch.Minimum.projection' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Minimum.two' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Minimum.at_most_one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Minimum.singleton' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Minimum.sharp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairBuild.preserve_old' depends on axioms: [Quot.sound]
+'FrontierResearch.PairBuild.put_run' does not depend on any axioms
+'FrontierResearch.PairBuild.put_lift' depends on axioms: [Quot.sound]
+'FrontierResearch.PairBuild.put_composed' depends on axioms: [Quot.sound]
+'FrontierResearch.PairBuild.sel_run' does not depend on any axioms
+'FrontierResearch.PairBuild.nest_run' does not depend on any axioms
+'FrontierResearch.PairBuild.run' depends on axioms: [Quot.sound]
+'FrontierResearch.PairBuild.sel_k' does not depend on any axioms
+'FrontierResearch.PairBuild.sel_kk' does not depend on any axioms
+'FrontierResearch.PairBuild.nest_kk' does not depend on any axioms
+'FrontierResearch.PairBuild.intact' depends on axioms: [Quot.sound]
+'FrontierResearch.PairBuild.apply_first' depends on axioms: [Quot.sound]
+'FrontierResearch.PairBuild.simulate' depends on axioms: [Quot.sound]
+'FrontierResearch.PairProof.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairProof.recover' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairProof.transfer' does not depend on any axioms
+'FrontierResearch.PairShield.compare_heads' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairShield.no_x' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairShield.peel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairShield.no_gx' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairShield.force_right' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairTrace.expand' depends on axioms: [Quot.sound]
+'FrontierResearch.PairTrace.carry' does not depend on any axioms
+'FrontierResearch.PairTrace.repeat_count' depends on axioms: [Quot.sound]
+'FrontierResearch.PairTrace.right_path' depends on axioms: [Quot.sound]
+'FrontierResearch.PairTrace.six_only' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairTrace.remaining' does not depend on any axioms
+'FrontierResearch.PairTrace.back_right' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PairTrace.split_six' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.apply_two' depends on axioms: [Quot.sound]
+'FrontierResearch.Pair.iterate' depends on axioms: [Quot.sound]
+'FrontierResearch.Pair.combine' depends on axioms: [Quot.sound]
+'FrontierResearch.Pair.joint' depends on axioms: [Quot.sound]
+'FrontierResearch.Pair.six' does not depend on any axioms
+'FrontierResearch.Pair.fixed' does not depend on any axioms
+'FrontierResearch.Pair.distinct' depends on axioms: [propext]
+'FrontierResearch.Pair.size' does not depend on any axioms
+'FrontierResearch.Pair.arity' depends on axioms: [propext]
+'FrontierResearch.Pair.include_triple' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.separates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.negative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.writer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.obstruction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.with_K' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Pair.restricted' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankMachine.first_of_five' does not depend on any axioms
+'FrontierResearch.RankMachine.expands' does not depend on any axioms
+'FrontierResearch.RankMachine.left' does not depend on any axioms
+'FrontierResearch.RankMachine.right' does not depend on any axioms
+'FrontierResearch.RankMachine.dispatch' does not depend on any axioms
+'FrontierResearch.RankMachine.codeK' does not depend on any axioms
+'FrontierResearch.RankMachine.stepS' does not depend on any axioms
+'FrontierResearch.RankMachine.codeS' does not depend on any axioms
+'FrontierResearch.RankMachine.laws' does not depend on any axioms
+'FrontierResearch.RankOpen.closed' depends on axioms: [Quot.sound]
+'FrontierResearch.RankOpen.abstract_one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankOpen.enough' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankRows.erase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankRows.checks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankRows.meaning' does not depend on any axioms
+'FrontierResearch.RankRows.calculation' does not depend on any axioms
+'FrontierResearch.RankRows.implement' does not depend on any axioms
+'FrontierResearch.RankRows.literal_act' depends on axioms: [Quot.sound]
+'FrontierResearch.RankRows.literal_erase' does not depend on any axioms
+'FrontierResearch.RankRows.yes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankRows.no' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankPack.tree' does not depend on any axioms
+'FrontierResearch.RankPack.packed' does not depend on any axioms
+'FrontierResearch.RankPack.hasK' does not depend on any axioms
+'FrontierResearch.RankPack.two' does not depend on any axioms
+'FrontierResearch.RankPack.pair' does not depend on any axioms
+'FrontierResearch.RankPack.left' does not depend on any axioms
+'FrontierResearch.RankPack.right' does not depend on any axioms
+'FrontierResearch.RankPack.left_pair' does not depend on any axioms
+'FrontierResearch.RankPack.right_pair' does not depend on any axioms
+'FrontierResearch.RankPack.values' does not depend on any axioms
+'FrontierResearch.RankPack.unpack' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankPack.ready' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankForce.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankForce.classify' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankForce.assignment' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.RankForce.recover' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.separates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.negative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.fixed' does not depend on any axioms
+'FrontierResearch.Rank.distinct' depends on axioms: [propext]
+'FrontierResearch.Rank.size' does not depend on any axioms
+'FrontierResearch.Rank.arity' depends on axioms: [propext]
+'FrontierResearch.Rank.subst_words' does not depend on any axioms
+'FrontierResearch.Rank.builds' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.variable_body' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.writer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.obstruction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Rank.restricted' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedCode.drop' does not depend on any axioms
+'FrontierResearch.PackedCode.select' does not depend on any axioms
+'FrontierResearch.PackedCode.onK' does not depend on any axioms
+'FrontierResearch.PackedCode.onKK' does not depend on any axioms
+'FrontierResearch.PackedCode.onCode' does not depend on any axioms
+'FrontierResearch.PackedCode.delay' does not depend on any axioms
+'FrontierResearch.PackedCode.self' does not depend on any axioms
+'FrontierResearch.PackedCode.fourth' does not depend on any axioms
+'FrontierResearch.PackedCode.sel_ext' does not depend on any axioms
+'FrontierResearch.PackedCode.left' does not depend on any axioms
+'FrontierResearch.PackedCode.right' does not depend on any axioms
+'FrontierResearch.PackedCode.strip' does not depend on any axioms
+'FrontierResearch.PackedSwitch.use_replace' does not depend on any axioms
+'FrontierResearch.PackedSwitch.act' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedSwitch.lifted' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedSwitch.run' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedSwitch.fire' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedSwitch.check' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedProbe.erase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedProbe.tree' does not depend on any axioms
+'FrontierResearch.PackedProbe.applied' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedProbe.instance_eq' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedProbe.six' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedProbe.restore' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedForce.saved' does not depend on any axioms
+'FrontierResearch.PackedForce.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedForce.recover' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedActual.code' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedActual.value' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedActual.apply_pair' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedActual.left' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedActual.right' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedActual.unpack' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedActual.ready' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedMachine.step_sub' does not depend on any axioms
+'FrontierResearch.PackedMachine.step_congr' does not depend on any axioms
+'FrontierResearch.PackedMachine.power_congr' does not depend on any axioms
+'FrontierResearch.PackedMachine.h_self' does not depend on any axioms
+'FrontierResearch.PackedMachine.h_two' does not depend on any axioms
+'FrontierResearch.PackedMachine.h_three' does not depend on any axioms
+'FrontierResearch.PackedMachine.erase_three' does not depend on any axioms
+'FrontierResearch.PackedMachine.erase_two' does not depend on any axioms
+'FrontierResearch.PackedMachine.choice_eq_c5' does not depend on any axioms
+'FrontierResearch.PackedMachine.choice0' does not depend on any axioms
+'FrontierResearch.PackedMachine.marker' does not depend on any axioms
+'FrontierResearch.PackedMachine.at_four' does not depend on any axioms
+'FrontierResearch.PackedMachine.read1' does not depend on any axioms
+'FrontierResearch.PackedMachine.read2' does not depend on any axioms
+'FrontierResearch.PackedMachine.first' does not depend on any axioms
+'FrontierResearch.PackedMachine.second' does not depend on any axioms
+'FrontierResearch.PackedMachine.dispatch' does not depend on any axioms
+'FrontierResearch.PackedMachine.twice_congr' does not depend on any axioms
+'FrontierResearch.PackedMachine.start_congr' does not depend on any axioms
+'FrontierResearch.PackedMachine.codeK' does not depend on any axioms
+'FrontierResearch.PackedMachine.stepS' does not depend on any axioms
+'FrontierResearch.PackedMachine.codeS' does not depend on any axioms
+'FrontierResearch.PackedMachine.laws' does not depend on any axioms
+'FrontierResearch.PackedDecision.meaning' does not depend on any axioms
+'FrontierResearch.PackedDecision.calculation' does not depend on any axioms
+'FrontierResearch.PackedDecision.wk_lit' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedDecision.literal' depends on axioms: [Quot.sound]
+'FrontierResearch.PackedDecision.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedDecision.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedDecision.writer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.shape' does not depend on any axioms
+'FrontierResearch.Packed.marked' does not depend on any axioms
+'FrontierResearch.Packed.selects' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.six' does not depend on any axioms
+'FrontierResearch.Packed.fixed' does not depend on any axioms
+'FrontierResearch.Packed.distinct' depends on axioms: [propext]
+'FrontierResearch.Packed.size' does not depend on any axioms
+'FrontierResearch.Packed.arity' depends on axioms: [propext]
+'FrontierResearch.Packed.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.one' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.separates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.negative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.writer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.obstruction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.with_K' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Packed.restricted' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.BinaryBound.NameHead.unique' does not depend on any axioms
+'FrontierResearch.BinaryBound.headName_iff' does not depend on any axioms
+'FrontierResearch.BinaryBound.HeadStep.no_name' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.NameHead.no_rule' does not depend on any axioms
+'FrontierResearch.BinaryBound.NameHead.no_stored' does not depend on any axioms
+'FrontierResearch.BinaryBound.HeadStep.no_rule' does not depend on any axioms
+'FrontierResearch.BinaryBound.HeadStep.no_stored' does not depend on any axioms
+'FrontierResearch.BinaryBound.HeadStep.unique' does not depend on any axioms
+'FrontierResearch.BinaryBound.Exposes.unique' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.application_exposes' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.body_exposes' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.application_split' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.body_split' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.app_tree_leaf' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.no_exposes_rule' does not depend on any axioms
+'FrontierResearch.BinaryBound.not_two_exposures' depends on axioms: [propext]
+'FrontierResearch.BinaryBound.identity_exposes' does not depend on any axioms
+'FrontierResearch.BinaryBound.first_projection_exposes' does not depend on any axioms
+'FrontierResearch.BinaryBound.second_projection_exposes' does not depend on any axioms
+'FrontierResearch.BinaryBound.imported_controls' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.BinaryBridge.interp_fill' does not depend on any axioms
+'FrontierResearch.BinaryBridge.take' depends on axioms: [Quot.sound]
+'FrontierResearch.BinaryBridge.unary' depends on axioms: [Quot.sound]
+'FrontierResearch.BinaryBridge.binary' depends on axioms: [Quot.sound]
+'FrontierResearch.BinaryBridge.replay' does not depend on any axioms
+'FrontierResearch.BinaryBridge.sim' depends on axioms: [Quot.sound]
+'FrontierResearch.BinaryBridge.classify' does not depend on any axioms
+'FrontierResearch.BinaryBridge.suffix' does not depend on any axioms
+'FrontierResearch.BinaryBridge.varHead' does not depend on any axioms
+'FrontierResearch.BinaryBridge.stuck' does not depend on any axioms
+'FrontierResearch.BinaryBridge.exposes' depends on axioms: [Quot.sound]
+'FrontierResearch.BinaryBridge.no_body' does not depend on any axioms
+'FrontierResearch.BinaryBridge.raw_rule' does not depend on any axioms
+'FrontierResearch.BinaryBridge.raw_tree' does not depend on any axioms
+'FrontierResearch.BinaryBridge.apply_target' does not depend on any axioms
+'FrontierResearch.BinaryBridge.projection' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.BinaryBridge.impossible' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.BinaryBridge.incomplete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.BinaryBridge.control' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltCost.project' depends on axioms: [Quot.sound]
+'FrontierResearch.HaltCost.parallel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltCost.nonincrease' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltCost.extend' does not depend on any axioms
+'FrontierResearch.HaltCost.left' does not depend on any axioms
+'FrontierResearch.HaltCost.decrease' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltRun.Red.app_right' does not depend on any axioms
+'FrontierResearch.HaltRun.Red.app2' does not depend on any axioms
+'FrontierResearch.HaltRun.Red.app3' does not depend on any axioms
+'FrontierResearch.HaltRun.cl_i' does not depend on any axioms
+'FrontierResearch.HaltRun.beta' depends on axioms: [propext]
+'FrontierResearch.HaltRun.beta1' depends on axioms: [propext]
+'FrontierResearch.HaltRun.beta2' depends on axioms: [propext]
+'FrontierResearch.HaltRun.beta3' depends on axioms: [propext]
+'FrontierResearch.HaltRun.beta4' depends on axioms: [propext]
+'FrontierResearch.HaltRun.beta5' depends on axioms: [propext]
+'FrontierResearch.HaltRun.fetch' depends on axioms: [propext]
+'FrontierResearch.HaltRun.take_cell' depends on axioms: [propext]
+'FrontierResearch.HaltRun.move_left' depends on axioms: [propext]
+'FrontierResearch.HaltRun.lookup' depends on axioms: [propext]
+'FrontierResearch.HaltRun.open_loop' depends on axioms: [propext]
+'FrontierResearch.HaltRun.execute' depends on axioms: [propext]
+'FrontierResearch.HaltRun.transition' depends on axioms: [propext]
+'FrontierResearch.HaltFresh.name' does not depend on any axioms
+'FrontierResearch.HaltFresh.bind' does not depend on any axioms
+'FrontierResearch.HaltFresh.stops' does not depend on any axioms
+'FrontierResearch.HaltFresh.direct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltFresh.must_bind' does not depend on any axioms
+'FrontierResearch.HaltFresh.close_arg' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltFresh.eraser' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltFresh.closed' depends on axioms: [Quot.sound]
+'FrontierResearch.HaltFresh.implements' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltLaw.cap_mark' does not depend on any axioms
+'FrontierResearch.HaltLaw.cap_normal' does not depend on any axioms
+'FrontierResearch.HaltLaw.normal_apply' does not depend on any axioms
+'FrontierResearch.HaltLaw.pair_normal' does not depend on any axioms
+'FrontierResearch.HaltLaw.target_normal' does not depend on any axioms
+'FrontierResearch.HaltLaw.laws' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltLaw.sub_steps' depends on axioms: [Quot.sound]
+'FrontierResearch.HaltLaw.sub_strict' depends on axioms: [Quot.sound]
+'FrontierResearch.HaltLaw.sub_op' depends on axioms: [Quot.sound]
+'FrontierResearch.HaltLaw.excess' depends on axioms: [propext]
+'FrontierResearch.HaltLaw.strict' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltResult.run_red' does not depend on any axioms
+'FrontierResearch.HaltResult.run_begin' does not depend on any axioms
+'FrontierResearch.HaltResult.advance' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltResult.terminates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltResult.eval_mark' does not depend on any axioms
+'FrontierResearch.HaltResult.observation' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltResult.halts' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.HaltResult.accepts_zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Halting.forward' depends on axioms: [propext]
+'FrontierResearch.Halting.back' depends on axioms: [propext]
+'FrontierResearch.Halting.distinct' depends on axioms: [propext]
+'FrontierResearch.Halting.iff_halts' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Halting.no_stop' does not depend on any axioms
+'FrontierResearch.Halting.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Halting.negative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Halting.moves' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedProbe.restore_eq' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedProbe.realize' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.PackedForce.recover_eq' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.LastBlock.unchanged' does not depend on any axioms
+'FrontierResearch.LastBlock.last_head' does not depend on any axioms
+'FrontierResearch.LastBlock.fixed' does not depend on any axioms
+'FrontierResearch.LastBlock.plug_block' depends on axioms: [Quot.sound]
+'FrontierResearch.LastBlock.collision' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.LastBlock.blocked' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.LastBlock.exact_graft' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.LastBlock.delay_tree' does not depend on any axioms
+'FrontierResearch.LastBlock.drop' does not depend on any axioms
+'FrontierResearch.LastBlock.shape_complete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.LastBlock.classification' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.LastBlock.swapped' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.LastBlock.doubled' depends on axioms: [propext, Quot.sound]

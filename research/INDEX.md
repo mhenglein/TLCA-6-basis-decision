@@ -148,6 +148,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the machine equivalence separate from the ordinary proof enumeration.
 
+- [C035: Only one parameter needs unbounded multiplicity](../research/claims/C035.md) (established)
+  - Owner: unassigned
+  - Next: Reduce each of the two fixed counts to one, or decide that class.
+
+- [C036: Exact criterion for a shared last-argument tree](../research/claims/C036.md) (established)
+  - Owner: unassigned
+  - Next: Check nonuniform copies separately.
+
+- [C037: A necessary nested occurrence when only the last argument repeats](../research/claims/C037.md) (established)
+  - Owner: unassigned
+  - Next: Resolve the four smallest surviving cases outside the positive construction.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -195,3 +207,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned
   - Next: See C025 for the general decision question.
+
+- [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
+  - Owner: unassigned
+  - Next: Start with exchange and composition for the two residual shapes in both orders.

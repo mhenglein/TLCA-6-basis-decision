@@ -1003,6 +1003,85 @@
         "reviews/2026-12-13-sharp.md",
         "reviews/2026-12-13-manuscript.md"
       ]
+    },
+    {
+      "id": "C035",
+      "title": "Only one parameter needs unbounded multiplicity",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "",
+      "next_step": "Reduce each of the two fixed counts to one, or decide that class.",
+      "depends_on": [
+        "C034"
+      ],
+      "evidence": [
+        "notes/2026-12-13-onevar.md",
+        "notes/2026-12-13-onevar-check.py"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "Exact criterion for a shared last-argument tree",
+      "status": "established",
+      "path": "research/claims/C036.md",
+      "owner": "",
+      "next_step": "Check nonuniform copies separately.",
+      "depends_on": [
+        "C021",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LastBlock.lean",
+        "notes/2026-12-13-last-block.md",
+        "results/block.json",
+        "results/block-axioms.txt",
+        "results/block-formal.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "A necessary nested occurrence when only the last argument repeats",
+      "status": "established",
+      "path": "research/claims/C037.md",
+      "owner": "",
+      "next_step": "Resolve the four smallest surviving cases outside the positive construction.",
+      "depends_on": [
+        "C021",
+        "C036"
+      ],
+      "evidence": [
+        "notes/2026-12-13-position.md",
+        "notes/2026-12-13-position-check.py"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "Q004",
+      "title": "Is completeness decidable when only one parameter repeats?",
+      "status": "open",
+      "path": "research/questions/Q004.md",
+      "owner": "",
+      "next_step": "Start with exchange and composition for the two residual shapes in both orders.",
+      "depends_on": [
+        "C035",
+        "C036",
+        "C037"
+      ],
+      "evidence": [
+        "notes/2026-12-13-onevar.md",
+        "notes/2026-12-13-position.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
     }
   ]
 }

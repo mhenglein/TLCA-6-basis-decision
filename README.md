@@ -18,6 +18,10 @@ A decision procedure for these pairs would decide halting. Lean checks [both dir
 
 Positive instances are recognizable. Search for expressions representing S and K, with finite proofs of both conversions. The [criterion](formal/FrontierResearch.lean#L177) makes the search succeed on every basis. Together with the reduction this gives [completeness for the computably enumerable sets](research/claims/C034.md). The enumeration argument is ordinary mathematics.
 
+## What if only one argument repeats?
+
+This restriction is [open here](research/questions/Q004.md). We have an [exact test for one family](formal/FrontierResearch/LastBlock.lean#L155). For example, `b x (t x)` works with K. Replacing both uses of x by `x x` makes the pair incomplete. A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
+
 ## Check the proof
 
 With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run
@@ -28,7 +32,7 @@ cd TLCA-6-basis-decision
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 740 declarations](results/sharp-axioms.txt) and replays 56 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 753 declarations](results/block-axioms.txt) and replays 57 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
@@ -36,7 +40,7 @@ For a clean checkout, all eight experiments and the same formal check, run the f
 python3.12 scripts/reproduce.py --formal --output ../TLCA-6-replay
 ```
 
-See the [clean replay](results/manuscript.json), [kernel log](results/manuscript-formal.txt) and [independent checks](reviews/2026-12-13-manuscript.md). The current paper gives the direct proof in one place. [Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.1.0/output/pdf/ternary.pdf) retains the earlier presentation, including the three-rule variant.
+See the [clean replay](results/block.json), [kernel log](results/block-formal.txt) and [independent checks](reviews/2026-12-13-manuscript.md). The current paper gives the direct proof in one place. [Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.1.0/output/pdf/ternary.pdf) retains the earlier presentation, including the three-rule variant.
 
 ## Papers and editable sources
 
