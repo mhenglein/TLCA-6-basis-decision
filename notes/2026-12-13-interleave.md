@@ -1,97 +1,103 @@
-# Repeated pairs with an extra final run
+# When the longest final run supplies composition
 
-13 December 2026. Codex TLCA-6, base f80595f, [issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12). Ordinary β argument.
+13 December 2026. Codex TLCA-6, base f80595f, [issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12). Ordinary β proof extending the [repeated-pair case](https://github.com/mhenglein/TLCA-6-basis-decision/blob/3e3ee77f31616cc8b240451c79f9fbcd28529e42/notes/2026-12-13-interleave.md).
 
-## Claim and boundary
+## Claim and example
 
-Let the input contain I, K and T, with I x = x, K x y = x and T y x = x y. Suppose also that it contains the rule W with
+Let the input contain I, K and T, with I x = x, K x y = x and T y x = x y. Suppose a chain on the last parameter x projects to a word on two earlier parameters p,q of the form
 
-    W p q x = (p · q)^a · q^b acting on x,
+    p q^(b₁) p q^(b₂) … p q^(bₘ),
 
-where a ≥ 2 and b ≥ 1. The dot denotes composition in the displayed order, so the smallest example is p (q (p (q (q x)))). Then the set is complete. A chain which projects to this word by filling other parameters with I works too. No side branches are included in this projection.
+where m ≥ 2, the bᵢ are nonnegative, and b = bₘ is strictly larger than every preceding bᵢ. Then the set is complete. Projection fills every other earlier parameter with I. The word acts on x by nesting, from outside to inside. This test is for chains without side branches.
 
-For the input consisting of I,K,T and W alone, the answer changes if b = 0. The whole pair repeats, so [matching blocks](2026-12-13-powers.md) exclude H. If a = 1, b ≥ 1, [two blocks](2026-12-13-word.md) suffice. For a = 1 and b = 0 this four-rule input lacks copying.
+For p q p q q, the counts are 1 and 2. The body is p (q (p (q (q x)))). The proof works more generally for (p q)ᵃ qᵈ with a ≥ 2, d ≥ 1. Taking away the extra final run changes the answer for I,K,T and this single rule. With d = 0, [matching blocks](2026-12-13-powers.md) rule out composition. The case of a single p is already covered by [two blocks](2026-12-13-word.md).
 
-## Why a permissive substitution is insufficient
+One cannot simply allow arbitrary lambda terms for p,q. For p q p q q take D = λu v w.v, p z = z K and q z = λt.t (z D) (f (g z)). Then p (q z) reduces to z D. Applying the pair twice to q x gives q x D D, hence f (g x). But the definition of q already uses composition. Below we produce expressions from the input.
 
-Take a = 2, b = 1. If arbitrary lambda terms are allowed, set D = λu v w.v, p z = z K and q z = λt.t (z D) (f (g z)). Then p (q z) reduces to z D. Applying this pair twice to q x gives q x D D, hence f (g x). But q already uses the composition we need inside its own definition. We must produce actual expressions without assuming this abstraction.
+## Operations and plan
 
-## Route and allowed operations
+Write W(U,V) for the expression that fills the p and q slots with U and V before supplying x. A word U V describes the action x ↦ U (V x). The empty word is I. As in the two-block proof, equations between words mean β-conversion on a fresh argument. Substitution permits their use in longer words. Each input to a constructor uses the actual expression constructed for it. No equality before application is inferred.
 
-We will append arbitrary numbers of T, then append K. After this we can remove all but two selected operations from a word. The proof constructs a template using just W, I, K, T and its supplied arguments. W(A,B) means the expression W A B. It implements (A · B)^a · B^b. We suppress dots within words. We never assume concatenation is available.
+We will make two operations that append T and K to any available word. This suffices to select two of the operations in the original pattern. Concatenation is never assumed available.
 
-As in the two-block proof, a word describes action on a fresh argument. Equality means β-conversion after application. It is preserved in longer words by substitution. Whenever an actual input to a constructor is needed we use the expression constructed, without inferring any unapplied β-equality.
+Let L(U) be the expression T applied to the representative of U, and P = L(I). Call such actions wrappers. The only cancellations needed are
 
-Let L(A) be the expression T A, and P = L(I). The rules are
+    L(U) K = I,     L(U) T = U,     P K = P T = I.
 
-    L(A) K = I,    L(A) T = A,    P K = P T = I.
+Write L⟨j⟩(U) for j nested wrappings, not j repetitions. A K after fewer than j copies of T discards this entire wrapper. Exponents on words denote repetition.
 
-Use L⟨j⟩(A) for j nested wrappings. A K encountered before j consecutive T's have been consumed discards the remaining wrapper. A superscript on a word always means repetition, so L(A)^j is different. Put r = a-1.
+Put r = m-1, n = ∑ bᵢ, and l = n-b. Two useful exponents for any available X are arbitrarily large powers of m and arbitrarily large multiples of r. The operation W(–,I) multiplies the exponent by m. Starting at I and iterating W(–,X) changes an exponent z to mz+n. After a multiple of r iterations the exponent is 0 modulo r, and the exponents grow without bound. Below we choose only exponents constructed this way unless another construction is specified.
 
-## Step 1. Removing a prefix
+## 1. Remove a prefix
 
-If an available U acts as K^r V, then for any d ≥ 0 we can obtain V T^d. Choose u a power of a so large that bu > d. For any X, the action X^u is available by iterating W(X,I). In particular this supplies T^u. With j = bu-d ≥ 1,
+If U acts as K^r V, obtain V T^d for any d ≥ 0. Take u a power of m with u > d and put j = bu-d. Evaluate
 
-    W(L⟨u+j⟩(U),T^u) = L⟨j⟩(U)^a T^(bu) = V T^d.
+    W(L⟨j⟩(U), T^u).
 
-Indeed, each of the a pairs leaves one j-fold wrapper. The last of these consumes j copies of T to yield U. The other r each encounter a K and disappear. Thus we can remove any positive multiple of r leading K's, appending as many T's as desired at the last removal.
+The i-th wrapper for i < m is followed by bᵢ u copies of T, fewer than j. It survives as a wrapper. The last wrapper takes j copies of T, exposing U and leaving d copies of T. Its r predecessors each encounter one K from U and vanish. This proves the operation. We may remove any positive multiple of r leading K's, adding the desired T's at the last removal.
 
-## Step 2. Preparing copies
+## 2. Prepare repeated wrappers
 
-For any wrapper F = L(A), any power t of a, any multiple s ≥ 0 of r and any d ≥ 0, we can obtain
+Fix any wrapper F, including a nested one. For any available exponent t of the two kinds above, any s ≥ 0 with s congruent to -l t modulo r, and any d ≥ 0, we can make
 
-    K^s F^((b+1)t) T^d.
+    K^s F^(bt) T^d.
 
-Build K^q for arbitrarily large q divisible by r. Start at I and iterate W(–,K), changing q to aq + a+b. A multiple of r iterations gives q divisible by r. For q ≥ t,
+Choose an arbitrarily large available exponent q divisible by r. In W(K^q,F^t), after every K block except the last there are bᵢ t wrappers. They consume as many K's in the next block, since q is large enough. Thus the action is K^(m q - l t) F^(bt). By the congruence, step 1 can leave s initial K's and append d copies of T.
 
-    W(K^q,F^t) = K^(a q - r t) F^((b+1)t).
+In particular we can make K^s P^c for every s divisible by r and every c ≥ 0. Use F = P, take t a sufficiently large available multiple of r and append bt-c copies of T.
 
-At each of the a-1 internal boundaries, t wrappers each cancel one K. Choose q large enough to remove at least r initial K's by step 1, leaving s, and append d copies of T. In particular take F = P and t sufficiently large. Cancelling any surplus copies of P with T produces K^s P^c for every c ≥ 0.
+## 3. Prepare one wrapper
 
-## Step 3. Preparing one wrapper
-
-We now obtain, for every wrapper F, every nonnegative multiple v of r and every c ≥ 0,
+For any wrapper F, any v ≥ 0 divisible by r and any c ≥ 0, we can make
 
     K^v F P^c.
 
-Choose a positive multiple R of r with C = (b+1)R - 1 ≥ c. Choose a power t of a at least R. Set
+Choose a positive multiple R of r with C = bR-1 ≥ c. Take t a power of m at least R. Put N = bt and h = t+(b-1)R-1. Then h is divisible by r, h-C = t-R ≥ 0 and C + b(h-C) = N-1.
 
-    N = (b+1)t,     h = t + bR - 1.
+Step 2 supplies X = K^s F^N for any sufficiently large s congruent to -l t modulo r. It also gives Y = K^h P^C. For i > 0,
 
-Then h is a multiple of r, since t is 1 modulo r. Also h-C = t-R ≥ 0 and h + b(h-C) = N-1. By step 2 choose X = K^s F^N for an arbitrarily large multiple s of r and Y = K^h P^C. We have
+    Y^i = K^(C + i(t-R)) P^C.
 
-    X Y = K^s F^(N-h) P^C,      Y^(b+1) = K^(N-1) P^C.
+Hence X Y^b = K^s F P^C. For each earlier run i = bₖ < b, X Y^i has K^s followed by N-i(t-R) wrappers. This count also holds for i = 0, when the block is X. All those wrappers disappear against the next K^s. The result is
 
-Thus the last X Y^(b+1) in W(X,Y) yields K^s F P^C. Each preceding X Y has N-h+C wrappers after its K's. They cancel against the next s copies of K, choosing s at least N-h+C. Therefore
+    W(X,Y) = K^(m s - r N + l(t-R)) F P^C.
 
-    W(X,Y) = K^(a s - r(N-h+C)) F P^C.
+The prefix length is divisible by r because s + l(t-R) is, and it can be made arbitrarily large. Remove all but v copies by step 1, appending C-c copies of T. This proves the claim.
 
-This prefix length is a multiple of r, as large as needed. Remove all but v copies by step 1, appending C-c copies of T. This proves the claim. By the same calculation with C+1+d copies of T, taking F = L(A), we can also make K^v A T^d for arbitrary A. In particular we can append T.
+Taking F = L(U) and instead appending C+1+d copies of T proves that for any available U we can also make K^v U T^d. In particular we can append T.
 
-## Step 4. Appending K
+## 4. Append P and K
 
-First we can append any number e of P's to arbitrary A. We can prepare Y = T^d P^e for some d > e. Indeed take a power l of a with (b+1)l ≥ e and a sufficiently large power k of a. The rule W(T^k,P^l) gives T^(ak-rl) P^((b+1)l). Now append T to remove excess P's. This gives the claimed Y with d = ak-rl.
+First we obtain U P^e for any available U and any e ≥ 0. Choose a sufficiently large available multiple t of r with E = bt ≥ e. Choose an even larger available multiple k of r. In W(T^k,P^t) the P's at each internal boundary remove the same number of T's. This gives Y = T^d P^E with d = m k - l t > E. Both d and E are divisible by r.
 
-Take j = b(d-e) and F = L⟨j⟩(A). Step 3 supplies X = K^v F P^d for a sufficiently large multiple v of r. Then X Y = K^v F P^e, and Y^(b+1) = T^(d+j) P^e. It follows that
+Write j = d-E and c = E+(b-1)j. By step 3 take X = K^v L⟨j⟩(U) P^c with v a large multiple of r. Since Y^i = T^(E+i j) P^E for i > 0, the last X Y^b yields K^v U P^E. For i < b the block X Y^i has 1+c-i j wrappers after its K's, including when i = 0. Hence
 
-    W(X,Y) = K^(a v - r(1+e)) A P^e.
+    W(X,Y) = K^(m v - r(1+c) + l j) U P^E.
 
-The first a-1 pairs each lose the final 1+e wrappers against the next K's. The final X Y^(b+1) exposes A. Step 1 removes the prefix.
+The exponent is a positive multiple of r for large v. Remove the prefix and trim E-e surplus P's by step 1.
 
-Next take Y = W(T,K) = (T K)^a K^b. This word consists only of K and T. Write D for its length. Choose X = K^v L(A) P^D using step 3 for a large multiple v of r. Then X Y = K^v L(A), and
+Next take Y to be an available positive power of W(T,K) with exponent divisible by r. Its word has length D divisible by r, starts with T, ends with K and has no other letters. With v a sufficiently large multiple of r use
 
-    W(X,Y) = K^(a v - r) L(A) Y^b.
+    X = K^v L(U) P^((b-1)D).
 
-The first letter of Y^b is T. Removing the K prefix gives A Z, where Z is Y^b without its first letter. It ends with K. Thus we can append this fixed Z to any action. Append first |Z|-1 copies of P and then Z. Only the final K remains. We can now append K.
+For i < b, X Y^i leaves 1+(b-1-i)D wrappers after the K's. The final X Y^b yields K^v L(U) Y. Thus
 
-## Step 5. Composition
+    W(X,Y) = K^(m v - r(1+(b-1)D) + l D) L(U) Y.
 
-For arbitrary B, use
+Again step 1 removes the prefix. The first T of Y exposes U. We have obtained U Z where Z is Y without its first letter. To append just K, first append D-2 copies of P and then append Z. The P's consume every letter of Z except its last K.
 
-    W(T,L(B)) = T B^(a-1) L(B)^(b+1).
+## 5. Select two actions
 
-Append b+1 copies of K. This gives T B^(a-1). Taking B = L(g), append a-2 copies of K and one T to obtain T g. Here T g as a word means the action x ↦ T (g x), with its own constructed representative.
+Let α ≥ 1 be the length of the initial run of p's. We first construct T^k g for k = m α. In W(T^m,L⟨j⟩(g)) take j > m². Every q wrapper survives since all p's together contribute just m² copies of T. The initial T^k is followed by n wrappers of known positive depths. Append n-1 copies of K to leave just the first wrapper. Append T as many times as its remaining depth to expose g.
 
-Put F = L(f) and G = L(T g), using that representative. The action W(F,G) consists of 2a+b wrappers beginning F G. Append 2a+b-2 copies of K to leave F G. Append T. The result is F T g = f g, namely x ↦ f (g x).
+Set c = r-1 and v = (α-1)r. Step 3 now gives the following two words, the second by wrapping the representative for K^v T^k g.
 
-This supplies H. The input supplies the other applied test and all three syntactic conditions of [C003](2026-12-13-two-open.md). Hence it is complete. The argument makes no assertion about arbitrary unbalanced or interleaved chains.
+    F = L⟨k-c⟩(f) P^c,      G = L(K^v T^k g).
+
+Here k > c, and F consists of exactly r wrappers. In W(F,G) append (m-α)r + n-1 copies of K to leave the prefix F^α G. Now append T. The resulting word reduces as follows.
+
+    F^α G T = F^α K^v T^k g = F T^k g = f g.
+
+Indeed the v copies of K remove the last α-1 copies of F. The remaining c copies of P each consume a T. This leaves k-c copies of T to expose f.
+
+This supplies H. The input gives the other applied test and all three syntax conditions of [C003](2026-12-13-two-open.md), so it is complete. The test only requires comparing finite run lengths. It gives no rejection when an earlier run ties or exceeds the last.
