@@ -10,10 +10,12 @@ Lean also proves that [identity alone fails and a selector is necessary](researc
 
 The [next reduction](notes/2026-12-13-two-open.md) leaves two searches after checking for a selector, an omitted argument and a copied argument. Can we construct expressions P and Q such that P x reduces to x a and Q x reduces to f (g x)? The names a, f and g are available to the respective expressions, but x is supplied only at the end.
 
+For [nested equations with one arity per operation](research/claims/C016.md), solvability is NP-complete. The [proof](notes/2026-12-13-transition.md) constructs witnesses for a corresponding class of proper inputs and shows where mixed arities break this approach.
+
 A [finite table procedure](research/claims/C012.md) decides one restricted class. The [direct chain replay](experiments/records/E004.md) checks composition for p p q p q. A [limit on finite identity tests](research/claims/C015.md) explains why the same approach cannot force the exact flip. These are partial results.
 
 ## Verify
 
-With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [133-theorem replay](results/tables.json). Run `python3.12 scripts/check.py --experiments` for the [four experiments](results/tie.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
+With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [133-theorem replay](results/tables.json). Run `python3.12 scripts/check.py --experiments` for the [five experiments](experiments/manifest.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
 
 [State](STATE.md) · [Index](research/INDEX.md) · [Plan](research/PLAN.md) · [Contributing](CONTRIBUTING.md)

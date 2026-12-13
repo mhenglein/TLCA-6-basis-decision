@@ -38,3 +38,7 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 ## After finite identity tests
 
 [C015](claims/C015.md) rules out unique specification of a non-projection in the proposed test language. For [Q002](questions/Q002.md), isolate the exact head behavior used in a candidate simulation. Test whether every successful assignment has it on all reachable states. Alternatively, for [Q001](questions/Q001.md) decide whether the two remaining context tests admit a finite search bound even with nested unknowns. Neither obligation is discharged by the non-uniqueness argument.
+
+## After fixed arities
+
+[C016](claims/C016.md) resolves nested fixed-arity equations. For [Q002](questions/Q002.md), study an operation used both as a value and as a function. The proposed marker translation can change the answer on four equations. Preserve the relation between these uses. Check joint assignments over actual input rules even if arbitrary lambda solutions can be decided.

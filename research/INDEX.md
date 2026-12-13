@@ -58,7 +58,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C012: A decision algorithm for finite projection tables](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: Test nested calls with shared unknowns.
+  - Next: See C016 for nested fixed-arity calls. Study interactions with partial applications.
 
 - [C013: Matched-context cancellation and list extraction in Lean](../research/claims/C013.md) (established)
   - Owner: unassigned
@@ -71,6 +71,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C015: Finite identity tests determine exactly the projections among proper terms](../research/claims/C015.md) (established)
   - Owner: unassigned
   - Next: Constrain reachable transitions without demanding a unique operator.
+
+- [C016: Nested identity tests with one arity per operation are NP-complete](../research/claims/C016.md) (supported)
+  - Owner: unassigned
+  - Next: Handle a symbol used at multiple arities.
 
 ## Experiments
 
@@ -90,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test new chain constructions by direct contraction.
 
+- [E005: Check closed assignments for nested calls with fixed arities](../experiments/records/E005.md) (completed)
+  - Owner: unassigned
+  - Next: Test any generalization on the mixed-arity control.
+
 ## Questions
 
 - [Q001: Can simultaneous abstraction be decided?](../research/questions/Q001.md) (open)
@@ -98,7 +106,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Force behavior on reachable data without exact specification of a non-projection.
+  - Next: Relate partial and full calls of one unknown without adding markers to raw applications.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

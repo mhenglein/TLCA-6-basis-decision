@@ -34,11 +34,12 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Force behavior on reachable data without exact specification of a non-projection.",
+      "next_step": "Relate partial and full calls of one unknown without adding markers to raw applications.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
-        "notes/2026-12-13-probe.md"
+        "notes/2026-12-13-probe.md",
+        "notes/2026-12-13-transition.md"
       ],
       "reviews": []
     },
@@ -311,7 +312,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "Test nested calls with shared unknowns.",
+      "next_step": "See C016 for nested fixed-arity calls. Study interactions with partial applications.",
       "depends_on": [
         "C009",
         "C010"
@@ -421,6 +422,41 @@
       "reviews": [
         "reviews/2026-12-13-probe.md"
       ]
+    },
+    {
+      "id": "C016",
+      "title": "Nested identity tests with one arity per operation are NP-complete",
+      "status": "supported",
+      "path": "research/claims/C016.md",
+      "owner": "",
+      "next_step": "Handle a symbol used at multiple arities.",
+      "depends_on": [
+        "C001",
+        "C009",
+        "C015"
+      ],
+      "evidence": [
+        "notes/2026-12-13-transition.md",
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E005",
+      "title": "Check closed assignments for nested calls with fixed arities",
+      "status": "completed",
+      "path": "experiments/records/E005.md",
+      "owner": "",
+      "next_step": "Test any generalization on the mixed-arity control.",
+      "depends_on": [
+        "C016"
+      ],
+      "evidence": [
+        "experiments/ranked.py",
+        "experiments/projection_tables/replay.py",
+        "experiments/manifest.json"
+      ],
+      "reviews": []
     }
   ]
 }

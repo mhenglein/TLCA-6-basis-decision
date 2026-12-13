@@ -35,3 +35,7 @@ With I,K,T given, a rule acting as p (p (q (q x))) makes a basis, while p (q (p 
 ## Finite observations
 
 [C015](research/claims/C015.md) rules out uniquely forcing the flip or any proper non-projection by finite identity tests on arbitrary closed assignments. This is an ordinary argument. The remaining possibility is to constrain only what a computation needs at reachable states. It is still unknown here how to enforce such behavior with proper rules.
+
+## Nested identity equations
+
+[C016](research/claims/C016.md) gives a decision algorithm for arbitrary nesting with one arity per unknown. The explicit equations are NP-complete. A family of finite proper bases has the same decision answers by an effective translation. [E005](experiments/records/E005.md) checks the construction. The mixed-arity counterexample in the [proof](notes/2026-12-13-transition.md) prevents turning that translation directly into an algorithm for arbitrary inputs.
