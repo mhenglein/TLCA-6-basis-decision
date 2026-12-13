@@ -6,6 +6,8 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0) packages the sharp bounds and the direct halting reduction. It includes the paper, editable LaTeX, verification receipt and checksums. [Issue 68](https://github.com/mhenglein/TLCA-6-basis-decision/issues/68) records the release checks.
 
+[Issue 70](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70) brings the direct proof and both lower bounds into one [review manuscript](paper/ternary.tex). See the [independent checks and reproduction record](reviews/2026-12-13-manuscript.md). The Lean statements and tagged releases are unchanged. [Issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) separately asks about two single-use parameters.
+
 ## Sharp bounds and halting
 
 - [C031](research/claims/C031.md) uses three rules of arities 3, 2 and 3. [C033](research/claims/C033.md) combines two of their roles in a single ternary rule. The first operand selects which part of the rule runs and carries data for the computation.

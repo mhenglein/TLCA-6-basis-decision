@@ -870,10 +870,13 @@
         "formal/FrontierResearch/Minimum.lean",
         "results/pair.json",
         "results/pair-axioms.txt",
-        "results/pair-formal.txt"
+        "results/pair-formal.txt",
+        "results/manuscript.json",
+        "results/manuscript-formal.txt"
       ],
       "reviews": [
-        "reviews/2026-12-13-pair.md"
+        "reviews/2026-12-13-pair.md",
+        "reviews/2026-12-13-manuscript.md"
       ]
     },
     {
@@ -896,8 +899,6 @@
         "formal/FrontierResearch/RankPack.lean",
         "formal/FrontierResearch/RankForce.lean",
         "formal/FrontierResearch/Rank.lean",
-        "paper/ternary.tex",
-        "output/pdf/ternary.pdf",
         "results/sharp.json",
         "results/sharp-formal.txt",
         "results/sharp-axioms.txt"
@@ -925,10 +926,13 @@
         "output/pdf/ternary.pdf",
         "results/sharp.json",
         "results/sharp-formal.txt",
-        "results/sharp-axioms.txt"
+        "results/sharp-axioms.txt",
+        "results/manuscript.json",
+        "results/manuscript-formal.txt"
       ],
       "reviews": [
-        "reviews/2026-12-13-sharp.md"
+        "reviews/2026-12-13-sharp.md",
+        "reviews/2026-12-13-manuscript.md"
       ]
     },
     {
@@ -959,10 +963,13 @@
         "output/pdf/ternary.pdf",
         "results/sharp.json",
         "results/sharp-formal.txt",
-        "results/sharp-axioms.txt"
+        "results/sharp-axioms.txt",
+        "results/manuscript.json",
+        "results/manuscript-formal.txt"
       ],
       "reviews": [
-        "reviews/2026-12-13-sharp.md"
+        "reviews/2026-12-13-sharp.md",
+        "reviews/2026-12-13-manuscript.md"
       ]
     },
     {
@@ -988,10 +995,13 @@
         "output/pdf/ternary.pdf",
         "results/sharp.json",
         "results/sharp-formal.txt",
-        "results/sharp-axioms.txt"
+        "results/sharp-axioms.txt",
+        "results/manuscript.json",
+        "results/manuscript-formal.txt"
       ],
       "reviews": [
-        "reviews/2026-12-13-sharp.md"
+        "reviews/2026-12-13-sharp.md",
+        "reviews/2026-12-13-manuscript.md"
       ]
     }
   ]
