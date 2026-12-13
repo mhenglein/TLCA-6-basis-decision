@@ -318,7 +318,49 @@ sought head is $x$ itself, the preceding tree has no such head.
 Thus in both applications a group consumes $x$ last with no suffix.
 The other operands of the group are trees on the input and older names.
 
-\textbf{Protection.} Let $C$ be any term on $f,g$ and holes filled by terms reaching $x$ with positive counts or $f$ with one operand. Assume $x$ fresh for the context. No such instance converts to $x$. Tracing back gives an older name or a hole, and replay cannot remove a suffix from an exposed name. Nor can it give $g\,x$. Only the older $g$ can supply that head with one operand. By confluence this operand must convert to $x$, yet it is another such instance. If all holes expose applied $x$, the same reasoning excludes $f(gx)$.
+\begin{lemma}[Protection]\label{lem:protect}
+Let $C$ be a term with free names among $f,g$ and holes $y_i$. Fill
+each $y_i$ simultaneously with a term $A_i$ reaching either $x$ with
+a positive number of operands or $f$ with one operand. Here $x,f,g$
+are distinct. The instance cannot convert to $x$ or to $g\,x$. If all
+$A_i$ expose applied $x$, it cannot convert to $f(g\,x)$.
+\end{lemma}
+\begin{proof}
+Write $\sigma$ for the filling. At every head step before reaching
+a free name in $C$, the current instance is $C'\sigma$ for the current
+generic term $C'$. This holds initially. For the induction step, if
+$C'=(\lambda u.L)B\,\vec V$, choose $u$ fresh for the fillings.
+Contraction gives $(L[B/u]\,\vec V)\sigma$. This accounts for every
+copy, even if the redex copies $B$ into several operands. An unapplied
+lambda would stop both paths. Thus any successful instance first reaches
+one of
+\[
+ f\,(\vec V\sigma),\qquad g\,(\vec V\sigma),\qquad
+ A_i\,(\vec V\sigma),
+\]
+where each element of $\vec V$ is itself a term on the same names
+and holes. In the third case replay adds the entire suffix to the
+operands exposed by $A_i$. A free head cannot consume any of them.
+
+None of the three forms can expose bare $x$. To give $g\,x$ only
+the second form works, with one operand converting to $x$ by confluence.
+That operand is another instance of the same kind, already excluded.
+When all fillings expose applied $x$, only the first form can give
+$f(g\,x)$, and its operand would have to give the excluded $g\,x$.
+\end{proof}
+
+\begin{lemma}[Iteration]\label{lem:iterate}
+Let $T[y]\Downarrow_m y\,\vec V$ for fresh $y$, with
+$q=|\vec V|$. If $A\Downarrow_n v\,\vec W$, the head of $T^i[A]$
+is $v$ with $|\vec W|+iq$ operands after exactly $n+im$ steps.
+\end{lemma}
+\begin{proof}
+For $i=0$ the claim is immediate. For the next copy replay the $m$
+steps with $T^i[A]$ for every $y$. This leaves $T^i[A]$ at the head
+and the $q$ substituted operands on the right. Replay the induction
+path with those operands as a suffix. They never reduce during this
+prefix, even if they contain further copies of $T^i[A]$.
+\end{proof}
 
 \begin{lemma}[Cancellation]\label{lem:cancel}
 Let $T,C$ be contexts on $f,g$ with one kind of hole each, allowed
@@ -363,12 +405,16 @@ receives $x$ only through $P$ or $D_7$, so protection excludes $g\,x$.
 $q$ substituted operands. Since $D_0=x$, induction gives head $x$
 with $iq$ operands for $D_i$. If $q>0$, regard the \emph{whole}
 expression as a context in $P,D_7$. Both holes expose applied $x$.
-Even copies in the extra operands are protected, excluding $f(g\,x)$.
+Lemma~\ref{lem:protect} excludes $f(g\,x)$, including copies in the extra operands.
 \end{itemize}
 Thus the switch reaches bare $r$. It follows that $D_7\wh x$ and
-$J(t\,t,b,x)\be f(g\,x)$. Apply Lemma~\ref{lem:cancel} to the
-outermost test. Its equation on a fresh name removes both copies by
-substitution. Repeat through all layers. The five tests pass with the
+$J(t\,t,b,x)\be f(g\,x)$. Suppose
+$H_i[x]\be f(g\,x)$. Define $C[y]=T_i^6[H_{i+1}[T_i^6[y]]]$.
+Then $H_i[x]=T_i[C[T_i[x]]]$. Lemma~\ref{lem:cancel} gives
+$T_i[y]\wh y$. Substituting arbitrary terms for $y$ removes all
+fourteen copies in this block by conversion. Thus
+$H_{i+1}[x]\be f(g\,x)$ with all earlier fields unchanged.
+Induction from $i=1$ to $5$ gives the five tests with the
 same $k=t\,t$ and $G=\ell(b)$, where $\ell$ uses $k$. Substituting
 $K$ for $f,g$ gives a passing pair of \emph{closed input trees}.
 This conclusion does not identify either operation yet.
@@ -411,12 +457,16 @@ Here $D_7\wh h$. Trace the checker on a fresh hole back from its instance on $D_
 
 For each remaining outer block $T^7[C[T^7[h]]]$ the only free name is
 $h$. Trace the outside copy of $T$ on a fresh hole. It exposes that
-hole with some count $q$, so $T^7[h]$ reaches $h$ with $7q$ operands.
+hole with some count $q$. By Lemma~\ref{lem:iterate}, $T^7[h]$ reaches $h$ with $7q$ operands.
 Trace the block on a fresh $y$ for the inner $T^7[h]$, that is,
 $T^7[C[y]]$. Its only possible head is $y$, with some count $d$.
-By replay and determinism $d+7q=6$. Therefore $q=0$ and $T$ passes.
-Replay through the seven outer copies and trace through the bare
-inner copies. This gives $C[h]$ with count six. Continuing proves
+The path to $y$ replays on $T^7[h]$ with its $d$ operands.
+Lemma~\ref{lem:iterate} now gives $d+7q$ operands at $h$. By
+determinism $d+7q=6$. Hence $q=0$ and $T$ passes. Replay through
+the seven bare outer copies. The remaining path starts from
+$C[T^7[h]]$. Trace $C[y]$ on a fresh $y$. It can only reach $y$,
+and the bare inner copies contribute no operands. Thus $C[h]$
+also reaches $h$ with six operands. Continuing proves
 that all tests pass for the new closed fields $k',G'$.
 
 The \emph{unstripped} checker with older names closed is the first
@@ -424,11 +474,16 @@ test with some hole value $w$. Thus it is literally
 \[
        G'(G'k'(w\,w))(w\,w)({k'}^6(w)).
 \]
-This is an instance of the new generic expression $W'$.
-Its generic path to $h$ with six operands replays as a prefix of
-the checker's deterministic path. Indeed before the last generic
-step there is still a head redex after substitution. Thus the
-new length is at most $N-j<N$, the desired contradiction.
+Apply the six-operand argument to the new passing pair and call its
+generic path length $N'$. The displayed term is the corresponding
+$W'$ under $a,b\mapsto w\,w$, $h\mapsto {k'}^6(w)$. The first $N'$
+steps are forced by replay. At each earlier point the next head redex
+is already present before substitution, so no substituted field can
+change which occurrence is entered. At step $N'$ the head is
+$ {k'}^6(w)$ followed by the six substituted operands. Any work to
+expose that delay or $w$ costs additional steps. The unstripped
+path therefore has length at least $N'$ and at most $N-j$.
+It follows that $N'\le N-j<N$, contradicting minimality.
 
 \subhead{Recovering the fields}
 It follows that $W\be R(A,B,h)$ for some $A,B$ on $a,b$.
@@ -460,10 +515,20 @@ with a weak head step then $n'<n$.
 \begin{proof}
 For a single contraction allow a parallel step, contracting any chosen redexes recursively in the body and argument before a chosen outer contraction. It also allows the identity, reduction under a binder and componentwise reduction of applications. Parallel reduction is closed under simultaneous substitution by induction on its derivation.
 
-Induct on $n$. A bare name stays fixed. Otherwise write the first redex with its remaining arguments as $(\lambda x.B)\,A\,\vec C$. If the parallel step leaves this redex, take the corresponding head step afterwards. If it contracts the redex, skip that step. In either case the result is a parallel reduct of $B[A/x]\,\vec C$ by substitution. Apply induction. Iterating gives the claim for every finite reduction. If the reduction starts with a head step, determinism gives a strict decrease.
+Induct on $n$. A bare name stays fixed. Otherwise write the first redex with its remaining arguments as $(\lambda x.B)\,A\,\vec C$. If the parallel step leaves this redex, take the corresponding head step afterwards. If it contracts the redex, skip that step. In either case the result is a parallel reduct of $B[A/x]\,\vec C$ by substitution. The induction hypothesis on the tail gives at most $n-1$ steps
+from this parallel reduct, and we used at most one extra step.
+Iterating gives the claim for every finite reduction. If the reduction starts with a head step, determinism gives a strict decrease.
 \end{proof}
 
-\textbf{Apply the count to the whole test.} Write $T(C)=\code{M_C K}\star z$ with the normal marker, where $M_C$ is the program for configuration $C$. Each directed combinatory contraction lifts through a marked context by closure of reduction under application. For $C\to C'$ the first $S$ step is in head position, even with the extra $K,z$ and their markers. We have
+\textbf{Apply the count to the whole test.} Write $T(C)=\code{M_C K}\star z$ with the normal marker, where $M_C$ is the program for configuration $C$. Each directed combinatory contraction lifts through a marked context by closure of reduction under application. For a move $C\to C'$ the first redex in
+Section~\ref{sec:machine} is $S\,p\,q\,r$ followed by a list of
+operands. The interpretation of that prefix is
+$S'\,\code p\,H\,\code q\,H\,\code r\,H$.
+All other operands with their markers, then $K',H,z,H$, are a
+right suffix. The strict $S'$ reduction just proved starts with a head
+redex even after substitution. Appending the suffix preserves that
+redex and the result of its contraction. Lifting the rest of the
+directed simulation in context gives
 \[
  T(C)\longrightarrow_{\rm h} V\longrightarrow_\beta^* T(C').
 \]
@@ -472,11 +537,14 @@ The second arrow is forward reduction. Confluence gives a path to $z$ from $T(C'
 This proves both directions of the halting equivalence. A decider
 would decide halting, since all the syntax is computable from a finite
 table and a word. For completeness, encode such tables as binary strings.
-A machine on input $e$ can check this finite format and, on valid codes,
-run the purported test for the machine coded by $e$ on $e$ itself.
-Make it loop on a positive answer and stop otherwise. Taking $e$ to
-be its own code contradicts either answer. This uses only the usual
-closure of Turing computation under composition and conditional branching.
+Construct one machine $L$. On string $e$ it checks the finite format
+and stops on invalid codes. On a valid code for $D_e$, it constructs
+the pair for $(D_e,e)$ and runs the proposed basis test. It loops on
+a positive answer and stops otherwise. This uses only the usual
+closure of Turing computation under composition and branching.
+Now give $L$ the particular string $e_L$ encoding its table. The
+equivalence says $L$ stops on $e_L$ exactly when the answer is
+positive, contradicting its instructions.
 
 \begin{corollary}
 The complete instances are complete for the computably enumerable sets
@@ -506,10 +574,17 @@ Bellot \cite{bellot,bar}.
 
 \subsection{Some rule takes at least three arguments}
 Suppose all arities are at most two. Following Legrand's choice of
-target \cite{legrand}, take $X\be\lambda a b c.c\,a\,b$ and let
-$Z=X\,a\,b$ for fresh $a,b$. Testing $Z$ against the two binary
-projections gives different names. We will show that the raw syntax
-of $Z$ can account for at most one of them.
+target \cite{legrand}, let $T_X$ be a raw tree of input rules whose
+interpretation is convertible to $X=\lambda a b c.c\,a\,b$.
+Set $Z=T_X\,a\,b$ for fresh $a,b$. Adjoin two external binary tags
+$P_1,P_2$ interpreted as $\lambda u v.u$ and $\lambda u v.v$.
+Writing $\langle-\rangle$ for interpretation, we have
+\[
+ \langle Z\,P_1\rangle\be X\,a\,b\,(\lambda u v.u)\be a,\qquad
+ \langle Z\,P_2\rangle\be X\,a\,b\,(\lambda u v.v)\be b .
+\]
+We will show that the syntax of the common prefix $Z$ can account
+for at most one of these names.
 
 A raw tree has leaves that are names or tagged unary and binary proper rules. Tags record the original syntax. A whole head step replaces a saturated head rule by its body with the first one or two operands substituted, retaining any suffix. This step is deterministic. The following clauses define what it means for a raw tree to \emph{record} a name $v$ at cost $m$.
 \begin{itemize}
@@ -526,7 +601,7 @@ The clauses are disjoint on the outer shape of the head and its argument count. 
 
 If $p$ steps to $p'$, the first step must give $p'q$. Use the smaller bound there and, if necessary, prepend the step on $p$. A name head of $p$ supplies itself. For bare binary $p$, the only possible clause for $p q$ requires a record in $q$. Otherwise $p$ is unary with no operands or binary with one stored operand $u$. The required step gives a body built from $q$ or from $u,q$. Apply the smaller bound's leaf statement. If $u$ supplies the name, storage gives it in $p$ at no extra cost. At bound zero the step cases are impossible.
 
-\textbf{Bridge.} Interpret tags by their closed lambda terms. A whole step interprets as exactly one or two head steps, by substitution in each leaf of the body. Conversely a path to a bare name cannot stop partway through a group, where an unapplied lambda would remain. Induction on the path length therefore recovers a whole-step path and hence a record. Use the same raw $Z=X\,a\,b$ in both tests. Adjoin the two literal tags $\lambda u v.u$ and $\lambda u v.v$ as \emph{external} arguments. Conversion of $X$ gives $Z$ on these arguments convertible to $a$ and $b$ respectively. The lemma holds on the enlarged alphabet. Neither bare tag records anything. No representation or replacement of either tag by a basis tree is needed. By application, $Z$ itself must therefore record both names, contradicting uniqueness. This finishes Theorem~\ref{th:main}.
+\textbf{Bridge.} Interpret tags by their closed lambda terms. A whole step interprets as exactly one or two head steps, by substitution in each leaf of the body. Conversely a path to a bare name cannot stop partway through a group, where an unapplied lambda would remain. Induction on the path length therefore recovers a whole-step path and hence a record. Apply this to both tests on the enlarged alphabet. Neither bare projection tag records anything. No representation or replacement of either tag by a basis tree is needed. By application, $Z$ itself must therefore record both names, contradicting uniqueness. This finishes Theorem~\ref{th:main}.
 
 \section{Formal scope and reproducibility}\label{sec:formal}
 The development uses Lean 4.33.1 with no external packages. Terms have
