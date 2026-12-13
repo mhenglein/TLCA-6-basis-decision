@@ -302,6 +302,39 @@
       "reviews": [
         "reviews/2026-12-13-guards.md"
       ]
+    },
+    {
+      "id": "C012",
+      "title": "A decision algorithm for finite projection tables",
+      "status": "supported",
+      "path": "research/claims/C012.md",
+      "owner": "",
+      "next_step": "Test nested calls with shared unknowns.",
+      "depends_on": [
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "notes/2026-12-13-machine.md",
+        "experiments/projection_tables/replay.py"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E003",
+      "title": "Replay finite projection tables",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "",
+      "next_step": "Test any extension with non-projection entries.",
+      "depends_on": [
+        "C012"
+      ],
+      "evidence": [
+        "experiments/projection_tables/replay.py",
+        "experiments/manifest.json"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -56,6 +56,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Go beyond fixed capacities in the equation tests.
 
+- [C012: A decision algorithm for finite projection tables](../research/claims/C012.md) (supported)
+  - Owner: unassigned
+  - Next: Test nested calls with shared unknowns.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -65,6 +69,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E002: Replay the longest-run identities](../experiments/records/E002.md) (completed)
   - Owner: unassigned
   - Next: Check tied runs under any new construction.
+
+- [E003: Replay finite projection tables](../experiments/records/E003.md) (completed)
+  - Owner: unassigned
+  - Next: Test any extension with non-projection entries.
 
 ## Questions
 
