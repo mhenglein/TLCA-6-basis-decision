@@ -84,7 +84,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Handle a partial call that already has its selected operand.
 
-- [C019: Recovering arguments supplied before the selected input](../research/claims/C019.md) (supported)
+- [C019: Recovering arguments supplied before the selected input](../research/claims/C019.md) (established)
   - Owner: unassigned
   - Next: Handle a leading eraser holding its operand.
 
