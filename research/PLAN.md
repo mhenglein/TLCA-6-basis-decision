@@ -6,6 +6,10 @@
 
 Remaining bibliographic work is to verify the Statman papers not available in full. No priority conclusion depends on treating an unsuccessful search as evidence of absence. A possible separate mathematical question is the smallest total number of rules sufficient for undecidability. No minimality claim follows from the construction.
 
+## Smaller inputs
+
+For [C028](claims/C028.md), verify the [three-rule construction](../notes/2026-12-13-triad.md) with two fixed rules. Then try two rules, separately lower the maximum arity and formalize the many-one reduction. Distinguish a failed construction from a decision procedure.
+
 ## Historical plan and tests
 
 13 December 2026. First prove [A001](approaches/A001.md) in both directions. A proof gives a positive search and isolates the negative side. Check equality against further primary texts before claiming a solution.

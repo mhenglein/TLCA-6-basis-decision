@@ -18,6 +18,8 @@ import FrontierResearch.Consume
 import FrontierResearch.Cancel
 import FrontierResearch.Counts
 import FrontierResearch.Controls
+import FrontierResearch.TriadHead
+import FrontierResearch.TriadRows
 
 #print axioms FrontierResearch.k_one
 #print axioms FrontierResearch.k_two
@@ -398,3 +400,33 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Turing.first_bit
 #print axioms FrontierResearch.Turing.empty_control
 #print axioms FrontierResearch.Turing.sk_control
+#print axioms FrontierResearch.TriadHead.call_tree
+#print axioms FrontierResearch.TriadHead.applied
+#print axioms FrontierResearch.TriadHead.six
+#print axioms FrontierResearch.TriadHead.specialize
+#print axioms FrontierResearch.TriadHead.restore
+#print axioms FrontierResearch.TriadHead.lost
+#print axioms FrontierResearch.TriadHead.guarded
+#print axioms FrontierResearch.TriadHead.force
+#print axioms FrontierResearch.TriadRows.run_copy
+#print axioms FrontierResearch.TriadRows.erase
+#print axioms FrontierResearch.TriadRows.controls
+#print axioms FrontierResearch.TriadRows.literal_act
+#print axioms FrontierResearch.TriadRows.literal_erase
+#print axioms FrontierResearch.TriadRows.genuine
+#print axioms FrontierResearch.TriadRows.recover
+#print axioms FrontierResearch.TriadHead.call_tree
+#print axioms FrontierResearch.TriadHead.applied
+#print axioms FrontierResearch.TriadHead.six
+#print axioms FrontierResearch.TriadHead.specialize
+#print axioms FrontierResearch.TriadHead.restore
+#print axioms FrontierResearch.TriadHead.lost
+#print axioms FrontierResearch.TriadHead.guarded
+#print axioms FrontierResearch.TriadHead.force
+#print axioms FrontierResearch.TriadRows.run_copy
+#print axioms FrontierResearch.TriadRows.erase
+#print axioms FrontierResearch.TriadRows.controls
+#print axioms FrontierResearch.TriadRows.literal_act
+#print axioms FrontierResearch.TriadRows.literal_erase
+#print axioms FrontierResearch.TriadRows.genuine
+#print axioms FrontierResearch.TriadRows.recover

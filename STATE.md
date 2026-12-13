@@ -2,6 +2,10 @@
 
 13 December 2026. **The basis problem for finite proper combinators is undecidable under β-conversion.** [Read the paper](output/pdf/undecidability.pdf) and [the Lean theorem](formal/FrontierResearch/Turing.lean#L201). The [problem](research/problem.md) includes erasure, copying, unbounded finite arity, the empty set and all closed pure targets. The TLCA sheet leaves the equality convention implicit. See the [evidence for using β](sources/README.md). No claim about βη or priority is intended.
 
+## Current work
+
+[Issue 52](https://github.com/mhenglein/TLCA-6-basis-decision/issues/52) tests whether three rules suffice. [C028](research/claims/C028.md) is a proposed strengthening. The existing theorem and v1.0.0 are unchanged.
+
 ## Result and verification
 
 - [Version 1.0.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) packages the four-page paper, the full verification receipt for the tagged commit and checksums. [Issue 51](https://github.com/mhenglein/TLCA-6-basis-decision/issues/51) records the release checks. The Lean proof is unchanged from the earlier replay.

@@ -120,6 +120,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Ordinary corollary. A formal many-one classification is separate from C026.
 
+- [C028: Undecidability with three rules of arity at most five](../research/claims/C028.md) (conjectured)
+  - Owner: TLCA 6 bounds, issue 52
+  - Next: Specialize the forced operation to selectors and verify the syntax writer.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

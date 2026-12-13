@@ -2536,6 +2536,115 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.TriadHead.call_tree",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadHead.applied",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadHead.six",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadHead.specialize",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadHead.restore",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadHead.lost",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadHead.guarded",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadHead.force",
+      "module": "FrontierResearch.TriadHead",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadRows.run_copy",
+      "module": "FrontierResearch.TriadRows",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadRows.erase",
+      "module": "FrontierResearch.TriadRows",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadRows.controls",
+      "module": "FrontierResearch.TriadRows",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadRows.literal_act",
+      "module": "FrontierResearch.TriadRows",
+      "allowed_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadRows.literal_erase",
+      "module": "FrontierResearch.TriadRows",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TriadRows.genuine",
+      "module": "FrontierResearch.TriadRows",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadRows.recover",
+      "module": "FrontierResearch.TriadRows",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }
