@@ -60,6 +60,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test nested calls with shared unknowns.
 
+- [C013: Matched-context cancellation and list extraction in Lean](../research/claims/C013.md) (established)
+  - Owner: unassigned
+  - Next: Formalize the first consumption of the last argument by a whole rule.
+
+- [C014: The tied chain p p q p q supplies composition](../research/claims/C014.md) (supported)
+  - Owner: unassigned
+  - Next: Study the residual composition constraints after deleting equal ends.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -73,6 +81,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E003: Replay finite projection tables](../experiments/records/E003.md) (completed)
   - Owner: unassigned
   - Next: Test any extension with non-projection entries.
+
+- [E004: Contract the tied-chain witness](../experiments/records/E004.md) (completed)
+  - Owner: unassigned
+  - Next: Test new chain constructions by direct contraction.
 
 ## Questions
 

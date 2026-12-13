@@ -335,6 +335,59 @@
         "experiments/manifest.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "C013",
+      "title": "Matched-context cancellation and list extraction in Lean",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "",
+      "next_step": "Formalize the first consumption of the last argument by a whole rule.",
+      "depends_on": [
+        "C010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Cancel.lean",
+        "notes/2026-12-13-cancel.md",
+        "results/tables.json",
+        "results/tables-formal.txt",
+        "results/tables-axioms.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-tables.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "The tied chain p p q p q supplies composition",
+      "status": "supported",
+      "path": "research/claims/C014.md",
+      "owner": "",
+      "next_step": "Study the residual composition constraints after deleting equal ends.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tie.md",
+        "experiments/tie.py"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E004",
+      "title": "Contract the tied-chain witness",
+      "status": "completed",
+      "path": "experiments/records/E004.md",
+      "owner": "",
+      "next_step": "Test new chain constructions by direct contraction.",
+      "depends_on": [
+        "C014"
+      ],
+      "evidence": [
+        "experiments/tie.py",
+        "experiments/manifest.json"
+      ],
+      "reviews": []
     }
   ]
 }
