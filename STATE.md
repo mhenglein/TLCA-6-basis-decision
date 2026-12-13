@@ -4,6 +4,8 @@
 
 The [problem](research/problem.md) allows erasure, repetition, arbitrary finite arity, the empty set and all closed pure targets. The sheet leaves equality implicit. Under the [closed β convention](sources/README.md) the decision question and both size bounds are settled here. The paper makes no claim about βη or priority. Full verification of the early Statman texts and external peer review remain outstanding.
 
+[Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0) packages the sharp bounds and the direct halting reduction. It includes the paper, editable LaTeX, verification receipt and checksums. [Issue 68](https://github.com/mhenglein/TLCA-6-basis-decision/issues/68) records the release checks.
+
 ## Sharp bounds and halting
 
 - [C031](research/claims/C031.md) uses three rules of arities 3, 2 and 3. [C033](research/claims/C033.md) combines two of their roles in a single ternary rule. The first operand selects which part of the rule runs and carries data for the computation.

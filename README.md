@@ -2,7 +2,7 @@
 
 **No. Even if we fix `K x y = x`, no algorithm can always tell whether K and a given three-argument rule form a basis.** Only the body of that rule varies.
 
-[Read the paper (PDF, four pages plus appendices)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md)
+[Read the paper (PDF, four pages plus appendices)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md) · [Release v1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0)
 
 **Both bounds are sharp.** [Craig’s theorem](formal/FrontierResearch/Minimum.lean#L51) rules out a single proper combinator. [Legrand’s bound](formal/FrontierResearch/BinaryBridge.lean#L188) rules out any number of rules if each takes at most two arguments. We prove undecidability at both limits together. The [first release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) used thirteen rules.
 
@@ -23,7 +23,7 @@ Positive instances are recognizable. Search for expressions representing S and K
 With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run
 
 ```sh
-git clone --branch main https://github.com/mhenglein/TLCA-6-basis-decision.git
+git clone --branch v1.1.0 https://github.com/mhenglein/TLCA-6-basis-decision.git
 cd TLCA-6-basis-decision
 python3.12 scripts/check_formal.py
 ```
@@ -62,4 +62,4 @@ SOURCE_DATE_EPOCH=1797121138 tectonic --outdir output/pdf paper/two-targets.tex
 
 Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the papers. Separate Codex agents reviewed the [sharp bounds and reduction](reviews/2026-12-13-sharp.md), the [six-argument result](reviews/2026-12-13-pair.md) and the [original argument](reviews/2026-12-13-verdict.md). This version has had no external peer review.
 
-For the latest proof, cite the commit you used. [Citation for v1.0.0](CITATION.cff) · [Sources and limits](sources/README.md) · [Research history](STATE.md) · [Claims and experiments](research/INDEX.md) · [Issue discussions](https://github.com/mhenglein/TLCA-6-basis-decision/issues?q=is%3Aissue+is%3Aclosed) · [Contributing](CONTRIBUTING.md)
+[Cite v1.1.0](CITATION.cff) · [Sources and limits](sources/README.md) · [Research history](STATE.md) · [Claims and experiments](research/INDEX.md) · [Issue discussions](https://github.com/mhenglein/TLCA-6-basis-decision/issues?q=is%3Aissue+is%3Aclosed) · [Contributing](CONTRIBUTING.md)

@@ -2,7 +2,7 @@
 \usepackage[a4paper,left=22mm,right=22mm,top=19mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,xcolor}
 \definecolor{ink}{HTML}{134965}
-\usepackage[colorlinks=true,urlcolor=ink,pdfauthor={Marcus Henglein},pdftitle={Undecidability at the smallest rule and arity bounds}]{hyperref}
+\usepackage[colorlinks=true,urlcolor=ink,pdfauthor={Marcus Henglein},pdftitle={Undecidability for K and one ternary proper combinator}]{hyperref}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3.5pt}
@@ -12,7 +12,7 @@
 \newcommand{\wh}{\longrightarrow_{\rm h}^{*}}
 \newcommand{\CL}{\mathrm{CL}}
 \newcommand{\code}[1]{[\![#1]\!]}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4e1a3548191863dde4f793cb38f97afb6d4e04fc/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\prev}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/251b8fe238d27a7a82d9bb81ab547e882f326b60/output/pdf/two-rules.pdf}{two-rule paper}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-6-basis-decision}{github.com/mhenglein/TLCA-6-basis-decision}}
 \begin{document}
@@ -31,7 +31,7 @@
 
 \textbf{Theorem.} Fix $K=\lambda a b.a$. Given a finite application tree $E$ over just $t,b,x$, it is undecidable whether $K$ and $\lambda t b x.E$ form a basis. Both the number of rules and the maximum arity are minimal. Pages 5--6 reduce halting directly. Pages 7--8 detail the converse and bounds.
 
-This is a restriction of \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's TLCA problem 6}. A proper combinator has all its binders first and a nonempty application tree on its parameters as body. It can repeat or omit parameters. A basis represents every closed pure lambda term, even one without a normal form, by an application tree of the given combinators up to $\beta$-conversion. The sheet leaves equality implicit. We use the closed $\beta$ convention of Barendregt (1984), \S8.1 and Exercise 8.5.15. See the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/sources/README.md}{source notes}. Application associates left. No $\eta$ rule is used.
+This is a restriction of \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's TLCA problem 6}. A proper combinator has all its binders first and a nonempty application tree on its parameters as body. It can repeat or omit parameters. A basis represents every closed pure lambda term, even one without a normal form, by an application tree of the given combinators up to $\beta$-conversion. The sheet leaves equality implicit. We use the closed $\beta$ convention of Barendregt (1984), \S8.1 and Exercise 8.5.15. See the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4e1a3548191863dde4f793cb38f97afb6d4e04fc/sources/README.md}{source notes}. Application associates left. No $\eta$ rule is used.
 
 \textbf{Examples at the bound.} Taking $E=t\,x\,(b\,x)$ gives $S$. The pair $S,K$ is complete by bracket abstraction. Taking $E=t$ gives two projections. A tree of projections applied to fresh names can only discard or return a name with its remaining suffix. It cannot build a nested argument $g\,x$ in $f(g\,x)$.
 
