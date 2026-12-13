@@ -4,10 +4,7 @@ import FrontierResearch.Controls
 /-! A small, tagged applicative model for the binary-arity obstruction.
 
 The tags are intentional: a leaf tagged by a unary or binary proper rule is
-not reconstructed from an interpreted lambda term.  This keeps the head
-computation below deterministic.  The file is independent of the research
-ledgers and is meant to provide the reusable exposure lemma for the binary
-bound.
+not reconstructed from an interpreted lambda term.  Index zero is the last argument, as for the interpreted term.
 -/
 namespace FrontierResearch.BinaryBound
 
@@ -30,8 +27,8 @@ def oneSub {α : Type} (a : Raw α) : V 1 → Raw α
   | none => a
 
 def twoSub {α : Type} (a b : Raw α) : V 2 → Raw α
-  | none => a
-  | some none => b
+  | none => b
+  | some none => a
 
 def headName {α : Type} (x : α) : Raw α → Prop
   | Raw.name y => x = y
@@ -194,11 +191,10 @@ mutual
             obtain ⟨i, j, hj, e⟩ := body_exposes x m _ (twoSub _ _) rest (Nat.le_refl _)
             have bound' : m ≤ bound := Nat.le_trans (Nat.le_succ m) hk
             cases i with
-            | none =>
-                exact .inl ⟨j, Nat.le_trans hj bound', .stored e⟩
+            | none => exact .inr ⟨j, Nat.le_trans hj bound', e⟩
             | some i =>
                 cases i with
-                | none => exact .inr ⟨j, Nat.le_trans hj bound', e⟩
+                | none => exact .inl ⟨j, Nat.le_trans hj bound', .stored e⟩
                 | some i => exact Empty.elim i
         | @left f f' a step =>
             obtain hp | hq := application_exposes x m rest (Nat.le_refl _)
@@ -290,22 +286,22 @@ theorem identity_exposes {α : Type} (x : α) :
     .name .base
   simpa [identityTag, fill, oneSub] using (Exposes.step (.unary) h)
 
-def firstTag : Tag := .binary (.leaf none)
+def firstTag : Tag := .binary (.leaf (some none))
 
-def secondTag : Tag := .binary (.leaf (some none))
+def secondTag : Tag := .binary (.leaf none)
 
 theorem first_projection_exposes {α : Type} (x y : α) :
     Exposes x
       (Raw.ap (Raw.ap (Raw.rule firstTag) (Raw.name x)) (Raw.name y)) 1 := by
   have h : Exposes x
-      (fill (twoSub (Raw.name x) (Raw.name y)) (.leaf none)) 0 := .name .base
+      (fill (twoSub (Raw.name x) (Raw.name y)) (.leaf (some none))) 0 := .name .base
   simpa [firstTag, fill, twoSub] using (Exposes.step (.binary) h)
 
 theorem second_projection_exposes {α : Type} (x y : α) :
     Exposes y
       (Raw.ap (Raw.ap (Raw.rule secondTag) (Raw.name x)) (Raw.name y)) 1 := by
   have h : Exposes y
-      (fill (twoSub (Raw.name x) (Raw.name y)) (.leaf (some none))) 0 := .name .base
+      (fill (twoSub (Raw.name x) (Raw.name y)) (.leaf none)) 0 := .name .base
   simpa [secondTag, fill, twoSub] using (Exposes.step (.binary) h)
 
 theorem imported_controls :
