@@ -124,6 +124,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA 6 bounds, issue 52
   - Next: Review and replay jointly with the two-rule proof.
 
+- [C029: Undecidability for K and one six-argument proper rule](../research/claims/C029.md) (supported)
+  - Owner: Bounds integrator, issue 55
+  - Next: Check both independent reviews and clean replay.
+
+- [C030: A proper basis contains two distinct rules](../research/claims/C030.md) (supported)
+  - Owner: Bounds integrator, issue 57
+  - Next: Check review and replay under the closed beta convention.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

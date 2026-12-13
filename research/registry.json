@@ -818,6 +818,48 @@
         "formal/FrontierResearch/Triad.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C029",
+      "title": "Undecidability for K and one six-argument proper rule",
+      "status": "supported",
+      "path": "research/claims/C029.md",
+      "owner": "Bounds integrator, issue 55",
+      "next_step": "Check both independent reviews and clean replay.",
+      "depends_on": [
+        "C028",
+        "C026",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-pair.md",
+        "paper/two-rules.tex",
+        "output/pdf/two-rules.pdf",
+        "formal/FrontierResearch/PairBuild.lean",
+        "formal/FrontierResearch/PairTrace.lean",
+        "formal/FrontierResearch/PairShield.lean",
+        "formal/FrontierResearch/PairProof.lean",
+        "formal/FrontierResearch/Pair.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C030",
+      "title": "A proper basis contains two distinct rules",
+      "status": "supported",
+      "path": "research/claims/C030.md",
+      "owner": "Bounds integrator, issue 57",
+      "next_step": "Check review and replay under the closed beta convention.",
+      "depends_on": [
+        "C021",
+        "C001"
+      ],
+      "evidence": [
+        "sources/README.md",
+        "notes/2026-12-13-minimum.md",
+        "formal/FrontierResearch/Minimum.lean"
+      ],
+      "reviews": []
     }
   ]
 }
