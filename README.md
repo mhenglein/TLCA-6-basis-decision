@@ -1,7 +1,13 @@
 # TLCA 6. Can we recognize a combinator basis?
 
-Given finitely many rules such as K x y → x and S f g x → f x (g x), can we decide whether they can express every closed lambda term?
+**Partial result under β-conversion.** A finite set of proper combinators is complete exactly when it can represent S and K. Lean checks this classical criterion. There is no general rejection algorithm or undecidability proof here.
 
-[Original question](https://tlca.di.unito.it/opltlca/problem6.pdf) · [Exact scope](research/problem.md) · [State](STATE.md) · [Index](research/INDEX.md) · [Sources](sources/README.md)
+[Two-page paper](output/pdf/two-targets.pdf) · [Lean proof](formal/FrontierResearch.lean) · [Problem](research/problem.md) · [Sources](sources/README.md) · [Review](reviews/2026-12-13-witness.md)
 
-Research in progress. No decision procedure or undecidability proof is claimed. Run `python3.12 scripts/check.py` for the repository checks. See [contributing](CONTRIBUTING.md) before starting work.
+The [next reduction](notes/2026-12-13-two-open.md) leaves two searches after checking for a selector, an omitted argument and a copied argument. Can we construct expressions P and Q such that P x reduces to x a and Q x reduces to f (g x)? The names a, f and g are available to the respective expressions, but x is supplied only at the end.
+
+## Verify
+
+With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [clean-source receipt](results/two-targets.json). Build the paper with `tectonic --outdir output/pdf paper/two-targets.tex`.
+
+[State](STATE.md) · [Index](research/INDEX.md) · [Plan](research/PLAN.md) · [Contributing](CONTRIBUTING.md)

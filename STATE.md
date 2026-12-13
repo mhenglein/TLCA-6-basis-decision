@@ -1,5 +1,11 @@
 # Research state
 
-[TLCA 6](research/problem.md) remains unresolved here. [A001](research/approaches/A001.md) targets a positive search. No general rejection test or reduction is established. [Source coverage](sources/README.md) is incomplete.
+13 December 2026. The [original decision question](research/problem.md) remains unanswered here. We work under β-conversion. [Source access](sources/README.md) is incomplete.
 
-Codex TLCA-6 owns integration, the ledger and proof files from aafe587 on codex/tlca-6-witness in [issue 1](https://github.com/mhenglein/TLCA-6-basis-decision/issues/1). Other investigations are read-only. See the [plan](research/PLAN.md) and [index](research/INDEX.md).
+- [C001](research/claims/C001.md) gives the two closed witnesses. [Lean](formal/FrontierResearch.lean) checks both directions. Read the [paper](output/pdf/two-targets.pdf) and [review](reviews/2026-12-13-witness.md).
+- [C002](research/claims/C002.md) and [C003](research/claims/C003.md) reduce the problem further in ordinary mathematics. It remains to decide the two open tests on inputs that pass the three syntax checks, or prove this impossible.
+- [Q002](research/questions/Q002.md) records a counterexample to exposing hidden helpers as primitives.
+
+## Integration
+
+The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA-6-basis-decision/tree/ec7c19bd1955ce8adf38f3bf2bbba313285cfdf4). See the [clean receipt](results/two-targets.json), [index](research/INDEX.md) and [issue 1](https://github.com/mhenglein/TLCA-6-basis-decision/issues/1) for integration and release. Consult the latest [issue comments](https://github.com/mhenglein/TLCA-6-basis-decision/issues) before claiming any path.
