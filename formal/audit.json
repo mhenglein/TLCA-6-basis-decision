@@ -2645,6 +2645,83 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.fold_code",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.build_code",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.build_program",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.task_rows",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.layer_wraps",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.task_build",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.layer_build",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.writer",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.no_machine",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TriadWriter.obstruction",
+      "module": "FrontierResearch.TriadWriter",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }

@@ -20,6 +20,7 @@ import FrontierResearch.Counts
 import FrontierResearch.Controls
 import FrontierResearch.TriadHead
 import FrontierResearch.TriadRows
+import FrontierResearch.TriadWriter
 
 #print axioms FrontierResearch.k_one
 #print axioms FrontierResearch.k_two
@@ -415,18 +416,13 @@ import FrontierResearch.TriadRows
 #print axioms FrontierResearch.TriadRows.literal_erase
 #print axioms FrontierResearch.TriadRows.genuine
 #print axioms FrontierResearch.TriadRows.recover
-#print axioms FrontierResearch.TriadHead.call_tree
-#print axioms FrontierResearch.TriadHead.applied
-#print axioms FrontierResearch.TriadHead.six
-#print axioms FrontierResearch.TriadHead.specialize
-#print axioms FrontierResearch.TriadHead.restore
-#print axioms FrontierResearch.TriadHead.lost
-#print axioms FrontierResearch.TriadHead.guarded
-#print axioms FrontierResearch.TriadHead.force
-#print axioms FrontierResearch.TriadRows.run_copy
-#print axioms FrontierResearch.TriadRows.erase
-#print axioms FrontierResearch.TriadRows.controls
-#print axioms FrontierResearch.TriadRows.literal_act
-#print axioms FrontierResearch.TriadRows.literal_erase
-#print axioms FrontierResearch.TriadRows.genuine
-#print axioms FrontierResearch.TriadRows.recover
+#print axioms FrontierResearch.TriadWriter.fold_code
+#print axioms FrontierResearch.TriadWriter.build_code
+#print axioms FrontierResearch.TriadWriter.build_program
+#print axioms FrontierResearch.TriadWriter.task_rows
+#print axioms FrontierResearch.TriadWriter.layer_wraps
+#print axioms FrontierResearch.TriadWriter.task_build
+#print axioms FrontierResearch.TriadWriter.layer_build
+#print axioms FrontierResearch.TriadWriter.writer
+#print axioms FrontierResearch.TriadWriter.no_machine
+#print axioms FrontierResearch.TriadWriter.obstruction
