@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{164664}
+\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4a30ff5cca430cab5abd3cfeb5bf6b7ed9908178/formal/FrontierResearch.lean\#L#1}{\texttt{#2}}}
+\newcommand{\red}{\to_\beta^*}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\small\color{ink} TLCA 6 \quad / \quad RESEARCH NOTE \hfill 13 December 2026}
+
+{\LARGE\bfseries Two targets for a combinator basis}
+
+A finite set $B$ of proper combinators is given. Each is a closed term
+$\lambda x_1\ldots x_n.M$ where $M$ is a nonempty application tree over the
+parameters. A parameter may be absent or repeated. There is no arity bound.
+An expression over $B$ is a nonempty application tree with leaves from $B$.
+Write $B\vdash t$ when some such expression is $\beta$-convertible to $t$,
+allowing renaming of bound variables. Call $B$ complete when $B\vdash t$ for
+every closed pure lambda term $t$.
+
+\textbf{Theorem.} $B$ is complete if and only if $B\vdash S$ and $B\vdash K$, where
+\[
+ S=\lambda f g x.f\,x\,(g\,x),\qquad K=\lambda a b.a.
+\]
+Thus one can search for positive certificates. The number of targets is
+fixed, but the sizes of the two expressions are unbounded in this argument.
+
+\sect{Eliminate one binder at a time}
+
+Necessity follows by choosing the two targets. For sufficiency first allow
+variables alongside $S,K$. For an expression $u$ define $[x]u$ by
+\[
+ [x]x=SKK,\qquad [x]a=K a\quad(a\text{ any other leaf}),\qquad
+ [x](v\,w)=S\,([x]v)\,([x]w).
+\]
+The result has no free $x$. It converts to $\lambda x.u$ itself. For $x$,
+$SKK\red\lambda x.Kx(Kx)\red\lambda x.x$. For any other leaf $a$, $K a$
+reduces to $\lambda x.a$. For an application use the two induction hypotheses
+and rename binders to avoid capture. With $z$ fresh the result converts to
+\[
+ S\,(\lambda x.v)\,(\lambda x.w)
+ \red\lambda z.(\lambda x.v)\,z\,((\lambda x.w)\,z)
+ \red\lambda z.v[z/x]\,w[z/x].
+\]
+This last term is $\lambda x.v\,w$ up to renaming. Translate a lambda term
+recursively, retaining variables and applications and using this operation
+after translating each binder's body. Congruence gives conversion at every
+step. A closed input leaves only $S,K$. Replace these by the two given
+expressions over $B$. Congruence again proves the claim. $\square$
+
+\textbf{Example.} Let $I=SKK$ and $D=SII$. Then $D\red\lambda x.x\,x$.
+The expression $DD$ represents $(\lambda x.x\,x)(\lambda x.x\,x)$ even though
+this target loops. The translation recurses on syntax alone.
+
+\textbf{Lean.} The proof uses \lean{137}{bracket}, \lean{154}{eliminate},
+\lean{166}{replaceSK} and \lean{177}{criterion}. At depth $n+1$, a variable
+is the newest name or one of the older $n$ names. The $\beta$ rule instantiates
+older variables simultaneously, shifting their images under a binder.
+With the identity environment this is ordinary contraction. Conversely each
+instance is one contraction by capture-free substitution.
+
+\newpage
+{\small\color{ink} TLCA 6 \quad / \quad SCOPE AND LIMITS \hfill 2}
+\sect{Which equations suffice?}
+
+The \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{problem sheet}
+does not specify an equality. Here conversion means untyped $\beta$-conversion.
+The next observations are ordinary mathematical arguments outside the Lean
+theorem. They use Church--Rosser in the form that conversion to a normal
+form implies reduction to it [1, Corollary 4.2].
+
+\textbf{Fresh arguments.} Suppose $P,Q$ are closed expressions over $B$ and
+$f,g,x,a,b$ are distinct variables. It suffices to have
+\[
+ P\,f\,g\,x =_\beta f\,x\,(g\,x), \qquad Q\,a\,b =_\beta a.
+\]
+Indeed, if $u\,z\red N$ with $z$ fresh for $u$ and $N$ not syntactically
+of the form $R\,z$, some step must contract the outer application.
+Until that step only $u$ changes. Thus $u\red\lambda z.v$ after renaming,
+and $v\red N$. Hence $u\red\lambda z.N$. Apply this argument to the
+displayed normal forms, peeling off $x$ and $b$ first. Subsequent targets
+are abstractions, so the same argument applies at each earlier argument.
+Conversely the closed equations imply both displayed tests by application.
+This reasoning would fail for an arbitrary right side $R\,z$.
+
+\textbf{A negative test.} A selector is a rule whose body is a single variable.
+Every complete set has a selector. Otherwise no abstraction in any input
+expression has a variable as its immediate body. This property survives
+a contraction $(\lambda y.M)N\to M[N/y]$. Substitution preserves every
+nonvariable root in $M$ and copies only permitted abstractions from $N$.
+The whole replacement also has a nonvariable root because $M$ does.
+This handles a redex directly under a binder. Reduction to $K$ is impossible.
+
+In particular $\{\lambda f g x y.f\,x\,(g\,x)\,y,\ \lambda a b y.a\,y\}$
+fails the test. Yet contracting $\eta$ once in each rule yields $S,K$.
+This set is complete for $\beta\eta$. Equality matters. The empty set has
+no expressions. The singleton $\{\lambda x.x\}$ passes the selector test
+but every expression reduces to the identity by induction, so it too fails.
+
+\sect{What remains}
+
+Enumerate all pairs of expressions and finite $\beta$-reduction traces by
+increasing total encoding length. Check the traces locally against $S,K$.
+Church--Rosser and the theorem guarantee success on every basis. Rejection
+of every nonbasis, or a reduction proving this impossible, remains open here.
+The linear and affine decisions in [2] change both the inputs and the target.
+
+{\small
+[1] P. Selinger, \href{https://arxiv.org/abs/0804.3434}{Lecture Notes on the Lambda Calculus},
+v2, 2013. Section 5.2 gives the classical algebraic $S,K$ argument used here in its syntactic form.
+
+[2] S. Broda and L. Damas, \href{https://doi.org/10.1017/S0956796897002888}{On combinatory complete sets of proper combinators},
+JFP 7 (1997), 593--612, Corollaries 3.8 and 4.5.
+}
+\end{document}
