@@ -88,7 +88,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Combine recovery of early operands with the exact counts in C020.
 
-- [C020: Nested equations with erasers and projection constants](../research/claims/C020.md) (supported)
+- [C020: Nested equations with erasers and projection constants](../research/claims/C020.md) (established)
   - Owner: unassigned
   - Next: Allow a binary operation to pass a computed argument when its first operand is already present.
 

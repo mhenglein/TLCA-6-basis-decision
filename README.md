@@ -16,6 +16,6 @@ A [finite table procedure](research/claims/C012.md) decides one restricted class
 
 ## Verify
 
-With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [133-theorem replay](results/tables.json). Run `python3.12 scripts/check.py --experiments` for the [eight experiments](experiments/manifest.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
+With Lean 4.33.1 and Python 3.12, run `python3.12 scripts/check_formal.py`. No external Lean packages are needed. See the [133-theorem replay](results/tables.json). Run `python3.12 scripts/check.py --experiments` for the [eight experiments](experiments/manifest.json). See the [fresh replay](results/delays.json). Build the lower bound with `tectonic --outdir output/pdf paper/lower-bound.tex` and the criterion with `tectonic --outdir output/pdf paper/two-targets.tex`.
 
 [State](STATE.md) · [Index](research/INDEX.md) · [Plan](research/PLAN.md) · [Contributing](CONTRIBUTING.md)

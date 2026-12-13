@@ -563,7 +563,7 @@
     {
       "id": "C020",
       "title": "Nested equations with erasers and projection constants",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C020.md",
       "owner": "",
       "next_step": "Allow a binary operation to pass a computed argument when its first operand is already present.",
@@ -576,7 +576,9 @@
       "evidence": [
         "notes/2026-12-13-delays.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-delays.md"
+      ]
     },
     {
       "id": "E008",
@@ -591,9 +593,12 @@
       "evidence": [
         "experiments/delays.py",
         "experiments/bare.py",
-        "experiments/manifest.json"
+        "experiments/manifest.json",
+        "results/delays.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-delays.md"
+      ]
     }
   ]
 }

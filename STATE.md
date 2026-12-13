@@ -53,3 +53,5 @@ The [clean replay](results/ranked.json) covers all five experiments. The [review
 ## Counting arguments
 
 [C020](research/claims/C020.md) permits arbitrary nested erasers and projection leaves with fixed arity for each unknown. This handles K z and K (K z) in [Q002](research/questions/Q002.md) after eliminating forced projections. The [proof](notes/2026-12-13-delays.md) also supplies proper inputs with matching answers. [E008](experiments/records/E008.md) checks the counts and the constructed lambda assignments. C019 and C020 are separate results. A partially supplied unknown that calls an operand with its own computed argument still needs a consistent treatment. The transfer from arbitrary input sets to a decidable problem also remains open.
+
+The [review](reviews/2026-12-13-delays.md) covers both the count bound and the direct transfer. The [clean replay](results/delays.json) covers eight experiments.
