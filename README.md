@@ -1,61 +1,55 @@
-# TLCA 6. Can we recognize a combinator basis?
+# TLCA 6. Is the proper combinator basis problem decidable?
 
-**No. Under β-conversion the problem is undecidable, even for thirteen distinct proper combinators of arity at most fifteen.** Twelve rules are fixed. Only one body varies. A proper combinator binds all its parameters first. Its body is an application tree on those parameters, which it can omit or repeat.
+**No. Under β-conversion, no algorithm can always decide whether a finite set of proper combinators is complete.** This holds even for 13 distinct rules with at most 15 arguments each. Twelve rules stay fixed. Only one body varies.
 
-[Read the four-page proof](output/pdf/undecidability.pdf) · [Lean theorem](formal/FrontierResearch/Turing.lean#L201) · [Independent reviews](reviews/2026-12-13-verdict.md) · [Clean replay](results/verdict.json)
+[Four-page paper](output/pdf/undecidability.pdf) · [Lean theorem](formal/FrontierResearch/Turing.lean#L194) · [Proof guide](formal/README.md) · [Release and verification files](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0)
 
-For example, [S and K together are complete](formal/FrontierResearch.lean#L186). [Identity alone is incomplete](formal/FrontierResearch/Controls.lean). There is no algorithm that always gets the answer right for arbitrary finite inputs.
+## What counts as a basis?
 
-Given a program, construct a set of rules that is complete if the program returns zero and incomplete if it returns one. A proposed decider would itself be a program. Applying it to its own constructed input makes either answer wrong. We never have to classify the behavior of a divergent program.
+A proper combinator binds all its arguments first. Its body uses only those arguments and application. It can repeat or omit arguments. For example, `K x y = x` drops `y`, and `S f g x = f x (g x)` uses `x` twice.
 
-The key step is to rule out unexpected uses of the checking rule itself. Choose a shortest successful head computation. It must finish with six arguments. Seven copies of each test force any use of the checking rule at the critical step to give a shorter solution. That leaves one possible operation, whose five earlier operands can all be tested.
+A set is complete if we can build every closed pure lambda term from its members using application alone, up to β-conversion. This includes terms with no normal form. [S and K together are complete](formal/FrontierResearch.lean#L186). [Identity alone is incomplete](formal/FrontierResearch/Controls.lean#L40).
 
-The [original statement](https://tlca.di.unito.it/opltlca/problem6.pdf) leaves equality implicit. We use [Barendregt’s closed β convention](sources/README.md). Completeness covers every closed pure lambda term, including terms without normal forms. We make no claim for βη or of priority. The [source notes](sources/README.md) record which texts could be checked.
+We can **recognize** a basis. Search for two expressions that represent S and K, together with proofs of the conversions. [The criterion works both ways](formal/FrontierResearch.lean#L177). The search eventually succeeds on every complete input. A **decision procedure** would also have to stop and answer no on every incomplete input.
 
-## Verify
+[Statman’s question](https://tlca.di.unito.it/opltlca/problem6.pdf) leaves equality implicit. We use [Barendregt’s convention](sources/README.md) for closed terms. The result concerns β-conversion alone. We make no claim about βη or historical priority.
 
-With Lean 4.33.1 and Python 3.12, run from the repository root
+## Why a decision procedure is impossible
+
+From a program, we construct a set that is complete if the program returns zero and incomplete if it returns one. An expression can reuse any rule, including the rule that checks the computation. Repeating each test seven times rules out that shortcut in a shortest successful computation.
+
+Now suppose a decider returns one for complete and zero for incomplete. Run it on the input constructed from its own program and index. Either answer forces the opposite conclusion.
+
+The paper uses a classical theorem about representing computable functions. The [Lean proof](formal/FrontierResearch/Turing.lean#L201) instead simulates a Turing machine reading the actual binary input. A [separate mathematical proof](notes/2026-12-13-halting.md) shows that the problem is complete for the computably enumerable sets. This stronger classification is outside Lean.
+
+## Check the proof
+
+With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run
 
 ```sh
+git clone --branch v1.0.0 https://github.com/mhenglein/TLCA-6-basis-decision.git
+cd TLCA-6-basis-decision
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [exact axioms](results/verdict-axioms.txt) and replays all 23 modules with Lean’s kernel checker. There are no external Lean packages. The [proof guide](formal/README.md) explains the two arguments. The paper uses the classical representation of recursive functions by combinators. [The direct Lean proof](formal/FrontierResearch/Turing.lean#L194) checks a Turing machine reading the binary encoding of the rules. It requires no external computability result.
+This builds the proof, checks the [axioms of 379 declarations](results/verdict-axioms.txt) and replays 23 modules through Lean’s kernel. It uses no external Lean packages.
 
-For a fresh source checkout, all eight experiments and the formal check, use a new output path outside this repository.
+For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
 ```sh
 python3.12 scripts/reproduce.py --formal --output ../TLCA-6-replay
 ```
 
-To reproduce the [paper](paper/undecidability.tex) with the original PDF timestamp, run the following with Tectonic 0.17.0.
+The [v1.0.0 release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) includes the receipt for the tagged commit and file checksums. The [earlier receipt](results/verdict.json) records the proof at [8347065](https://github.com/mhenglein/TLCA-6-basis-decision/tree/83470657b94adbfdff45285c2d40b41be272204c).
+
+To rebuild the [paper](paper/undecidability.tex) with Tectonic 0.17.0 and the original timestamp, run
 
 ```sh
-SOURCE_DATE_EPOCH=1797141264 tectonic --outdir output/pdf paper/undecidability.tex
+SOURCE_DATE_EPOCH=1797159103 tectonic --outdir output/pdf paper/undecidability.tex
 ```
 
-The [verification record](reviews/2026-12-13-verdict.md) includes the SHA-256 of the published PDF.
+## Authorship and review
 
-## A stronger classification
+Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the paper. Separate Codex agents [reviewed the mathematics and formalization](reviews/2026-12-13-verdict.md). This version has had no external peer review.
 
-[An ordinary corollary](notes/2026-12-13-halting.md) gives a single computable transformation from machine-input pairs to finite proper sets. The set is complete exactly when the machine halts. Together with positive certificate search, this shows that the problem is complete for the computably enumerable sets. The Lean theorem above proves undecidability independently. The corollary uses a classical result about partial recursive functions.
-
-## Earlier results
-
-**The proper basis problem is NP-hard under closed β-conversion**, even with I,K,T and one additional rule. The [four-page proof](output/pdf/lower-bound.pdf) turns an exact-one selection problem into four explicit proper combinators. [Lean checks the reduction in both directions](formal/FrontierResearch/Encoding.lean#L150), including [the exact number of leaves](formal/FrontierResearch/Encoding.lean#L246). The starting NP-completeness result and the polynomial-time writing argument remain outside Lean. See the [independent reviews](reviews/2026-12-13-encoding.md).
-
-The [classical S,K criterion](formal/FrontierResearch.lean#L177) gives a search that eventually finds witnesses on every complete input. The search alone has no stopping rule for arbitrary incomplete inputs.
-
-[Two-target paper](output/pdf/two-targets.pdf) · [Lean proof](formal/FrontierResearch.lean) · [Problem](research/problem.md) · [Sources](sources/README.md) · [Review](reviews/2026-12-13-witness.md)
-
-Lean also proves that [identity alone fails and a selector is necessary](research/claims/C004.md).
-
-A [further reduction](notes/2026-12-13-two-open.md) leaves two searches after checking for a selector, an omitted argument and a copied argument. Can we construct expressions P and Q such that P x reduces to x a and Q x reduces to f (g x)? The names a, f and g are available to the respective expressions, but x is supplied only at the end.
-
-For [nested equations with one positive arity per operation](research/claims/C018.md), solvability is NP-complete. Each function can also be passed as a value. The [proof](notes/2026-12-13-bare.md) constructs corresponding proper inputs. For `F a` and `F a b` together, [a further procedure](research/claims/C019.md) tests for solutions where the shorter call still lacks the input that F selects. [Fixed erasers and projections](research/claims/C020.md) allow a different extension that counts exactly how many arguments reach each K z.
-
-The [six-row counterexample](notes/2026-12-13-payload.md) shows why the [checking rule](research/claims/C022.md) needs actual expressions over the chosen input. All six equations have a common lambda solution. But their unmarked checking input is incomplete even with extra helpers of the permitted kinds.
-
-A [finite table procedure](research/claims/C012.md) decides one restricted class. The [direct chain replay](experiments/records/E004.md) checks composition for p p q p q. A [limit on finite identity tests](research/claims/C015.md) explains why the same approach cannot force the exact flip. These arguments describe special cases.
-
-[State](STATE.md) · [Index](research/INDEX.md) · [Plan](research/PLAN.md) · [Contributing](CONTRIBUTING.md)
+[How to cite](CITATION.cff) · [Sources and limits](sources/README.md) · [Research history](STATE.md) · [Claims and experiments](research/INDEX.md) · [Issue discussions](https://github.com/mhenglein/TLCA-6-basis-decision/issues?q=is%3Aissue+is%3Aclosed) · [Contributing](CONTRIBUTING.md)

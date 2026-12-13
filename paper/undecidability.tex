@@ -2,7 +2,7 @@
 \usepackage[a4paper,left=23mm,right=23mm,top=19mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,xcolor}
 \definecolor{ink}{HTML}{134965}
-\usepackage[colorlinks=true,urlcolor=ink,pdftitle={Undecidability of the proper combinator basis problem}]{hyperref}
+\usepackage[colorlinks=true,urlcolor=ink,pdfauthor={Marcus Henglein},pdfsubject={TLCA 6, version 1.0.0},pdftitle={Undecidability of the proper combinator basis problem}]{hyperref}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
@@ -15,14 +15,15 @@
 \newcommand{\CL}{\mathrm{CL}}
 \newcommand{\sel}[2]{\pi_{#1,#2}}
 \newcommand{\code}[1]{[\![#1]\!]}
-\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4b2619191d8dfd9ed0854d2c628a78ebd1e34f62/formal/#1}{\texttt{#2}}}
-\newcommand{\sources}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4b2619191d8dfd9ed0854d2c628a78ebd1e34f62/sources/README.md}{source notes}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/formal/#1}{\texttt{#2}}}
+\newcommand{\sources}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/sources/README.md}{source notes}}
+\newcommand{\release}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0}{github.com/mhenglein/TLCA-6-basis-decision\quad v1.0.0}}
 \begin{document}
 \fontsize{10.3}{12.25}\selectfont
 \head{THE DECISION QUESTION}{1}
-{\LARGE\bfseries Undecidability of the proper combinator\\[2pt]basis problem\par}
-\smallskip
-\textbf{Theorem.} Under untyped $\beta$-conversion, no algorithm decides whether an arbitrary finite set of proper combinators is combinatorially complete. This already holds for sets of thirteen rules of arity at most fifteen, of which twelve are fixed.
+{\LARGE\bfseries Undecidability of the proper\\[1pt]combinator basis problem\par}
+{\small Marcus Henglein\quad with OpenAI Codex\hfill\release\par}
+\textbf{Theorem.} Under untyped $\beta$-conversion, no algorithm decides whether an arbitrary finite set of proper combinators is combinatorially complete. It suffices to consider thirteen distinct rules of arity at most fifteen. Twelve are fixed. Only one body varies.
 
 A proper rule is a closed term $\lambda x_1\ldots x_n.M$ with $M$ a nonempty application tree on the bound names. Each parameter may occur zero, one or many times. Application associates to the left. An input tree is a finite nonempty application tree whose leaves are input rules. Completeness means that every closed pure lambda term, even one with no normal form, is $\beta$-convertible to some input tree.
 
@@ -36,7 +37,7 @@ Write $K\,u\,v=u$ and $S\,f\,g\,x=f\,x\,(g\,x)$. In equational combinatory logic
 \]
 For example, $N_0 f x=x$ while $N_1 f x=f\,x$. Supplying $K$ and a fresh $z$ gives $z$ in the first case and $Kz$ in the second. Only the first passes an identity test. We will implement this calculation with an extra argument at each application. Page 4 applies a hypothetical decider to its own index. Only these two terminating cases matter.
 
-An input tree may use any rule. Seven copies of each check force a shortest computation to use one particular rule. Five extra outputs reveal its arguments.
+An input tree can use the checking rule itself. To rule out this shortcut, we repeat each test seven times. In a shortest successful computation this forces the choice of rule at the first use of the last argument. Five extra outputs reveal the earlier arguments.
 
 \sect{Head computations}
 Every term has exactly one of three forms $\lambda u.P$, $v\,\vec R$ with variable $v$, or $(\lambda u.P)\,Q\,\vec R$, where $\vec R$ may be empty. Only the third takes a weak head step, to $P[Q/u]\,\vec R$. Write $\wh$ for any number of these deterministic steps.
@@ -84,7 +85,7 @@ Only $A[s]\wh s$ remains. Remove both copies by replay and repeat. Every test pa
 
 \textbf{Example.} A list consisting of $k\,z\,(z\,z)$ passes with $k=K$. For this list $J K\be S$. A list consisting only of $z\,z$ can never pass. In that case even repeated uses of $J$ in an input tree cannot give a basis with $K$.
 
-\sect{A projection test used below}
+\sect{How to test a projection}
 Let $W(y_1,\ldots,y_r)$ have only the displayed free names. Fix a slot $j$ and replace $y_j$ by $z$, every other $y_i$ by $p=z\,z$. If the result converts to $z$, then $W\wh y_j$. Indeed, trace the instance's path to $z$ back to $W\wh y_i\,U_1\ldots U_q$. Replay that prefix. For $i\ne j$ it leaves $z$ with $1+q$ arguments. For $i=j$ it leaves $q$. Only the second case with $q=0$ works. Thus the single test forces the indicated projection on arbitrary arguments by substitution. It allows $W$ to mention all the $y_i$.
 
 {\small Lean\quad \lean{FrontierResearch.lean\#L177}{criterion}\quad \lean{FrontierResearch/Cancel.lean\#L237}{Cancel.cancel}\quad \lean{FrontierResearch/Guard.lean\#L165}{Guard.guard\_iff}}
@@ -158,7 +159,7 @@ Use $I=S K K$ and a composition term $B_0$ satisfying $B_0 f g x=f(gx)$ in $\CL$
 \]
 If $M=_{\CL}N_0$, this gives $z$ on the literal assignment. The checking lemma proves completeness. If $M=_{\CL}N_1$, completeness would give the shortest assignment. The same test then gives $K^*\star z$. It cannot convert to $z$. Applying both sides to $z$ by $\star$ would give $z\be z\,z\,H$. This proves both implications on page 1.
 
-\sect{Why there is no decider}
+\sect{The contradiction}
 List the closed $S,K$ trees as $X_0,X_1,\ldots$, for example by size and then lexicographically in prefix notation. Given $e$, build the input for $M=X_e N_e$. Filling each hole by literal copying terminates, even though the expanded tree is very large. Only the program depends on $e$. The checking rule has twelve shared parameters and three more binders. All bodies use only application and bound names. These thirteen rules are distinct by arity, body shape or selected slot. In particular $R$ is the only six-argument rule whose body is an application.
 
 A decider would give a total recursive function $d(e)$ returning one for complete, zero otherwise. By \href{https://www.cs.ox.ac.uk/files/339/revised.pdf#page=8}{Abramsky, \emph{A Structural Approach to Reversible Computation}, \S3, Theorem 3.1}, some closed tree represents $d$ on these numerals in equational $\CL$. Any free names in a representing term can be replaced by $K$ throughout, preserving every such equation.
@@ -171,4 +172,6 @@ Take the representing tree's index $e$. Then $X_e N_e=_{\CL}N_{d(e)}$. Zero impl
 \lean{FrontierResearch/Machine.lean\#L70}{Machine.s\_law}\quad
 \lean{FrontierResearch/Verdict.lean\#L72}{Verdict.separates}\quad
 \lean{FrontierResearch/Verdict.lean\#L89}{Verdict.undecidable}\quad \sources}
+
+{\small \textbf{Authorship and review.} Marcus Henglein directed the project. OpenAI Codex developed the argument, formalized it in Lean and drafted the paper. Separate Codex agents conducted the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/reviews/2026-12-13-verdict.md}{internal reviews}. This version has had no external peer review.}
 \end{document}
