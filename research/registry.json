@@ -47,7 +47,7 @@
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
-      "next_step": "Check a nonempty nonbasis in Lean.",
+      "next_step": "Use C004 for the nonempty negative control.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch.lean",
@@ -85,7 +85,8 @@
       "owner": "",
       "next_step": "Decide the two remaining tests or prove undecidability.",
       "depends_on": [
-        "C002"
+        "C002",
+        "C004"
       ],
       "evidence": [
         "notes/2026-12-13-two-open.md"
@@ -109,6 +110,27 @@
       ],
       "reviews": [
         "reviews/2026-12-13-witness.md"
+      ]
+    },
+    {
+      "id": "C004",
+      "title": "A selector is necessary and identity alone fails",
+      "status": "established",
+      "path": "research/claims/C004.md",
+      "owner": "",
+      "next_step": "Test inputs passing the selector condition against the two open tests.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Parallel.lean",
+        "formal/FrontierResearch/Controls.lean",
+        "results/parallel.json",
+        "results/parallel-axioms.txt",
+        "results/parallel-formal.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-parallel.md"
       ]
     }
   ]

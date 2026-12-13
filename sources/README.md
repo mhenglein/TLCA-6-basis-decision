@@ -13,3 +13,5 @@ OpenAlex returned one citing work for W2019758361 (item 5). Searches for “basi
 6. Peter Selinger, [Lecture Notes on the Lambda Calculus](https://arxiv.org/abs/0804.3434), version 2, 26 December 2013. Corollaries 4.2-4.5 give reduction to normal forms and distinguish β from η. Section 5.2, Theorem 5.1, pp. 40-41, gives the algebraic SK criterion. Its tests quantify over algebra elements. Here the equations refer to syntax with fresh variables. PDF SHA-256 `9c4ad820d6a48e7d926996f04100830b86f4131bca0cab4bf1d6349a2182481f`.
 
 OpenAlex W1985231917 identifies the 1993 DOI. Its citing-works query returned eleven titles, including fixed-point work, against a displayed count of fourteen. A further query for the 1986 paper was rate-limited. The ScienceDirect full-text request yielded HTML without the article. These limitations prevent a full citation audit.
+
+For the parallel proof, see Selinger §4.4, especially Lemmas 4.8 and 4.9 on pp. 35-36. The Lean development proves the triangle and diamond arguments for β alone. It omits the η rule and η clauses of the development function. No result about a larger relation is used to infer confluence of a smaller relation.

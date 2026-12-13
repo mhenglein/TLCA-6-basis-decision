@@ -1,0 +1,46 @@
+'FrontierResearch.k_one' does not depend on any axioms
+'FrontierResearch.k_two' does not depend on any axioms
+'FrontierResearch.s_two' does not depend on any axioms
+'FrontierResearch.sub_renaming' depends on axioms: [Quot.sound]
+'FrontierResearch.ren_id' depends on axioms: [Quot.sound]
+'FrontierResearch.open_lam' depends on axioms: [Quot.sound]
+'FrontierResearch.bracket' depends on axioms: [Quot.sound]
+'FrontierResearch.eliminate' depends on axioms: [Quot.sound]
+'FrontierResearch.replaceSK' does not depend on any axioms
+'FrontierResearch.criterion' depends on axioms: [Quot.sound]
+'FrontierResearch.sk_complete' depends on axioms: [Quot.sound]
+'FrontierResearch.empty_incomplete' does not depend on any axioms
+'FrontierResearch.no_nullary' does not depend on any axioms
+'FrontierResearch.Parallel.ren_ren' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.sub_ren' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.ren_sub' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.sub_sub' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.plug_sub' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.sub_plug' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.ren_plug' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.refl' does not depend on any axioms
+'FrontierResearch.Parallel.Step.rename' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.lift_step' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.substitute' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.plug' depends on axioms: [Quot.sound]
+'FrontierResearch.Parallel.Step.triangle' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Parallel.Steps.trans' does not depend on any axioms
+'FrontierResearch.Parallel.strip' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Parallel.confluence' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Parallel.Steps.lift' does not depend on any axioms
+'FrontierResearch.Parallel.Steps.app' does not depend on any axioms
+'FrontierResearch.Parallel.common' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Controls.all_identity' does not depend on any axioms
+'FrontierResearch.Controls.normal_fixed' does not depend on any axioms
+'FrontierResearch.Controls.k_fixed' does not depend on any axioms
+'FrontierResearch.Controls.i_fixed' does not depend on any axioms
+'FrontierResearch.Controls.identity_incomplete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Controls.nonvar_sub' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_ren' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_sub' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_step' depends on axioms: [propext]
+'FrontierResearch.Controls.safe_steps' depends on axioms: [propext]
+'FrontierResearch.Controls.body_safe' depends on axioms: [propext]
+'FrontierResearch.Controls.close_safe' depends on axioms: [propext]
+'FrontierResearch.Controls.rule_safe' depends on axioms: [propext]
+'FrontierResearch.Controls.selector_required' depends on axioms: [propext, Quot.sound]

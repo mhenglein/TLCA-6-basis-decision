@@ -14,7 +14,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C001: Two closed β witnesses](../research/claims/C001.md) (established)
   - Owner: unassigned
-  - Next: Check a nonempty nonbasis in Lean.
+  - Next: Use C004 for the nonempty negative control.
 
 - [C002: Four open witnesses and a duplicator](../research/claims/C002.md) (established)
   - Owner: unassigned
@@ -23,6 +23,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C003: Two open witnesses and three finite checks](../research/claims/C003.md) (established)
   - Owner: unassigned
   - Next: Decide the two remaining tests or prove undecidability.
+
+- [C004: A selector is necessary and identity alone fails](../research/claims/C004.md) (established)
+  - Owner: unassigned
+  - Next: Test inputs passing the selector condition against the two open tests.
 
 ## Experiments
 

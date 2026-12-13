@@ -1,0 +1,112 @@
+{
+  "revision": "fa67fcf82a767ab5ff96d86021d7350a28a7447b",
+  "created_utc": "2026-12-13T00:30:24.723237+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "NOT_RUN",
+    "registered": 0,
+    "scheduled": 0,
+    "not_scheduled": [],
+    "rows": [],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+  "source_sha256": {
+    ".github/ISSUE_TEMPLATE/claim.yml": "046b31197f48e781724064ea33a5fd0dfde7a9999d6845f0774b3a9107a25dae",
+    ".github/ISSUE_TEMPLATE/experiment.yml": "a20c66bb8332ebad5612444adcbe76d6954b6c5c68d8cae5d6afc2dc96c86a55",
+    ".github/ISSUE_TEMPLATE/formalization.yml": "64f4e099dc1110f4dc52a3a513e5566975152df324362421b17a9e2973d4fa7f",
+    ".github/ISSUE_TEMPLATE/research.yml": "2766d012c2de4b7fce583e8ce5bc39cc0ad24f5f3062983f6ed5c0bff1bd409d",
+    ".github/pull_request_template.md": "7af44907b6d87c5e5415b1d09eddfe4af767407d8ed9aa84ad6869a00142bc70",
+    ".github/workflows/formal.yml": "2fb1f427dd0a77181ece7205d8acb86c5c5405a450f961eee1625b0b65666eb5",
+    ".github/workflows/research.yml": "d6932f50eff16383c18340f8c010e4837a4e6fa9d1b814273e65a85ca56d4747",
+    ".gitignore": "8f0f4cea53b026a97fe9ebb9870f179bada72369cef2bda81f9650ac3f30b09f",
+    ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+    "AGENTS.md": "dcadc2fd5277d67d45795a2478d622caea2b8e7957d3ed55633b74d16c4d68f6",
+    "CITATION.cff": "c9e2f177919128c9f2a0e73228791dec234c55249c23588536506bd986c07347",
+    "CONTRIBUTING.md": "ae13f22cb9230bec6ea55757831e0f09b1fcaf407446892b695279e421409d44",
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "README.md": "c84ce135f1c26465a09724f752bce85b826faec9ae5332d8ed7108702504da9c",
+    "STATE.md": "4bf618c7636c70db515d6762609d081476cf15dfc8017be0226b311dba30fda5",
+    "docs/reproduction.md": "f20c5a89090e0439fd3886a9cf748da4624f0b6720507c518013c62f596bf398",
+    "docs/schema.md": "131ddf1a2b9dab45eeb45776bd5367b783f3d28449dc423670554cb61dc0084d",
+    "experiments/README.md": "0af3f023839ae62b6913f2c8c8ce625f83f844a55b9e3683e27f342db97626b4",
+    "experiments/manifest.json": "19bc59b75e3f56f1039bf3b0466dc5afc42d551e11fd73844b3fa83f4aabf4df",
+    "formal/AxiomAudit.lean": "81091fcbce2c654485f95708ef45a1fa09f244180b5995f0168549979e24e1ff",
+    "formal/FrontierResearch.lean": "44c5467a3622aa7ca18a46077760f8eec7b32df6b7a3264f00daa287db7ada3a",
+    "formal/FrontierResearch/Controls.lean": "e5b8c21c7b715c5ddb5754b7a1c9dad133ffbcae0d3fbd18ad46db121405ff81",
+    "formal/FrontierResearch/Parallel.lean": "0f4f84805e16ba973e7a7f1a9387678cd9b922f3e3b206fc798a18b1800383b1",
+    "formal/README.md": "b40803b1eafdddc4dc1bf337a94b9475704aa2acd21179b4a45c7f7739096686",
+    "formal/audit.json": "41cc5726ad5530b2c47fe47637d61d957008e7e9fe697e8995d8ee2c0d34bc48",
+    "formal/lake-manifest.json": "64590e24c96d6253be08cc97bbb6d2434da128aa7e1ffba6efac1ebf20330bbb",
+    "formal/lakefile.toml": "eb10f6e80a6077ca04fb6e85f4366227475fc2247f274ffc324cf0eef7d3f1d6",
+    "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb",
+    "notes/2026-12-13-two-open.md": "bca6842135a199a880ca7aa4e23a289f7b67712a053968917dd9bb44870e8af2",
+    "notes/2026-12-13-unary.md": "b7b58b54b738b701ed7e8749a1e0b9b9e12a34f5186df4ea89e4704de2685d8f",
+    "notes/README.md": "0d188f7d6f9920722d191559a457d22b8f308886f3ed918b1e9dec5b98005be6",
+    "output/pdf/two-targets.pdf": "b787be1aa77574823c4e9a03a53a5b11a8937de856a0f6b2f89ef07c2f4cd28a",
+    "paper/two-targets.tex": "33eb32b61fa8ef2e112d4d4aa421607e0c3033693144f1304ce61d34d4f5d20a",
+    "research/INDEX.md": "a6783b6c38903c4252bfff52208803681af6fc980247a0cf44480fe46fd181b3",
+    "research/PLAN.md": "90eac1d1cbb900d5417cb0c833c41025a715b9538661467774ff81510e6cce0b",
+    "research/approaches/A001.md": "b2f81d62854cf1b57ebea56cc7faa5aa6b1a4d85cd0ab7595e737caa11e4b69e",
+    "research/claims/C001.md": "6208c2086e0981cce0e6440db9334ad6bf99ad2ba040dce895b2319ccfc3ed7a",
+    "research/claims/C002.md": "6c7126e11903fe3d179a1c3e2374d2a35f88bd62f2d48790f0304b22071f37ef",
+    "research/claims/C003.md": "151f18164d94ab163d9cc1bdb5794d3fdb289deca4edd109d053019a6619a8d4",
+    "research/problem.md": "2d81c01716088b8b4a3ae808b5fe18e5c08844c1ce2c958ef5421800fa80e959",
+    "research/questions/Q001.md": "e4a9df88d014e819966342efc8ecca44402b7349ddc41f0f4716cb6a86c72a1d",
+    "research/questions/Q002.md": "8a7f1ce18a5f9c570fd57bfd45043706e5fb67194d82d512c00aabe10cb5c96b",
+    "research/questions/Q003.md": "159e393feb2fa78b53c1a99042c1a8958288e74da88fab5c0d74245be7e3c385",
+    "research/registry.json": "174b26d614bac35b00bf97a9eadf227575a67e25a4c82738521b796ec861769c",
+    "results/README.md": "ee89bf62a83809688ae0fd28769bab430c911395dc81227951747f5aad7913a4",
+    "results/two-targets-axioms.txt": "0df8e2b3eeb4a1acd3ae5318947740c23eb154bf6bf3328d6f8a33dfe879b46a",
+    "results/two-targets-formal.txt": "affb3dfe9a0478f02162e013444bd9d9ed2fb247e9cc5911658ba6ecce5b8d2c",
+    "results/two-targets.json": "3d1c9d53967bfd0d8a61aef6ee99af75a853547bafa664ba07efabb381b9597a",
+    "reviews/2026-12-13-witness.md": "f04a54f3a6a40a1f69197c28ec5e38db005d6dce8173ade738bde8c5a9e8173e",
+    "reviews/README.md": "1cf6a293a75b6b797285748fdaba9a8e15c223c924f170fb07a7606a0cb45cb3",
+    "scripts/check.py": "04c5d33dbd88790cb75fc6c51a3aec67bca672d310822c1718b5f46045841a3f",
+    "scripts/check_formal.py": "732e589f2fd49577906193b9d64f51ee8843912143c9f436cc4bf62529d75810",
+    "scripts/experiments.py": "85a74fc1dd63a2b28754ee7f7e6765b4da11bde2543a22a7428039cdfeca2cb2",
+    "scripts/reproduce.py": "fb396059c56fe9d1b2075943a39c39668e09debf28eb60dbbe7328edc908ed05",
+    "scripts/research.py": "0ace3db4d27081729331b885e365ba54792c018db92917bd6e5186aebf22971f",
+    "sources/README.md": "0093bccc1987cfcb0469f410bd37888077ceb9291839925151c2648362487d31",
+    "templates/attempt.md": "b5f2db4b6171f914ecb9c372e49c477c9a0c35150189f3304a532eff9c858bd4",
+    "templates/proof-outline.md": "c80a096f3a8c0f9c05ef50676f4116a79c7e3a912a89040779c67883445ccab4",
+    "templates/research-note.md": "d0620fcfddc364b4d835c3a0ddcd680380f626b08d62e663302f1b9387555cf6",
+    "templates/review.md": "b38bdc1f5050cbc054958eebc4f45c5db5b36d971bb70fe5c54bddf51651bef8",
+    "tests/test_experiments.py": "ca1f5c17ea73faedc92a749299a79524baeeeeaa4b31c82fba876c1a2cd46e16",
+    "tests/test_formal.py": "45af5bcd8e24725691869824c5e99ffbb8ba7ac0909e049e2ff98ca259a99616",
+    "tests/test_reproduce.py": "e04670cc0863dde04ccdfd79909da95f69d87d3024627a0d0ae16cbb51df034a",
+    "tests/test_research.py": "bc535a373049a1be72b72e5f45e109bdcbc5faeb62fd347715c63c1455f1d411"
+  },
+  "status": "INFRASTRUCTURE_ONLY"
+}

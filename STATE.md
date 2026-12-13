@@ -9,3 +9,7 @@
 ## Integration
 
 The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA-6-basis-decision/tree/ec7c19bd1955ce8adf38f3bf2bbba313285cfdf4). See the [clean receipt](results/two-targets.json), [index](research/INDEX.md) and [issue 1](https://github.com/mhenglein/TLCA-6-basis-decision/issues/1) for integration and release. Consult the latest [issue comments](https://github.com/mhenglein/TLCA-6-basis-decision/issues) before claiming any path.
+
+## Formal negative controls
+
+[C004](research/claims/C004.md) checks the selector obstruction and the singleton identity in Lean. [Fresh replay](results/parallel.json) covers all 46 named theorems at [fa67fcf](https://github.com/mhenglein/TLCA-6-basis-decision/tree/fa67fcf82a767ab5ff96d86021d7350a28a7447b). See [issue 7](https://github.com/mhenglein/TLCA-6-basis-decision/issues/7) for the integration and scope release.
