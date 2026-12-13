@@ -44,3 +44,7 @@ The [three-rule counterexample](claims/C005.md) satisfies both scans. A successf
 [C016](claims/C016.md) resolves nested fixed-arity equations. For [Q002](questions/Q002.md), study an operation used both as a value and as a function. The proposed marker translation can change the answer on four equations. Preserve the relation between these uses. Check joint assignments over actual input rules even if arbitrary lambda solutions can be decided.
 
 [C017](claims/C017.md) excludes the proposed change to guarding the flip. For mixed arities, first try a variable used at just two consecutive arities, including zero and one. Check any rule for sharing information between the two uses against the four-equation counterexample in C016. A solution of the general equation problem would still require the separate step of constructing witnesses over the actual proper input.
+
+## After bare values
+
+[C018](claims/C018.md) covers arities zero and one for the same operation, and in fact zero and any one positive arity. Next try one and two. A partial projection may already hold the argument it will return. Test any proposal against its exact number of ignored operands. A bare value that sends arguments can reveal its identity, but two occurrences of the same partial function still have to agree wherever their behavior is forced.

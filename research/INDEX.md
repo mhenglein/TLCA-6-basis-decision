@@ -74,11 +74,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C016: Nested identity tests with one arity per operation are NP-complete](../research/claims/C016.md) (established)
   - Owner: unassigned
-  - Next: Handle a symbol used at multiple arities.
+  - Next: See C018 for the extension to bare values.
 
 - [C017: Repeated identity tests around the flip can be bypassed](../research/claims/C017.md) (established)
   - Owner: unassigned
   - Next: Handle the initial use of composition on an argument before the checking rule.
+
+- [C018: Bare values and one positive arity per operation are NP-complete](../research/claims/C018.md) (supported)
+  - Owner: unassigned
+  - Next: Handle a partial call that already has its selected operand.
 
 ## Experiments
 
@@ -100,7 +104,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [E005: Check closed assignments for nested calls with fixed arities](../experiments/records/E005.md) (completed)
   - Owner: unassigned
-  - Next: Test any generalization on the mixed-arity control.
+  - Next: See E006 for the added unary alternatives on this control.
+
+- [E006: Bare functions, retained data and the marker alternatives](../experiments/records/E006.md) (completed)
+  - Owner: unassigned
+  - Next: Exercise cases with two different positive arities.
 
 ## Questions
 
@@ -110,7 +118,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Relate partial and full calls of one unknown without adding markers to raw applications.
+  - Next: Handle one and two positive arguments on the same operation.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned
