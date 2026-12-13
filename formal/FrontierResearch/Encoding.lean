@@ -171,4 +171,82 @@ theorem repeated_member : ¬ Complete (basis ([[none, none]] : List (List (V 1))
   change k none + (k none + 0) = 1 at bad
   omega
 
+/-- Count leaves, giving the hole weight w. With w = 1 every leaf costs one. -/
+def cost (w : Nat) : Body (m+1) → Nat
+  | .leaf none => w
+  | .leaf (some _) => 1
+  | .fork a b => cost w a + cost w b
+
+theorem cost_put (w : Nat) (ρ : V n → V m) (u : Body (m+1)) (a : Body (n+1)) :
+    cost w (put ρ u a) = cost (cost w u) a := by
+  induction a with
+  | leaf i => cases i <;> rfl
+  | fork _ _ f g => rw [put, cost, f, g, cost]
+
+theorem cost_cons (a : Body (m+1)) (as : List (Body (m+1))) (w : Nat) :
+    cost w (layer (a::as)) = cost (cost (cost w a) (layer as)) a := by
+  rw [layer, cost_put, cost_put, cost_put]
+  rfl
+
+theorem clause_cost (xs : List (V n)) (w : Nat) :
+    cost w (clause xs) = xs.length + 1 + w := by
+  induction xs with
+  | nil => rfl
+  | cons i xs ih =>
+    rw [clause, cost, ih, List.length_cons]
+    change 1 + _ = _
+    omega
+
+def volume (sets : List (List (V n))) : Nat :=
+  (sets.map (fun xs => xs.length + 1)).sum
+
+theorem clause_rows (sets : List (List (V n))) (w : Nat) :
+    cost w (layer (sets.map clause)) = 2 + 2*w + 3 * volume sets := by
+  induction sets generalizing w with
+  | nil =>
+    change (1+w) + (1+w) = 2 + 2*w + 3*0
+    omega
+  | cons xs sets ih =>
+    rw [List.map_cons, cost_cons, clause_cost, ih, clause_cost]
+    have e : volume (xs::sets) = xs.length + 1 + volume sets := by
+      unfold volume
+      rw [List.map_cons, List.sum_cons]
+    rw [e]
+    omega
+
+theorem all_rows (is : List (V n)) (sets : List (List (V n))) (w : Nat) :
+    cost w (layer (is.map undo ++ sets.map clause)) =
+      2 + 2*w + 3 * volume sets + 6 * is.length := by
+  induction is generalizing w with
+  | nil =>
+    exact clause_rows sets w
+  | cons i is ih =>
+    have undo_cost (v : Nat) : cost v (undo i) = 1 + (1+v) := rfl
+    rw [List.map_cons, List.cons_append, cost_cons, undo_cost, ih, undo_cost, List.length_cons]
+    omega
+
+theorem names_length (n : Nat) : (allNames n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => erw [allNames, List.length_cons, List.length_map, ih]
+
+theorem arity (sets : List (List (V n))) : (rule (rows sets)).arity = 2*n + 4 := by
+  have q : slots n = 2*n + 1 := by
+    clear sets
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [slots, ih]
+      omega
+  change slots n + 3 = _
+  omega
+
+/-- Exact number of leaves in J's written body, including both copies
+of the innermost x and every occurrence created by the outer test. -/
+theorem leaves (sets : List (List (V n))) :
+    cost 1 (layer (rows sets)) = 31 + 18*n + 9 * volume sets := by
+  have proj (v : Nat) : cost v (project n) = (1+v) + (v+v) := rfl
+  rw [rows, cost_cons, proj, all_rows, proj, names_length]
+  omega
+
 end FrontierResearch.Encoding
