@@ -4,13 +4,14 @@
     {
       "id": "A001",
       "title": "Finite target reduction",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A001.md",
-      "owner": "Codex TLCA-6",
-      "next_step": "Check both directions in Lean.",
+      "owner": "",
+      "next_step": "See C003 for the remaining decision problem.",
       "depends_on": [],
       "evidence": [
-        "sources/README.md"
+        "sources/README.md",
+        "results/two-targets.json"
       ],
       "reviews": []
     },
@@ -39,6 +40,76 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "Two closed \u03b2 witnesses",
+      "status": "established",
+      "path": "research/claims/C001.md",
+      "owner": "",
+      "next_step": "Check a nonempty nonbasis in Lean.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "paper/two-targets.tex",
+        "results/two-targets.json",
+        "results/two-targets-formal.txt",
+        "results/two-targets-axioms.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-witness.md"
+      ]
+    },
+    {
+      "id": "C002",
+      "title": "Four open witnesses and a duplicator",
+      "status": "established",
+      "path": "research/claims/C002.md",
+      "owner": "",
+      "next_step": "Check the general extraction in Lean.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "notes/2026-12-13-unary.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-witness.md"
+      ]
+    },
+    {
+      "id": "C003",
+      "title": "Two open witnesses and three finite checks",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "",
+      "next_step": "Decide the two remaining tests or prove undecidability.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two-open.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-witness.md"
+      ]
+    },
+    {
+      "id": "Q003",
+      "title": "Can one abstract only the last variable?",
+      "status": "resolved",
+      "path": "research/questions/Q003.md",
+      "owner": "",
+      "next_step": "See Q001 for the unresolved algorithm.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two-open.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-witness.md"
+      ]
     }
   ]
 }

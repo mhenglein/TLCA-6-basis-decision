@@ -1,0 +1,102 @@
+{
+  "revision": "ec7c19bd1955ce8adf38f3bf2bbba313285cfdf4",
+  "created_utc": "2026-12-13T00:24:04.928490+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "NOT_RUN",
+    "registered": 0,
+    "scheduled": 0,
+    "not_scheduled": [],
+    "rows": [],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+  "source_sha256": {
+    ".github/ISSUE_TEMPLATE/claim.yml": "046b31197f48e781724064ea33a5fd0dfde7a9999d6845f0774b3a9107a25dae",
+    ".github/ISSUE_TEMPLATE/experiment.yml": "a20c66bb8332ebad5612444adcbe76d6954b6c5c68d8cae5d6afc2dc96c86a55",
+    ".github/ISSUE_TEMPLATE/formalization.yml": "64f4e099dc1110f4dc52a3a513e5566975152df324362421b17a9e2973d4fa7f",
+    ".github/ISSUE_TEMPLATE/research.yml": "2766d012c2de4b7fce583e8ce5bc39cc0ad24f5f3062983f6ed5c0bff1bd409d",
+    ".github/pull_request_template.md": "7af44907b6d87c5e5415b1d09eddfe4af767407d8ed9aa84ad6869a00142bc70",
+    ".github/workflows/formal.yml": "2fb1f427dd0a77181ece7205d8acb86c5c5405a450f961eee1625b0b65666eb5",
+    ".github/workflows/research.yml": "d6932f50eff16383c18340f8c010e4837a4e6fa9d1b814273e65a85ca56d4747",
+    ".gitignore": "8f0f4cea53b026a97fe9ebb9870f179bada72369cef2bda81f9650ac3f30b09f",
+    ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+    "AGENTS.md": "dcadc2fd5277d67d45795a2478d622caea2b8e7957d3ed55633b74d16c4d68f6",
+    "CITATION.cff": "c9e2f177919128c9f2a0e73228791dec234c55249c23588536506bd986c07347",
+    "CONTRIBUTING.md": "ae13f22cb9230bec6ea55757831e0f09b1fcaf407446892b695279e421409d44",
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "README.md": "e92c91dd7b67e3226fcb12745ce4cb73a9604a5f95f9f5ecd104ed19e5944fe2",
+    "STATE.md": "ac87d11607457d8269c5df1379d453691f25887bb51951880a974a99075a13f8",
+    "docs/reproduction.md": "f20c5a89090e0439fd3886a9cf748da4624f0b6720507c518013c62f596bf398",
+    "docs/schema.md": "131ddf1a2b9dab45eeb45776bd5367b783f3d28449dc423670554cb61dc0084d",
+    "experiments/README.md": "0af3f023839ae62b6913f2c8c8ce625f83f844a55b9e3683e27f342db97626b4",
+    "experiments/manifest.json": "19bc59b75e3f56f1039bf3b0466dc5afc42d551e11fd73844b3fa83f4aabf4df",
+    "formal/AxiomAudit.lean": "ccf5439b33380f32d69fbab63324d3cd3e421f08a3314b0a75bf142549e36a80",
+    "formal/FrontierResearch.lean": "44c5467a3622aa7ca18a46077760f8eec7b32df6b7a3264f00daa287db7ada3a",
+    "formal/README.md": "b40803b1eafdddc4dc1bf337a94b9475704aa2acd21179b4a45c7f7739096686",
+    "formal/audit.json": "9a8636564f7a7f8daed74468055e8b355ec64701a196d86fd37cadfc0880d819",
+    "formal/lake-manifest.json": "64590e24c96d6253be08cc97bbb6d2434da128aa7e1ffba6efac1ebf20330bbb",
+    "formal/lakefile.toml": "eb10f6e80a6077ca04fb6e85f4366227475fc2247f274ffc324cf0eef7d3f1d6",
+    "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb",
+    "notes/2026-12-13-two-open.md": "bca6842135a199a880ca7aa4e23a289f7b67712a053968917dd9bb44870e8af2",
+    "notes/2026-12-13-unary.md": "b7b58b54b738b701ed7e8749a1e0b9b9e12a34f5186df4ea89e4704de2685d8f",
+    "notes/README.md": "0d188f7d6f9920722d191559a457d22b8f308886f3ed918b1e9dec5b98005be6",
+    "output/pdf/two-targets.pdf": "b787be1aa77574823c4e9a03a53a5b11a8937de856a0f6b2f89ef07c2f4cd28a",
+    "paper/two-targets.tex": "33eb32b61fa8ef2e112d4d4aa421607e0c3033693144f1304ce61d34d4f5d20a",
+    "research/INDEX.md": "cf4c620636f83b75afe831249122a71f31c4008de73f77e49a70bae3b5f1015d",
+    "research/PLAN.md": "efbb2b5c39f83009e6fc8814ba13cde070e07244152646ca731b6d0a31afac62",
+    "research/approaches/A001.md": "18084543ed111f26e55f4d51c74417ab24052d33330789d223db003190c96d5a",
+    "research/problem.md": "2d81c01716088b8b4a3ae808b5fe18e5c08844c1ce2c958ef5421800fa80e959",
+    "research/questions/Q001.md": "e4a9df88d014e819966342efc8ecca44402b7349ddc41f0f4716cb6a86c72a1d",
+    "research/questions/Q002.md": "2332fed93ede993ac370d31dc399ad716e78dfc63030a82f10a6240d39899623",
+    "research/registry.json": "32b6b6664197f299452ed4249ceac696be31dbc9c3e2c9c5035ddafc976dc158",
+    "results/README.md": "ee89bf62a83809688ae0fd28769bab430c911395dc81227951747f5aad7913a4",
+    "reviews/README.md": "1cf6a293a75b6b797285748fdaba9a8e15c223c924f170fb07a7606a0cb45cb3",
+    "scripts/check.py": "04c5d33dbd88790cb75fc6c51a3aec67bca672d310822c1718b5f46045841a3f",
+    "scripts/check_formal.py": "732e589f2fd49577906193b9d64f51ee8843912143c9f436cc4bf62529d75810",
+    "scripts/experiments.py": "85a74fc1dd63a2b28754ee7f7e6765b4da11bde2543a22a7428039cdfeca2cb2",
+    "scripts/reproduce.py": "fb396059c56fe9d1b2075943a39c39668e09debf28eb60dbbe7328edc908ed05",
+    "scripts/research.py": "0ace3db4d27081729331b885e365ba54792c018db92917bd6e5186aebf22971f",
+    "sources/README.md": "23e3c0748748bcdde3152186c106504018b0a80ba069eeaef2997e5e20a864af",
+    "templates/attempt.md": "b5f2db4b6171f914ecb9c372e49c477c9a0c35150189f3304a532eff9c858bd4",
+    "templates/proof-outline.md": "c80a096f3a8c0f9c05ef50676f4116a79c7e3a912a89040779c67883445ccab4",
+    "templates/research-note.md": "d0620fcfddc364b4d835c3a0ddcd680380f626b08d62e663302f1b9387555cf6",
+    "templates/review.md": "b38bdc1f5050cbc054958eebc4f45c5db5b36d971bb70fe5c54bddf51651bef8",
+    "tests/test_experiments.py": "ca1f5c17ea73faedc92a749299a79524baeeeeaa4b31c82fba876c1a2cd46e16",
+    "tests/test_formal.py": "45af5bcd8e24725691869824c5e99ffbb8ba7ac0909e049e2ff98ca259a99616",
+    "tests/test_reproduce.py": "e04670cc0863dde04ccdfd79909da95f69d87d3024627a0d0ae16cbb51df034a",
+    "tests/test_research.py": "bc535a373049a1be72b72e5f45e109bdcbc5faeb62fd347715c63c1455f1d411"
+  },
+  "status": "INFRASTRUCTURE_ONLY"
+}

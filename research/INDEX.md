@@ -6,13 +6,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-- [A001: Finite target reduction](../research/approaches/A001.md) (active)
-  - Owner: Codex TLCA-6
-  - Next: Check both directions in Lean.
+- [A001: Finite target reduction](../research/approaches/A001.md) (completed)
+  - Owner: unassigned
+  - Next: See C003 for the remaining decision problem.
 
 ## Claims
 
-No records yet.
+- [C001: Two closed β witnesses](../research/claims/C001.md) (established)
+  - Owner: unassigned
+  - Next: Check a nonempty nonbasis in Lean.
+
+- [C002: Four open witnesses and a duplicator](../research/claims/C002.md) (established)
+  - Owner: unassigned
+  - Next: Check the general extraction in Lean.
+
+- [C003: Two open witnesses and three finite checks](../research/claims/C003.md) (established)
+  - Owner: unassigned
+  - Next: Decide the two remaining tests or prove undecidability.
 
 ## Experiments
 
@@ -27,3 +37,7 @@ No records yet.
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
   - Next: Rule out arbitrary bypass terms.
+
+- [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
+  - Owner: unassigned
+  - Next: See Q001 for the unresolved algorithm.

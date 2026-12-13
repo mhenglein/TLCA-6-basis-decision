@@ -1,0 +1,13 @@
+'FrontierResearch.k_one' does not depend on any axioms
+'FrontierResearch.k_two' does not depend on any axioms
+'FrontierResearch.s_two' does not depend on any axioms
+'FrontierResearch.sub_renaming' depends on axioms: [Quot.sound]
+'FrontierResearch.ren_id' depends on axioms: [Quot.sound]
+'FrontierResearch.open_lam' depends on axioms: [Quot.sound]
+'FrontierResearch.bracket' depends on axioms: [Quot.sound]
+'FrontierResearch.eliminate' depends on axioms: [Quot.sound]
+'FrontierResearch.replaceSK' does not depend on any axioms
+'FrontierResearch.criterion' depends on axioms: [Quot.sound]
+'FrontierResearch.sk_complete' depends on axioms: [Quot.sound]
+'FrontierResearch.empty_incomplete' does not depend on any axioms
+'FrontierResearch.no_nullary' does not depend on any axioms

@@ -6,3 +6,7 @@
 - For [Q002](questions/Q002.md), start from nonhalting. Look for an invariant of arbitrary application trees before constructing a simulator. Stop a construction as soon as an unrestricted tree bypasses it.
 
 Keep failed examples and outstanding obligations in the [index](INDEX.md). Check issues before taking a path.
+
+## After the first check
+
+[C003](claims/C003.md) leaves simultaneous realization of two contexts. Look for an invariant of the argument path in these two cases. Try to disprove sufficiency by constructing two incompatible uses of the same parameter. Separately [issue 7](https://github.com/mhenglein/TLCA-6-basis-decision/issues/7) covers the nonempty Lean negative control.
