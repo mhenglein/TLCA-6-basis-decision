@@ -12,8 +12,8 @@
 \newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
 \newcommand{\red}{\longrightarrow_\beta^*}
 \newcommand{\beq}{=_\beta}
-\newcommand{\newproof}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/16e52c8fa91b00e1e1549714f12d955e80f28214/formal/FrontierResearch/#1}{\texttt{#2}}}
-\newcommand{\leanlink}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/0f88a17927e5c1e2abc5d2b390855bd585f10fac/formal/#1}{\texttt{#2}}}
+\newcommand{\newproof}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4a9904b02d137954b60350b3cced2e2ecb30e269/formal/FrontierResearch/#1}{\texttt{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/4a9904b02d137954b60350b3cced2e2ecb30e269/formal/#1}{\texttt{#2}}}
 \begin{document}
 \header{RESEARCH NOTE}{1}
 {\LARGE\bfseries A lower bound for the proper combinator\\[2pt] basis problem\par}
@@ -29,8 +29,8 @@ and one additional proper rule $J$ of unbounded arity.
 The reduction encodes a choice of elements meeting each of several sets exactly
 once. Each element gets an operation that attaches a fixed number of arguments
 to its input. Applied to $Kz$, a sequence of these operations returns the free
-variable $z$ exactly when their counts add up to one. The difficulty is making
-\emph{every} proof of completeness respect the same choices.
+variable $z$ exactly when their counts add up to one. The difficulty is extracting
+one consistent choice across all sets from \emph{any} proof of completeness.
 
 For example, three possible inputs to the count test give
 \[
@@ -138,7 +138,7 @@ Whenever $U_i[x]\beq f(gx)$, take $A=\lambda z.A_i[z]$ and
 $C[-]=U_{i+1}[-]$ in (1). Neither contains any other free $x$.
 Thus $A_i[z]\beq z$ and substitution gives $U_{i+1}[x]\beq f(gx)$.
 Induction starting at $U_1$ proves all tests on this same assignment.
-Replace any remaining free $f,g$ by $I$.
+Replace any remaining free $f,g$ by $K$.
 
 Conversely, supply closed expressions satisfying all equations to $J$.
 Under the last three binders each test acts as identity by substitution.
@@ -194,8 +194,6 @@ each set $S'$. With zero arguments a lambda remains. With two or more
 the free $z$ still has an argument. Thus the sum is one. Selecting exactly
 the elements of count one meets every set exactly once.
 
-\newpage
-\header{EXAMPLES AND SCOPE}{4}
 \sect{Building the converse}
 Given a selection, set $E=K$. Take $(F_i,G_i)=(I,I)$ off the selection
 and $(T I,K)$ on it. The first test returns $z$ because $K$ drops $z z$.
@@ -208,6 +206,8 @@ identities. All these assignments are closed expressions using just the
 three fixed rules. By page 2, supplying them to $J$ gives $S$ under its
 last three binders.
 
+\newpage
+\header{EXAMPLES AND SCOPE}{4}
 \sect{A worked instance}
 For $\{1,2\},\{2,3\}$ select just $2$. The two set tests reduce as follows.
 \begin{align*}
@@ -220,26 +220,42 @@ including expressions that use $J$ itself. An empty member set also
 fails, since it would require $K z\beq z$. With no sets, only the
 eraser test remains and the empty choice works.
 
-\sect{Size and conclusion}
-For $n$ elements the arity of $J$ is $2n+4$. Starting from two occurrences
-of $x$, each test of kind 2 or 3 preserves that count and adds only one
-outer copy and two inner copies of constant size. Only test 1 duplicates
-its placeholder. We apply this last in the construction, at the outside,
-so the size increases by at most a constant factor plus a constant.
-The fully expanded tree has linear size in the number of sets and elements.
-With indexed names we can write the entire output in polynomial time.
+\sect{The smallest generated rule}
+For this last case let $A[t]=E\,t\,(t\,t)$ and $D=A[x]$. The actual fourth
+rule, with $D$ expanded at each occurrence, is
+\[
+ J=\lambda E\,a\,b\,x.\ E\,(a\,D\,(b\,D))\,\big((a\,D\,(b\,D))\,(a\,D\,(b\,D))\big).
+\]
+Supplying $E=K$ makes each $D$ reduce to $x$. The outside $K$ discards its
+second argument, leaving $a\,x\,(b\,x)$ under the remaining binders.
 
-This proves NP-hardness of the proper basis problem under $\beta$. It
-does not decide whether a total algorithm exists or whether the problem
-belongs to NP. No claim of priority is made.
+\sect{Size and conclusion}
+For $n$ elements let $v$ be the number of sets plus the total number of
+entries in them. The arity of $J$ is $2n+4$. Its expanded body has exactly
+$31+18n+9v$ leaves. Indeed, the middle term has four leaves, two of them
+$x$. Each test of kind 2 or 3 preserves both holes. With $c$ other leaves
+it adds $3c$ leaves, one copy outside and two inside. Thus before test 1
+there are $4+6n+3v$ leaves. The inner copy of test 1 replaces each $x$ by
+four leaves, adding six. The outer copy triples the result and adds one.
+
+For the two sets above, $n=3$ and $v=6$, so $J$ has 139 leaves. Adding
+$\{1,3\}$ raises the count to 166. A binary tree has one fewer application
+than leaves. Since each set has at
+most three entries, the output has linear size in nodes. Writing it out
+with indexed names takes polynomial time. This proves NP-hardness under
+$\beta$. Decidability and membership in NP are left open. No claim of
+priority is made.
 
 \sect{Verification and sources}
-Lean checks the head and count arguments via
-\newproof{Head.lean\#L213}{expose}, \newproof{Head.lean\#L283}{trace},
-\newproof{Counts.lean\#L258}{read\_tests} and
-\newproof{Counts.lean\#L264}{write\_tests}. These last two cover the
-equations on pages 3 and 4. The passage to a single rule on pages 1 and 2
-and the complexity bound remain ordinary mathematical proofs.
+Lean checks the first use of $x$ (\newproof{Consume.lean\#L140}{required}),
+the cancellation step (\newproof{Cancel.lean\#L237}{cancel}), and the
+test criterion (\newproof{Guard.lean\#L173}{four\_iff}).
+The theorem \newproof{Encoding.lean\#L150}{reduction} equates completeness
+of the four rules with sum one on every input list. Lean also checks
+\newproof{Encoding.lean\#L233}{arity} and \newproof{Encoding.lean\#L246}{leaves}.
+The starting NP-completeness result [4] and the time bound are outside Lean.
+Run \texttt{python3.12 scripts/check\_formal.py} with Lean 4.33.1 to rebuild,
+check the declared axioms and replay the kernel checks.
 \par
 {\small
 {[1]} Lean checks \leanlink{FrontierResearch.lean\#L177}{criterion} and
