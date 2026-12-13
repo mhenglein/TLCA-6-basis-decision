@@ -20,6 +20,9 @@ import FrontierResearch.Counts
 import FrontierResearch.Controls
 import FrontierResearch.TriadHead
 import FrontierResearch.TriadRows
+import FrontierResearch.TriadWriter
+import FrontierResearch.TriadSelect
+import FrontierResearch.Triad
 
 #print axioms FrontierResearch.k_one
 #print axioms FrontierResearch.k_two
@@ -415,18 +418,60 @@ import FrontierResearch.TriadRows
 #print axioms FrontierResearch.TriadRows.literal_erase
 #print axioms FrontierResearch.TriadRows.genuine
 #print axioms FrontierResearch.TriadRows.recover
-#print axioms FrontierResearch.TriadHead.call_tree
-#print axioms FrontierResearch.TriadHead.applied
-#print axioms FrontierResearch.TriadHead.six
-#print axioms FrontierResearch.TriadHead.specialize
-#print axioms FrontierResearch.TriadHead.restore
-#print axioms FrontierResearch.TriadHead.lost
-#print axioms FrontierResearch.TriadHead.guarded
-#print axioms FrontierResearch.TriadHead.force
-#print axioms FrontierResearch.TriadRows.run_copy
-#print axioms FrontierResearch.TriadRows.erase
-#print axioms FrontierResearch.TriadRows.controls
-#print axioms FrontierResearch.TriadRows.literal_act
-#print axioms FrontierResearch.TriadRows.literal_erase
-#print axioms FrontierResearch.TriadRows.genuine
-#print axioms FrontierResearch.TriadRows.recover
+#print axioms FrontierResearch.TriadWriter.fold_code
+#print axioms FrontierResearch.TriadWriter.build_code
+#print axioms FrontierResearch.TriadWriter.build_program
+#print axioms FrontierResearch.TriadWriter.task_rows
+#print axioms FrontierResearch.TriadWriter.layer_wraps
+#print axioms FrontierResearch.TriadWriter.task_build
+#print axioms FrontierResearch.TriadWriter.layer_build
+#print axioms FrontierResearch.TriadWriter.writer
+#print axioms FrontierResearch.TriadWriter.no_machine
+#print axioms FrontierResearch.TriadWriter.obstruction
+#print axioms FrontierResearch.TriadSelect.c4_eq_pTerm
+#print axioms FrontierResearch.TriadSelect.c5_eq_outTerm
+#print axioms FrontierResearch.TriadSelect.app1
+#print axioms FrontierResearch.TriadSelect.app2
+#print axioms FrontierResearch.TriadSelect.app3
+#print axioms FrontierResearch.TriadSelect.app4
+#print axioms FrontierResearch.TriadSelect.app5
+#print axioms FrontierResearch.TriadSelect.sel0
+#print axioms FrontierResearch.TriadSelect.sel1
+#print axioms FrontierResearch.TriadSelect.sel2
+#print axioms FrontierResearch.TriadSelect.sel3
+#print axioms FrontierResearch.TriadSelect.sel4
+#print axioms FrontierResearch.TriadSelect.c5_read1
+#print axioms FrontierResearch.TriadSelect.c5_read2
+#print axioms FrontierResearch.TriadSelect.c5_read3
+#print axioms FrontierResearch.TriadSelect.c5_read4
+#print axioms FrontierResearch.TriadSelect.c4_op0
+#print axioms FrontierResearch.TriadSelect.c4_op1
+#print axioms FrontierResearch.TriadSelect.c4_op2
+#print axioms FrontierResearch.TriadSelect.c4_op3
+#print axioms FrontierResearch.TriadSelect.output_eq
+#print axioms FrontierResearch.TriadSelect.outer_erase
+#print axioms FrontierResearch.TriadSelect.read1
+#print axioms FrontierResearch.TriadSelect.read2
+#print axioms FrontierResearch.TriadSelect.read3
+#print axioms FrontierResearch.TriadSelect.read4
+#print axioms FrontierResearch.TriadSelect.op1
+#print axioms FrontierResearch.TriadSelect.op2
+#print axioms FrontierResearch.TriadSelect.op3
+#print axioms FrontierResearch.TriadSelect.op4
+#print axioms FrontierResearch.Triad.shape
+#print axioms FrontierResearch.Triad.readback
+#print axioms FrontierResearch.Triad.head_ok
+#print axioms FrontierResearch.Triad.implement
+#print axioms FrontierResearch.Triad.meaning
+#print axioms FrontierResearch.Triad.calculation
+#print axioms FrontierResearch.Triad.zero
+#print axioms FrontierResearch.Triad.one
+#print axioms FrontierResearch.Triad.separates
+#print axioms FrontierResearch.Triad.positive
+#print axioms FrontierResearch.Triad.negative
+#print axioms FrontierResearch.Triad.fixed
+#print axioms FrontierResearch.Triad.distinct
+#print axioms FrontierResearch.Triad.size
+#print axioms FrontierResearch.Triad.arity
+#print axioms FrontierResearch.Triad.obstruction
+#print axioms FrontierResearch.Triad.restricted
