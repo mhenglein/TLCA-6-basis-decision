@@ -1,4 +1,44 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Finite target reduction",
+      "status": "active",
+      "path": "research/approaches/A001.md",
+      "owner": "Codex TLCA-6",
+      "next_step": "Check both directions in Lean.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q001",
+      "title": "Can simultaneous abstraction be decided?",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "",
+      "next_step": "Find a finite invariant or a counterexample.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Can a halting test be enforced by proper combinators?",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "",
+      "next_step": "Rule out arbitrary bypass terms.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    }
+  ]
 }

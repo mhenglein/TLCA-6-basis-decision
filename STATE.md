@@ -1,37 +1,5 @@
-# Current research state
+# Research state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[TLCA 6](research/problem.md) remains unresolved here. [A001](research/approaches/A001.md) targets a positive search. No general rejection test or reduction is established. [Source coverage](sources/README.md) is incomplete.
 
-## Problem
-
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+Codex TLCA-6 owns integration, the ledger and proof files from aafe587 on codex/tlca-6-witness in [issue 1](https://github.com/mhenglein/TLCA-6-basis-decision/issues/1). Other investigations are read-only. See the [plan](research/PLAN.md) and [index](research/INDEX.md).

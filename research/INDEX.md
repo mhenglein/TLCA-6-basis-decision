@@ -6,7 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Finite target reduction](../research/approaches/A001.md) (active)
+  - Owner: Codex TLCA-6
+  - Next: Check both directions in Lean.
 
 ## Claims
 
@@ -18,4 +20,10 @@ No records yet.
 
 ## Questions
 
-No records yet.
+- [Q001: Can simultaneous abstraction be decided?](../research/questions/Q001.md) (open)
+  - Owner: unassigned
+  - Next: Find a finite invariant or a counterexample.
+
+- [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
+  - Owner: unassigned
+  - Next: Rule out arbitrary bypass terms.

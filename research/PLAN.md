@@ -1,30 +1,8 @@
 # Research plan
 
-This plan records priorities, not assignments. Current ownership belongs in
-`STATE.md` and `research/registry.json`.
+13 December 2026. First prove [A001](approaches/A001.md) in both directions. A proof gives a positive search and isolates the negative side. Check equality against further primary texts before claiming a solution.
 
-## Priority order
+- For [Q001](questions/Q001.md), begin with the last variable. Track which copies can be erased or made identical. Require a termination proof and realization of every accepting state.
+- For [Q002](questions/Q002.md), start from nonhalting. Look for an invariant of arbitrary application trees before constructing a simulator. Stop a construction as soon as an unrestricted tree bypasses it.
 
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
-
-## Route template
-
-For each route, record:
-
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
-
-## Decision log
-
-| Date | Decision | Evidence | Consequence |
-|---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+Keep failed examples and outstanding obligations in the [index](INDEX.md). Check issues before taking a path.
