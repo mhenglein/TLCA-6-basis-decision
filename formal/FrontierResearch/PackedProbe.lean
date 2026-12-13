@@ -77,8 +77,8 @@ def Reads (r : Row) (σ : Env) :=
 def Acts (r : Row) (σ : Env) :=
   ∀ a b h : T 1, Conv (call T.ap (H σ) (wk (σ g)) a b h) (sub (cons h (args a b)) r.term)
 
-theorem restore {r : Row} {σ : Env} (read : Reads r σ) {W : V 2 → T 2}
-    (eq : Conv (generic σ) (sub (liftSub W) r.term)) : Acts r σ := by
+theorem restore_eq {r : Row} {σ : Env} (read : Reads r σ) {W : V 2 → T 2}
+    (eq : Conv (generic σ) (sub (liftSub W) r.term)) : Conv (generic σ) r.term := by
   have action (τ : V 2 → T 1) (h : T 1) :
       Conv (call T.ap (H σ) (wk (σ g)) (τ e) (τ g) h)
         (sub (cons h (fun i => sub τ (W i))) r.term) := by
@@ -89,11 +89,25 @@ theorem restore {r : Row} {σ : Env} (read : Reads r σ) {W : V 2 → T 2}
     obtain ⟨h,sel,ok⟩ := read i
     have q := (action (choose i) h).symm.trans ok
     exact Force.one_position i (W i) ((sel _).symm.trans q)
-  intro a b h
-  refine (action (args a b) h).trans (Force.body_ext r ?_)
+  have e : sub (fun i : V 3 => var (id i)) r.term = r.term := by rw [sub_renaming,ren_id]
+  have idconv : Conv (sub (fun i : V 3 => var (id i)) r.term) r.term := by rw [e]; exact .refl _
+  refine eq.trans ((Force.body_ext r ?_).trans idconv)
   intro i
   cases i with
   | none => exact .refl _
-  | some j => exact steps_conv ((recover j).substitute (args a b)).steps
+  | some j =>
+    have h := (recover j).substitute (fun i : V 2 => var (n := 3) (some i))
+    erw [sub_renaming (W j) (n := 3) some] at h
+    exact steps_conv h.steps
+
+theorem realize {r : Row} {σ : Env} (eq : Conv (generic σ) r.term) : Acts r σ := by
+  intro a b h
+  have p := conv_substitute eq (cons h (args a b))
+  rw [applied] at p
+  exact p
+
+theorem restore {r : Row} {σ : Env} (read : Reads r σ) {W : V 2 → T 2}
+    (eq : Conv (generic σ) (sub (liftSub W) r.term)) : Acts r σ :=
+  realize (restore_eq read eq)
 
 end FrontierResearch.PackedProbe

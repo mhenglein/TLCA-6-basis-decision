@@ -50,10 +50,10 @@ theorem first {r a : Row} (hp : Six r)
   rw [Guard.close_run] at e
   exact e
 
-theorem recover {r a : Row} (hp : Six r)
+theorem recover_eq {r a : Row} (hp : Six r)
     (reads : ∀ σ, Passes σ (rows a) → Reads r σ)
     (complete : Complete (input r (checker a))) :
-    ∃ σ, Passes σ (rows a) ∧ Acts r σ := by
+    ∃ σ, Passes σ (rows a) ∧ Conv (generic σ) r.term := by
   have hk : K ∈ input r (checker a) := .tail _ (.head _)
   obtain ⟨σ,trees,pass⟩ := first hp complete
   obtain ⟨v,l,timed,hd⟩ := six pass
@@ -69,7 +69,7 @@ theorem recover {r a : Row} (hp : Six r)
     cases idU
     rw [run,Pair.combine] at tail eq
     rcases PairTrace.split_six (hp _) tail hd with good | ⟨v',l',path,head,le⟩
-    · exact ⟨σ,pass,restore (reads _ pass) (eq.trans good)⟩
+    · exact ⟨σ,pass,restore_eq (reads _ pass) (eq.trans good)⟩
     let U := rightArgs (W e) (W g)
     have built := saved args
     rw [checker, RankPack.packed] at path
@@ -89,5 +89,12 @@ theorem recover {r a : Row} (hp : Six r)
     have closed : ∀ i, Built (input r (checker a)) (σ' i) :=
       fun _ => Last.closed hk (RankPack.tree built _)
     exact ih m' (Nat.lt_of_le_of_lt bound (Nat.lt_of_le_of_lt le lt)) σ' closed ok w q newHead
+
+theorem recover {r a : Row} (hp : Six r)
+    (reads : ∀ σ, Passes σ (rows a) → Reads r σ)
+    (complete : Complete (input r (checker a))) :
+    ∃ σ, Passes σ (rows a) ∧ Acts r σ := by
+  obtain ⟨σ,p,q⟩ := recover_eq hp reads complete
+  exact ⟨σ,p,realize q⟩
 
 end FrontierResearch.PackedForce
