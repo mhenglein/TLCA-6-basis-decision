@@ -108,6 +108,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine which positions of a repeated final name admit the same descent.
 
+- [C025: A candidate undecidability proof by forcing one rule](../research/claims/C025.md) (supported)
+  - Owner: unassigned
+  - Next: Verify the repeated guard, the two marker equations, the diagonal and their connection to the source.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -146,11 +150,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q001: Can simultaneous abstraction be decided?](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Track the returned occurrence when earlier operands can also contain the final name.
+  - Next: Check the proposed diagonal obstruction in C025.
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Separate the action of a partial call from the extra arguments in its marked implementation.
+  - Next: Check the proposed diagonal obstruction in C025.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

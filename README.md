@@ -1,8 +1,10 @@
 # TLCA 6. Can we recognize a combinator basis?
 
+**A [candidate proof of undecidability](notes/2026-12-13-interpreter.md) is under review.** It uses thirteen proper rules and a program that reverses a supposed decider at its own index. See the [first independent readings](reviews/2026-12-13-interpreter.md). The new steps are being formalized. The following earlier results have already passed kernel replay.
+
 **The proper basis problem is NP-hard under closed β-conversion**, even with I,K,T and one additional rule. The [four-page proof](output/pdf/lower-bound.pdf) turns an exact-one selection problem into four explicit proper combinators. [Lean checks the reduction in both directions](formal/FrontierResearch/Encoding.lean#L150), including [the exact number of leaves](formal/FrontierResearch/Encoding.lean#L246). The starting NP-completeness result and the polynomial-time writing argument remain outside Lean. See the [independent reviews](reviews/2026-12-13-encoding.md).
 
-**Decidability remains open here.** The [classical S,K criterion](formal/FrontierResearch.lean#L177) gives a search that eventually finds witnesses on every complete input. A general negative answer still needs a stopping rule or a proof that no algorithm can decide all cases.
+The [classical S,K criterion](formal/FrontierResearch.lean#L177) gives a search that eventually finds witnesses on every complete input. The search alone has no stopping rule for arbitrary incomplete inputs.
 
 [Two-target paper](output/pdf/two-targets.pdf) · [Lean proof](formal/FrontierResearch.lean) · [Problem](research/problem.md) · [Sources](sources/README.md) · [Review](reviews/2026-12-13-witness.md)
 

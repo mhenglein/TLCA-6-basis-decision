@@ -21,11 +21,12 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Track the returned occurrence when earlier operands can also contain the final name.",
+      "next_step": "Check the proposed diagonal obstruction in C025.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
-        "notes/2026-12-13-payload.md"
+        "notes/2026-12-13-payload.md",
+        "notes/2026-12-13-interpreter.md"
       ],
       "reviews": []
     },
@@ -35,7 +36,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Separate the action of a partial call from the extra arguments in its marked implementation.",
+      "next_step": "Check the proposed diagonal obstruction in C025.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
@@ -45,7 +46,8 @@
         "notes/2026-12-13-bare.md",
         "notes/2026-12-13-stages.md",
         "notes/2026-12-13-delays.md",
-        "notes/2026-12-13-payload.md"
+        "notes/2026-12-13-payload.md",
+        "notes/2026-12-13-interpreter.md"
       ],
       "reviews": []
     },
@@ -698,6 +700,26 @@
       ],
       "reviews": [
         "reviews/2026-12-13-payload.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "A candidate undecidability proof by forcing one rule",
+      "status": "supported",
+      "path": "research/claims/C025.md",
+      "owner": "",
+      "next_step": "Verify the repeated guard, the two marker equations, the diagonal and their connection to the source.",
+      "depends_on": [
+        "C010",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-interpreter.md",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-interpreter.md"
       ]
     }
   ]
