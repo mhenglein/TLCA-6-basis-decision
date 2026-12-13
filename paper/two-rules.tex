@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=22mm,right=22mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{134965}
+\usepackage[colorlinks=true,urlcolor=ink,pdfauthor={Marcus Henglein},pdftitle={Undecidability for K and one proper combinator}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\head}[2]{{\small\color{ink}TLCA 6\quad/\quad #1\hfill 13 December 2026\quad/\quad #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\be}{=_{\beta}}
+\newcommand{\wh}{\longrightarrow_{\rm h}^{*}}
+\newcommand{\CL}{\mathrm{CL}}
+\newcommand{\code}[1]{[\![#1]\!]}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}{\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.0.0/output/pdf/undecidability.pdf}{earlier paper}}
+\newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-6-basis-decision}{github.com/mhenglein/TLCA-6-basis-decision}}
+\begin{document}
+\fontsize{11.2}{14}\selectfont
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\head{THE BOUND}{1}
+{\LARGE\bfseries Undecidability for $K$ and one proper combinator\par}
+{\small Marcus Henglein\quad with OpenAI Codex\hfill\repo\par}
+
+\textbf{Theorem.} Given a proper combinator $U$ of arity six, it is undecidable whether $\{K,U\}$ is a basis. Two is the smallest possible number of rules. With three rules one can also bound every arity by five, keeping two rules fixed.
+
+We use the closed $\beta$ interpretation of \href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Statman's question}. A proper rule is $\lambda x_1\ldots x_n.M$ with $M$ a nonempty application tree over the bound names. Names may repeat or be absent. Applications associate to the left. A basis represents every closed pure lambda term by an application tree on its rules, up to $\beta$-conversion. This includes terms without normal forms. We identify bound names up to renaming and use no $\eta$ rule. As usual it suffices to represent $K\,x\,y=x$ and $S\,a\,b\,x=a\,x\,(b\,x)$ by bracket abstraction.
+
+\sect{One rule for two jobs}
+Our \prev\ used thirteen rules. We first reduce them to $K$, a fixed rule $R$ for evaluating programs and a rule $J$ for checking tests. The first four inputs of either five-argument rule can serve different purposes. We share them and add a single argument to choose the job. Write
+\[
+ T_s(P,Q)=s\,(s\,P)\,Q\,s .
+\]
+For example, $T_K(P,Q)\be K\,P\,K\be P$, while $T_{K K}(P,Q)\be K\,Q\,(K K)\be Q$. Given the two bodies on page 2, form one rule by literal substitution,
+\[
+ \begin{aligned}
+  P &= R\,k\,G\,a\,b\,x,\qquad D_0=x,\qquad D_{i+1}=T_s(P,D_i),\\
+  U\,s\,k\,G\,a\,b\,x &= T_s(P,J\,k\,G\,a\,b\,D_7).
+ \end{aligned}
+\]
+Here $R$ and $J$ abbreviate expanded bodies. There are no constants or lambdas inside $U$. Contracting under the remaining binders gives $U K\be R$ and $U(K K)\be J$. Thus a basis of three gives one of two. An arbitrary $s$ may apply its chosen branch to more arguments. Seven inner choices will make that observable.
+
+From each closed $S,K$ program $M$ we will construct both inputs. A program equal to the numeral zero gives a basis. A program equal to one gives an incomplete set. The last page uses only these two cases to contradict a proposed decider.
+
+\sect{Why two is sharp}
+We use weak head steps, contracting $(\lambda u.A)\,B\,\vec C$ to $A[B/u]\,\vec C$. A path to a free head replays under substitution and with extra operands, by the substitution lemma at each step. Conversely, if an instance reaches a free head, trace the path back to the original term on fresh names. Before a substituted name is exposed, all steps agree. A leading lambda would persist. We count one step per contracted binder. A term convertible to a variable-headed normal form reaches the same head with the same number of arguments by normal order and confluence.
+
+On a tree of rules and names, a head path to a name consumes whole groups of binders. Indeed the body and the unreduced operands are trees, and too few operands would leave a lambda. Apply a representative of $K$ to two fresh names. The final group returning the first name bare must be a projection, since a body with a fork leaves an application. A basis must also give $f(gx)$ by applying a representative of $\lambda f g x.f(gx)$ to three fresh names. Until $x$ is consumed it is the last operand. An earlier free head cannot work with $x$ still last. The group consuming $x$ takes it last with no excess. A projection loses it or exposes it as head. Thus another rule is necessary. This is the \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/new-proof-for-craigs-theorem/888D7384A22A933DF532B8F9115EB07F}{Craig bound}, see Barendregt (1984), Exercise 8.5.15.
+
+{\small Lean\quad \lean{Minimum}{Minimum.two}\quad \lean{PairBuild}{PairBuild.simulate}\quad \lean{Consume}{Consume.required}}
+\newpage
+\head{THE PROGRAM AND THE TESTS}{2}
+\sect{Four operations from one rule}
+We need an applied eraser law $k\,a\,b\be a$. Set $s_1=k$ and $s_{j+1}=k\,s_j$. By induction $s_j$ given $j+1$ operands returns the $j$th. To choose one of $m$ results, define
+\[
+ C_m(s\,|\,Y_1,\ldots,Y_m)=s\,B_1\cdots B_m\,s,\qquad
+ B_j=E_j^{m-j}(Y_j),\qquad E_j=s\,\underbrace{s\cdots s}_{j-1}.
+\]
+Powers here mean nested application, $E^0(Y)=Y$ and $E^{q+1}(Y)=E(E^q(Y))$. With $s=s_j$, the first $j+1$ operands leave $B_j$. Each $E_j$ erases one surplus operand, so the result is $Y_j$. This includes $j=m$, where the final $s$ supplies the last required operand.
+
+Define the fixed proper rule
+\[
+ \begin{aligned}
+ R\,t\,v\,w\,x\,h &= C_5(h\,|\,P',t,v,w,x),\\
+ P' &= C_4(t\,|\,w\,x,\ v\,w\,x,\ w,\ (v\,x\,h)\,(w\,x\,h)\,h).
+ \end{aligned}
+\]
+Its head is $h$ with exactly six operands. For example, the choice $h=s_3$ returns $v$. Here $B_3=E_3(E_3(v))$ gets the two remaining operands $B_5,s_3$. Since $E_3=s_3\,s_3\,s_3$ satisfies $E_3\,a\,b\be a$, the two wraps disappear. Suppose $G$ agrees with $R$ on all five inputs. Put
+\[
+ A=G\,s_1\,k,\qquad B=G\,s_2,\qquad D=G\,s_3\,k,\qquad E=G\,s_4 .
+\]
+Choose $h=k$. The outer choice returns $P'$ and the inner choice gives
+\[
+ \begin{aligned}
+ A\,c\,x\,k&\be c\,x,& B\,c\,x\,y\,k&\be c\,x\,y,\\
+ D\,x\,y\,k&\be x,& E\,f\,g\,x\,k&\be f\,x\,k\,(g\,x\,k)\,k .
+ \end{aligned}
+\]
+Let $u\star v=u\,v\,k$, $K'=A\,D$ and $S'=A\,(B\,E)$. Thus
+$K'\star x\star y\be D\,x\,y\,k\be x$ and
+$S'\star f\star g\star x\be E\,f\,g\,x\,k\be(f\star x)\star(g\star x)$.
+Interpret closed combinatory logic trees $M$ by replacing $K,S$ and application by $K',S'$ and $\star$. The four equations prove that this interpretation $\code M$ respects all equations of $\CL$.
+
+\sect{Seven tests on one assignment}
+On the two parameters $k,G$ with a hole $z$, put $p=z\,z$. Our seven tests are
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item $G\,p\,p\,p\,p\,(k^6(z))$ and then $k\,z\,p$.
+\item For each $1\le j\le4$, use $G\,v_1\,v_2\,v_3\,v_4\,s_{j+1}$ with $v_j=z$ and all other $v_i=p$.
+\item $\code{M K}\star z$.
+\end{enumerate}
+Passing means conversion to $z$ on a fresh name, using the same assignment throughout. Start with $F[x]=a\,x\,(b\,x)$. Take the tests in reverse order. For each test $L[z]$ repeat the replacement $F[x]\gets L[F[L[x]]]$ seven times. Set $J\,k\,G\,a\,b\,x=F[x]$. This finite tree starts with $G$, so $J$ differs from $R$.
+
+\textbf{Example.} Let $N_0=K I$, $I=S K K$, $N_1=S(S(KS)K)N_0$. In $\CL$, $N_0 f x=x$ and $N_1 f x=f x$. For $M=_{\CL}N_0$ the literal assignment $K,R$ passes all tests. Stripping both copies by substitution gives $J\,K\,R\be S$. On the pair use $G=U K$ and the resulting representative $U(K K)\,K\,(U K)$ of $S$. For $M=_{\CL}N_1$, any assignment satisfying the applied equations would require $K'\star z\be z$. Applying both sides to $z$ by $\star$ gives $z\be z\,z\,k$, impossible.
+
+{\small Lean\quad \lean{TriadSelect}{TriadSelect}\quad \lean{TriadRows}{TriadRows.controls}\quad \lean{Triad}{Triad.implement}}
+\newpage
+\head{ARBITRARY EXPRESSIONS OVER THE RULES}{3}
+\sect{Why composition forces the checking branch}
+Suppose either input is complete. Apply a representative of composition to fresh $f,g,x$. At the first consumption of $x$ on page 1, $K$ loses it and $R$ exposes it. In the triple only $J$ remains. In the pair only $U$ remains. The earlier operands are literal trees on the input with at most $f,g$ free. We show that $U$ must give its $J$ branch with $x$ unchanged.
+
+Trace $T_s(l,r)$ on fresh names $l,r$ back from its instance with $l=P$, $r=J\,k\,G\,a\,b\,D_7$. Each occurrence of the switch uses the same $s$. Its head must be $l,r$ or an earlier name. Write $q$ for its number of operands. An $l$ head is impossible, since $P$ starts with $x$ applied to six arguments.
+
+\textbf{Protection.} Suppose the only occurrences of $x$ in a term come from filling two holes with terms that reach either $x$ with a positive number of operands or $f$ with one operand. Such an instance cannot convert to $x$. Indeed a path to bare $x$ cannot come from an older name or from either inserted term, as extra operands stay on the right. Nor can the instance convert to $g\,x$. Its head would have to come from the old name $g$ with a single argument. That argument would be another instance converting to $x$, by confluence. When both inserted terms reach $x$ with positive counts, the same reasoning excludes $f(gx)$.
+
+If the switch exposes $r$ with $q>0$, replay from $D_7$ gives $x$ with $7q$ operands. View the whole expression as a context in $P,D_7$. The protection argument excludes this case, even if the extra operands use both branches.
+
+An earlier head must be $f$ with one operand. Then $D_7$ also exposes $f$ with one operand. The single operand of the outer $f$ is obtained by substituting the two branches for $l,r$ in an expression over $l,r,f,g$. Thus all $x$ still enter through $P,D_7$. Protection excludes $g\,x$.
+
+Thus $T_s(l,r)\wh r$ with no operands. It follows that $D_7\wh x$, and hence $J\,k\,G\,a\,b\,x\be f(gx)$ for this one assignment.
+
+\sect{Why all seven tests pass}
+Here is the cancellation argument of the \prev. For a test $L$ the equation has the form $L[C[L[x]]]\be f(gx)$, with no other $x$ in either context. Substituting arbitrary terms for $x$ shows $L$ is injective modulo $\beta$, since one can cancel the two free heads by confluence.
+
+Trace the outer $L$ on a fresh $y$. Its head can only be $y$ or $f$. If $y$ carries $q>0$ operands, set $V=\lambda u_1\ldots u_q.L[y]$ with fresh binders. Replay gives $L[V]\be L[y]$, forcing $V\be y$ by injectivity, impossible for a lambda. If the head is $f$, it must have one operand. Reduce the inner $L[x]$ to this same shape. In the outer operand all $x$ now enter through an $f$ with one operand, so protection excludes $g\,x$.
+
+Consequently $L[y]\wh y$. Remove both copies and repeat. Closing $f,g$ by $K$ preserves every equation and gives a passing assignment by closed trees on the actual input. In particular $k\,z\,(z\,z)\be z$ forces $k\,u\,v\be u$ on arbitrary arguments. Indeed the head on fresh $u,v$ must be $u$ with no operands. Choosing $v$ or retaining any extra operand would leave $z$ applied. In general if an expression on fresh $y_1,\dots,y_m$ gives $z$ after replacing $y_j$ by $z$ and every other name by $z\,z$, its head path on the fresh names must end at bare $y_j$.
+
+{\small Lean\quad \lean{PairShield}{PairShield.force\_right}\quad \lean{Cancel}{Cancel.cancel}\quad \lean{PairProof}{PairProof.first}}
+\newpage
+\head{THE SHORTEST SUCCESSFUL COMPUTATION}{4}
+\sect{What the first test counts}
+For any passing assignment consider $G\,y_1\,y_2\,y_3\,y_4\,h$ on fresh names. The first test sets the $y_i$ to $z\,z$ and $h$ to $k^6(z)$. A head $y_i$ would leave $z$ applied. The generic head must be $h$ with exactly six operands. Six are sufficient by the applied $k$ law. More would leave $z$ applied. With fewer, append the missing number of operands to the equation with $z$. Only the left side would now yield bare $z$.
+
+Minimize the length of this generic head path over all passing assignments by input trees. Page 3 makes this a nonempty set of natural numbers. At the first group consuming $h$, all earlier operands are still literal trees on the input and the four older names. $K$ loses $h$. In the triple we can reach the body of $R$ or $J$ directly. For the pair trace the outer switch in $U$ on fresh $l,r$ as before. No older head can give $h$.
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item An $l$ head gives $P$ with no extra operands because $P$ already has six.
+\item For an $r$ head with $q>0$, trace the whole instance through the two holes $P,D_7$. The second exposes $h$ with $7q>6$ operands. The first may occur even inside an extra operand of the switch. If reached, it must be reached bare. Thus we obtain precisely $P$ with the original earlier operands.
+\item An $r$ head with no operands gives the checking body on $D_7$. Trace its path back to that body on $h$, since $D_7\wh h$ with no operands. The length can only decrease or stay equal. The preceding group has already used a positive number of steps.
+\end{itemize}
+
+\sect{Exclude the checking body}
+This case would give a strictly shorter path from $J$'s expanded body to $h$ with six operands. Replace the four older names by $K$, keeping $h$ free. Replay preserves the length. Each block has form $L^7[C[L^7[h]]]$ with only $h$ free. Tracing the outside exposes the hole of $L$ with some count $q$. Trace through the inner $L^7[h]$ as one hole. Its $7q$ operands plus the count already waiting there must total six. Thus $q=0$. Strip the outer copies and trace through the bare inner result to repeat on the remaining blocks. This gives another passing assignment.
+
+The first outer test is an instance of the new generic computation. Its length to a free head bounds the new generic length by replay, contradicting minimality. Hence the fixed body $R$ is reached, possibly on four trees $W_i(\vec y)$. In readback test $j$, the last selector returns exactly $W_j$. Its instance gives $z$ with $y_j=z$ and all others $z\,z$. The projection argument forces $W_j\wh y_j$. Substitution gives the full applied $R$ law. Page 2 now excludes $M=_{\CL}N_1$.
+
+\sect{The diagonal}
+Enumerate closed $S,K$ trees as $X_i$. All copying in the two constructions terminates, however large the expanded body. A decider on either family gives a total recursive function $d(i)$ returning one for a basis and zero otherwise on the input built from $X_i N_i$. Use $N_{i+1}=S(S(KS)K)N_i$. By \href{https://www.cs.ox.ac.uk/files/339/revised.pdf\#page=8}{Abramsky, Theorem 3.1}, some $X_e$ represents $d$ on these numerals (the \prev\ explains the choice of composition term). Then $X_e N_e=_{\CL}N_{d(e)}$, contradicting either answer. \hfill$\square$
+
+{\small Lean checks the binary machine argument directly in \lean{Pair}{Pair.obstruction} and \lean{Triad}{Triad.obstruction}. Marcus Henglein directed the project. OpenAI Codex developed the proof, Lean code and paper. No claim of historical priority or external peer review is made.}
+\end{document}
