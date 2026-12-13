@@ -1,3 +1,4 @@
+import FrontierResearch.Guard
 import FrontierResearch.Consume
 import FrontierResearch.Cancel
 import FrontierResearch.Counts
@@ -157,3 +158,20 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Consume.sk_takes
 #print axioms FrontierResearch.Consume.k_cannot
 #print axioms FrontierResearch.Consume.flip_cannot
+#print axioms FrontierResearch.Guard.put_run
+#print axioms FrontierResearch.Guard.layer_run
+#print axioms FrontierResearch.Guard.close_tree
+#print axioms FrontierResearch.Guard.close_run
+#print axioms FrontierResearch.Guard.read
+#print axioms FrontierResearch.Guard.supply_closed
+#print axioms FrontierResearch.Guard.up_wk
+#print axioms FrontierResearch.Guard.give_lift
+#print axioms FrontierResearch.Guard.open_test
+#print axioms FrontierResearch.Guard.reveal
+#print axioms FrontierResearch.Guard.write
+#print axioms FrontierResearch.Guard.guard_iff
+#print axioms FrontierResearch.Guard.four_iff
+#print axioms FrontierResearch.Guard.no_rows
+#print axioms FrontierResearch.Guard.bad_application
+#print axioms FrontierResearch.Guard.absent
+#print axioms FrontierResearch.Guard.repeat_parameter
