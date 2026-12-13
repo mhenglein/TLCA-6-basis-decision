@@ -1,4 +1,4 @@
-import FrontierResearch
+import FrontierResearch.Controls
 
 #print axioms FrontierResearch.k_one
 #print axioms FrontierResearch.k_two
@@ -13,3 +13,36 @@ import FrontierResearch
 #print axioms FrontierResearch.sk_complete
 #print axioms FrontierResearch.empty_incomplete
 #print axioms FrontierResearch.no_nullary
+#print axioms FrontierResearch.Parallel.ren_ren
+#print axioms FrontierResearch.Parallel.sub_ren
+#print axioms FrontierResearch.Parallel.ren_sub
+#print axioms FrontierResearch.Parallel.sub_sub
+#print axioms FrontierResearch.Parallel.plug_sub
+#print axioms FrontierResearch.Parallel.sub_plug
+#print axioms FrontierResearch.Parallel.ren_plug
+#print axioms FrontierResearch.Parallel.Step.refl
+#print axioms FrontierResearch.Parallel.Step.rename
+#print axioms FrontierResearch.Parallel.lift_step
+#print axioms FrontierResearch.Parallel.Step.substitute
+#print axioms FrontierResearch.Parallel.Step.plug
+#print axioms FrontierResearch.Parallel.Step.triangle
+#print axioms FrontierResearch.Parallel.Steps.trans
+#print axioms FrontierResearch.Parallel.strip
+#print axioms FrontierResearch.Parallel.confluence
+#print axioms FrontierResearch.Parallel.Steps.lift
+#print axioms FrontierResearch.Parallel.Steps.app
+#print axioms FrontierResearch.Parallel.common
+#print axioms FrontierResearch.Controls.all_identity
+#print axioms FrontierResearch.Controls.normal_fixed
+#print axioms FrontierResearch.Controls.k_fixed
+#print axioms FrontierResearch.Controls.i_fixed
+#print axioms FrontierResearch.Controls.identity_incomplete
+#print axioms FrontierResearch.Controls.nonvar_sub
+#print axioms FrontierResearch.Controls.safe_ren
+#print axioms FrontierResearch.Controls.safe_sub
+#print axioms FrontierResearch.Controls.safe_step
+#print axioms FrontierResearch.Controls.safe_steps
+#print axioms FrontierResearch.Controls.body_safe
+#print axioms FrontierResearch.Controls.close_safe
+#print axioms FrontierResearch.Controls.rule_safe
+#print axioms FrontierResearch.Controls.selector_required
