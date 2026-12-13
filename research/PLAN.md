@@ -4,6 +4,11 @@
 
 13 December 2026. The [paper](../output/pdf/ternary.pdf) proves undecidability for K and one ternary proper rule under closed β. The [proof guide](../formal/README.md) and [review](../reviews/2026-12-13-sharp.md) state the formal scope. No mathematical step remains for the decision problem under this convention. Further bibliographic work concerns Statman’s texts unavailable in full. No priority claim relies on absence of a search result.
 
+## Current tasks
+
+- [Review manuscript](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70). Keep the direct halting proof and both bounds self-contained. Retain [separate proof and definition reviews](../reviews/2026-12-13-manuscript.md), reproducible checks and the original scoreboard link. External submission and preprint publication are separate decisions.
+- [One repeated parameter](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69). Start with K and a ternary body using two parameters exactly once. Test the last-parameter case explicitly. Next consider individually simply typable inputs under the same untyped target, then a separate βη variant. Do not extend C033 or C034 to these restrictions without proof.
+
 ## Results in research order
 
 1. [C025](claims/C025.md) and [C026](claims/C026.md) answer the original problem, including the Turing statement on explicit binary inputs.
