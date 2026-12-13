@@ -1,7 +1,7 @@
 import FrontierResearch.RankMachine
 
-/-! A packed ternary evaluator.  The first operand is decoded twice, while
-the last operand selects one of the six ordinary application branches. -/
+/-! One tag selects a state. A different tag marks application and
+exposes the computation slot at the head of the evaluator. -/
 namespace FrontierResearch.PackedMachine
 
 open T Parallel Diagonal
@@ -18,19 +18,21 @@ def stage {α} (ap : α → α → α) (g k : α) (j : Nat) (d : α) : α :=
 def state {α} (ap : α → α → α) (k r : α) (j : Nat) (d : α) : α :=
   stage ap r k j d
 
-def step {α} (ap : α → α → α) (a b k : α) : α :=
+def command {α} (ap : α → α → α) (k t d b : α) : α :=
   let l := tag ap k 1
   let r := tag ap k 2
   let m := tag ap k 4
-  let d := ap a r
   let f := ap d l
   let g := ap d r
-  choice ap (ap a l)
+  choice ap t
     (stage ap d k 1 b)
     d
     (stage ap d k 3 (ap (twice ap d k d) b))
     (stage ap f k 4 (ap (twice ap f k g) b))
     (ap (ap (ap (ap f b) m) (ap (ap g b) m)) m)
+
+def step {α} (ap : α → α → α) (a b k : α) : α :=
+  command ap k (ap a (tag ap k 1)) (ap a (tag ap k 2)) b
 
 def power {α} (ap : α → α → α) (f : α) : Nat → α → α
   | 0, x => x
@@ -197,5 +199,79 @@ theorem read2 {k : T 1} (law : Erases k) (a b : T 1) :
     exact (app2 (power_congr (x := b) hv 2) E h).trans
       (erase_two (b := b) (e := E) (h := h) law)
   exact q.trans cc
+
+abbrev pair (k g a b : T 1) := twice T.ap g k a ⬝ b
+abbrev start (k g : T 1) := state T.ap k g
+abbrev mark (k : T 1) := tag T.ap k 4
+abbrev fst (k a : T 1) := a ⬝ tag T.ap k 1
+abbrev snd (k a : T 1) := a ⬝ tag T.ap k 2
+
+theorem first {k g : T 1} (law : Erases k) (act : Act k g) (a b : T 1) :
+    Conv (fst k (pair k g a b)) a :=
+  (act a b (selector k 1)).trans (read1 law a b)
+
+theorem second {k g : T 1} (law : Erases k) (act : Act k g) (a b : T 1) :
+    Conv (snd k (pair k g a b)) b :=
+  (act a b (selector k 2)).trans (read2 law a b)
+
+def commandBody : Body 4 := command Body.fork (.leaf Machine.j₁) (.leaf Machine.j₂)
+  (.leaf Machine.j₃) (.leaf Machine.j₄)
+
+theorem dispatch {k g : T 1} (law : Erases k) (act : Act k g) (i : Nat) (d b : T 1) :
+    Conv (start k g i d ⬝ b ⬝ mark k) (command T.ap k (tag T.ap k i) d b) := by
+  let t := tag T.ap k i
+  let a := pair k g t d
+  refine (act a b (mark k)).trans ((at_four law).trans ?_)
+  change Conv (sub (Machine.four k (fst k a) (snd k a) b) commandBody.term)
+    (sub (Machine.four k t d b) commandBody.term)
+  apply Force.body_ext
+  intro j
+  match j with
+  | none | some (some (some none)) => exact .refl _
+  | some none => exact second law act t d
+  | some (some none) => exact first law act t d
+
+theorem twice_congr {k g r a b : T 1} (p : Conv g r) (q : Conv a b) :
+    Conv (twice T.ap g k a) (twice T.ap r k b) :=
+  .ap p (.ap (.ap p (.refl _)) q)
+
+theorem start_congr {k g r a b : T 1} (i : Nat) (p : Conv g r) (q : Conv a b) :
+    Conv (start k g i a) (start k r i b) :=
+  twice_congr p (.ap (twice_congr p (.refl _)) q)
+
+theorem codeK {k g : T 1} (law : Erases k) (act : Act k g) (x y : T 1) :
+    Conv (start k g 0 g ⬝ x ⬝ mark k ⬝ y ⬝ mark k) x := by
+  have p : Conv (start k g 0 g ⬝ x ⬝ mark k) (start k g 1 x) :=
+    (dispatch law act 0 g x).trans (choice0 law _ _ _ _ _)
+  exact (app2 p y _).trans ((dispatch law act 1 x y).trans (TriadSelect.c5_read1 law _ _ _ _ _))
+
+theorem stepS {k g : T 1} (law : Erases k) (act : Act k g) (f x : T 1) :
+    Conv (start k g 3 (pair k g g f) ⬝ x ⬝ mark k)
+      (start k g 4 (pair k g f x)) := by
+  let l := fst k (pair k g g f)
+  let r := snd k (pair k g g f)
+  have p : Conv (start k g 3 (pair k g g f) ⬝ x ⬝ mark k)
+      (start k l 4 (pair k l r x)) :=
+    (dispatch law act 3 _ x).trans (TriadSelect.c5_read3 law _ _ _ _ _)
+  have a := first law act g f
+  exact p.trans (start_congr 4 a (.ap (twice_congr a (second law act g f)) (.refl _)))
+
+theorem codeS {k g : T 1} (law : Erases k) (act : Act k g) (f b x : T 1) :
+    Conv (start k g 2 g ⬝ f ⬝ mark k ⬝ b ⬝ mark k ⬝ x ⬝ mark k)
+      (f ⬝ x ⬝ mark k ⬝ (b ⬝ x ⬝ mark k) ⬝ mark k) := by
+  let m := mark k
+  have p : Conv (start k g 2 g ⬝ f ⬝ m) (start k g 3 (pair k g g f)) :=
+    (dispatch law act 2 g f).trans (TriadSelect.c5_read2 law _ _ _ _ _)
+  have q := (app2 p b m).trans (stepS law act f b)
+  let d := pair k g f b
+  have r : Conv (start k g 4 d ⬝ x ⬝ m)
+      (fst k d ⬝ x ⬝ m ⬝ (snd k d ⬝ x ⬝ m) ⬝ m) :=
+    (dispatch law act 4 d x).trans (TriadSelect.c5_read4 law _ _ _ _ _)
+  exact ((app2 q x m).trans r).trans (.ap (.ap (app2 (first law act f b) x m)
+    (app2 (second law act f b) x m)) (.refl _))
+
+theorem laws {k g : T 1} (law : Erases k) (act : Act k g) :
+    Laws (start k g 0 g) (start k g 2 g) (mark k) :=
+  ⟨codeK law act,codeS law act⟩
 
 end FrontierResearch.PackedMachine

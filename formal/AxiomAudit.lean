@@ -29,6 +29,20 @@ import FrontierResearch.PairProof
 import FrontierResearch.PairShield
 import FrontierResearch.PairTrace
 import FrontierResearch.Pair
+import FrontierResearch.RankMachine
+import FrontierResearch.RankOpen
+import FrontierResearch.RankRows
+import FrontierResearch.RankPack
+import FrontierResearch.RankForce
+import FrontierResearch.Rank
+import FrontierResearch.PackedCode
+import FrontierResearch.PackedSwitch
+import FrontierResearch.PackedProbe
+import FrontierResearch.PackedForce
+import FrontierResearch.PackedActual
+import FrontierResearch.PackedMachine
+import FrontierResearch.PackedDecision
+import FrontierResearch.Packed
 
 #print axioms FrontierResearch.k_one
 #print axioms FrontierResearch.k_two
@@ -536,3 +550,136 @@ import FrontierResearch.Pair
 #print axioms FrontierResearch.Pair.obstruction
 #print axioms FrontierResearch.Pair.with_K
 #print axioms FrontierResearch.Pair.restricted
+#print axioms FrontierResearch.RankMachine.first_of_five
+#print axioms FrontierResearch.RankMachine.expands
+#print axioms FrontierResearch.RankMachine.left
+#print axioms FrontierResearch.RankMachine.right
+#print axioms FrontierResearch.RankMachine.dispatch
+#print axioms FrontierResearch.RankMachine.codeK
+#print axioms FrontierResearch.RankMachine.stepS
+#print axioms FrontierResearch.RankMachine.codeS
+#print axioms FrontierResearch.RankMachine.laws
+#print axioms FrontierResearch.RankOpen.closed
+#print axioms FrontierResearch.RankOpen.abstract_one
+#print axioms FrontierResearch.RankOpen.enough
+#print axioms FrontierResearch.RankRows.erase
+#print axioms FrontierResearch.RankRows.checks
+#print axioms FrontierResearch.RankRows.meaning
+#print axioms FrontierResearch.RankRows.calculation
+#print axioms FrontierResearch.RankRows.implement
+#print axioms FrontierResearch.RankRows.literal_act
+#print axioms FrontierResearch.RankRows.literal_erase
+#print axioms FrontierResearch.RankRows.yes
+#print axioms FrontierResearch.RankRows.no
+#print axioms FrontierResearch.RankPack.tree
+#print axioms FrontierResearch.RankPack.packed
+#print axioms FrontierResearch.RankPack.hasK
+#print axioms FrontierResearch.RankPack.two
+#print axioms FrontierResearch.RankPack.pair
+#print axioms FrontierResearch.RankPack.left
+#print axioms FrontierResearch.RankPack.right
+#print axioms FrontierResearch.RankPack.left_pair
+#print axioms FrontierResearch.RankPack.right_pair
+#print axioms FrontierResearch.RankPack.values
+#print axioms FrontierResearch.RankPack.unpack
+#print axioms FrontierResearch.RankPack.ready
+#print axioms FrontierResearch.RankForce.first
+#print axioms FrontierResearch.RankForce.classify
+#print axioms FrontierResearch.RankForce.assignment
+#print axioms FrontierResearch.RankForce.recover
+#print axioms FrontierResearch.Rank.zero
+#print axioms FrontierResearch.Rank.one
+#print axioms FrontierResearch.Rank.separates
+#print axioms FrontierResearch.Rank.positive
+#print axioms FrontierResearch.Rank.negative
+#print axioms FrontierResearch.Rank.fixed
+#print axioms FrontierResearch.Rank.distinct
+#print axioms FrontierResearch.Rank.size
+#print axioms FrontierResearch.Rank.arity
+#print axioms FrontierResearch.Rank.subst_words
+#print axioms FrontierResearch.Rank.builds
+#print axioms FrontierResearch.Rank.variable_body
+#print axioms FrontierResearch.Rank.writer
+#print axioms FrontierResearch.Rank.obstruction
+#print axioms FrontierResearch.Rank.restricted
+#print axioms FrontierResearch.PackedCode.drop
+#print axioms FrontierResearch.PackedCode.select
+#print axioms FrontierResearch.PackedCode.onK
+#print axioms FrontierResearch.PackedCode.onKK
+#print axioms FrontierResearch.PackedCode.onCode
+#print axioms FrontierResearch.PackedCode.delay
+#print axioms FrontierResearch.PackedCode.self
+#print axioms FrontierResearch.PackedCode.fourth
+#print axioms FrontierResearch.PackedCode.sel_ext
+#print axioms FrontierResearch.PackedCode.left
+#print axioms FrontierResearch.PackedCode.right
+#print axioms FrontierResearch.PackedCode.strip
+#print axioms FrontierResearch.PackedSwitch.use_replace
+#print axioms FrontierResearch.PackedSwitch.act
+#print axioms FrontierResearch.PackedSwitch.lifted
+#print axioms FrontierResearch.PackedSwitch.run
+#print axioms FrontierResearch.PackedSwitch.fire
+#print axioms FrontierResearch.PackedSwitch.check
+#print axioms FrontierResearch.PackedProbe.erase
+#print axioms FrontierResearch.PackedProbe.tree
+#print axioms FrontierResearch.PackedProbe.applied
+#print axioms FrontierResearch.PackedProbe.instance_eq
+#print axioms FrontierResearch.PackedProbe.six
+#print axioms FrontierResearch.PackedProbe.restore
+#print axioms FrontierResearch.PackedForce.saved
+#print axioms FrontierResearch.PackedForce.first
+#print axioms FrontierResearch.PackedForce.recover
+#print axioms FrontierResearch.PackedActual.code
+#print axioms FrontierResearch.PackedActual.value
+#print axioms FrontierResearch.PackedActual.apply_pair
+#print axioms FrontierResearch.PackedActual.left
+#print axioms FrontierResearch.PackedActual.right
+#print axioms FrontierResearch.PackedActual.unpack
+#print axioms FrontierResearch.PackedActual.ready
+#print axioms FrontierResearch.PackedMachine.step_sub
+#print axioms FrontierResearch.PackedMachine.step_congr
+#print axioms FrontierResearch.PackedMachine.power_congr
+#print axioms FrontierResearch.PackedMachine.h_self
+#print axioms FrontierResearch.PackedMachine.h_two
+#print axioms FrontierResearch.PackedMachine.h_three
+#print axioms FrontierResearch.PackedMachine.erase_three
+#print axioms FrontierResearch.PackedMachine.erase_two
+#print axioms FrontierResearch.PackedMachine.choice_eq_c5
+#print axioms FrontierResearch.PackedMachine.choice0
+#print axioms FrontierResearch.PackedMachine.marker
+#print axioms FrontierResearch.PackedMachine.at_four
+#print axioms FrontierResearch.PackedMachine.read1
+#print axioms FrontierResearch.PackedMachine.read2
+#print axioms FrontierResearch.PackedMachine.first
+#print axioms FrontierResearch.PackedMachine.second
+#print axioms FrontierResearch.PackedMachine.dispatch
+#print axioms FrontierResearch.PackedMachine.twice_congr
+#print axioms FrontierResearch.PackedMachine.start_congr
+#print axioms FrontierResearch.PackedMachine.codeK
+#print axioms FrontierResearch.PackedMachine.stepS
+#print axioms FrontierResearch.PackedMachine.codeS
+#print axioms FrontierResearch.PackedMachine.laws
+#print axioms FrontierResearch.PackedDecision.meaning
+#print axioms FrontierResearch.PackedDecision.calculation
+#print axioms FrontierResearch.PackedDecision.wk_lit
+#print axioms FrontierResearch.PackedDecision.literal
+#print axioms FrontierResearch.PackedDecision.zero
+#print axioms FrontierResearch.PackedDecision.one
+#print axioms FrontierResearch.PackedDecision.writer
+#print axioms FrontierResearch.Packed.shape
+#print axioms FrontierResearch.Packed.marked
+#print axioms FrontierResearch.Packed.selects
+#print axioms FrontierResearch.Packed.six
+#print axioms FrontierResearch.Packed.fixed
+#print axioms FrontierResearch.Packed.distinct
+#print axioms FrontierResearch.Packed.size
+#print axioms FrontierResearch.Packed.arity
+#print axioms FrontierResearch.Packed.zero
+#print axioms FrontierResearch.Packed.one
+#print axioms FrontierResearch.Packed.separates
+#print axioms FrontierResearch.Packed.positive
+#print axioms FrontierResearch.Packed.negative
+#print axioms FrontierResearch.Packed.writer
+#print axioms FrontierResearch.Packed.obstruction
+#print axioms FrontierResearch.Packed.with_K
+#print axioms FrontierResearch.Packed.restricted
