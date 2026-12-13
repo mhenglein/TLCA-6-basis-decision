@@ -86,7 +86,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Recovering arguments supplied before the selected input](../research/claims/C019.md) (established)
   - Owner: unassigned
-  - Next: Handle a leading eraser holding its operand.
+  - Next: Combine recovery of early operands with the exact counts in C020.
+
+- [C020: Nested equations with erasers and projection constants](../research/claims/C020.md) (supported)
+  - Owner: unassigned
+  - Next: Allow a binary operation to pass a computed argument when its first operand is already present.
 
 ## Experiments
 
@@ -116,7 +120,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [E007: Read arguments stored in shorter calls](../experiments/records/E007.md) (completed)
   - Owner: unassigned
-  - Next: Test counts of pending arguments at multiple nested erasers.
+  - Next: See E008 for the separate case of nested erasers.
+
+- [E008: Count erasers and check the actual messages](../experiments/records/E008.md) (completed)
+  - Owner: unassigned
+  - Next: Test payloads at two positive arities of one operation.
 
 ## Questions
 
@@ -126,7 +134,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Analyze a shorter call with a selected operand already present.
+  - Next: Handle a partial call whose selected input receives a computed argument.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

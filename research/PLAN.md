@@ -56,3 +56,9 @@ The [one- and two-argument control](questions/Q002.md) forces U to supply one an
 ## Calls made in stages
 
 [C019](claims/C019.md) supplies the requested early-argument test. The next case includes K z, whose first operand is already determined. Try counting pending arguments through a constructor D(t) = K t. For the translation, try a single final identity marker at each operation node. Marking every application can double the number of arguments sent to a waiting value.
+
+## After counting erasers
+
+[C020](claims/C020.md) keeps raw argument counts by using a marked implementation of ordinary application. A full call can act on the first operand it selected by sending it an expression in the other operands. At one argument this expression may still depend on a missing second argument. First isolate one such binary G with all other symbols of fixed arity. Test whether any finite procedure for G a knows when a surrounding call has supplied too few arguments, and whether the same argument payload can be realized at every occurrence. Test full and partial self-use before extending to several names.
+
+For the connection to proper inputs, [issue 29](https://github.com/mhenglein/TLCA-6-basis-decision/issues/29) concerns the rule that first consumes the last free name in the composition test.
