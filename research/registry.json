@@ -485,7 +485,7 @@
     {
       "id": "C018",
       "title": "Bare values and one positive arity per operation are NP-complete",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C018.md",
       "owner": "",
       "next_step": "Handle a partial call that already has its selected operand.",

@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Handle the initial use of composition on an argument before the checking rule.
 
-- [C018: Bare values and one positive arity per operation are NP-complete](../research/claims/C018.md) (supported)
+- [C018: Bare values and one positive arity per operation are NP-complete](../research/claims/C018.md) (established)
   - Owner: unassigned
   - Next: Handle a partial call that already has its selected operand.
 
