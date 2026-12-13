@@ -8,7 +8,11 @@
 
 ## Lower bound and formal scope
 
-[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. [C009](research/claims/C009.md) forces simultaneous identity tests. [C010](research/claims/C010.md) verifies the resulting exact-one equations and head exposure in Lean. The encoding of the tests by a proper rule remains a mathematical proof. See the [paper](output/pdf/lower-bound.pdf), [independent review](reviews/2026-12-13-guards.md) and [clean replay of 100 theorems](results/guards.json). The main gap is still an unbounded computation or a terminating decision algorithm.
+[C011](research/claims/C011.md) proves NP-hardness for I,K,T plus one rule. [C009](research/claims/C009.md) forces simultaneous identity tests. [C010](research/claims/C010.md) verifies the resulting exact-one equations and head exposure in Lean. [C013](research/claims/C013.md) checks list extraction under a fixed assignment. The passage from an arbitrary application tree to those instantiated tests remains an ordinary proof. See the [paper](output/pdf/lower-bound.pdf), [independent review](reviews/2026-12-13-guards.md) and [clean replay of 133 theorems](results/tables.json). The main gap is still an unbounded computation or a terminating decision algorithm.
+
+## Tests on one unknown
+
+[C012](research/claims/C012.md) decides finite projection tables and a corresponding family of proper inputs. [E003](experiments/records/E003.md) verifies 19,650 small tables and targeted controls. [Tronci’s undecidable system](sources/README.md) uses lambdas inside tests. [Q002](research/questions/Q002.md) explains why directly exposing the helpers fails. A next step is to force a non-projection operation using only applicative tests.
 
 ## Integration
 
@@ -26,4 +30,4 @@ The first combined proof snapshot is [ec7c19b](https://github.com/mhenglein/TLCA
 
 With I,K,T given, a rule acting as p (p (q (q x))) makes a basis, while p (q (p (q x))) does not. See the [rejection proof](research/claims/C006.md), [construction](research/claims/C007.md), [replay](experiments/records/E001.md) and [review](reviews/2026-12-13-words.md). The exact problem is still open here. [Issue 12](https://github.com/mhenglein/TLCA-6-basis-decision/issues/12) asks about interleaving, including p q p q q.
 
-[C008](research/claims/C008.md) also handles interleavings with a strictly longest final run, including p q p q q. See [E002](experiments/records/E002.md). The case p p q p q still lies outside the two tests.
+[C008](research/claims/C008.md) also handles interleavings with a strictly longest final run, including p q p q q. See [E002](experiments/records/E002.md). The tied case p p q p q lies outside those tests. [C014](research/claims/C014.md) supplies a witness checked by [E004](experiments/records/E004.md). See the [combined review](reviews/2026-12-13-tables.md) and [four-experiment receipt](results/tie.json).

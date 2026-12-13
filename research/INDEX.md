@@ -46,17 +46,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C009: Simultaneous identity equations in one proper rule](../research/claims/C009.md) (established)
   - Owner: unassigned
-  - Next: Check the double occurrence argument in Lean.
+  - Next: Extract the substituted list from an arbitrary composition witness in Lean.
 
 - [C010: Head exposure and the exact-one equations](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: Connect the equation system to the body of the proper rule.
+  - Next: Link the count equations to the proper syntax of the checking rule.
 
 - [C011: NP-hardness with I, K, T and one further rule](../research/claims/C011.md) (established)
   - Owner: unassigned
   - Next: Go beyond fixed capacities in the equation tests.
 
-- [C012: A decision algorithm for finite projection tables](../research/claims/C012.md) (supported)
+- [C012: A decision algorithm for finite projection tables](../research/claims/C012.md) (established)
   - Owner: unassigned
   - Next: Test nested calls with shared unknowns.
 
@@ -64,7 +64,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Formalize the first consumption of the last argument by a whole rule.
 
-- [C014: The tied chain p p q p q supplies composition](../research/claims/C014.md) (supported)
+- [C014: The tied chain p p q p q supplies composition](../research/claims/C014.md) (established)
   - Owner: unassigned
   - Next: Study the residual composition constraints after deleting equal ends.
 
@@ -90,11 +90,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q001: Can simultaneous abstraction be decided?](../research/questions/Q001.md) (open)
   - Owner: unassigned
-  - Next: Find a finite invariant or a counterexample.
+  - Next: Retain the forced equations when cancelling matching blocks.
 
 - [Q002: Can a halting test be enforced by proper combinators?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Force comparison of two unbounded lengths without arbitrary arguments changing the answer.
+  - Next: Test whether finite identity equations can force non-projection behavior.
 
 - [Q003: Can one abstract only the last variable?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned

@@ -21,7 +21,7 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Find a finite invariant or a counterexample.",
+      "next_step": "Retain the forced equations when cancelling matching blocks.",
       "depends_on": [],
       "evidence": [
         "sources/README.md"
@@ -34,7 +34,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Force comparison of two unbounded lengths without arbitrary arguments changing the answer.",
+      "next_step": "Test whether finite identity equations can force non-projection behavior.",
       "depends_on": [],
       "evidence": [
         "sources/README.md"
@@ -54,7 +54,8 @@
         "paper/two-targets.tex",
         "results/two-targets.json",
         "results/two-targets-formal.txt",
-        "results/two-targets-axioms.txt"
+        "results/two-targets-axioms.txt",
+        "sources/README.md"
       ],
       "reviews": [
         "reviews/2026-12-13-witness.md"
@@ -247,7 +248,7 @@
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
-      "next_step": "Check the double occurrence argument in Lean.",
+      "next_step": "Extract the substituted list from an arbitrary composition witness in Lean.",
       "depends_on": [
         "C001",
         "C005",
@@ -267,7 +268,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "Connect the equation system to the body of the proper rule.",
+      "next_step": "Link the count equations to the proper syntax of the checking rule.",
       "depends_on": [
         "C004"
       ],
@@ -306,7 +307,7 @@
     {
       "id": "C012",
       "title": "A decision algorithm for finite projection tables",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
       "next_step": "Test nested calls with shared unknowns.",
@@ -316,9 +317,12 @@
       ],
       "evidence": [
         "notes/2026-12-13-machine.md",
-        "experiments/projection_tables/replay.py"
+        "experiments/projection_tables/replay.py",
+        "results/tie.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-tables.md"
+      ]
     },
     {
       "id": "E003",
@@ -332,9 +336,12 @@
       ],
       "evidence": [
         "experiments/projection_tables/replay.py",
-        "experiments/manifest.json"
+        "experiments/manifest.json",
+        "results/tie.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-tables.md"
+      ]
     },
     {
       "id": "C013",
@@ -360,7 +367,7 @@
     {
       "id": "C014",
       "title": "The tied chain p p q p q supplies composition",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C014.md",
       "owner": "",
       "next_step": "Study the residual composition constraints after deleting equal ends.",
@@ -369,9 +376,12 @@
       ],
       "evidence": [
         "notes/2026-12-13-tie.md",
-        "experiments/tie.py"
+        "experiments/tie.py",
+        "results/tie.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-tables.md"
+      ]
     },
     {
       "id": "E004",
@@ -385,9 +395,12 @@
       ],
       "evidence": [
         "experiments/tie.py",
-        "experiments/manifest.json"
+        "experiments/manifest.json",
+        "results/tie.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-tables.md"
+      ]
     }
   ]
 }
