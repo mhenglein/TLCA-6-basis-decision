@@ -254,7 +254,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C061: Prefix and total weight exclusions for repeated-first words](../research/claims/C061.md) (established)
   - Owner: unassigned
-  - Next: Test sufficiency at weight greater than r, and LLD with zero or one leading copy.
+  - Next: Continue from C062 at LLD with zero or one leading copy.
+
+- [C062: Closed exchange obstruction for repeated-first sections](../research/claims/C062.md) (established)
+  - Owner: unassigned
+  - Next: Characterize changes of head at an ending L and at zero or one leading copy.
+
+- [C063: Every projection and open exchange without open composition](../research/claims/C063.md) (established)
+  - Owner: unassigned
+  - Next: Find a change of head that suffices for composition when projections are available.
 
 ## Experiments
 

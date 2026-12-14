@@ -30,6 +30,8 @@ For arbitrarily many copies of `x`, [one criterion covers every shape](notes/202
 
 If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. [Lean checks both directions](formal/FrontierResearch/SinglePowers.lean), including a [larger class defined by syntax](research/claims/C060.md).
 
+For repetition of the first argument, [an infinite family](notes/2026-12-14-single-return.md) passes every first-input projection test, including identity, yet cannot express `λx y.y x`. The distinction matters when testing more general rules.
+
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
 [Further tests](reviews/2026-12-13-variants.md) cover simple types for each rule and the effect of adding η-conversion. Both decision questions remain open here.
@@ -42,7 +44,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 2,266 declarations](results/single-axioms.txt) and replays 213 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 2,332 declarations](results/single-axioms.txt) and replays 221 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 

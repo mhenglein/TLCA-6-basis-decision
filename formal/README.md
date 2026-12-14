@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [2,266 audited declarations](../results/single-axioms.txt) across 213 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [2,332 audited declarations](../results/single-axioms.txt) across 221 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -82,6 +82,7 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleNoLead.complete](FrontierResearch/SingleNoLead.lean) verifies the positive powers with no leading copies, J ≥ 1 and r ≥ 2. [SingleList](FrontierResearch/SingleList.lean) handles arbitrary operands and conversions, [SingleSchedule](FrontierResearch/SingleSchedule.lean) checks each reset and [SingleExit](FrontierResearch/SingleExit.lean) proves strict gain.
 - [SinglePaired.complete](FrontierResearch/SinglePaired.lean) handles m ≥ 1, r ≥ 2, 1 ≤ J ≤ r. [SingleHarness](FrontierResearch/SingleHarness.lean) separates the correction, control pairs and exit from the explicit appender. [SingleDesign](FrontierResearch/SingleDesign.lean) fixes the coefficients and [SingleReply](FrontierResearch/SingleReply.lean) checks the selectors. [SinglePowers.classify](FrontierResearch/SinglePowers.lean) combines the branches of the [construction](../notes/2026-12-14-single-powers.md).
 - [SingleWordTest](FrontierResearch/SingleWordTest.lean) checks [necessary conditions](../notes/2026-12-14-single-word.md) on the path through the repeated first parameter. [SingleFreeze](FrontierResearch/SingleFreeze.lean) bounds the length to first activation. [SingleNaked](FrontierResearch/SingleNaked.lean) and [SingleNetwork](FrontierResearch/SingleNetwork.lean) distinguish bare hits from hits with residual operands.
+- [SingleEnding](FrontierResearch/SingleEnding.lean) and [SingleSections](FrontierResearch/SingleSections.lean) exclude the [closed exchange target](../notes/2026-12-14-single-return.md) without a bound on weight. [SingleSeparation.separate](FrontierResearch/SingleSeparation.lean) checks the failure of composition despite all projections and open exchange.
 
 ## Why this model covers ordinary inputs
 
