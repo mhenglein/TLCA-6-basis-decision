@@ -1082,7 +1082,9 @@
         "C043",
         "C044",
         "C045",
-        "C046"
+        "C046",
+        "C047",
+        "C048"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1091,7 +1093,9 @@
         "notes/2026-12-14-single-series.md",
         "notes/2026-12-14-single-project.md",
         "notes/2026-12-14-single-tail.md",
-        "notes/2026-12-14-single-four.md"
+        "notes/2026-12-14-single-four.md",
+        "notes/2026-12-14-single-uniform.md",
+        "notes/2026-12-14-single-loop.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1355,7 +1359,7 @@
       "status": "established",
       "path": "research/claims/C046.md",
       "owner": "",
-      "next_step": "Decide whether b (t x) b permits a closed representative of identity.",
+      "next_step": "The isolated four-leaf case is positive by C048. Seek a longer repeated-b analogue.",
       "depends_on": [
         "C040",
         "C042"
@@ -1374,6 +1378,74 @@
         "formal/FrontierResearch/SingleVisible.lean",
         "formal/FrontierResearch/SingleDiagonal.lean",
         "formal/FrontierResearch/SingleAll.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "One linear target tests every ternary rule with K",
+      "status": "established",
+      "path": "research/claims/C047.md",
+      "owner": "",
+      "next_step": "Bound open witnesses or prove a terminating exclusion test on the single-repeat promise.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C003",
+        "C033",
+        "C034",
+        "C044",
+        "C045",
+        "C046"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-uniform.md",
+        "notes/2026-12-14-single-uniform.py",
+        "results/single-uniform.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleMarker.lean",
+        "formal/FrontierResearch/SinglePayload.lean",
+        "formal/FrontierResearch/SingleRead.lean",
+        "formal/FrontierResearch/SingleJoint.lean",
+        "formal/FrontierResearch/SingleFresh.lean",
+        "formal/FrontierResearch/SingleSelect.lean",
+        "formal/FrontierResearch/SingleOrigin.lean",
+        "formal/FrontierResearch/SingleOpen.lean",
+        "formal/FrontierResearch/SingleTest.lean",
+        "formal/FrontierResearch/SingleObserve.lean",
+        "formal/FrontierResearch/SingleUniform.lean",
+        "formal/FrontierResearch/SingleSharp.lean",
+        "formal/FrontierResearch/SingleLimit.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "Exactly three bases among the 180 four-leaf bodies using all binders",
+      "status": "established",
+      "path": "research/claims/C048.md",
+      "owner": "",
+      "next_step": "Which U t b x = b (t x) {b}^r admit a depth-two projection?",
+      "depends_on": [
+        "C040",
+        "C046",
+        "C047"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-loop.md",
+        "notes/2026-12-14-single-loop.py",
+        "results/single-loop.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleLoop.lean",
+        "formal/FrontierResearch/SingleLoopBasis.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

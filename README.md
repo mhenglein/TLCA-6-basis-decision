@@ -20,7 +20,9 @@ Positive instances are recognizable. Search for expressions representing S and K
 
 ## What if only one argument repeats?
 
-The [general question](research/questions/Q004.md) remains **open**. When `t,b` occur once each and `x` occurs twice, [Lean proves](formal/FrontierResearch/SingleDecision.lean) that exactly two of the 60 bodies work with K, namely `t x (b x)` and `b x (t x)`. Allowing any one binder to occur twice gives [180 bodies](notes/2026-12-14-single-four.md). The same two work, 177 fail and `b (t x) b` is open.
+The [general question](research/questions/Q004.md) remains **open**. When `t,b` occur once each and `x` occurs twice, [Lean proves](formal/FrontierResearch/SingleDecision.lean) that exactly two of the 60 bodies work with K, namely `t x (b x)` and `b x (t x)`. Allowing any one binder to occur twice gives [180 bodies](notes/2026-12-14-single-four.md). A [third basis](notes/2026-12-14-single-loop.md) appears, `b (t x) b`. The other 177 fail.
+
+For **any** ternary rule with K, [one test suffices](notes/2026-12-14-single-uniform.md). Can the pair express `λa b y x.a x (b y)`? Each argument occurs just once in this target. The search for a witness is unbounded.
 
 With three copies of `x`, [one case remains](formal/FrontierResearch/SingleThree.lean), `b (t x) (x x)`. The [new criterion](notes/2026-12-14-single-tail.md) asks whether some closed tree D sends `D f x x` to bare `f` by head reduction. It gives the same kind of test for every remaining shape with `x` repeated, with no bound on the size of D.
 
@@ -38,7 +40,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 1,273 declarations](results/single-axioms.txt) and replays 103 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 1,421 declarations](results/single-axioms.txt) and replays 118 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 

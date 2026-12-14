@@ -194,7 +194,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
   - Owner: unassigned
-  - Next: Decide whether b (t x) b permits a closed representative of identity.
+  - Next: The isolated four-leaf case is positive by C048. Seek a longer repeated-b analogue.
+
+- [C047: One linear target tests every ternary rule with K](../research/claims/C047.md) (established)
+  - Owner: unassigned
+  - Next: Bound open witnesses or prove a terminating exclusion test on the single-repeat promise.
+
+- [C048: Exactly three bases among the 180 four-leaf bodies using all binders](../research/claims/C048.md) (established)
+  - Owner: unassigned
+  - Next: Which U t b x = b (t x) {b}^r admit a depth-two projection?
 
 ## Experiments
 
