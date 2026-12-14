@@ -38,3 +38,9 @@ A stronger construction inserts m earlier t slots before the iterated child. Pad
 ## Beyond coprimality
 
 After the coprime proof at 8396d59, aim for all m and J ≥ 2. Once identity is present, lengths can be increased by one, so only identity needs a fresh argument. For m positive use H_i = U^i x. With a suitable first argument H_{i+1} peels to H_i while supplying a new stack of arguments. Choose the final selector among the repeated x slots to compensate for the surplus. For m = 0 and odd J, independently try peeling two U applications at a time with an operation that appends three operands. The end must consume both the trailing operands and any surpluses. Test all constructions on actual trees.
+
+## More than one trailing argument
+
+For U t b x = b {t}ᵐ (tᴶ x) {t}ᴿ with J,R positive, aim to characterize completeness by one closed projection. Suppose a tree wraps its input in d copies of K, with Jd > R. Calling it in the t slot increases available wrapper depths by Jd−R. K itself works when J > R. For R ≥ 2 try to decrease depths by consecutive lengths S and S+1, with S = J(m+R−2)+R. Peel J copies of U as in SingleUnwind and use the last or penultimate t as the selected x. Positive and negative shifts should give all depths.
+
+Use a wrapper before exchange to discard all but one unused operand. For composition take the earlier argument in two versions, ordinary exchange and exchange after R−1 erasures. After obtaining composition, prepend a delay of R−1 to the receiver in the copy test, giving precisely two useful operands. For J = 1 try two padded calls with a projection discarding 2R arguments instead. Check all counts and the separate case R = J = 1.
