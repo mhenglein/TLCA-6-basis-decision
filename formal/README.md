@@ -1,12 +1,25 @@
 # Standalone proof
 
+Run from the repository root with the pinned Lean toolchain.
+
+| Command | What it checks |
+| --- | --- |
+| `python3 scripts/check_formal.py --edit` | Rebuild changed dependencies with Lake and check every listed axiom set. Skips kernel replay. |
+| `python3 scripts/check_formal.py --verify` | Reuse the local Lake cache, audit axioms and replay the audit and its imports in a fresh kernel. This is the default. |
+| `python3 scripts/check_formal.py --release` | Run full verification in a temporary copy of the current formal sources without the local Lake cache. |
+
+Use edit mode for feedback in a trusted checkout. Before reporting a proof as
+checked, run full verification. It checks that every listed module is included
+in the replay. Release mode includes uncommitted source changes.
+Use a clean commit for a reproducible release.
+
 With Lean 4.33.1 and Python 3.12 available, run from the repository root
 
 ```sh
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [3,625 audited declarations](../results/single-axioms.txt) across 431 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs `leanchecker --fresh AxiomAudit` on the combined imports. The [3,625 audited declarations](../results/single-axioms.txt) across 431 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
