@@ -1,0 +1,36 @@
+word LLDLDL q [43, 1] t 0 gains 2 14 put/apply 90 271 twin i,j 1 4 shift stages 992
+components 12 peak 16289
+PASS exchange n 90 layout (275, 9, 8, 4, 857) rec 178640 head 179523 total 179523
+PASS composition n 542 layout (1631, 9, 8, 1, 706) rec 180888 head 183893 total 186356
+word LLDLLDLD q [11, 71] t 0 gains 4 28 put/apply 30 91 twin i,j 1 6 shift stages 332
+components 14 peak 20674
+PASS exchange n 30 layout (126, 11, 10, 4, 298) rec 230637 head 231528 total 231528
+PASS composition n 182 layout (734, 11, 10, 7, 243) rec 231564 head 234472 total 237198
+word LLDLL q [7, 1, 1] t 0 gains 0 4 put/apply 57 229 twin i,j 1 3 shift stages 743
+components 15 peak 11322
+PASS exchange n 57 layout (177, 10, 9, 7, 656) rec 125542 head 126047 total 126047
+PASS composition n 458 layout (1384, 10, 9, 4, 535) rec 126540 head 128812 total 130626
+word LLLDLLD q [1, 10, 10] t 0 gains 2 14 put/apply 31 125 twin i,j 1 5 shift stages 405
+components 15 peak 14865
+PASS exchange n 31 layout (131, 12, 11, 5, 367) rec 181626 head 182160 total 182160
+PASS composition n 250 layout (1012, 12, 11, 10, 294) rec 182293 head 184599 total 186655
+word LLD q [6] t 0 gains 0 4 put/apply 3 7 twin i,j 1 1 shift stages 29
+components 10 peak 106
+word LLLDDDL q [1] t 32 gains 36 188 put/apply 167 367 twin i,j 1 5 shift stages 1569
+components 14 peak 12290
+word LLLDDDLLDL q [12, 1] t 44 gains 50 310 put/apply 405 1405 twin i,j 1 8 shift stages 4835
+components 15 peak 89444
+PASS exchange n 405 layout (2074, 13, 1, 0, 214) rec 131108 head 134550 total 134550
+PASS composition n 2810 layout (14063, 13, 3, 0, 37) rec 404305 head 416251 total 428327
+word LDLLLDDDLLLD q [1, 15] t 31 gains 39 285 put/apply 163 662 twin i,j 3 8 shift stages 2139
+components 15 peak 55590
+PASS exchange n 163 layout (986, 15, 14, 0, 1940) rec 1050109 head 1051749 total 1051749
+PASS composition n 1324 layout (7952, 15, 14, 6, 1476) rec 1059439 head 1065224 total 1072809
+word LLLD q [1, 7] t 0 gains 0 4 put/apply 12 37 twin i,j 1 2 shift stages 134
+components 13 peak 1679
+PASS exchange n 12 layout (28, 7, 6, 5, 115) rec 14252 head 14358 total 14358
+PASS composition n 74 layout (152, 7, 6, 3, 97) rec 14494 head 14868 total 15168
+word LLLDL q [1, 7, 1] t 0 gains 0 4 put/apply 57 229 twin i,j 1 3 shift stages 743
+components 15 peak 11320
+PASS exchange n 57 layout (185, 10, 1, 1, 57) rec 14097 head 14602 total 14602
+PASS composition n 458 layout (1392, 10, 2, 1, 11) rec 29029 head 31301 total 33115
