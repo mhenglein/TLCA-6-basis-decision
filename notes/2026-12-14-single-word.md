@@ -11,7 +11,7 @@ Here m ≥ 0, r ≥ 1 and each P or T is a nonempty application tree on a. The f
 * The word ends in D and P₁ = P₂ = a.
 * All Pᵢ are a and the word ends in DD followed by any number of blocks D or LD. The list of Pᵢ may be empty.
 
-In particular LD always fails. LLD fails with two initial bare copies even though it has strictly positive weight. The all-L classification in [C060](../research/claims/C060.md) illustrates why the ending matters. There is no general converse here.
+In particular LD always fails. LLD fails with two initial bare copies even though it has strictly positive weight. The all-L classification in [C060](../research/claims/C060.md) illustrates why the ending matters. [C062](2026-12-14-single-return.md) strengthens both ending cases to unconditional exclusions by testing closed exchange.
 
 ## Following a name to the head
 
@@ -78,4 +78,4 @@ At m=0, r=1 this also supplies the earlier bare-hit argument. After the first DD
 
 ## Limits and controls
 
-[SingleWordTest](../formal/FrontierResearch/SingleWordTest.lean) collects the Lean statements. [Direct evaluation](2026-12-14-single-word.py) checks cancellation through length 12 and probes the two separate induction conclusions on bounded programs. Runs reaching the limit are UNKNOWN. For LLD with m=r=1, or LDL with m=0,1,2 and r=1, take bare lists and p = U U ([m]K), where [m] adds m K layers. Then p X K F F reaches head X but p X F F reaches head F. This p is already partial with two inputs to U. It refutes the stronger auxiliary dichotomy outside its hypotheses. These [controls](../results/single-word.txt) do not imply completeness. The positive-weight cases outside the exclusions remain **open** here.
+[SingleWordTest](../formal/FrontierResearch/SingleWordTest.lean) collects the Lean statements. [Direct evaluation](2026-12-14-single-word.py) checks cancellation through length 12 and probes the two separate induction conclusions on bounded programs. Runs reaching the limit are UNKNOWN. For LLD with m=r=1, or LDL with m=0,1,2 and r=1, take bare lists and p = U U ([m]K), where [m] adds m K layers. Then p X K F F reaches head X but p X F F reaches head F. This p is already partial with two inputs to U. It refutes the stronger auxiliary dichotomy outside its hypotheses. These [controls](../results/single-word.txt) do not imply completeness. The positive-weight cases outside the [stronger exclusions](2026-12-14-single-return.md) remain **open** here.

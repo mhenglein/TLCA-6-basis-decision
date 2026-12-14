@@ -250,7 +250,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C060: Verified decision under the two occurrence and syntax restrictions](../research/claims/C060.md) (established)
   - Owner: unassigned
-  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
+  - Next: Use the decision as a baseline for the word conditions of C061.
+
+- [C061: Prefix and total weight exclusions for repeated-first words](../research/claims/C061.md) (established)
+  - Owner: unassigned
+  - Next: Continue from C062 at LLD with zero or one leading copy.
+
+- [C062: Closed exchange obstruction for repeated-first sections](../research/claims/C062.md) (established)
+  - Owner: unassigned
+  - Next: Characterize changes of head at an ending L and at zero or one leading copy.
+
+- [C063: Every projection and open exchange without open composition](../research/claims/C063.md) (established)
+  - Owner: unassigned
+  - Next: Find a change of head that suffices for composition when projections are available.
+
+- [C064: A single final D before L blocks closed exchange and open composition](../research/claims/C064.md) (established)
+  - Owner: unassigned
+  - Next: Test what the invariant permits with zero or one leading slot.
+
+- [C065: Multiple final D letters before L reduce completeness to one gain test](../research/claims/C065.md) (established)
+  - Owner: unassigned
+  - Next: Test for a uniform action when the balance is positive and no larger than the trailing count.
 
 ## Experiments
 

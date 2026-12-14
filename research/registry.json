@@ -1096,7 +1096,11 @@
         "C057",
         "C058",
         "C060",
-        "C061"
+        "C061",
+        "C062",
+        "C063",
+        "C064",
+        "C065"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1119,7 +1123,9 @@
         "notes/2026-12-14-single-powers.md",
         "notes/2026-12-14-single-direct.md",
         "formal/FrontierResearch/SinglePowers.lean",
-        "notes/2026-12-14-single-word.md"
+        "notes/2026-12-14-single-word.md",
+        "notes/2026-12-14-single-return.md",
+        "notes/2026-12-14-single-ending.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1868,7 +1874,7 @@
       "status": "established",
       "path": "research/claims/C061.md",
       "owner": "",
-      "next_step": "Test sufficiency at weight greater than r, and LLD with zero or one leading copy.",
+      "next_step": "Continue from C062 at LLD with zero or one leading copy.",
       "depends_on": [
         "C046"
       ],
@@ -1895,6 +1901,121 @@
         "formal/FrontierResearch/SingleWord.lean",
         "formal/FrontierResearch/SingleWordTest.lean",
         "formal/FrontierResearch/SingleYield.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "Closed exchange obstruction for repeated-first sections",
+      "status": "established",
+      "path": "research/claims/C062.md",
+      "owner": "",
+      "next_step": "Characterize changes of head at an ending L and at zero or one leading copy.",
+      "depends_on": [
+        "C046",
+        "C061"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-return.md",
+        "notes/2026-12-14-single-return.py",
+        "results/single-return.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleEnding.lean",
+        "formal/FrontierResearch/SingleResolve.lean",
+        "formal/FrontierResearch/SingleReturn.lean",
+        "formal/FrontierResearch/SingleSection.lean",
+        "formal/FrontierResearch/SingleSections.lean",
+        "formal/FrontierResearch/SingleShelter.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C063",
+      "title": "Every projection and open exchange without open composition",
+      "status": "established",
+      "path": "research/claims/C063.md",
+      "owner": "",
+      "next_step": "Find a change of head that suffices for composition when projections are available.",
+      "depends_on": [
+        "C044",
+        "C047",
+        "C054",
+        "C062"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-return.md",
+        "notes/2026-12-14-single-return.py",
+        "results/single-return.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleDifference.lean",
+        "formal/FrontierResearch/SingleSeparation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "A single final D before L blocks closed exchange and open composition",
+      "status": "established",
+      "path": "research/claims/C064.md",
+      "owner": "",
+      "next_step": "Test what the invariant permits with zero or one leading slot.",
+      "depends_on": [
+        "C061",
+        "C062"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-ending.md",
+        "notes/2026-12-14-single-ending.py",
+        "results/single-ending.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleValid.lean",
+        "formal/FrontierResearch/SinglePairing.lean",
+        "formal/FrontierResearch/SingleSolitary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C065",
+      "title": "Multiple final D letters before L reduce completeness to one gain test",
+      "status": "established",
+      "path": "research/claims/C065.md",
+      "owner": "",
+      "next_step": "Test for a uniform action when the balance is positive and no larger than the trailing count.",
+      "depends_on": [
+        "C047",
+        "C054",
+        "C061",
+        "C064"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-ending.md",
+        "notes/2026-12-14-single-ending.py",
+        "results/single-ending.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleSpelling.lean",
+        "formal/FrontierResearch/SingleWordDepth.lean",
+        "formal/FrontierResearch/SingleWordStock.lean",
+        "formal/FrontierResearch/SingleWordLoad.lean",
+        "formal/FrontierResearch/SingleWordShift.lean",
+        "formal/FrontierResearch/SingleWordChain.lean",
+        "formal/FrontierResearch/SingleWordPeel.lean",
+        "formal/FrontierResearch/SingleWordOpen.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

@@ -1,12 +1,12 @@
 # TLCA 6 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-6-basis-decision/tree/7fca9e0ab6cafc6ea6b8f4392ed6e720b43002a9) · [Research issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Previous snapshot](https://github.com/mhenglein/TLCA-6-basis-decision/tree/19010fc72c4c0f9cf730907cd899974e81fa3938)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-6-basis-decision/tree/0c0b348fff58522f87c2afdf84375926ce5701bf) · [Research issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Previous snapshot](https://github.com/mhenglein/TLCA-6-basis-decision/tree/1883274b034b4e8a54df0ca29dccd3dd629a81f1)
 
-Main includes the verified work through `d928bf89d466fbd2c4942bf372dbd082f7a08c14` and supersedes the earlier draft for those results. This snapshot uses research revision `1978f35231d32d1057e9978931dbbb93bfea86ff` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `f6186e5f3f3289715e7216ca27a71a0ffcba4147` and supersedes the earlier draft for those results. This snapshot uses research revision `f6186e5f3f3289715e7216ca27a71a0ffcba4147`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-C060 proves both restricted decisions including the positive powers case. Check C061 on first-argument words against explicit prefix-balance and residual-operand controls. Verify the new audit and registry. The general one-repeat problem remains open.
+C064 excludes a solitary last D before the final run of L letters. For the multiple-D case of C065 test the proposed gain construction for 1 ≤ d ≤ r. Check the word hypotheses before adding it to the main inventory. Q004 and Q005 remain open.
 
 ## Verification
 
@@ -20,35 +20,12 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `README.md`
-- `STATE.md`
-- `formal/AxiomAudit.lean`
-- `formal/FrontierResearch/SingleBalance.lean`
-- `formal/FrontierResearch/SingleBare.lean`
-- `formal/FrontierResearch/SingleClash.lean`
-- `formal/FrontierResearch/SingleFreeze.lean`
-- `formal/FrontierResearch/SingleHeat.lean`
-- `formal/FrontierResearch/SingleHot.lean`
-- `formal/FrontierResearch/SingleLastD.lean`
-- `formal/FrontierResearch/SingleNaked.lean`
-- `formal/FrontierResearch/SingleNetwork.lean`
-- `formal/FrontierResearch/SingleSeal.lean`
-- `formal/FrontierResearch/SingleSeed.lean`
-- `formal/FrontierResearch/SingleSeen.lean`
-- `formal/FrontierResearch/SingleStation.lean`
-- `formal/FrontierResearch/SingleWord.lean`
-- `formal/FrontierResearch/SingleWordTest.lean`
-- `formal/FrontierResearch/SingleYield.lean`
-- `formal/README.md`
-- `formal/audit.json`
-- `notes/2026-12-14-single-even.md`
-- `notes/2026-12-14-single-project.md`
+- `formal/FrontierResearch/SingleWordAdjust.lean`
+- `formal/FrontierResearch/SingleWordConfig.lean`
+- `formal/FrontierResearch/SingleWordCut.lean`
+- `formal/FrontierResearch/SingleWordList.lean`
+- `formal/FrontierResearch/SingleWordPayload.lean`
+- `formal/FrontierResearch/SingleWordPhase.lean`
+- `formal/FrontierResearch/SingleWordPrescribe.lean`
+- `formal/FrontierResearch/SingleWordSelector.lean`
 - `notes/2026-12-14-single-route.md`
-- `notes/2026-12-14-single-series.md`
-- `notes/2026-12-14-single-word.md`
-- `notes/2026-12-14-single-word.py`
-- `research/claims/C061.md`
-- `research/questions/Q004.md`
-- `research/registry.json`
-- `results/single-word.txt`
-- `reviews/2026-12-14-single.md`
