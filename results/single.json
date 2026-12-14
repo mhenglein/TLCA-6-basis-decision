@@ -1,6 +1,6 @@
 {
-  "revision": "a3691612e1332d8ac1d9c39c7acb56c7d630c0b4",
-  "created_utc": "2026-12-14T20:17:56.709708+00:00",
+  "revision": "95d0aac064a0bb375e942438534c4735ab53ae04",
+  "created_utc": "2026-12-14T21:30:16.796766+00:00",
   "python": "3.12.4",
   "platform": "macOS-26.6.2-arm64-arm-64bit",
   "infrastructure": "PASS",
@@ -56,7 +56,7 @@
             }
           ]
         },
-        "elapsed_seconds": 2.527,
+        "elapsed_seconds": 2.5,
         "logs": [
           "E001.stdout.log",
           "E001.stderr.log"
@@ -77,7 +77,7 @@
           "summary": "Local word identities and equal-run control",
           "patterns": 154
         },
-        "elapsed_seconds": 0.087,
+        "elapsed_seconds": 0.083,
         "logs": [
           "E002.stdout.log",
           "E002.stderr.log"
@@ -102,7 +102,7 @@
           "controls": 7,
           "arity_sweeps": 8
         },
-        "elapsed_seconds": 0.26,
+        "elapsed_seconds": 0.258,
         "logs": [
           "E003.stdout.log",
           "E003.stderr.log"
@@ -133,7 +133,7 @@
             "fg": 52813
           }
         },
-        "elapsed_seconds": 0.084,
+        "elapsed_seconds": 0.09,
         "logs": [
           "E004.stdout.log",
           "E004.stderr.log"
@@ -159,7 +159,7 @@
           "mixed_positive": 4,
           "mixed_negative": 2
         },
-        "elapsed_seconds": 3.038,
+        "elapsed_seconds": 2.928,
         "logs": [
           "E005.stdout.log",
           "E005.stderr.log"
@@ -183,7 +183,7 @@
           "marked_length_sweep": 12,
           "old_false_positive_excluded": true
         },
-        "elapsed_seconds": 0.044,
+        "elapsed_seconds": 0.045,
         "logs": [
           "E006.stdout.log",
           "E006.stderr.log"
@@ -208,7 +208,7 @@
           "direct_receivers": 70,
           "eraser_checks": 8
         },
-        "elapsed_seconds": 0.143,
+        "elapsed_seconds": 0.147,
         "logs": [
           "E007.stdout.log",
           "E007.stderr.log"
@@ -232,7 +232,7 @@
           "yes": 78,
           "no": 122
         },
-        "elapsed_seconds": 2.441,
+        "elapsed_seconds": 2.348,
         "logs": [
           "E008.stdout.log",
           "E008.stderr.log"
@@ -285,8 +285,8 @@
     "CITATION.cff": "82a8e9b6d475c1fb9d760c6517b1ef7264a2276bb2d045b0ea820ad09e5dd110",
     "CONTRIBUTING.md": "ae13f22cb9230bec6ea55757831e0f09b1fcaf407446892b695279e421409d44",
     "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
-    "README.md": "faf3312eb7c8778ae5a0f25aed77eeda99960a8c21f81f7fae85922aaa464746",
-    "STATE.md": "daa5090a2b53e4fc9d86e6886a99ed9903e0181cf837f985af2c53c2223cf595",
+    "README.md": "a3bfe9b166fde1d1330307dcf2eb0cef447ad1ba592be7d466f876262f4aee8e",
+    "STATE.md": "c27a17331deec050999f05b8dbaea57c0dc04955c9eafab4d08d1ef69710821f",
     "docs/reproduction.md": "f20c5a89090e0439fd3886a9cf748da4624f0b6720507c518013c62f596bf398",
     "docs/schema.md": "131ddf1a2b9dab45eeb45776bd5367b783f3d28449dc423670554cb61dc0084d",
     "experiments/README.md": "0af3f023839ae62b6913f2c8c8ce625f83f844a55b9e3683e27f342db97626b4",
@@ -307,7 +307,7 @@
     "experiments/tie.py": "bce507673f2a236caabfd8c392d77f43550393ea574783a73bc76830e5c7a3ad",
     "experiments/word.py": "e210315e9693eb00262a0cffd0e8af21a41a4adb4854409455e265e04ee59f34",
     "experiments/word_runs.py": "4888ef0e777d27e5cadb9b18089766dc595ccb13300be31ad039b283f90c19e7",
-    "formal/AxiomAudit.lean": "baaadaa2f9f02dfa4d25f9d6c50aa61ff9455565ac8db10bd83f78bcf1dfee6b",
+    "formal/AxiomAudit.lean": "a943915a1ed934c0c535486710d4a94bb74bba0c6a5f40165c5c2c795f0564a3",
     "formal/FrontierResearch.lean": "44c5467a3622aa7ca18a46077760f8eec7b32df6b7a3264f00daa287db7ada3a",
     "formal/FrontierResearch/Amplify.lean": "7401e6adc444a32563c38d7b9f972fee7d0fa015a9c28ca7bb8000685bfbce50",
     "formal/FrontierResearch/Binary.lean": "3afbbad319077af6c714599abcff7531c90a2fa49221a624145e661e72265ba3",
@@ -453,6 +453,8 @@
     "formal/FrontierResearch/SingleFinalWidth.lean": "b1843a851ceceb3c2164a2324cd8b0cbf5db974cce37345dc7166044c273afb3",
     "formal/FrontierResearch/SingleFirst.lean": "0b5b942b704ff92ced766966572f55f1e37499c7992d6db2bbb1f2c83649fc58",
     "formal/FrontierResearch/SingleFirstHead.lean": "c14696c200b72b44a8b10fa910c42e73e8d96dfde71698023bdcaa4e9236a2b5",
+    "formal/FrontierResearch/SingleFollow.lean": "0713c1e66495f068217a58c41c644df121531b8563a4f7820901e2e3f4101d38",
+    "formal/FrontierResearch/SingleFollowHead.lean": "e9d10ca4a626db64c36a9be948a26e67b6f73538634adef4131dd50f5b63d00c",
     "formal/FrontierResearch/SingleFour.lean": "ecc292af00795a1b64f21494bd0369a7be0bdc05605e20f54fb6ac1e2eddb8dc",
     "formal/FrontierResearch/SingleFree.lean": "a3cabf01bc332beed93033f033707691a4e7704994a9266862941aaa367c5006",
     "formal/FrontierResearch/SingleFreeze.lean": "af30bc63d41bee43c63f458701a75fa52c0bbae8a51ac0c36ee591be4cc381a5",
@@ -579,6 +581,15 @@
     "formal/FrontierResearch/SingleSeparation.lean": "7986ed068ef27644b5a45e414055399646e681921c4d34e2b4ab550d8af54c49",
     "formal/FrontierResearch/SingleSeries.lean": "885cec0ae8047fffcf4eb1970c9e5dd74f626a75d90f21d1d9a1ceeaf86675e2",
     "formal/FrontierResearch/SingleSeveral.lean": "032a7042fb1a28c51be089cf7e4fc3b0dc8110f8c6631c671649d94daf04d82d",
+    "formal/FrontierResearch/SingleShadowAsk.lean": "731e7c86941840c1491bc5a94022d5520571b21e92bbdfa4acd34716defdbd18",
+    "formal/FrontierResearch/SingleShadowBase.lean": "7a2715f45f321ed33bb6fddd93161a021a6a76e69e11b4c898275da9122cebcc",
+    "formal/FrontierResearch/SingleShadowDecision.lean": "4f21d9d921897b5a784dcb6c2c4d9949d62bed741a7c5bcc73c0b3cbdab6449e",
+    "formal/FrontierResearch/SingleShadowFirst.lean": "b1f8096038511716f16eb91f1200165a6a350b7d310f92b6b0656a43202d29ba",
+    "formal/FrontierResearch/SingleShadowLists.lean": "782b3e14fb9b9b58cb0cbb6ac6037bc9cadd7dd5ab1b2880b5feb4200d9996bb",
+    "formal/FrontierResearch/SingleShadowRho.lean": "9eb0ad7b25449f6500a4aa6fe26080b9262ccee83aba85283ecf17099cb19317",
+    "formal/FrontierResearch/SingleShadowSound.lean": "f71354012997d68161b8ae011b1c2b9c4a12943b33ded97630a3a05b59b7c930",
+    "formal/FrontierResearch/SingleShadowSquare.lean": "75bad2492e8ada64838c06a50488d752500ec3b3b78f7391ff1dac05f737cb38",
+    "formal/FrontierResearch/SingleShadowTest.lean": "dcd1cb52f976086d7ea6091173a474e3bbdc0459941e6e4b2f3db685ff6f056e",
     "formal/FrontierResearch/SingleShape.lean": "b2d6b20d7a48ca507a8a3897d436ed3bf214f521ac23d85a0a6b6d2d9af78b53",
     "formal/FrontierResearch/SingleSharp.lean": "d217d90b6e7ab3be11d35415ed71a54413f2bb1a131ecfe4b94c5fd9be7a926d",
     "formal/FrontierResearch/SingleShelter.lean": "d1180e1be056dda4ce46772953b7336caf1b9bd4d4d70d69a75541d78f2fed45",
@@ -707,8 +718,8 @@
     "formal/FrontierResearch/TriadWriter.lean": "162127fc295ba24f6519e956d6c21688fb7ba494550160377aa6cac414d08ef3",
     "formal/FrontierResearch/Turing.lean": "446514d855777660562b9ec9a9f2171653fb2c3f626eb36e6d3bb8cc5084faae",
     "formal/FrontierResearch/Verdict.lean": "31f47f04db83b1df98723c70e0070bc7b01f59084d7f39987389daf814c64cae",
-    "formal/README.md": "fd236b76cc79510d2846e630ad88d44a20fafe298818728db5e4ef5e83a08a4c",
-    "formal/audit.json": "ba885ce44d7eb3454395451911a85614f4ba9968ce0cb468205b4bd61a12cd9f",
+    "formal/README.md": "2b45ca34a12f85bf0ccc0786977e81779aff9031e6db8c35894a0d489ee84ffd",
+    "formal/audit.json": "c4184995d6db00d46ddbc9c75e71b40c62b22604825b76a2cc7a461e53c49259",
     "formal/lake-manifest.json": "64590e24c96d6253be08cc97bbb6d2434da128aa7e1ffba6efac1ebf20330bbb",
     "formal/lakefile.toml": "eb10f6e80a6077ca04fb6e85f4366227475fc2247f274ffc324cf0eef7d3f1d6",
     "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb",
@@ -774,6 +785,7 @@
     "notes/2026-12-14-single-gain.py": "740875c9d6a56ab2e179b8fe60d8c08d035b34f2809d0cfbd1fc17b81b72a76c",
     "notes/2026-12-14-single-hits.md": "e180ee8b1e0056b55e053ea8fa9e496a4657826808a3fee3ddeba3246fff5f84",
     "notes/2026-12-14-single-hits.py": "54fea6152b851c878e6b846d55c46ecc5e93f3169d85ad5843dd53bbcf85eb6d",
+    "notes/2026-12-14-single-inner.md": "a107164ea17e741830435edd256d01bf6de6aa47a5e3399e90f396bddba8862a",
     "notes/2026-12-14-single-inner.py": "375ee12e6dac0a70a02ab20b338c10e69b58aba71753f6bbfc386f67f4a8084b",
     "notes/2026-12-14-single-ld.md": "c85705b56cfce9ccec8b155f3d2a6ad5c9f957356241c5536e0e315bed427484",
     "notes/2026-12-14-single-ld.py": "439f32678990b957f39b8fe7d71a116e83122997f6dd28ad470ac9c7d48e40d8",
@@ -796,9 +808,10 @@
     "notes/2026-12-14-single-return.py": "b2cc8198e262b48d58b712468c679f4922ac42c708074885c1fc21a50dac2a13",
     "notes/2026-12-14-single-reuse.md": "88cf38fd126146462bdba4635ec9b3bc8cdf592b6a4720c91b631bb883513423",
     "notes/2026-12-14-single-reuse.py": "45c9e9cf2243debbc47dbe92e21d72b7d16b6b6a162d11e2ebed0ae2ff7f9515",
-    "notes/2026-12-14-single-route.md": "08f402a479be0d03f1ec291de2fecbaf2bc0a695b6dcde94bbdd52843b8ffcb3",
+    "notes/2026-12-14-single-route.md": "8c0b7d490b894812c9d5042d3691405d05bf78526d25888f86a1c241ef925be8",
     "notes/2026-12-14-single-series.md": "832410a78ea047f076287e3f4bed245c534f6705c406c437417246004538dea0",
     "notes/2026-12-14-single-series.py": "14949c607a933fdcbae06a4580152b872964b8494c8e18c956a7c3934ab7ccd8",
+    "notes/2026-12-14-single-shadow.py": "fdc52c4719583123f99990a1f59af1d28560da5cc7634bdf5b37814bb653d5b9",
     "notes/2026-12-14-single-short.md": "6e10988b26443dc81ac1dea1e971ea4100810c2babdc1da56666abe793b2e946",
     "notes/2026-12-14-single-short.py": "fa4e1a6f10cf74adafa0313e3643dc77cc88cbb3f036950909d9f07408041884",
     "notes/2026-12-14-single-sole-controls.py": "14ca453d97dbec81763e2b501aad2a5a60f65fa799171f9a61e3dee1a475f5ec",
@@ -833,7 +846,7 @@
     "paper/two-rules.tex": "1a470a082938dfa4a9f313a42b8a1cf9241bfb755b9ab22e33502ee25b7f33ce",
     "paper/two-targets.tex": "66a3fbc863b7ced30d27c5e0abecd4415f33425e66311eda420097eea2b8db9d",
     "paper/undecidability.tex": "956b48a76b7f6d912af8f393032b75bb0fc090b0016a76be7faa28b1280751d4",
-    "research/INDEX.md": "f40d5f7b133d771a150d10c7587710814877ee7ee4fcbd27e95883c16d01dc4e",
+    "research/INDEX.md": "669a2cd19f01eaa15cdb50240309ad6ae5e0a53ae4d204bdcec5dccc1c67c7d7",
     "research/PLAN.md": "b9f9f31db480c7ec91702a85c9468517da7b0a0def3ba0e0f1a86d353af72ef0",
     "research/approaches/A001.md": "b2f81d62854cf1b57ebea56cc7faa5aa6b1a4d85cd0ab7595e737caa11e4b69e",
     "research/claims/C001.md": "cb30aa0d7f52af9437f431e478c4227eb494be7ad885d97fa571e2b6baa2782c",
@@ -886,7 +899,7 @@
     "research/claims/C048.md": "349e388fbc4e65e47588bda6b0e8aa9a0350c3e883a194ef5ad64b6e0b38d831",
     "research/claims/C049.md": "14ddf3067e1725f7abedd29098ec6aaad6303439027fe095bbfd122e8d5da525",
     "research/claims/C050.md": "a278189661a5fe9eb9efa07b6e6fa264883de03f73b5e39d81f2b28a8ba74f4b",
-    "research/claims/C051.md": "72bdcd6b626a861e20b06dbb5498cd89f2cd3c58f1aa39a786170c3c52b192c4",
+    "research/claims/C051.md": "48b8476ddb2690cbdab17d57b4d6f6d86a4ba99b53ec805d3f49c81383191568",
     "research/claims/C052.md": "cd1290cc4132aa5750032824a8e5a7136f6d733b0c8b3b162d19f5acdf624829",
     "research/claims/C053.md": "d83f06c1976993b577719579935bfcbe70755504dfe491d9bd9dbc9a32f57e3a",
     "research/claims/C054.md": "2985bcdfffb58dd4204d080228c61d302fa7f03dfe286ca8dfc5969a9583ed86",
@@ -912,14 +925,15 @@
     "research/claims/C074.md": "82c0a9dcd508c52efe557ec51e0bb21fb280c5a150d3b5452da3e1b2596cb3a1",
     "research/claims/C075.md": "23396c163f6c77267a45f0d49d8e90603626c88ee02e7cc7c1e12235abfca1c9",
     "research/claims/C076.md": "0aa32360fa5e096db17b4ea931b3adf72407aca72de1c2b4c031a7d7a51fd91e",
+    "research/claims/C077.md": "94b90b9b2587b676cde772f1283639a14b2557bc4b930e3a58bd0d5cb533ae8f",
     "research/problem.md": "2d81c01716088b8b4a3ae808b5fe18e5c08844c1ce2c958ef5421800fa80e959",
     "research/questions/Q001.md": "f467a9b06a247569dad40c12ef5d0292552e38bf2dec1596a1e1861df6786907",
     "research/questions/Q002.md": "acabb91e9d75b19cd74b9ceb7b4c77f2917701dcbc8cad30fbf4a127785d5000",
     "research/questions/Q003.md": "159e393feb2fa78b53c1a99042c1a8958288e74da88fab5c0d74245be7e3c385",
-    "research/questions/Q004.md": "45667c7a71274696999cba4f6f66aa1816456af32c9196c8b7e384ba0d59705c",
+    "research/questions/Q004.md": "364ec93851a702d4adb65738b5cd60339738852c301d3e6f0752084980a83d30",
     "research/questions/Q005.md": "22a280eeabd4b89f2e72e71b126e9bb97d4d25e2e630d1ec5c1ec748691618fb",
     "research/questions/Q006.md": "f517af8223380a88f27009c13a61cf23f6863763b70a7d9509ccec1ba7462f21",
-    "research/registry.json": "68f8e58a5d3948763d72b22fa8a7cc09c63c92b8245685aa8609cdb94b9b1f43",
+    "research/registry.json": "041f51b59e31477a970f3238001ff009e9550f6b5ec82b95e335ddf0163dbb1f",
     "results/README.md": "ee89bf62a83809688ae0fd28769bab430c911395dc81227951747f5aad7913a4",
     "results/bare.json": "7060d5352775022db991dbdd618ec0164dbc9a9836a4b15749480fdbf9bf640f",
     "results/block-axioms.txt": "e325d9fd5abb63be011993120b93ea40b86b89a9d78fc00b1b997c44d48f2eb7",
@@ -946,7 +960,7 @@
     "results/sharp-formal.txt": "36ad997761b8cbe675ce852fb343455cef5557e3471e5000b20a2639369c87c7",
     "results/sharp.json": "88a2e279c44f57bc1d8bcc6771af9fd604d26a2e9024ea859840906ef229bd78",
     "results/single-arity.txt": "3d02f4cb6a16f754886d2dc1486a76cb2d17c2235209bf07f9a535b18c545ed2",
-    "results/single-axioms.txt": "da3468c1731ea120768e6cb39f1b9691ac91c7d7df5d9486089f39bf87bdabcb",
+    "results/single-axioms.txt": "f16674906252a4d92fd84818ead5f908056c1b72c0a5f060483f06b97e2abd72",
     "results/single-blank.txt": "3a4fd2063986bf342e8f405fca5bb56cc8d40a52405e789277af88b7f0990e2f",
     "results/single-cascade.txt": "3d0e56b56ac99e9bee435586ca2a7c130b84ad23ee31c250100c08eae69d120c",
     "results/single-counts.txt": "2ff33bb57e8627ff93e3ef8fc05a6ad08c95e3b2294ff85ed6a47576446e593b",
@@ -954,7 +968,7 @@
     "results/single-direct.txt": "e10265bbbedb86a3acde984920e13da1eecb37fae5fe06364c87874ed9e290ac",
     "results/single-ending.txt": "04f6b9c70a5f05f6c7f2cf996537ed6e26fc5a83652792011d0bc45c9ae0ed99",
     "results/single-even.txt": "6030fd4a51e8435ea8dff47d87a98d097fc3a107540c6d247c92033313aeea60",
-    "results/single-formal.txt": "a372e98e622b2d39f6fc59339d3b70d7346a02bd7b2b43ec47c180a28db38ae8",
+    "results/single-formal.txt": "481ce6c52e90b2b7cd2d176c30efddbe50edcbf8f692fadb00b9e1d77614f937",
     "results/single-four.txt": "9b270c7364bea9fad2782aa3988a29f1c6cf740418386b71646867accef038bc",
     "results/single-gain.txt": "c838f2e3f8d9b92fede8e9cd041b304f7e452cc1487edb9ede0f4448f59181b7",
     "results/single-hits.txt": "48069f9ffa0bff21729b5b14c1486adee03484d2a7119d44ae8846d04f7d39bf",
@@ -971,6 +985,7 @@
     "results/single-return.txt": "07e4dee32dde7dfb782d2ac6b7840f9eae46111f9db83d6c1ebc3d3a0e5a28a6",
     "results/single-reuse.txt": "cf44e342255cd5ebcd4d436f4f2a5f6304c12972e1bf9da729dacb4c06799bd0",
     "results/single-series.txt": "13566cf4abbae09fe5daa330c06d6ae6464a189fb2eb1bd6250c0c8921261803",
+    "results/single-shadow.txt": "ef7dcd8596644476d86c2940bcc64211e087959f2d5c2c011fcdd783bafce9dc",
     "results/single-short.txt": "447eac85cc1844fda25b92f7876ec026ee3921bb672a1c89de706838c967bb08",
     "results/single-sole-controls.txt": "a6e31c78d9e537dcdc24561e5c01a36058e6199150befd3d17f1e2d1feef4bd0",
     "results/single-tail.txt": "926aee58f438f389b9d98781e0d0b79c0e2513a77cc4cff5ee637d4609c15e7a",
@@ -982,7 +997,7 @@
     "results/single-word.txt": "441f91ce8ee584ed903d017b0fa0e1ba40f2a3eab80d4c0f5c4082ab791380fb",
     "results/single-zero.tsv": "96d03bc41097ed591fb523b69502fe39b996747e24488598bb8ca5571aa53423",
     "results/single-zero.txt": "00fcdba6cf068b5512ae30181b9ddce88d7621df0b68c81da5bd878bca035a15",
-    "results/single.json": "0fc70efd5aa1db0bd57a1cc2e5fa824dafbea92627a16bdc433d26906b101c7b",
+    "results/single.json": "d460edae5f88875eef4e804dfd564ab7bde890f72e72c7d64f66b9560089d3fb",
     "results/stages.json": "c3185e10280d4e85839ee6d287be7be434e0ec632c1df2feeff6c242fb8eb727",
     "results/tables-axioms.txt": "3a5bf60cfc6bbd7ddc854c1798eff9007772b72a5433bae6f86e9e5debede60d",
     "results/tables-formal.txt": "2ce3d67101e78c15fa0d85419d7b9bbd463fb3854d3beac8f1428bbc9a099679",
@@ -1017,7 +1032,7 @@
     "reviews/2026-12-13-verdict.md": "a77a5af6e0eca96c462836caa7b512fd28e2660eda3896cf2ad53081af72710c",
     "reviews/2026-12-13-witness.md": "cc1144655b1dbeff079411fe794fbbb20f6a160192e740190928a543f71b3d0c",
     "reviews/2026-12-13-words.md": "07a246e0b81c2558d3ec344e1c213cb9fa193a00e3a9cccecc894092f06d6b2e",
-    "reviews/2026-12-14-single.md": "c3aea12f4d925fd3425bbbd3719af2b16d6f72fc804d7fb6060b9df9b8bf9c5a",
+    "reviews/2026-12-14-single.md": "dc99c408867b15cdd08f1947fc52918865d5395e0242bd9d77305e2ca5fcf1e4",
     "reviews/README.md": "1cf6a293a75b6b797285748fdaba9a8e15c223c924f170fb07a7606a0cb45cb3",
     "scripts/check.py": "04c5d33dbd88790cb75fc6c51a3aec67bca672d310822c1718b5f46045841a3f",
     "scripts/check_formal.py": "732e589f2fd49577906193b9d64f51ee8843912143c9f436cc4bf62529d75810",

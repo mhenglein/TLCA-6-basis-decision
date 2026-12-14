@@ -1462,6 +1462,19 @@
 'FrontierResearch.SingleFirstHead.initial' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleFirstHead.main' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleFirstHead.blocked' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleFollow.parts' does not depend on any axioms
+'FrontierResearch.SingleFollow.trace' does not depend on any axioms
+'FrontierResearch.SingleFollow.along' does not depend on any axioms
+'FrontierResearch.SingleFollow.push' does not depend on any axioms
+'FrontierResearch.SingleFollow.from_inside' does not depend on any axioms
+'FrontierResearch.SingleFollowHead.nu' does not depend on any axioms
+'FrontierResearch.SingleFollowHead.needed' does not depend on any axioms
+'FrontierResearch.SingleFollowHead.excludes' does not depend on any axioms
+'FrontierResearch.SingleFollowHead.inside' does not depend on any axioms
+'FrontierResearch.SingleFollowHead.target' does not depend on any axioms
+'FrontierResearch.SingleFollowHead.source' does not depend on any axioms
+'FrontierResearch.SingleFollowHead.extract' depends on axioms: [propext]
+'FrontierResearch.SingleFollowHead.obstruction' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleFour.total' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleFour.four' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleFour.read' depends on axioms: [propext]
@@ -2539,6 +2552,68 @@
 'FrontierResearch.SingleSeveral.manyK' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSeveral.aux' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSeveral.manyU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowAsk.tip' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowAsk.extra' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowAsk.noTie' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowAsk.goLeft' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowBase.top' does not depend on any axioms
+'FrontierResearch.SingleShadowBase.early' does not depend on any axioms
+'FrontierResearch.SingleShadowBase.before' does not depend on any axioms
+'FrontierResearch.SingleShadowBase.backwards' does not depend on any axioms
+'FrontierResearch.SingleShadowBase.down' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowBase.up' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowBase.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowBase.equal' depends on axioms: [propext]
+'FrontierResearch.SingleShadowBase.self' depends on axioms: [propext]
+'FrontierResearch.SingleShadowBase.reserve' depends on axioms: [propext]
+'FrontierResearch.SingleShadowBase.forbid' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowBase.cost' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.small' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.leafChain' does not depend on any axioms
+'FrontierResearch.SingleShadowDecision.weighted' does not depend on any axioms
+'FrontierResearch.SingleShadowDecision.enough' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.lower' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.upper' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.sharp' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.empty' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.witness' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.yes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowDecision.no' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowFirst.leftLoose' depends on axioms: [propext]
+'FrontierResearch.SingleShadowFirst.old' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowFirst.skipped' does not depend on any axioms
+'FrontierResearch.SingleShadowFirst.earlierFeed' depends on axioms: [propext]
+'FrontierResearch.SingleShadowFirst.expand' does not depend on any axioms
+'FrontierResearch.SingleShadowFirst.first' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowLists.squares' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowLists.compose' depends on axioms: [propext]
+'FrontierResearch.SingleShadowLists.spine' depends on axioms: [propext]
+'FrontierResearch.SingleShadowLists.endDot' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowLists.different' depends on axioms: [propext]
+'FrontierResearch.SingleShadowLists.third' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowLists.check' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowLists.negative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowRho.power' depends on axioms: [propext]
+'FrontierResearch.SingleShadowRho.found' depends on axioms: [propext]
+'FrontierResearch.SingleShadowRho.base' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowRho.one' depends on axioms: [propext]
+'FrontierResearch.SingleShadowRho.smaller' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowRho.loose' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowRho.tight' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowRho.fit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowRho.sufficient' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowRho.necessary' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowSound.goRight' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowSound.sound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowSquare.held' depends on axioms: [propext]
+'FrontierResearch.SingleShadowSquare.loose' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowSquare.below' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowSquare.tight' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowSquare.height' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowTest.free' does not depend on any axioms
+'FrontierResearch.SingleShadowTest.next' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowTest.all' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleShadowTest.exclude' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleShape.feed_append' does not depend on any axioms
 'FrontierResearch.SingleShape.empty' depends on axioms: [propext]
 'FrontierResearch.SingleShape.block_head' does not depend on any axioms

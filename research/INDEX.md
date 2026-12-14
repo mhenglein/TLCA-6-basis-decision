@@ -318,7 +318,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C077: An exact inner-list threshold for square chains and right combs](../research/claims/C077.md) (established)
   - Owner: unassigned
-  - Next: Test whether repeated subtrees prevent a gain despite meeting the path threshold.
+  - Next: Use the strict counterexample in C078 to separate path necessity from sufficiency.
+
+- [C078: An exclusion test for ternary bodies and a decision for perfect-factor lists](../research/claims/C078.md) (established)
+  - Owner: unassigned
+  - Next: Test a strict activation-time comparison at self-application, especially for nonleaf final blocks.
 
 ## Experiments
 

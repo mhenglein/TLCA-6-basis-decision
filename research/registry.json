@@ -1112,7 +1112,8 @@
         "C074",
         "C075",
         "C076",
-        "C077"
+        "C077",
+        "C078"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1149,7 +1150,8 @@
         "notes/2026-12-14-single-zero.md",
         "notes/2026-12-14-single-unit.md",
         "notes/2026-12-14-single-reuse.md",
-        "notes/2026-12-14-single-inner.md"
+        "notes/2026-12-14-single-inner.md",
+        "notes/2026-12-14-single-shadow.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2483,7 +2485,7 @@
       "status": "established",
       "path": "research/claims/C077.md",
       "owner": "",
-      "next_step": "Test whether repeated subtrees prevent a gain despite meeting the path threshold.",
+      "next_step": "Use the strict counterexample in C078 to separate path necessity from sufficiency.",
       "depends_on": [
         "C051",
         "C056",
@@ -2505,6 +2507,41 @@
         "formal/FrontierResearch/SingleInnerRank.lean",
         "formal/FrontierResearch/SingleInnerChain.lean",
         "formal/FrontierResearch/SingleInnerDecision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "An exclusion test for ternary bodies and a decision for perfect-factor lists",
+      "status": "established",
+      "path": "research/claims/C078.md",
+      "owner": "",
+      "next_step": "Test a strict activation-time comparison at self-application, especially for nonleaf final blocks.",
+      "depends_on": [
+        "C049",
+        "C077"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-shadow.md",
+        "notes/2026-12-14-single-shadow.py",
+        "results/single-shadow.txt",
+        "notes/2026-12-14-single-inner.py",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleFollow.lean",
+        "formal/FrontierResearch/SingleFollowHead.lean",
+        "formal/FrontierResearch/SingleShadowBase.lean",
+        "formal/FrontierResearch/SingleShadowAsk.lean",
+        "formal/FrontierResearch/SingleShadowSound.lean",
+        "formal/FrontierResearch/SingleShadowTest.lean",
+        "formal/FrontierResearch/SingleShadowFirst.lean",
+        "formal/FrontierResearch/SingleShadowSquare.lean",
+        "formal/FrontierResearch/SingleShadowLists.lean",
+        "formal/FrontierResearch/SingleShadowRho.lean",
+        "formal/FrontierResearch/SingleShadowDecision.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
