@@ -366,7 +366,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C089: Double descent supplies closed probes at heights five and six](../research/claims/C089.md) (established)
   - Owner: unassigned
-  - Next: Evaluate the repeated control at the two lower undecided heights.
+  - Next: Try the change of state list in C090 at height three.
+
+- [C090: Two state lists give a closed basis at perfect height four](../research/claims/C090.md) (established)
+  - Owner: unassigned
+  - Next: At height three, can one pass from a two-transition list to another while keeping an extra erasure?
+
+- [C091: A finite return table decides inner chains with independently chosen factors](../research/claims/C091.md) (established)
+  - Owner: unassigned
+  - Next: Can unequal perfect factors ending in a leaf be decided when that last pair also occurs in an earlier factor?
 
 ## Experiments
 

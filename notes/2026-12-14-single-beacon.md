@@ -11,7 +11,7 @@ needs a nonleaf first block. The proof programs the controls
 inside a closed term. The same program works on irregular trees
 described below. The bound seven is sufficient. A different
 construction reaches [six](2026-12-14-single-six.md) and
-[five](2026-12-14-single-five.md) in ordinary mathematics.
+[five](2026-12-14-single-five.md) in ordinary mathematics. A [change of list](2026-12-14-single-height-four.md) reaches four.
 
 Write R=F_h and [i]v for i K layers. Use ordinary K,U reductions
 with substitution and application congruence. Define

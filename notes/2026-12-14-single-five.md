@@ -122,4 +122,4 @@ The height-five program itself has no Lean proof in this revision.
 
 The overlap uses c₅=[5]r. Repeating this shortening unchanged at
 height four would put the overlap at U applied to the marker, where
-the argument R[cᵢ] → r is unavailable.
+the argument R[cᵢ] → r is unavailable. A [second list of states](2026-12-14-single-height-four.md) resolves that case.

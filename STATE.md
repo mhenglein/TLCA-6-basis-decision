@@ -28,6 +28,8 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C078](research/claims/C078.md) gives a [selected-path exclusion](formal/FrontierResearch/SingleShadowTest.lean) for arbitrary ternary bodies. [Perfect trees and chains with a fixed perfect factor](notes/2026-12-14-single-shadow.md) can be mixed in C077. A chain must have at least two more links than there are later blocks, with one such chain sufficient. Alone, (z z) (z z) passes the old inner path and parity requirements but fails completeness.
 
+[C091](research/claims/C091.md) extends this decision in ordinary mathematics to chains with independently chosen perfect factors and a nonleaf last factor. Check the whole-body parity as well. A [finite table](notes/2026-12-14-single-table.md) gives 1,143 more positive answers through nine total block leaves. After parity exclusions, 640 of 6,918 lists remain undecided by these tests.
+
 [C079](research/claims/C079.md) compares activation times at self-application. For both orders it excludes [simultaneous lists of perfect trees](formal/FrontierResearch/SingleTimeLists.lean) with at least two trailing blocks. [C080](research/claims/C080.md) gives three new bases at a single trailing square. [SingleFourth.reduce](formal/FrontierResearch/SingleFourth.lean) leaves only b (a z) (z (z z)) **open** at four copies of z. [Counts and evidence](notes/2026-12-14-single-fourth.md) give 22 positive, 1,237 negative and one unresolved.
 
 [C081](research/claims/C081.md) excludes b (a z) F at every perfect height including zero. [C082](research/claims/C082.md) gives [two sufficient equations](notes/2026-12-14-single-returns.md) for terminal trees, with three positive families at every odd perfect height. The test is incomplete.
@@ -36,7 +38,7 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C084](research/claims/C084.md) excludes b P₁ … Pₘ (a z) z for m≥1 perfect blocks when the first is a nonleaf, and more generally under a path bound. For b z R (a z) z, [C086](research/claims/C086.md) gives bases for all perfect R of height at least seven and some irregular R. [C087](research/claims/C087.md) decides a sufficient table test with a linear padding bound. It misses infinitely many bases.
 
-[C088](research/claims/C088.md) combines these results for two leading blocks. For perfect blocks the Lean test leaves four pairs, with first height zero and second height three to six. [C089](research/claims/C089.md) supplies ordinary proofs with checked programs at five and six. Three and four remain **open**.
+[C088](research/claims/C088.md) combines these results for two leading blocks. For perfect blocks the Lean test leaves four pairs, with first height zero and second height three to six. [C089](research/claims/C089.md) supplies ordinary proofs with checked programs at five and six. [C090](research/claims/C090.md) supplies an ordinary proof at four. Only (0,3) remains **open** in this slice.
 
 [C055](research/claims/C055.md) closes the even leading counts at J = R = 1. Exactly the positive counts work.
 
