@@ -776,6 +776,15 @@
 'FrontierResearch.SingleCompose.build' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleCompose.complete' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleCompose.double' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCopy.build' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCopy.project' depends on axioms: [propext]
+'FrontierResearch.SingleCopy.copy' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCopy.complete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCriterion.criterion' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCriterion.trace' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCriterion.last' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCriterion.remaining' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleCriterion.earlier' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleDecision.one_block' does not depend on any axioms
 'FrontierResearch.SingleDecision.simple_feed' does not depend on any axioms
 'FrontierResearch.SingleDecision.stronger' depends on axioms: [propext]
@@ -808,6 +817,11 @@
 'FrontierResearch.SingleDepth.start' does not depend on any axioms
 'FrontierResearch.SingleDepth.grow' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleDepth.increase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleFirst.receive_old' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleFirst.receive_act' depends on axioms: [propext]
+'FrontierResearch.SingleFirst.part_old' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleFirst.part_act' depends on axioms: [propext]
+'FrontierResearch.SingleFirst.flip' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleHead.stuck' does not depend on any axioms
 'FrontierResearch.SingleHead.hit_step' does not depend on any axioms
 'FrontierResearch.SingleHead.hit_ap' does not depend on any axioms
@@ -943,6 +957,19 @@
 'FrontierResearch.SinglePrefix.blocked' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SinglePrefix.second_feed' does not depend on any axioms
 'FrontierResearch.SinglePrefix.unpadded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleProbe.forward' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleProbe.neutral_stuck' does not depend on any axioms
+'FrontierResearch.SingleProbe.add_inert' does not depend on any axioms
+'FrontierResearch.SingleProbe.cross' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleProbe.shift' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleProbe.replace' does not depend on any axioms
+'FrontierResearch.SingleProbe.move' does not depend on any axioms
+'FrontierResearch.SingleProbe.moves' does not depend on any axioms
+'FrontierResearch.SingleProbe.exposes' does not depend on any axioms
+'FrontierResearch.SingleProbe.close' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleProbe.action' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleProbe.make' does not depend on any axioms
+'FrontierResearch.SingleProbe.exact_test' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleProject.live' depends on axioms: [Quot.sound]
 'FrontierResearch.SingleProject.actH' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleProject.build' depends on axioms: [propext, Quot.sound]
@@ -964,6 +991,20 @@
 'FrontierResearch.SingleRetract.eval_at' does not depend on any axioms
 'FrontierResearch.SingleRetract.tower' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleRetract.complete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleRoute.after' depends on axioms: [propext]
+'FrontierResearch.SingleRoute.body_slot' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleRoute.linear' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleRoute.right' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleRoute.old_h' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleRoute.old_into' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleRoute.feed_into' depends on axioms: [propext]
+'FrontierResearch.SingleRoute.tools' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSecond.slot_old' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleSecond.slot_act' depends on axioms: [propext]
+'FrontierResearch.SingleSecond.old_l' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleSecond.begin_l' depends on axioms: [propext]
+'FrontierResearch.SingleSecond.action' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSecond.flip' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSeries.iter_zero' does not depend on any axioms
 'FrontierResearch.SingleSeries.iter_succ' does not depend on any axioms
 'FrontierResearch.SingleSeries.list_zero' does not depend on any axioms
@@ -1061,6 +1102,22 @@
 'FrontierResearch.SingleSurplus.reduce' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSurplus.reduce_more' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSurplus.universal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleTail.pair_ready' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleTail.pair_old' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleTail.ready' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleTail.old_call' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleTail.linear' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleTail.shift' does not depend on any axioms
+'FrontierResearch.SingleTail.finish' depends on axioms: [propext]
+'FrontierResearch.SingleTail.read' does not depend on any axioms
+'FrontierResearch.SingleTail.feed_count' does not depend on any axioms
+'FrontierResearch.SingleTail.act' depends on axioms: [propext]
+'FrontierResearch.SingleTail.run' depends on axioms: [propext]
+'FrontierResearch.SingleTail.all' depends on axioms: [propext]
+'FrontierResearch.SingleTail.unpad' does not depend on any axioms
+'FrontierResearch.SingleTail.pad_conv' does not depend on any axioms
+'FrontierResearch.SingleTail.increase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleTail.depths' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleThree.tight' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleThree.pair' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleThree.suffix' depends on axioms: [propext, Quot.sound]

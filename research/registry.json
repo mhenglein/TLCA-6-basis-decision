@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Determine whether K and b (t x) (x x) can represent exchange.",
+      "next_step": "Decide whether the bare f trace exists for b (t x) (x x).",
       "depends_on": [
         "C035",
         "C036",
@@ -1080,14 +1080,16 @@
         "C041",
         "C042",
         "C043",
-        "C044"
+        "C044",
+        "C045"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
         "notes/2026-12-13-position.md",
         "notes/2026-12-14-single.md",
         "notes/2026-12-14-single-series.md",
-        "notes/2026-12-14-single-project.md"
+        "notes/2026-12-14-single-project.md",
+        "notes/2026-12-14-single-tail.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1147,12 +1149,14 @@
         "C041",
         "C042",
         "C043",
-        "C044"
+        "C044",
+        "C045"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
         "notes/2026-12-14-single-series.md",
-        "notes/2026-12-14-single-project.md"
+        "notes/2026-12-14-single-project.md",
+        "notes/2026-12-14-single-tail.md"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1205,7 +1209,7 @@
       "status": "established",
       "path": "research/claims/C041.md",
       "owner": "",
-      "next_step": "Resolve the exceptional three-copy case and other trailing blocks.",
+      "next_step": "Decide the projection test in C045.",
       "depends_on": [
         "C037",
         "C040",
@@ -1307,6 +1311,37 @@
         "formal/FrontierResearch/SingleDelay.lean",
         "formal/FrontierResearch/SingleTrim.lean",
         "formal/FrontierResearch/SingleProject.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Exact projection traces for the remaining last-repeat shapes",
+      "status": "established",
+      "path": "research/claims/C045.md",
+      "owner": "",
+      "next_step": "Decide whether the bare f trace exists for b (t x) (x x).",
+      "depends_on": [
+        "C041",
+        "C042",
+        "C044"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-tail.md",
+        "notes/2026-12-14-single-tail.py",
+        "results/single-tail.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleProbe.lean",
+        "formal/FrontierResearch/SingleTail.lean",
+        "formal/FrontierResearch/SingleRoute.lean",
+        "formal/FrontierResearch/SingleSecond.lean",
+        "formal/FrontierResearch/SingleFirst.lean",
+        "formal/FrontierResearch/SingleCopy.lean",
+        "formal/FrontierResearch/SingleCriterion.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

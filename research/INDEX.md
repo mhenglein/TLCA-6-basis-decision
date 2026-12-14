@@ -174,7 +174,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C041: The inner list ends at a leaf, with an exact test when the child is last](../research/claims/C041.md) (established)
   - Owner: unassigned
-  - Next: Resolve the exceptional three-copy case and other trailing blocks.
+  - Next: Decide the projection test in C045.
 
 - [C042: Free-head exclusions for prefixes and unary iterates](../research/claims/C042.md) (established)
   - Owner: unassigned
@@ -187,6 +187,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C044: One closed projection tests all repeated-first powers](../research/claims/C044.md) (established)
   - Owner: unassigned
   - Next: Decide existence of the projection when J ≤ R.
+
+- [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
+  - Owner: unassigned
+  - Next: Decide whether the bare f trace exists for b (t x) (x x).
 
 ## Experiments
 
@@ -238,7 +242,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Determine whether K and b (t x) (x x) can represent exchange.
+  - Next: Decide whether the bare f trace exists for b (t x) (x x).
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
