@@ -284,6 +284,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Settle whether every surviving word with one leading copy admits the projection when 1 ≤ d ≤ r.
 
+- [C069: Every one-leading word ending L is decided with at least two trailing copies](../research/claims/C069.md) (established)
+  - Owner: unassigned
+  - Next: Check the single trailing copy when the total is one.
+
+- [C070: A Boolean decision for every one-leading word with at least two trailing copies](../research/claims/C070.md) (established)
+  - Owner: unassigned
+  - Next: Can one control at a time suffice at r=d=1?
+
+- [C071: The three word checks decide every one-leading rule with positive trailing count](../research/claims/C071.md) (established)
+  - Owner: unassigned
+  - Next: Decide literal words without a leading copy, including the extra obstruction when one copy trails.
+
+- [C072: With two trailing copies and none leading, words starting LLD and ending L without DD obstruct exchange](../research/claims/C072.md) (established)
+  - Owner: unassigned
+  - Next: Test whether this extra rejection and the three word checks suffice at zero leading and two or more trailing copies.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
