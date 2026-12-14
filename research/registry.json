@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Decide the remaining four-copy traces, starting with b (t x) ((x x) x).",
+      "next_step": "Determine whether a trace for b (t x) ((x x) x) can remove two net operands.",
       "depends_on": [
         "C035",
         "C036",
@@ -1087,7 +1087,10 @@
         "C048",
         "C049",
         "C050",
-        "C051"
+        "C051",
+        "C052",
+        "C053",
+        "C054"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1101,7 +1104,10 @@
         "notes/2026-12-14-single-loop.md",
         "notes/2026-12-14-single-arity.md",
         "notes/2026-12-14-single-odd.md",
-        "notes/2026-12-14-single-cascade.md"
+        "notes/2026-12-14-single-cascade.md",
+        "notes/2026-12-14-single-parity.md",
+        "notes/2026-12-14-single-chain.md",
+        "notes/2026-12-14-single-gain.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1154,7 +1160,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Test even positive leading counts and the general projection boundary.",
+      "next_step": "Decide whether net gain exceeds the C054 threshold for even positive leading counts and for J ≤ R.",
       "depends_on": [
         "C038",
         "C040",
@@ -1163,14 +1169,16 @@
         "C043",
         "C044",
         "C045",
-        "C050"
+        "C050",
+        "C054"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
         "notes/2026-12-14-single-series.md",
         "notes/2026-12-14-single-project.md",
         "notes/2026-12-14-single-tail.md",
-        "notes/2026-12-14-single-odd.md"
+        "notes/2026-12-14-single-odd.md",
+        "notes/2026-12-14-single-gain.md"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1530,6 +1538,87 @@
         "results/single-formal.txt",
         "formal/FrontierResearch/SingleCascade.lean",
         "formal/FrontierResearch/SingleInside.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "A conditional leaf test for one trailing tree",
+      "status": "established",
+      "path": "research/claims/C052.md",
+      "owner": "",
+      "next_step": "Test whether the leaf criterion extends to arbitrary prefixes.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-parity.md",
+        "notes/2026-12-14-single-parity.py",
+        "results/single-parity.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleRear.lean",
+        "formal/FrontierResearch/SingleTriple.lean",
+        "formal/FrontierResearch/SingleBinary.lean",
+        "formal/FrontierResearch/SingleLeaf.lean",
+        "formal/FrontierResearch/SingleParity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "Chains of factors with equal weight give bases",
+      "status": "established",
+      "path": "research/claims/C053.md",
+      "owner": "",
+      "next_step": "Find the least sufficient height for square chains.",
+      "depends_on": [
+        "C051",
+        "C052"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-chain.md",
+        "notes/2026-12-14-single-parity.py",
+        "results/single-parity.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleFactor.lean",
+        "formal/FrontierResearch/SingleChain.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "Net gain above a threshold gives unbounded projections",
+      "status": "established",
+      "path": "research/claims/C054.md",
+      "owner": "",
+      "next_step": "Decide whether the threshold can be breached for the outstanding four-copy shapes.",
+      "depends_on": [
+        "C044",
+        "C045",
+        "C050",
+        "C052"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-gain.md",
+        "notes/2026-12-14-single-gain.py",
+        "results/single-gain.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleNet.lean",
+        "formal/FrontierResearch/SinglePump.lean",
+        "formal/FrontierResearch/SingleGain.lean",
+        "formal/FrontierResearch/SingleLeading.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

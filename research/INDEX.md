@@ -216,6 +216,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide which shorter chains have a projection.
 
+- [C052: A conditional leaf test for one trailing tree](../research/claims/C052.md) (established)
+  - Owner: unassigned
+  - Next: Test whether the leaf criterion extends to arbitrary prefixes.
+
+- [C053: Chains of factors with equal weight give bases](../research/claims/C053.md) (established)
+  - Owner: unassigned
+  - Next: Find the least sufficient height for square chains.
+
+- [C054: Net gain above a threshold gives unbounded projections](../research/claims/C054.md) (established)
+  - Owner: unassigned
+  - Next: Decide whether the threshold can be breached for the outstanding four-copy shapes.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -266,11 +278,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Decide the remaining four-copy traces, starting with b (t x) ((x x) x).
+  - Next: Determine whether a trace for b (t x) ((x x) x) can remove two net operands.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Test even positive leading counts and the general projection boundary.
+  - Next: Decide whether net gain exceeds the C054 threshold for even positive leading counts and for J ≤ R.
 
 - [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
   - Owner: unassigned
