@@ -1,11 +1,13 @@
 import FrontierResearch.SingleBoundary
 import FrontierResearch.SingleDecision
+import FrontierResearch.SingleLive
 import FrontierResearch.SinglePath
 import FrontierResearch.SingleRetract
 import FrontierResearch.SingleShape
 import FrontierResearch.SingleStack
 import FrontierResearch.SingleSuffix
 import FrontierResearch.SingleTrace
+import FrontierResearch.SingleTrailing
 import FrontierResearch.LastBlock
 import FrontierResearch.Binary
 import FrontierResearch.Bracket
@@ -839,6 +841,21 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleDecision.small_block
 #print axioms FrontierResearch.SingleDecision.short_feed
 #print axioms FrontierResearch.SingleDecision.sixty
+#print axioms FrontierResearch.SingleLive.equation
+#print axioms FrontierResearch.SingleLive.spill
+#print axioms FrontierResearch.SingleLive.no_zero
+#print axioms FrontierResearch.SingleLive.extend
+#print axioms FrontierResearch.SingleLive.old_plain
+#print axioms FrontierResearch.SingleLive.plain_run
+#print axioms FrontierResearch.SingleLive.plain_step
+#print axioms FrontierResearch.SingleLive.open_plain
+#print axioms FrontierResearch.SingleLive.open_live
+#print axioms FrontierResearch.SingleLive.k_live
+#print axioms FrontierResearch.SingleLive.live_step
+#print axioms FrontierResearch.SingleLive.different
+#print axioms FrontierResearch.SingleLive.not_x
+#print axioms FrontierResearch.SingleLive.not_f
+#print axioms FrontierResearch.SingleLive.fails
 #print axioms FrontierResearch.SinglePath.unmarked
 #print axioms FrontierResearch.SinglePath.substitute
 #print axioms FrontierResearch.SinglePath.transfer
@@ -935,3 +952,19 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleTrace.identity
 #print axioms FrontierResearch.SingleTrace.exchange
 #print axioms FrontierResearch.SingleTrace.twice
+#print axioms FrontierResearch.SingleTrailing.live_block
+#print axioms FrontierResearch.SingleTrailing.live_feed
+#print axioms FrontierResearch.SingleTrailing.duration
+#print axioms FrontierResearch.SingleTrailing.recover
+#print axioms FrontierResearch.SingleTrailing.ignore_raw
+#print axioms FrontierResearch.SingleTrailing.wk_delay
+#print axioms FrontierResearch.SingleTrailing.wk_conv
+#print axioms FrontierResearch.SingleTrailing.lift_e
+#print axioms FrontierResearch.SingleTrailing.abstract_e
+#print axioms FrontierResearch.SingleTrailing.ignore_feed
+#print axioms FrontierResearch.SingleTrailing.ignores_both
+#print axioms FrontierResearch.SingleTrailing.ignores_last
+#print axioms FrontierResearch.SingleTrailing.no_long
+#print axioms FrontierResearch.SingleTrailing.live
+#print axioms FrontierResearch.SingleTrailing.blocked
+#print axioms FrontierResearch.SingleTrailing.square
