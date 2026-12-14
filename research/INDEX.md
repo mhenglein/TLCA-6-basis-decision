@@ -324,6 +324,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test a strict activation-time comparison at self-application, especially for nonleaf final blocks.
 
+- [C079: Activation time excludes self-application paths and simultaneous perfect lists](../research/claims/C079.md) (established)
+  - Owner: unassigned
+  - Next: Determine what can replace the delay hypothesis with a single trailing block.
+
+- [C080: Four copies of the last slot reduce to the right triple](../research/claims/C080.md) (established)
+  - Owner: unassigned
+  - Next: Decide the right triple by constructing or excluding one depth-two projection.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

@@ -1113,7 +1113,9 @@
         "C075",
         "C076",
         "C077",
-        "C078"
+        "C078",
+        "C079",
+        "C080"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1151,7 +1153,8 @@
         "notes/2026-12-14-single-unit.md",
         "notes/2026-12-14-single-reuse.md",
         "notes/2026-12-14-single-inner.md",
-        "notes/2026-12-14-single-shadow.md"
+        "notes/2026-12-14-single-shadow.md",
+        "notes/2026-12-14-single-fourth.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2542,6 +2545,66 @@
         "formal/FrontierResearch/SingleShadowLists.lean",
         "formal/FrontierResearch/SingleShadowRho.lean",
         "formal/FrontierResearch/SingleShadowDecision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "Activation time excludes self-application paths and simultaneous perfect lists",
+      "status": "established",
+      "path": "research/claims/C079.md",
+      "owner": "",
+      "next_step": "Determine what can replace the delay hypothesis with a single trailing block.",
+      "depends_on": [
+        "C049",
+        "C078"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-fourth.md",
+        "notes/2026-12-14-single-fourth.py",
+        "results/single-fourth.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleTimeBase.lean",
+        "formal/FrontierResearch/SingleTimeBound.lean",
+        "formal/FrontierResearch/SingleTimeWalk.lean",
+        "formal/FrontierResearch/SingleTimeTest.lean",
+        "formal/FrontierResearch/SingleTimeSquare.lean",
+        "formal/FrontierResearch/SingleTimeLists.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "Four copies of the last slot reduce to the right triple",
+      "status": "established",
+      "path": "research/claims/C080.md",
+      "owner": "",
+      "next_step": "Decide the right triple by constructing or excluding one depth-two projection.",
+      "depends_on": [
+        "C041",
+        "C042",
+        "C045",
+        "C076",
+        "C079"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-fourth.md",
+        "notes/2026-12-14-single-fourth.py",
+        "results/single-fourth.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleMachine.lean",
+        "formal/FrontierResearch/SingleStaged.lean",
+        "formal/FrontierResearch/SingleFourWitness.lean",
+        "formal/FrontierResearch/SingleFourthCases.lean",
+        "formal/FrontierResearch/SingleFourth.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

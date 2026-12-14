@@ -28,6 +28,8 @@ For **any** ternary rule with K, [one test suffices](notes/2026-12-14-single-uni
 
 With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity.md). The last exclusion, `b (t x) (x x)`, can remove at most one net operand on the way to a fresh head. Changing that last block to `S[x] x` for **any** nonleaf tree S on x [gives a basis](notes/2026-12-14-single-reuse.md). For example `b (t x) ((x x) x)` works.
 
+With four copies of `x`, [22 bodies work and 1,237 fail](notes/2026-12-14-single-fourth.md). Only `b (t x) (x (x x))` remains **open** among the 1,260.
+
 For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
 
 For inner lists `b (t Q₁[x] … Qₙ[x] x) x` there is an [exact test for perfect trees and chains](notes/2026-12-14-single-shadow.md). A perfect tree starts at x and repeatedly squares itself. A chain starts at x and repeatedly applies one fixed perfect tree on the left. The pair is a basis exactly when some chain has at least two more links than there are later blocks.
@@ -50,7 +52,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 3,501 declarations](results/single-axioms.txt) and replays 410 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 3,564 declarations](results/single-axioms.txt) and replays 421 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
