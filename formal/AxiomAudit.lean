@@ -98,6 +98,9 @@ import FrontierResearch.SingleFirstHead
 import FrontierResearch.SingleFollow
 import FrontierResearch.SingleFollowHead
 import FrontierResearch.SingleFour
+import FrontierResearch.SingleFourWitness
+import FrontierResearch.SingleFourth
+import FrontierResearch.SingleFourthCases
 import FrontierResearch.SingleFree
 import FrontierResearch.SingleFreeze
 import FrontierResearch.SingleFresh
@@ -148,6 +151,7 @@ import FrontierResearch.SingleLive
 import FrontierResearch.SingleLoop
 import FrontierResearch.SingleLoopBasis
 import FrontierResearch.SingleLoss
+import FrontierResearch.SingleMachine
 import FrontierResearch.SingleMany
 import FrontierResearch.SingleMarker
 import FrontierResearch.SingleMiddle
@@ -258,6 +262,7 @@ import FrontierResearch.SingleSpec
 import FrontierResearch.SingleSpelling
 import FrontierResearch.SingleSpot
 import FrontierResearch.SingleStack
+import FrontierResearch.SingleStaged
 import FrontierResearch.SingleStation
 import FrontierResearch.SingleStore
 import FrontierResearch.SingleStrip
@@ -274,6 +279,12 @@ import FrontierResearch.SingleTerms
 import FrontierResearch.SingleTest
 import FrontierResearch.SingleThree
 import FrontierResearch.SingleThreshold
+import FrontierResearch.SingleTimeBase
+import FrontierResearch.SingleTimeBound
+import FrontierResearch.SingleTimeLists
+import FrontierResearch.SingleTimeSquare
+import FrontierResearch.SingleTimeTest
+import FrontierResearch.SingleTimeWalk
 import FrontierResearch.SingleTrace
 import FrontierResearch.SingleTrailing
 import FrontierResearch.SingleTrim
@@ -1901,6 +1912,18 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleFour.three
 #print axioms FrontierResearch.SingleFour.check
 #print axioms FrontierResearch.SingleFour.earlier
+#print axioms FrontierResearch.SingleFourWitness.frontYes
+#print axioms FrontierResearch.SingleFourWitness.backYes
+#print axioms FrontierResearch.SingleFourWitness.innerYes
+#print axioms FrontierResearch.SingleFourth.suffix
+#print axioms FrontierResearch.SingleFourth.reduce
+#print axioms FrontierResearch.SingleFourthCases.enough
+#print axioms FrontierResearch.SingleFourthCases.duo
+#print axioms FrontierResearch.SingleFourthCases.triple
+#print axioms FrontierResearch.SingleFourthCases.pCase
+#print axioms FrontierResearch.SingleFourthCases.qCase
+#print axioms FrontierResearch.SingleFourthCases.rCase
+#print axioms FrontierResearch.SingleFourthCases.endCase
 #print axioms FrontierResearch.SingleFree.closed
 #print axioms FrontierResearch.SingleFree.part
 #print axioms FrontierResearch.SingleFree.escape
@@ -2368,6 +2391,13 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleLoss.strict
 #print axioms FrontierResearch.SingleLoss.together
 #print axioms FrontierResearch.SingleLoss.bound
+#print axioms FrontierResearch.SingleMachine.step
+#print axioms FrontierResearch.SingleMachine.reach
+#print axioms FrontierResearch.SingleMachine.meaning
+#print axioms FrontierResearch.SingleMachine.check
+#print axioms FrontierResearch.SingleMachine.arg
+#print axioms FrontierResearch.SingleMachine.push
+#print axioms FrontierResearch.SingleMachine.closed
 #print axioms FrontierResearch.SingleMany.body
 #print axioms FrontierResearch.SingleMany.act
 #print axioms FrontierResearch.SingleMany.carry
@@ -3225,6 +3255,9 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleStack.absent_run
 #print axioms FrontierResearch.SingleStack.tail_step
 #print axioms FrontierResearch.SingleStack.last_fails
+#print axioms FrontierResearch.SingleStaged.give
+#print axioms FrontierResearch.SingleStaged.runSeq
+#print axioms FrontierResearch.SingleStaged.complete
 #print axioms FrontierResearch.SingleStation.length
 #print axioms FrontierResearch.SingleStation.action
 #print axioms FrontierResearch.SingleStation.run
@@ -3383,6 +3416,47 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleThreshold.last
 #print axioms FrontierResearch.SingleThreshold.high
 #print axioms FrontierResearch.SingleThreshold.bounded
+#print axioms FrontierResearch.SingleTimeBase.stuckK
+#print axioms FrontierResearch.SingleTimeBase.stuckU
+#print axioms FrontierResearch.SingleTimeBase.take_k
+#print axioms FrontierResearch.SingleTimeBase.take_u
+#print axioms FrontierResearch.SingleTimeBase.take
+#print axioms FrontierResearch.SingleTimeBase.no_loop
+#print axioms FrontierResearch.SingleTimeBase.noK
+#print axioms FrontierResearch.SingleTimeBase.noU
+#print axioms FrontierResearch.SingleTimeBase.no_ap
+#print axioms FrontierResearch.SingleTimeBase.no_move
+#print axioms FrontierResearch.SingleTimeBase.refl
+#print axioms FrontierResearch.SingleTimeBase.any
+#print axioms FrontierResearch.SingleTimeBase.both
+#print axioms FrontierResearch.SingleTimeBase.weaken
+#print axioms FrontierResearch.SingleTimeBase.trans
+#print axioms FrontierResearch.SingleTimeBase.before
+#print axioms FrontierResearch.SingleTimeBase.erase
+#print axioms FrontierResearch.SingleTimeBound.weak
+#print axioms FrontierResearch.SingleTimeBound.strict
+#print axioms FrontierResearch.SingleTimeBound.right
+#print axioms FrontierResearch.SingleTimeBound.compare
+#print axioms FrontierResearch.SingleTimeBound.left
+#print axioms FrontierResearch.SingleTimeBound.lift
+#print axioms FrontierResearch.SingleTimeBound.bottom
+#print axioms FrontierResearch.SingleTimeLists.spine
+#print axioms FrontierResearch.SingleTimeLists.side
+#print axioms FrontierResearch.SingleTimeLists.naked
+#print axioms FrontierResearch.SingleTimeLists.prefixOK
+#print axioms FrontierResearch.SingleTimeLists.check
+#print axioms FrontierResearch.SingleTimeLists.negative
+#print axioms FrontierResearch.SingleTimeSquare.leaf
+#print axioms FrontierResearch.SingleTimeSquare.perfect
+#print axioms FrontierResearch.SingleTimeSquare.double
+#print axioms FrontierResearch.SingleTimeSquare.enough
+#print axioms FrontierResearch.SingleTimeSquare.outer
+#print axioms FrontierResearch.SingleTimeSquare.earlierOK
+#print axioms FrontierResearch.SingleTimeTest.next
+#print axioms FrontierResearch.SingleTimeTest.all
+#print axioms FrontierResearch.SingleTimeTest.exclude
+#print axioms FrontierResearch.SingleTimeWalk.gain
+#print axioms FrontierResearch.SingleTimeWalk.time
 #print axioms FrontierResearch.SingleTrace.preserve
 #print axioms FrontierResearch.SingleTrace.run_old
 #print axioms FrontierResearch.SingleTrace.step_old

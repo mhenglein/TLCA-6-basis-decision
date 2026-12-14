@@ -766,3 +766,53 @@ perfect trees and such chains by counting only the chain lengths.
 Compare the resulting formula with independent path tests. Check
 the empty list separately and retain the whole-body test even when
 the estimate ρ is too large.
+
+## Activation and the last nonleaf block
+
+Try a second whole-body test that charges zero for a right step at
+literal self-application as well as at a marked node. This extra saving
+is conditional. The hypothesis from C078 alone does not justify it.
+Retain on each pass a continuation in which the final exposed X comes
+from the selected operand. For comparing p with t ask whether every
+such activation of p on some stack gives an activation of t on some
+possibly different stack, no later or strictly earlier. Read these
+implications as comparisons of least activation times, infinity when
+dead. Prove the step inversion for C078's selected origins.
+
+Induct on pass length for gain ≤1 and at equality a one-level K
+residue together with either dead p or a strict delay of p t against
+t t. Thus the self pass on a live input t cannot gain one. Require
+the same whole-body budgets as C078 with the revised charges. At
+the first right step exhausting the last unit of a tight query,
+require the right child to be built entirely from pairs z z and
+require a literal z to have been passed on ties. Its time is then
+at least that of t t. Before this point require full charge for
+right steps on ties. Left steps respect the comparison because
+a K-headed term must erase its next operand. Right steps respect
+it by maximality. Restore the U step to make the comparison strict.
+
+Test the theorem on simultaneous lists as in C078, now with at least
+one trailing block before a final nonleaf perfect tree. Compare the
+clock checker with explicitly enumerated leaf paths. Test failure
+when that extra trailing block is absent. For the narrower rule
+b (a z) F_h[z] adapt C049 itself, retaining its separate zero-gain
+and composition invariants. Each self pass within F_h contributes
+at most zero, and the rightmost path gains strictly less than zero
+on a layered input. Other cases may remain open.
+
+### Testing the sharp boundary at one final block
+
+Try to refute the unqualified self-application saving with positive
+programs for b z (a z) (z z), a z (b z) (z z), and b (a z z) (z z).
+In each rule realize W(f,g) x → g (f x) (x x). Set G=W(K,K K).
+For a list of closed stages write v for H applied to their successive
+outputs starting from F. Seek v v → K v and L v (F F) X X → F.
+Starting with H, prefix each stage f in reverse construction order
+by W(f,W(previous,G)). If the previous program on f x gives v, this
+program on x gives G v ((f x)(f x)) (x x) → v v (x x) → v. Finish
+by W(program,L) and use the C045 raw projection criterion. Check
+the short subcomputations by a verified stack evaluator and literal
+long reductions with arbitrary surplus controls. Bound only the
+certificate checks. No failure of the evaluator implies a negative.
+Apply C041, C076 and the clock exclusion to reduce the four-copy
+case to these programs and the last unresolved right triple.
