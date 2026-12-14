@@ -214,7 +214,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C051: Two unbounded positive families with a trailing argument](../research/claims/C051.md) (established)
   - Owner: unassigned
-  - Next: Find the exact threshold for the inner chain in C051.
+  - Next: Use C077 for inner chains and test unrestricted inner blocks.
 
 - [C052: A conditional leaf test for one trailing tree](../research/claims/C052.md) (established)
   - Owner: unassigned
@@ -315,6 +315,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C076: All nonempty equal-weight chains work, including every nonleaf factor with a final leaf](../research/claims/C076.md) (established)
   - Owner: unassigned
   - Next: Decide the other three-leaf association and test the limits of a uniform return.
+
+- [C077: An exact inner-list threshold for square chains and right combs](../research/claims/C077.md) (established)
+  - Owner: unassigned
+  - Next: Test whether repeated subtrees prevent a gain despite meeting the path threshold.
 
 ## Experiments
 

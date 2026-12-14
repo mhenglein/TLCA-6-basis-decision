@@ -1111,7 +1111,8 @@
         "C073",
         "C074",
         "C075",
-        "C076"
+        "C076",
+        "C077"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1147,7 +1148,8 @@
         "notes/2026-12-14-single-blank.md",
         "notes/2026-12-14-single-zero.md",
         "notes/2026-12-14-single-unit.md",
-        "notes/2026-12-14-single-reuse.md"
+        "notes/2026-12-14-single-reuse.md",
+        "notes/2026-12-14-single-inner.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1573,7 +1575,7 @@
       "status": "established",
       "path": "research/claims/C051.md",
       "owner": "",
-      "next_step": "Find the exact threshold for the inner chain in C051.",
+      "next_step": "Use C077 for inner chains and test unrestricted inner blocks.",
       "depends_on": [
         "C045"
       ],
@@ -2470,6 +2472,39 @@
         "formal/FrontierResearch/SingleSymbol.lean",
         "formal/FrontierResearch/SingleSymbolBound.lean",
         "formal/FrontierResearch/SingleSymbolParity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "An exact inner-list threshold for square chains and right combs",
+      "status": "established",
+      "path": "research/claims/C077.md",
+      "owner": "",
+      "next_step": "Test whether repeated subtrees prevent a gain despite meeting the path threshold.",
+      "depends_on": [
+        "C051",
+        "C056",
+        "C076"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-inner.md",
+        "notes/2026-12-14-single-inner.py",
+        "results/single-inner.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleInnerBase.lean",
+        "formal/FrontierResearch/SingleInnerSave.lean",
+        "formal/FrontierResearch/SingleInnerDecode.lean",
+        "formal/FrontierResearch/SingleInnerPath.lean",
+        "formal/FrontierResearch/SingleInnerPrefix.lean",
+        "formal/FrontierResearch/SingleInnerRelay.lean",
+        "formal/FrontierResearch/SingleInnerRank.lean",
+        "formal/FrontierResearch/SingleInnerChain.lean",
+        "formal/FrontierResearch/SingleInnerDecision.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

@@ -30,6 +30,8 @@ With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity
 
 For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
 
+For inner lists `b (t Q₁[x] … Qₙ[x] x) x` of [square chains or right combs](notes/2026-12-14-single-inner.md), a block works when its height is at least two plus the number of blocks after it. The pair is a basis exactly when at least one block meets this threshold.
+
 If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. [Lean checks both directions](formal/FrontierResearch/SinglePowers.lean), including a [larger class defined by syntax](research/claims/C060.md).
 
 For `b {t}ᵐ ρₜ(x) {t}ʳ`, m ≥ 0 and r ≥ 1, [a word test decides every case](notes/2026-12-14-single-unit.md). Read from x outwards, starting with L. Each L replaces v by t v, each D replaces v by v t. Every prefix needs at least as many L's as D's, with strictly more L's overall. The remaining tests depend on the leading and trailing counts. The [three checks for one leading copy](research/claims/C071.md) and [four for no leading copy and at least two trailing copies](research/claims/C074.md) are part of the [full table](notes/2026-12-14-single-unit.md).
@@ -48,7 +50,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 3,360 declarations](results/single-axioms.txt) and replays 390 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 3,426 declarations](results/single-axioms.txt) and replays 399 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
