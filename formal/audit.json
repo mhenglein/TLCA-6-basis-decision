@@ -6096,6 +6096,38 @@
       ]
     },
     {
+      "name": "FrontierResearch.SingleThree.tight",
+      "module": "FrontierResearch.SingleThree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SingleThree.pair",
+      "module": "FrontierResearch.SingleThree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SingleThree.suffix",
+      "module": "FrontierResearch.SingleThree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SingleThree.reduce",
+      "module": "FrontierResearch.SingleThree",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "FrontierResearch.SingleTrace.preserve",
       "module": "FrontierResearch.SingleTrace",
       "allowed_axioms": []

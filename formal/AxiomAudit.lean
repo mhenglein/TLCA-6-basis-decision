@@ -11,6 +11,7 @@ import FrontierResearch.SingleShape
 import FrontierResearch.SingleStack
 import FrontierResearch.SingleStore
 import FrontierResearch.SingleSuffix
+import FrontierResearch.SingleThree
 import FrontierResearch.SingleTrace
 import FrontierResearch.SingleTrailing
 import FrontierResearch.LastBlock
@@ -1008,6 +1009,10 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleSuffix.strong_extension
 #print axioms FrontierResearch.SingleSuffix.at_letter
 #print axioms FrontierResearch.SingleSuffix.blocked
+#print axioms FrontierResearch.SingleThree.tight
+#print axioms FrontierResearch.SingleThree.pair
+#print axioms FrontierResearch.SingleThree.suffix
+#print axioms FrontierResearch.SingleThree.reduce
 #print axioms FrontierResearch.SingleTrace.preserve
 #print axioms FrontierResearch.SingleTrace.run_old
 #print axioms FrontierResearch.SingleTrace.step_old
