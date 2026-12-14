@@ -1,4 +1,5 @@
 """Direct stack checks for the open equations at even height."""
+import sys
 from pathlib import Path
 from runpy import run_path
 
@@ -10,7 +11,7 @@ K, U, F, ap, pad, W, H, put, J, seven, nodes = (
 X, T = core["names"][0], core["tags"][0]
 
 
-def test(h):
+def test(h, limit=1000000):
     n = h+60
     row = {0: seven(n), 1: seven(2*n), 2: seven(3*n),
            44: pad(10*n-46), n-6: pad(9*n+5), n+1: pad(13*n-2),
@@ -25,7 +26,7 @@ def test(h):
     t = W(c, ap(U, pad(2, ap(U, pad(9, X)))))
     a = J(pad(h+7))
     op, stack, cost, last = ap(U, K, K), [F,F,a,U,F,F,T], 0, None
-    for _ in range(1000000):
+    for _ in range(limit):
         if isinstance(nodes[op], tuple):
             op, arg = nodes[op]
             stack.append(arg)
@@ -51,6 +52,11 @@ def test(h):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--retry"]:
+        print("retry with five million stack operations")
+        test(8, 5000000)
+        sys.exit(0)
+    assert not sys.argv[1:]
     print("height width last-entry continuation total")
     for height in (2, 4, 6, 8):
         try:

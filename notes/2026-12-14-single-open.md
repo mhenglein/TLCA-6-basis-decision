@@ -139,6 +139,9 @@ uniform tagged pass or closed classification.
 Run `python3.12 -B notes/2026-12-14-single-open-even.py`.
 The [direct checks](../results/single-open-even.txt) at d=2,4,6
 all recovered the gain-two event and bare X. At d=8 the million
-stack operation cap was reached. The run is unknown there. The
-saved last line summarizes that timeout. The checker now catches
-the timeout and prints the summary directly.
+stack operation cap was reached. The saved UNKNOWN line summarizes
+that timeout. The checker now catches it and prints the summary.
+A separate retry with five million operations passed at height eight.
+Run `python3.12 -B notes/2026-12-14-single-open-even.py --retry`
+for that case alone. The last entry was after 1,119,961 calls and
+its continuation took 1,852 more.

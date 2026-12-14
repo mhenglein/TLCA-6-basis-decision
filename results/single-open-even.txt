@@ -3,3 +3,5 @@ height width last-entry continuation total
 4 641 118765 1744 120509 PASS
 6 661 363691 1798 365489 PASS
 8 UNKNOWN at one million stack operations
+retry with five million stack operations
+8 681 1119961 1852 1121813 PASS
