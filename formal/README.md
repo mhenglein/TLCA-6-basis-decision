@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,637 audited declarations](../results/single-axioms.txt) across 137 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,664 audited declarations](../results/single-axioms.txt) across 141 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -76,7 +76,7 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleLoop.projection](FrontierResearch/SingleLoop.lean) builds a 259-leaf program for b (t x) b. [SingleLoopBasis.four_leaves](FrontierResearch/SingleLoopBasis.lean) proves that exactly [three of the 180 bodies](../notes/2026-12-14-single-loop.md) work.
 - [SingleArity.three](FrontierResearch/SingleArity.lean) settles the three-copy case using [a bound on net arity](../notes/2026-12-14-single-arity.md). [SingleOdd.complete](FrontierResearch/SingleOdd.lean) gives the [odd-prefix family](../notes/2026-12-14-single-odd.md) at J = R = 1.
 - [SingleCascade](FrontierResearch/SingleCascade.lean) and [SingleInside](FrontierResearch/SingleInside.lean) give [two families of positive traces](../notes/2026-12-14-single-cascade.md) using a repeated square. [SingleChain](FrontierResearch/SingleChain.lean) improves the trailing case to height five and allows unequal factors.
-- [SingleParity](FrontierResearch/SingleParity.lean) gives a [leaf criterion](../notes/2026-12-14-single-parity.md) given any projection of depth at least two. [SinglePump](FrontierResearch/SinglePump.lean) characterizes unbounded depth by [net arity](../notes/2026-12-14-single-gain.md). [SingleGain](FrontierResearch/SingleGain.lean) and [SingleLeading](FrontierResearch/SingleLeading.lean) apply it to both orders and the earlier-repeat powers. Neither Q004 nor Q005 is settled in general.
+- [SingleParity](FrontierResearch/SingleParity.lean) gives a [leaf criterion](../notes/2026-12-14-single-parity.md) given any projection of depth at least two. [SinglePump](FrontierResearch/SinglePump.lean) characterizes unbounded depth by [net arity](../notes/2026-12-14-single-gain.md). [SingleGain](FrontierResearch/SingleGain.lean) and [SingleLeading](FrontierResearch/SingleLeading.lean) apply it to both orders and the earlier-repeat powers. [SingleEqual](FrontierResearch/SingleEqual.lean) resolves [J = R = 1](../notes/2026-12-14-single-even.md) for every leading count. Neither Q004 nor Q005 is settled in general.
 
 ## Why this model covers ordinary inputs
 
