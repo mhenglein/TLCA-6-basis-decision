@@ -158,11 +158,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C037: A necessary nested occurrence when only the last argument repeats](../research/claims/C037.md) (established)
   - Owner: unassigned
-  - Next: Resolve the four smallest surviving cases outside the positive construction.
+  - Next: Use C041 for the stronger final inner position.
 
 - [C038: Necessary shapes for simply typable single-repeat candidates](../research/claims/C038.md) (established)
   - Owner: unassigned
-  - Next: Resolve the overlap without counting candidates as bases.
+  - Next: Use C042 and C043 to examine the remaining trailing powers.
 
 - [C039: The sharp arity bound survives βη but the class of bases changes](../research/claims/C039.md) (established)
   - Owner: unassigned
@@ -170,7 +170,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C040: Exact classification without self-application of the repeated last parameter](../research/claims/C040.md) (established)
   - Owner: unassigned
-  - Next: Try to extend the path weight to the case t (b x) (x x).
+  - Next: Use C041 and C042 to test b (t x) (x x).
+
+- [C041: The inner list ends at a leaf, with an exact test when the child is last](../research/claims/C041.md) (established)
+  - Owner: unassigned
+  - Next: Resolve the exceptional three-copy case and other trailing blocks.
+
+- [C042: Free-head exclusions for prefixes and unary iterates](../research/claims/C042.md) (established)
+  - Owner: unassigned
+  - Next: Find a replacement for the failed reversed-prefix invariant.
+
+- [C043: Bases with a repeated first argument and one trailing copy](../research/claims/C043.md) (established)
+  - Owner: unassigned
+  - Next: Determine the effect of a second trailing t.
 
 ## Experiments
 
@@ -222,11 +234,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Test A (B x) (x x) beyond the weight bound of C040.
+  - Next: Determine whether K and b (t x) (x x) can represent exchange.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Use C040 for a repeated last argument. Test the four smallest earlier-repeat shapes.
+  - Next: Decide the first-binder family for J = 1 or at least two trailing copies.
 
 - [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
   - Owner: unassigned

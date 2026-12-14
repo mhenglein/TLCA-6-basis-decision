@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [753 audited declarations](../results/block-axioms.txt) across 57 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,075 audited declarations](../results/single-axioms.txt) across 83 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -59,9 +59,16 @@ The main results concern closed β-representation. Separate ordinary results on 
 
 The input map is a total Lean definition. This equivalence and the separate binary decision obstruction are checked directly. Interpreting finite tables as general algorithms, recognizing positive instances by enumeration and translating between list and set conventions are ordinary mathematics. The [controls](FrontierResearch/Halting.lean#L73) cover either halt bit, moves both ways and a machine moving forever.
 
-## A separate single-repeat family
+## One repeated argument
 
-[LastBlock.exact_graft](FrontierResearch/LastBlock.lean#L81) handles simultaneous replacement of the final argument by an arbitrary tree on that argument. A non-leaf replacement cannot distinguish a variable from a suitable constant function. [LastBlock.classification](FrontierResearch/LastBlock.lean#L155) gives a total test for two padded spines with the two older arguments used once, in either order. See the [exact scope and examples](../notes/2026-12-13-last-block.md). This module is independent of the manuscript’s undecidability proof. The fixed-count modification and the broader position test are outside the Lean proof.
+[LastBlock.exact_graft](FrontierResearch/LastBlock.lean#L81) handles simultaneous replacement of the final argument by an arbitrary tree on that argument. A non-leaf replacement cannot distinguish a variable from a suitable constant function. [LastBlock.classification](FrontierResearch/LastBlock.lean#L155) gives a total test for two padded spines with the two older arguments used once, in either order. See the [exact scope and examples](../notes/2026-12-13-last-block.md). This module is independent of the manuscript’s undecidability proof. The fixed-count modification in C035 remains an ordinary argument.
+
+The [proof guide](../notes/2026-12-14-single.md) explains the following results under the original closed β convention.
+
+- [SingleTrace](FrontierResearch/SingleTrace.lean) derives whole head paths from closed representatives. [SingleShape.position](FrontierResearch/SingleShape.lean) checks C037. [SingleDecision](FrontierResearch/SingleDecision.lean) gives the Boolean test under the no-square promise and the two-copy theorem without that promise.
+- [SingleBoundary.exact_last](FrontierResearch/SingleBoundary.lean) handles arbitrary blocks and both orders of the older binders. [SinglePrefix.blocked](FrontierResearch/SinglePrefix.lean) obstructs exchange in the first-head order. [SingleThree.reduce](FrontierResearch/SingleThree.lean) leaves an explicit completeness proposition for one body. The cardinalities come from [separate counts](../results/single-counts.txt).
+- [SinglePower.smallest](FrontierResearch/SinglePower.lean) and [SingleIterate.blocked](FrontierResearch/SingleIterate.lean) exclude earlier-repeat families. The simple-type grammar that motivates them is an ordinary argument.
+- [SinglePair.complete](FrontierResearch/SinglePair.lean) handles all m ≥ 0 and J ≥ 2 for the [first-repeat construction](../notes/2026-12-14-single-series.md). [SingleWire](FrontierResearch/SingleWire.lean) constructs an actual abstraction, and [SingleCompose](FrontierResearch/SingleCompose.lean) provides the wiring. The stronger conclusion removes the earlier coprimality premise. Neither Q004 nor Q005 is settled in general.
 
 ## Why this model covers ordinary inputs
 

@@ -1,6 +1,6 @@
 # Research state
 
-13 December 2026. **The basis problem is undecidable even for K and one proper rule of arity three.** [Paper](output/pdf/ternary.pdf) · [Editable LaTeX](paper/ternary.tex) · [Decision theorem](formal/FrontierResearch/Packed.lean#L80) · [Direct halting reduction](formal/FrontierResearch/Halting.lean#L51).
+14 December 2026. **The basis problem is undecidable even for K and one proper rule of arity three.** [Paper](output/pdf/ternary.pdf) · [Editable LaTeX](paper/ternary.tex) · [Decision theorem](formal/FrontierResearch/Packed.lean#L80) · [Direct halting reduction](formal/FrontierResearch/Halting.lean#L51).
 
 The [problem](research/problem.md) allows erasure, repetition, arbitrary finite arity, the empty set and all closed pure targets. The sheet leaves equality implicit. Under the [closed β convention](sources/README.md) the decision question and both size bounds are settled here. The paper makes no claim about βη or priority. Full verification of the early Statman texts and external peer review remain outstanding.
 
@@ -12,7 +12,9 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 ## What remains under stronger restrictions
 
-[One repeated parameter](research/questions/Q004.md) is open. [C035](research/claims/C035.md) proves on paper that only one occurrence count has to grow. [C036](research/claims/C036.md) gives a Lean criterion for a shared replacement tree. [C037](research/claims/C037.md) gives a necessary position for a repeated last parameter. [C040](research/claims/C040.md) then decides the case with no literal x x, including every simply typable body with just the last parameter repeated. Exactly two of the sixty bodies with two copies work. See the [ordinary proof and review](reviews/2026-12-13-corners.md). See the [review and checks](reviews/2026-12-13-single.md) and the [753-declaration replay](results/block.json). These results are separate from the manuscript.
+[One repeated parameter](research/questions/Q004.md) remains **open**. [C035](research/claims/C035.md) allows one count to grow but the two fixed counts exceed one. [C036](research/claims/C036.md) treats a common replacement tree. Lean now checks the [position lemma](research/claims/C037.md) and [C040](research/claims/C040.md), including both directions of the classification for all 60 two-copy bodies.
+
+[C041](research/claims/C041.md) decides arbitrary blocks when the inner child is last. [C042](research/claims/C042.md) rules out unbounded prefix and iterate families. At three copies of x the only remaining question among 280 inputs is `b (t x) (x x)`. [C043](research/claims/C043.md) gives a positive family with the first parameter repeated, covering `b (t (t x)) t` with arbitrary leading copies and further nested t applications. See the [proofs and limits](notes/2026-12-14-single.md), [construction](notes/2026-12-14-single-series.md), [review](reviews/2026-12-14-single.md) and [1,075-declaration replay](results/single.json). These results are separate from the five papers.
 
 [C038](research/claims/C038.md) narrows the [individually simply typable case](research/questions/Q005.md) when two parameters occur once. [C039](research/claims/C039.md) proves the arity bound for [βη](research/questions/Q006.md) and gives a proper pair on which the two conventions differ. These two arguments are on paper. Neither gives a decision result for the corresponding variant. See the [readings, public release checks and gaps](reviews/2026-12-13-variants.md).
 

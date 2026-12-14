@@ -1050,17 +1050,19 @@
       "status": "established",
       "path": "research/claims/C037.md",
       "owner": "",
-      "next_step": "Resolve the four smallest surviving cases outside the positive construction.",
+      "next_step": "Use C041 for the stronger final inner position.",
       "depends_on": [
         "C021",
         "C036"
       ],
       "evidence": [
         "notes/2026-12-13-position.md",
-        "notes/2026-12-13-position-check.py"
+        "notes/2026-12-13-position-check.py",
+        "formal/FrontierResearch/SingleShape.lean"
       ],
       "reviews": [
-        "reviews/2026-12-13-single.md"
+        "reviews/2026-12-13-single.md",
+        "reviews/2026-12-14-single.md"
       ]
     },
     {
@@ -1069,18 +1071,25 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Test A (B x) (x x) beyond the weight bound of C040.",
+      "next_step": "Determine whether K and b (t x) (x x) can represent exchange.",
       "depends_on": [
         "C035",
         "C036",
-        "C037"
+        "C037",
+        "C040",
+        "C041",
+        "C042",
+        "C043"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
-        "notes/2026-12-13-position.md"
+        "notes/2026-12-13-position.md",
+        "notes/2026-12-14-single.md",
+        "notes/2026-12-14-single-series.md"
       ],
       "reviews": [
-        "reviews/2026-12-13-single.md"
+        "reviews/2026-12-13-single.md",
+        "reviews/2026-12-14-single.md"
       ]
     },
     {
@@ -1089,17 +1098,19 @@
       "status": "established",
       "path": "research/claims/C038.md",
       "owner": "",
-      "next_step": "Resolve the overlap without counting candidates as bases.",
+      "next_step": "Use C042 and C043 to examine the remaining trailing powers.",
       "depends_on": [
         "C005",
         "C037"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
-        "notes/2026-12-13-simple-check.py"
+        "notes/2026-12-13-simple-check.py",
+        "notes/2026-12-14-single.md"
       ],
       "reviews": [
-        "reviews/2026-12-13-variants.md"
+        "reviews/2026-12-13-variants.md",
+        "reviews/2026-12-14-single.md"
       ]
     },
     {
@@ -1127,15 +1138,21 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Use C040 for a repeated last argument. Test the four smallest earlier-repeat shapes.",
+      "next_step": "Decide the first-binder family for J = 1 or at least two trailing copies.",
       "depends_on": [
-        "C038"
+        "C038",
+        "C040",
+        "C041",
+        "C042",
+        "C043"
       ],
       "evidence": [
-        "notes/2026-12-13-simple.md"
+        "notes/2026-12-13-simple.md",
+        "notes/2026-12-14-single-series.md"
       ],
       "reviews": [
-        "reviews/2026-12-13-variants.md"
+        "reviews/2026-12-13-variants.md",
+        "reviews/2026-12-14-single.md"
       ]
     },
     {
@@ -1161,7 +1178,7 @@
       "status": "established",
       "path": "research/claims/C040.md",
       "owner": "",
-      "next_step": "Try to extend the path weight to the case t (b x) (x x).",
+      "next_step": "Use C041 and C042 to test b (t x) (x x).",
       "depends_on": [
         "C036",
         "C037",
@@ -1169,10 +1186,98 @@
       ],
       "evidence": [
         "notes/2026-12-13-corners.md",
-        "notes/2026-12-13-corners-check.py"
+        "notes/2026-12-13-corners-check.py",
+        "formal/FrontierResearch/SingleDecision.lean",
+        "notes/2026-12-14-single.md"
       ],
       "reviews": [
-        "reviews/2026-12-13-corners.md"
+        "reviews/2026-12-13-corners.md",
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "The inner list ends at a leaf, with an exact test when the child is last",
+      "status": "established",
+      "path": "research/claims/C041.md",
+      "owner": "",
+      "next_step": "Resolve the exceptional three-copy case and other trailing blocks.",
+      "depends_on": [
+        "C037",
+        "C040",
+        "C042"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single.md",
+        "notes/2026-12-14-single-check.py",
+        "results/single-counts.txt",
+        "formal/FrontierResearch/SingleBoundary.lean",
+        "formal/FrontierResearch/SingleRetract.lean",
+        "formal/FrontierResearch/SingleSuffix.lean",
+        "formal/FrontierResearch/SingleThree.lean",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "Free-head exclusions for prefixes and unary iterates",
+      "status": "established",
+      "path": "research/claims/C042.md",
+      "owner": "",
+      "next_step": "Find a replacement for the failed reversed-prefix invariant.",
+      "depends_on": [
+        "C021",
+        "C032"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single.md",
+        "notes/2026-12-14-single-check.py",
+        "formal/FrontierResearch/SingleHead.lean",
+        "formal/FrontierResearch/SinglePrefix.lean",
+        "formal/FrontierResearch/SinglePower.lean",
+        "formal/FrontierResearch/SingleStore.lean",
+        "formal/FrontierResearch/SingleIterate.lean",
+        "formal/FrontierResearch/SingleTrailing.lean",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "Bases with a repeated first argument and one trailing copy",
+      "status": "established",
+      "path": "research/claims/C043.md",
+      "owner": "",
+      "next_step": "Determine the effect of a second trailing t.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-series.md",
+        "notes/2026-12-14-single-series.py",
+        "results/single-series.txt",
+        "formal/FrontierResearch/SingleWire.lean",
+        "formal/FrontierResearch/SingleAppend.lean",
+        "formal/FrontierResearch/SinglePeel.lean",
+        "formal/FrontierResearch/SingleCompose.lean",
+        "formal/FrontierResearch/SinglePeriod.lean",
+        "formal/FrontierResearch/SingleUnwind.lean",
+        "formal/FrontierResearch/SinglePair.lean",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
       ]
     }
   ]

@@ -20,7 +20,9 @@ Positive instances are recognizable. Search for expressions representing S and K
 
 ## What if only one argument repeats?
 
-The [general case](research/questions/Q004.md) remains open. Suppose the last argument `x` repeats, the other two occur once each and the body contains no `x x`. We give an [exact test](notes/2026-12-13-corners.md) on paper. With two copies of `x`, only `t x (b x)` and `b x (t x)` work out of all 60 bodies. Lean checks the [positive family and a substitution test](formal/FrontierResearch/LastBlock.lean#L155).
+The [general question](research/questions/Q004.md) remains **open**. When `t,b` occur once each and `x` occurs twice, [Lean proves](formal/FrontierResearch/SingleDecision.lean) that exactly two of the 60 bodies work with K, namely `t x (b x)` and `b x (t x)`. With three copies of `x`, [one case remains](formal/FrontierResearch/SingleThree.lean), `b (t x) (x x)`. The [argument](notes/2026-12-14-single.md) also gives exact tests for unbounded families.
+
+Repeating the first argument can work too. [Lean proves](formal/FrontierResearch/SinglePair.lean) that `b (t (t x)) t` works, even with any number of extra `t` arguments before the parenthesis and any number of extra nested applications of `t` inside. See the [construction](notes/2026-12-14-single-series.md).
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -28,15 +30,13 @@ A [separate argument](research/claims/C035.md) keeps two occurrence counts const
 
 ## Check the proof
 
-With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run
+With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this checkout
 
 ```sh
-git clone --branch main https://github.com/mhenglein/TLCA-6-basis-decision.git
-cd TLCA-6-basis-decision
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 753 declarations](results/block-axioms.txt) and replays 57 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 1,075 declarations](results/single-axioms.txt) and replays 83 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
@@ -44,7 +44,7 @@ For a clean checkout, all eight experiments and the same formal check, run the f
 python3.12 scripts/reproduce.py --formal --output ../TLCA-6-replay
 ```
 
-See the [clean replay](results/block.json), [kernel log](results/block-formal.txt) and [independent checks](reviews/2026-12-13-manuscript.md). The current paper gives the direct proof in one place. [Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.1.0/output/pdf/ternary.pdf) retains the earlier presentation, including the three-rule variant.
+See the [source-pinned replay](results/single.json), [kernel log](results/single-formal.txt), [single-repeat review](reviews/2026-12-14-single.md) and [manuscript checks](reviews/2026-12-13-manuscript.md). The current paper gives the direct proof in one place. [Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.1.0/output/pdf/ternary.pdf) retains the earlier presentation, including the three-rule variant.
 
 ## Papers and editable sources
 
