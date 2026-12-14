@@ -34,6 +34,33 @@ import FrontierResearch.SingleDifference
 import FrontierResearch.SingleDirect
 import FrontierResearch.SingleDispatch
 import FrontierResearch.SingleDouble
+import FrontierResearch.SingleDualAction
+import FrontierResearch.SingleDualAtoms
+import FrontierResearch.SingleDualBase
+import FrontierResearch.SingleDualBuild
+import FrontierResearch.SingleDualCalls
+import FrontierResearch.SingleDualChain
+import FrontierResearch.SingleDualControl
+import FrontierResearch.SingleDualDecision
+import FrontierResearch.SingleDualExit
+import FrontierResearch.SingleDualFlow
+import FrontierResearch.SingleDualHigh
+import FrontierResearch.SingleDualJump
+import FrontierResearch.SingleDualList
+import FrontierResearch.SingleDualLong
+import FrontierResearch.SingleDualOperations
+import FrontierResearch.SingleDualOrdinary
+import FrontierResearch.SingleDualPair
+import FrontierResearch.SingleDualProtect
+import FrontierResearch.SingleDualReturn
+import FrontierResearch.SingleDualShift
+import FrontierResearch.SingleDualShort
+import FrontierResearch.SingleDualSize
+import FrontierResearch.SingleDualSpecial
+import FrontierResearch.SingleDualState
+import FrontierResearch.SingleDualSwitch
+import FrontierResearch.SingleDualTable
+import FrontierResearch.SingleDualValue
 import FrontierResearch.SingleEnding
 import FrontierResearch.SingleEqual
 import FrontierResearch.SingleEval
@@ -1370,6 +1397,168 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleDouble.late
 #print axioms FrontierResearch.SingleDouble.travel
 #print axioms FrontierResearch.SingleDouble.gap
+#print axioms FrontierResearch.SingleDualAction.combine
+#print axioms FrontierResearch.SingleDualAction.action
+#print axioms FrontierResearch.SingleDualAction.complete
+#print axioms FrontierResearch.SingleDualAtoms.both
+#print axioms FrontierResearch.SingleDualAtoms.one
+#print axioms FrontierResearch.SingleDualAtoms.two
+#print axioms FrontierResearch.SingleDualAtoms.call
+#print axioms FrontierResearch.SingleDualAtoms.addL
+#print axioms FrontierResearch.SingleDualAtoms.stock
+#print axioms FrontierResearch.SingleDualAtoms.even
+#print axioms FrontierResearch.SingleDualAtoms.oddLast
+#print axioms FrontierResearch.SingleDualBase.positiveTail
+#print axioms FrontierResearch.SingleDualBase.tail
+#print axioms FrontierResearch.SingleDualBase.ends
+#print axioms FrontierResearch.SingleDualBase.endsL
+#print axioms FrontierResearch.SingleDualBase.endsD
+#print axioms FrontierResearch.SingleDualBase.counts
+#print axioms FrontierResearch.SingleDualBase.R1
+#print axioms FrontierResearch.SingleDualBase.M2
+#print axioms FrontierResearch.SingleDualBase.B3
+#print axioms FrontierResearch.SingleDualBase.total
+#print axioms FrontierResearch.SingleDualBase.low
+#print axioms FrontierResearch.SingleDualBase.fire
+#print axioms FrontierResearch.SingleDualBase.run
+#print axioms FrontierResearch.SingleDualBase.seed
+#print axioms FrontierResearch.SingleDualBase.fixed
+#print axioms FrontierResearch.SingleDualBuild.length
+#print axioms FrontierResearch.SingleDualBuild.choose
+#print axioms FrontierResearch.SingleDualCalls.LL
+#print axioms FrontierResearch.SingleDualCalls.LV
+#print axioms FrontierResearch.SingleDualCalls.LY
+#print axioms FrontierResearch.SingleDualCalls.YL
+#print axioms FrontierResearch.SingleDualCalls.VW
+#print axioms FrontierResearch.SingleDualCalls.YY
+#print axioms FrontierResearch.SingleDualChain.value
+#print axioms FrontierResearch.SingleDualChain.create
+#print axioms FrontierResearch.SingleDualChain.pack
+#print axioms FrontierResearch.SingleDualChain.addK
+#print axioms FrontierResearch.SingleDualChain.addValid
+#print axioms FrontierResearch.SingleDualChain.runEven
+#print axioms FrontierResearch.SingleDualChain.runOdd
+#print axioms FrontierResearch.SingleDualControl.three
+#print axioms FrontierResearch.SingleDualControl.fromK
+#print axioms FrontierResearch.SingleDualControl.fromU
+#print axioms FrontierResearch.SingleDualControl.fromH
+#print axioms FrontierResearch.SingleDualControl.reach
+#print axioms FrontierResearch.SingleDualDecision.one
+#print axioms FrontierResearch.SingleDualDecision.criterion
+#print axioms FrontierResearch.SingleDualDecision.decision
+#print axioms FrontierResearch.SingleDualExit.oldGate
+#print axioms FrontierResearch.SingleDualExit.stored
+#print axioms FrontierResearch.SingleDualExit.exitL
+#print axioms FrontierResearch.SingleDualExit.exitD
+#print axioms FrontierResearch.SingleDualExit.exit
+#print axioms FrontierResearch.SingleDualExit.costGate
+#print axioms FrontierResearch.SingleDualFlow.join
+#print axioms FrontierResearch.SingleDualFlow.replace
+#print axioms FrontierResearch.SingleDualFlow.one
+#print axioms FrontierResearch.SingleDualFlow.padding
+#print axioms FrontierResearch.SingleDualFlow.sound
+#print axioms FrontierResearch.SingleDualFlow.writeLast
+#print axioms FrontierResearch.SingleDualFlow.writePair
+#print axioms FrontierResearch.SingleDualHigh.high
+#print axioms FrontierResearch.SingleDualHigh.whereH
+#print axioms FrontierResearch.SingleDualHigh.whereK
+#print axioms FrontierResearch.SingleDualHigh.whereY
+#print axioms FrontierResearch.SingleDualHigh.self
+#print axioms FrontierResearch.SingleDualHigh.withMain
+#print axioms FrontierResearch.SingleDualJump.firstHead
+#print axioms FrontierResearch.SingleDualJump.double
+#print axioms FrontierResearch.SingleDualJump.expand
+#print axioms FrontierResearch.SingleDualJump.viaU
+#print axioms FrontierResearch.SingleDualList.ends
+#print axioms FrontierResearch.SingleDualList.further
+#print axioms FrontierResearch.SingleDualList.after
+#print axioms FrontierResearch.SingleDualList.finish
+#print axioms FrontierResearch.SingleDualList.head
+#print axioms FrontierResearch.SingleDualList.pick
+#print axioms FrontierResearch.SingleDualList.useK
+#print axioms FrontierResearch.SingleDualList.useMore
+#print axioms FrontierResearch.SingleDualList.useLast
+#print axioms FrontierResearch.SingleDualList.useAgain
+#print axioms FrontierResearch.SingleDualLong.runL
+#print axioms FrontierResearch.SingleDualLong.runM
+#print axioms FrontierResearch.SingleDualLong.length0
+#print axioms FrontierResearch.SingleDualLong.length1
+#print axioms FrontierResearch.SingleDualLong.sizeL
+#print axioms FrontierResearch.SingleDualLong.sizeM
+#print axioms FrontierResearch.SingleDualLong.prefixL
+#print axioms FrontierResearch.SingleDualLong.prefixM
+#print axioms FrontierResearch.SingleDualLong.chosen
+#print axioms FrontierResearch.SingleDualOperations.route
+#print axioms FrontierResearch.SingleDualOperations.peel
+#print axioms FrontierResearch.SingleDualOperations.root
+#print axioms FrontierResearch.SingleDualOperations.firstAt
+#print axioms FrontierResearch.SingleDualOperations.applyAt
+#print axioms FrontierResearch.SingleDualOrdinary.largeL
+#print axioms FrontierResearch.SingleDualOrdinary.largeM
+#print axioms FrontierResearch.SingleDualOrdinary.resetL
+#print axioms FrontierResearch.SingleDualOrdinary.resetM
+#print axioms FrontierResearch.SingleDualPair.longer
+#print axioms FrontierResearch.SingleDualPair.consume
+#print axioms FrontierResearch.SingleDualPair.pair
+#print axioms FrontierResearch.SingleDualProtect.farHit
+#print axioms FrontierResearch.SingleDualProtect.hold
+#print axioms FrontierResearch.SingleDualProtect.afterFirst
+#print axioms FrontierResearch.SingleDualProtect.LW
+#print axioms FrontierResearch.SingleDualReturn.endE
+#print axioms FrontierResearch.SingleDualReturn.zero
+#print axioms FrontierResearch.SingleDualReturn.one
+#print axioms FrontierResearch.SingleDualReturn.returnAt
+#print axioms FrontierResearch.SingleDualReturn.land
+#print axioms FrontierResearch.SingleDualShift.act
+#print axioms FrontierResearch.SingleDualShift.late
+#print axioms FrontierResearch.SingleDualShift.over
+#print axioms FrontierResearch.SingleDualShift.odd
+#print axioms FrontierResearch.SingleDualShort.under
+#print axioms FrontierResearch.SingleDualShort.stock
+#print axioms FrontierResearch.SingleDualShort.runS
+#print axioms FrontierResearch.SingleDualShort.sizeS
+#print axioms FrontierResearch.SingleDualShort.atOffset
+#print axioms FrontierResearch.SingleDualSize.small
+#print axioms FrontierResearch.SingleDualSize.range
+#print axioms FrontierResearch.SingleDualSize.wide
+#print axioms FrontierResearch.SingleDualSpecial.large
+#print axioms FrontierResearch.SingleDualSpecial.fromH
+#print axioms FrontierResearch.SingleDualSpecial.giveK
+#print axioms FrontierResearch.SingleDualSpecial.resetS
+#print axioms FrontierResearch.SingleDualSpecial.reset
+#print axioms FrontierResearch.SingleDualState.respond
+#print axioms FrontierResearch.SingleDualState.beginAt
+#print axioms FrontierResearch.SingleDualState.actL
+#print axioms FrontierResearch.SingleDualState.asList
+#print axioms FrontierResearch.SingleDualState.receive
+#print axioms FrontierResearch.SingleDualSwitch.twice
+#print axioms FrontierResearch.SingleDualSwitch.join
+#print axioms FrontierResearch.SingleDualSwitch.leave
+#print axioms FrontierResearch.SingleDualSwitch.atL
+#print axioms FrontierResearch.SingleDualSwitch.atD
+#print axioms FrontierResearch.SingleDualSwitch.step
+#print axioms FrontierResearch.SingleDualTable.old0
+#print axioms FrontierResearch.SingleDualTable.old1
+#print axioms FrontierResearch.SingleDualTable.branch
+#print axioms FrontierResearch.SingleDualTable.oldL
+#print axioms FrontierResearch.SingleDualTable.oldS
+#print axioms FrontierResearch.SingleDualTable.oldR
+#print axioms FrontierResearch.SingleDualTable.oldA
+#print axioms FrontierResearch.SingleDualValue.writesY
+#print axioms FrontierResearch.SingleDualValue.lengthY
+#print axioms FrontierResearch.SingleDualValue.lengthSL
+#print axioms FrontierResearch.SingleDualValue.lengthSY
+#print axioms FrontierResearch.SingleDualValue.lengthW
+#print axioms FrontierResearch.SingleDualValue.early
+#print axioms FrontierResearch.SingleDualValue.hitY
+#print axioms FrontierResearch.SingleDualValue.mark
+#print axioms FrontierResearch.SingleDualValue.atM
+#print axioms FrontierResearch.SingleDualValue.atL
+#print axioms FrontierResearch.SingleDualValue.firstL
+#print axioms FrontierResearch.SingleDualValue.firstY
+#print axioms FrontierResearch.SingleDualValue.firstW
+#print axioms FrontierResearch.SingleDualValue.spellL
+#print axioms FrontierResearch.SingleDualValue.spellY
 #print axioms FrontierResearch.SingleEnding.same
 #print axioms FrontierResearch.SingleEnding.denied
 #print axioms FrontierResearch.SingleEnding.last

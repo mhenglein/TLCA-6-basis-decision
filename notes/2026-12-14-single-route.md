@@ -394,3 +394,49 @@ Program an appender L* of length h as in C069. For Z=[a]ρ_g(x), A*=[h+2M−2](U
     N=Jh+D+C+3r+1.
 
 Choose u at least the largest width plus 2M+6. Prescribe c,c,α,α,p at the same positions as C069. Slot three is free because U in first position meets only U. Prescribe at j−1 and j respectively [N−j+2M−2]U and [N−j+3M−2]U. Check all returns via the same selector and first two copies calculations. Exit g=U ([N−3r−1]K) selects Z on 5r slots after erasing the successor. Include r−2 remaining copies and n=a+2−6r external operands. Result x with C operands. Check literal controls, notably r=2 and r=3. Combine with C069 and the C068 converse to decide the entire m=1,r≥2 family.
+
+### Single controls for one copy on each side at total one
+
+Try to remove the last projection hypothesis in C068. Take physical m=r=d=1, D>0 with all checks. The mixed sequence is one A followed by any number of B′. Let δ flag a terminal D. Attempt the two-state construction below for both endings. All slot numbers here start at one.
+
+Set C=2J+D, s=C+3, H(p,q)=W(U p,U q). Each H appends s entries beginning p and ending q. The C069 cuts prescribe long arbitrary prefixes. With p fixed, operation lists using just K,U,H(p,q) can form First(x)=U x and f x for any closed K,U application tree f. Pad by the prefix count t then use U. Each B′ layer of width j is removed by Js+D−2 copies of K and H(p,[j−1]K), appending [j−1]K,H. To give U x the selector [2]f and one trigger at terminal D use the same count then H(p,[2]f). At terminal L use two separate applications of Js+D−1 copies of K then H(p,q), leaving q each time.
+
+Use L,L′,A for three fixed appenders of lengths h,h′,a. V=U L, R=W(V,U), Y=W(L′,U X) carries an arbitrary X. Its list is S_Y=S_(L′)^w,X,ρ_X(L′),X. Write n=Jh′+D+3, P=Jh+D, Q=Jn+D, W₀=Q+a. Prescribe slots to give ρ_L(L)=ρ_L(V)=[2]U, L Y=A, Y L=[2]U and v S_Y^w S_A = U for v=L,V,[2]U. Thus U Y c v gives U Y for each c,v among those three. Also U Y L z gives z S_Y^w S_A Y on arbitrary z.
+
+The states are G_i=U Z_i V. At terminal L take Z₀=W(L,U Y), Z₁=U L (U Y). Their lists are S_L^w,Y,ρ_Y(L),Y and S_L^w,S_Y^w,S_A,Y,L. At terminal D take Z₀=U Y L with list S_Y^w,S_A,Y and Z₁=U Y. They satisfy Z₀ L=U Y, Z₁ L=U Y L. Transformation Z↦ρ_V(Z) changes i to i+D modulo two. At L, apply to z to give Z L then C−2 intermediate controls from L,V,[2]U ending L, then ρ_L(z),L. At D there is no trigger and C−1 intermediate controls end L. Carry the actual transformed Z with its appender or partial action, avoiding any inference by η.
+
+In state i the list B_i at G_i starts with the expansion of ρ_(Z_i). It ends in the list of the corresponding terminal L state followed by Z_i. At D for i=1 the expansion of ρ_(U Y) starts Y,ρ_Y(v),Y with v=Y or U Y. Set lengths T_i as follows.
+
+    L    T₀=(J+1)(P+3)+D+1, T₁=(J+1)(P+W₀+2)+D+1
+    D    T₀=J(W₀+1)+D+P+4, T₁=C+P+W₀+3.
+
+Use the following table proposed in the independent argument. In Lean prescribe A through 55, L through 70, and L′ through k+3 in both cases. Indices L_i,M_i,A_i refer to the entries of those lists.
+
+    b=60, q=20, j=30, z=b+s+10, k=C+P+z−3
+    p=[b+s−1]K,
+    F_0(m)=[m−2]H([14]K,K),    F_1(m)=[m−3](U ([11]K)).
+
+    L_1=U ([q−1]K),                  M_1=U ([j−1]K)
+    L_2=M_2=[b−1]K,                  L_3=M_3=K
+    L_(q−2)=L_q=[h+P−q+2]U,          M_(q−2)=[n+h−q]A
+    L_(j−2)=[n+h−j+2]U,              L_j=[h+W₀−j]U
+    M_12=[n−11]R,                    M_15=[n+s−17]R
+    M_(b+3)=[W₀−n−b−5]U,             M_4=[v−1]K,     v=Q−n+48
+    M_(50+δ)=[W₀−v−3]U,              A_50=[a−51]U
+    L_(q+3)=[b−q−5]K,                M_(j+3)=[b−j−5]K.
+
+The last two entries Y,Z₀ allow F₀ to obtain R Z₀ through M₁₅. The last three entries Y,L,Z₁ allow F₁ to obtain R Z₁ through M₁₂. K,U,H(p,q′) for arbitrary q′ reach slot b and discard its successor when the list starts S_L or S_Y.
+
+For ending L both states initially have S_L. Put
+
+    L_b=[P+20−b−2]K,   L_16=L_17=F_0(T_0−P−21),    M_20=F_1(T_1−P−21).
+
+For ending D, i=0 starts S_Y. Put M_b=F_0(T_0−b−1). For i=1 put
+
+    M_(b+s)=F_1(n+T_1−b−3),     M_(j−2)=[2n−j]([k−1]K)
+    M_z=F_1(T_1−C−P−z−1),       M_(k−1)=M_k=[Q−n−k−1]F_1(T_1)
+    M_j=[n+Q−j]F_1(T_1).
+
+For L the b selector takes B_i[P+20]. For D and i=1, Y Y=[k−1]K so ρ_Y(Y) selects M_(k−1) or M_k, and ρ_Y(U Y) selects M_j. Both give F₁(T₁). Hence B₁ starts Y,F₁(T₁),Y up to conversion. U reaches F₁(T₁) directly. K reaches M_z by Y Y. H reaches M_(b+s) by p. Thus each ordinary control returns R Z_i and the state advances.
+
+Choose E=[n−3]K and g=H([T₁+s−3](U E),K) at L or H(E,K) at D. Exit G₁ g reaches X with e=4 or s+T₁−1 respectively. Start with g then an arbitrarily long K run of length c. Set X=[c]ρ_g(x). Build Y via First, K, and application of U L′. Apply First to get U Y and at L additionally apply U L. Use R as receiver. Choose c so the controls before g are odd in number. Including the first transition from R there are evenly many, returning to state 1. Taking c−e further operands leaves x on Js+D, sufficient by C068. Check transitions, tails, control parity and both exits with direct head programs. Preserve cap events as UNKNOWN.
