@@ -816,3 +816,49 @@ long reductions with arbitrary surplus controls. Bound only the
 certificate checks. No failure of the evaluator implies a negative.
 Apply C041, C076 and the clock exclusion to reduce the four-copy
 case to these programs and the last unresolved right triple.
+
+## A lone perfect tree
+
+Prove the net bound uniformly for b (a z) F_h[z] at every positive
+height. The first slot may now achieve gain one, so the K residue
+in C079 cannot be assumed. Carry the richer C049 alternative through
+SingleFollow. Invert each U pass as before using a separate walk in
+the last tree. The previous dead-operator certificate and composition
+are uniform in the terminal tree. For F_h compare its activation time
+with that of z z. Bound a walk inside F_h by induction, retaining
+its continuation. At each left edge lose one. At each right edge use
+the active self-pass bound on the equal children. On the all-right
+path at the last pair obtain a strict loss on layered input. This
+should close the strict and basic arguments simultaneously with the
+certificate composition. Test a singleton and at least two further
+heights on literal finite pass witnesses. Use C077 at height zero.
+
+For adjacent positions with extra slots investigate the odd-height
+positive constructions as a contrast. Try a common return law over
+arbitrary trees applied to stages satisfying s s → K s or t t → K.
+The transfer must instantiate every occurrence in the actual rule.
+Use the three C080 witnesses as controls. Check the height-dependent
+padding separately for the inner extra slot.
+
+### The two return equations
+
+For a final tree R and each fixed rule c, test all t against
+
+    t t =β K t   implies   R[t] =β K t,
+    t t =β K     implies   R[t] =β K.
+
+The first alone should suffice for b z (a z) R[z]. Both should
+suffice for a z (b z) R[z] and b (a z z) R[z]. In each case fire
+W(f,g) z to g (f z) R[z] and carry the staged state s satisfying
+s s =β K s. Use the same prefix checks as C080 with R treated as
+an opaque application, except where the first two returns are needed.
+In the second and third rules reduce the initial H t to an equivalent
+s using R[t]=K. For the third rule prove the three-slot prefix equation
+using R[[d]v] =β v where d is the left spine length of R. This was the
+failure when reusing the first program unmodified at height three.
+
+Prove both returns for all odd perfect trees by induction. Additionally
+derive a finite evaluation giving sufficient tests for arbitrary R.
+Try discharging both returns by adapting the positive terminal-block
+machinery. Test where the new positive and negative checks disagree
+or leave inputs unknown. A return equation is never assumed necessary.
