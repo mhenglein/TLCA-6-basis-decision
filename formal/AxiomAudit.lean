@@ -134,6 +134,9 @@ import FrontierResearch.SingleSharp
 import FrontierResearch.SingleShelter
 import FrontierResearch.SingleShield
 import FrontierResearch.SingleShift
+import FrontierResearch.SingleShortBlock
+import FrontierResearch.SingleShortHold
+import FrontierResearch.SingleShortPair
 import FrontierResearch.SingleSimple
 import FrontierResearch.SingleSolitary
 import FrontierResearch.SingleSpec
@@ -2269,6 +2272,26 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleShift.both
 #print axioms FrontierResearch.SingleShift.gcd_period
 #print axioms FrontierResearch.SingleShift.all
+#print axioms FrontierResearch.SingleShortBlock.occurs
+#print axioms FrontierResearch.SingleShortBlock.atU
+#print axioms FrontierResearch.SingleShortBlock.atX
+#print axioms FrontierResearch.SingleShortBlock.keeps
+#print axioms FrontierResearch.SingleShortBlock.denied
+#print axioms FrontierResearch.SingleShortBlock.exchange
+#print axioms FrontierResearch.SingleShortBlock.excluded
+#print axioms FrontierResearch.SingleShortBlock.check
+#print axioms FrontierResearch.SingleShortBlock.reflect
+#print axioms FrontierResearch.SingleShortBlock.reject
+#print axioms FrontierResearch.SingleShortHold.double
+#print axioms FrontierResearch.SingleShortHold.single
+#print axioms FrontierResearch.SingleShortHold.delay
+#print axioms FrontierResearch.SingleShortHold.pending
+#print axioms FrontierResearch.SingleShortHold.restore
+#print axioms FrontierResearch.SingleShortHold.ld
+#print axioms FrontierResearch.SingleShortHold.low
+#print axioms FrontierResearch.SingleShortPair.pairD
+#print axioms FrontierResearch.SingleShortPair.formEnd
+#print axioms FrontierResearch.SingleShortPair.ok
 #print axioms FrontierResearch.SingleSimple.origin
 #print axioms FrontierResearch.SingleSimple.mismatch
 #print axioms FrontierResearch.SingleSimple.clean
