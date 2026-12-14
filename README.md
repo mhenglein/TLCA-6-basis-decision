@@ -30,7 +30,9 @@ For arbitrarily many copies of `x`, [one criterion covers every shape](notes/202
 
 If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. [Lean checks both directions](formal/FrontierResearch/SinglePowers.lean), including a [larger class defined by syntax](research/claims/C060.md).
 
-For repetition of the first argument, [an infinite family](notes/2026-12-14-single-return.md) passes every first-input projection test, including identity, yet cannot express `λx y.y x`. For a further class, [two adjacent right applications](notes/2026-12-14-single-ending.md) can change the answer.
+For repetition of the first argument, [an infinite family](notes/2026-12-14-single-return.md) passes every first-input projection test, including identity, yet cannot express `λx y.y x`. For `b {t}ᵐ ρₜ(x) {t}ʳ` with m ≥ 2 and r ≥ 1, read a word starting from x. Each L replaces v by t v and each D replaces v by v t. Start with L. [The pair works exactly when](notes/2026-12-14-single-word-decision.md) every prefix has at least as many L's as D's, the whole word has more L's, and either D is absent or the word ends in DD followed by one or more L's.
+
+With just one leading copy, [a different test](notes/2026-12-14-single-one.md) reduces the question to one closed projection after three syntax checks. For example `LLDL` works with one leading and one trailing copy. A second leading copy rules it out.
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -44,7 +46,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 2,435 declarations](results/single-axioms.txt) and replays 232 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 2,622 declarations](results/single-axioms.txt) and replays 257 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 

@@ -98,4 +98,4 @@ In ρₐ(U x) every L appends the selector and every D appends a. The first two 
 
 The [control script](2026-12-14-single-ending.py) instantiates the literal body at each step. Its [results](../results/single-ending.txt) distinguish a miss at an intermediate unary head from a mismatch at the payload. The 471 bounded timeouts are UNKNOWN. For positive examples with q=d−r > 0 the script chooses q−1 upward shifts, using the longer shift on exactly enough occasions to make the new length plus the desired depth divisible by q. Repeated W(K,−) then gives that depth. This is a finite construction for the tested subfamily.
 
-The probe equivalence alone supplies no bound on programs or traces. The next question is whether all balanced words ending in DD then L's with d > 0 and m ≥ 2 admit such a gain even for d ≤ r. The broader question [Q004](../research/questions/Q004.md) remains **open**.
+The probe equivalence alone supplies no bound on programs or traces. [C066](2026-12-14-single-word-decision.md) subsequently constructs such a gain even for d ≤ r under these hypotheses. The broader question [Q004](../research/questions/Q004.md) remains **open**.

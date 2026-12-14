@@ -338,3 +338,59 @@ Choose a fixed appender L with prescribed prefix c,c,e,{K}^(M−3),y,p,{K}^(B−
 Check the selector c on a stack beginning c by two U steps. It selects slot i, erases the successor and leaves the rest. T T uses p, T L uses v at u+B in the last S_L, T P uses y after the M erasures, and F K K uses e on a list beginning with S after K fires. All reset computations must preserve the final T literally or by congruence.
 
 Finally use the chain g, a copies of K, U, b copies of K, U, U P, V with receiver U and g=U ([N−B](U R)). Choose a positive odd and large enough. The first stages leave U Z with Z=Uʲ ([ad−t]ρ_g(x)). The control sequence before the g's consists of even-length blocks of pairs, with K always paired with K. After the resets the first g and one more argument expose T on [N−B](U R), with the first two Z's selected, leaving Z with B+3M−2 operands starting R,R. Use SingleWordStock.powers to gain αj and leave ad−t+1 arguments in total, counting the other r+n−2. Thus n=ad−t+3−B−3M−αj+2−r and the result has head x with C operands. Check r=1, m=2, j=0 and independently exercise all four resets and exits. Combine with the three other endings and the score check as a Boolean decision for all bare-list words with m ≥ 2.
+
+### Which short leading lists still obstruct exchange?
+
+Use bare words with m ≤ 1 and r ≥ 1. Test the following sufficient negative criterion. Start with LD, or an arbitrary prefix ending DD followed by LD. From there append single L or LD pieces in any order. At m=0,r=1 allow instead any prefix ending with a run of exactly two D's, then the same optional pieces. A final DD already fails closed exchange by C062. In all other cases aim to exclude both closed exchange and open composition. No balance assumptions.
+
+Adapt the validity proof of C064. For a reaching U, an arbitrary prefix on a valid input either remains valid or is a whole word applied to some input reaching bare F. Thus DD restores validity using SingleSeed.holds or SingleHeat.holds on that word with two extra D's. At m=0,r=1 a final LDD also reaches partial U by one U call, so cannot reach bare F. Otherwise take a subsequent LD. For any valid p, a p a is valid by the ordinary rule unless p reaches F. In that case SingleWordTest.suffixZero or suffixOne supplies the late alternative. In either case it reaches a partial U. From a valid nonbare result any next L or LD produces another such result. At X start with the last D and argue as in C064.
+
+For a body ending in LD the middle has the form R=a y a. Extend the pairing argument by selective replacement of **both** operands in a y a if it hits. In U R a X the first two operands supplied to a are headed by R, so the call hits. Keep this step distinct from the case ending L and from a final DD. Use the same closed and open tests as C064. Check the grammar and all endpoints independently including LLDDL at both (0,1) and (0,2), LLDL and LDLL.
+
+### A uniform converse from one gain with one leading copy
+
+Test the whole bare m=1 family, r≥1. Use the C061 prefix and total balance check, C062's final DD exclusion and C067's LD obstruction. For every word passing these tests and containing D, aim to prove equivalence with the C065 probe J(n−l)>D+r. This includes words ending in an isolated D. Thus d>r would suffice throughout. No conclusion for arbitrary trees on the repeated letter.
+
+At a=U strip the prefix through the last DD if any. That prefix H exposes x with a fixed t extra operands without any trigger, by SingleSeed.holds on the marked input. Indeed it starts internally saturated and every U step supplies at least three operands. There is no K. Delete the two arbitrary inputs and transport the raw path through SingleProbe.Matches. This also works at m=0,r≥2. Use H(x)=x,t=0 for the empty prefix.
+
+The remaining word is a sequence of A(v)=U v and B(v)=U v U, starting with A, interpreting each LD as B. Each layer T over v has a selector T ([b]p) on ε further operands giving p v. At A take b=M and ε=1. At B use ε=0 since B(v)y gives ρ_v(y) v ρ_v(v) {v}^(2r−1), and take b to be one less than the resulting length on y. Induct along the sequence. At A, applying the whole word at U v on a trigger adds JM+D+1 operands starting v. At B, use the fixed length on y to repeat in any word. At k=0 terminal D, the whole word at U v already adds JM+D on an empty stack. In both shapes the last added slot at the required number of triggers is v.
+
+Compose selectors [b](U p) to remove all layers down to U H(x). Each use replaces 2+ε slots by M+1 starting p, gain M−1−ε ≥ 0. End with K or [M](U K), gaining r−2 or r−1 in every case. This simplifies the boosts of the earlier argument by treating r=1 and r>1 uniformly. Use the consecutive shifts from two W stages, the seed W(U K,U K), and the downward shift from deep projections to obtain all depths using C065. For L endings delayed exchange uses the old J−1 chain. For D endings instead use d−1 boost pairs of suitable gains (zero triggers), K stages before, U f after, projection receiver erasing all controls. Leave one final f. With delayed exchange and packing, one step of peeling now works on either A or B. Obtain every delayed pass to H and U H. Repeat H exactly J times on [Jt]x to obtain passes to x and U x, then C065's composition plus C047. Check closure, both endpoints, arbitrary r including one, and the exact gain criterion. Next test if the probe exists automatically.
+
+### Is the one-leading projection automatic for words ending L, r≥2?
+
+Use C068. Take physical m=1,r≥2, d=J−D>0, nonnegative prefixes and the checks, D≥1, last letter L. Seek unbounded closed actions. Let M=1+r, B=M+r, C=JM+D, one less than in C066. Call the penultimate value of the mixed sequence Z(x), so ρ_U(x)=U Z(x). Set n₀=C−r, N=Jh+D+B, h the length of a fixed appender L*.
+
+Use the consecutive shifts of C068 to cut any positive number of leading entries from a fixed appender as in C066. Start with H(K,K)=W(U K,U K). At terminal L, W(U q,A) with one dummy from A as trigger gives C+1 slots ending in q before the old tail. Cut_(C−1) leaves a dummy then q, and Cut_1 after all prepends removes the dummy. At terminal LD no dummy is necessary as C slots end in q without a trigger. Choose the total length before specifying the prefix.
+
+For terminal L use Φ_P on n₀ operands, yielding x when started at [db]x for odd b. Use [M]E for the innermost selector in OneRamp, E=H(K,K) with 2d−1 shifts. For E length s choose among 2d consecutive values to arrange db=n₀+C+g−2+t+s. The outermost P must be [M]Q with Q increasing length on one trigger by l, either Q=E with l=s if there is just one A, or Q=U p with l=M otherwise. Choose old R so Z(x) R on B+3M−3 further operands gives x with a fixed e operands. If only one A take any R since Z(x)=H(x), otherwise use OneRamp.lift on the shorter sequence and the final [M]K selector.
+
+Set V=U L*, T=ρ_V(Φ_P([db](U Z))), F=U T. Then T appends S=S_(L*)^w,Z,ρ_Z(L*),{Z}ʳ,{L*}^(r−1) of length N. Prescribe the following one-based slots in S_(L*). Choose u=2M+6, i=N+u−1, t₀=JN+D+B, h≥u+B+2. Use c=U ([i+2M−3]K), λ(n)=n−i−2. On n operands starting c two U calls and padding select slot i and discard the successor leaving n−i−1. Set
+
+    1,2          c
+    3            e₀=[t₀+M−4]U
+    M+1          y=[N+M−3+l]U
+    u−M,u−M+1    α=[λ(t₀+M−2)]U
+    u            p=[λ(2N−1)+r−1]U
+    u+B          v=[λ(h+N+2M−2)]U
+
+At F K z get T {T}ʳ and apply T T through c on S,S[2..]. The p selection leaves [r−2]U, returning F. At F U z get z on S^w,T,ρ_T(T),{T}^(2r−1) with t₀ operands. At z=K, c receives e₀ first then e₀ on t₀+M−3 ending T gives F. At z=U the second c receives c,ρ_c(e₀),{c}ʳ and the old stack from position 4, t₀+M−2 inputs. The second S begins at N+1 or N+2 in S^w by balance, so c selects α. For F (U q) z get T q on 2M−1 further operands ending T. At q=P the M erasures give Q on y, hence y has N+M−2+l operands ending T. At q=L* the stack before selection by c is S_(L*),S[2..] and the extras. Slot i selects v and returns F.
+
+Take g₀=U ([N−B](U R)). Use receiver U and coefficients g₀, {K}ᵃ, U, {K}ᵇ, U, U P, V for arbitrarily large odd a. Thus Z=Z([ad]ρ_g₀(x)). The reversed control blocks up to g₀ have even lengths in pairs of blocks. A first U meets U or K. Others permit any partner. On g₀ and one trigger select Z after N−B slots, giving Z R with B+3M−3 more and thus [ad]ρ_g₀(x) with e. Choose n=ad+3−e−r so e+r+n−2=ad+1. This gives x with C+1 operands. Check a full raw execution, α positions and both kinds of Q. Test r=2, d=1 and both second letters.
+
+### One leading copy and a terminal LD, r≥2
+
+Suppose the C068 checks pass. Use the final-D action without a trigger. Aim to prove an unbounded gain with a fixed residual C=JM+D, M=1+r and B=M+r. The following controls avoid a special construction at r=2.
+
+A letter A=U(v) acts on a selector and one trigger with M+1 operands ending v,v. A letter B'=U(v)U acts on a selector alone with j=Jq+D+B operands ending v,v. Here q=M after A and q is the preceding such width after B'. The length follows from C068. Use j=M+1 for A. The two controls are U([j−2]K), U([j−1](U p)). Widths are at least two apart by the modulus J and the gap from M+1. Bound them by a computable function of w.
+
+Let a state F be stable if it returns after K with every partner, U U, and each of those controls with every partner. Build an operation x↦f(x) by sending it to any old receiver, with the guarantee that a stable state reached by the receiver persists. Use composition. Each C068 phase pair adds s or s+1 arguments (s=small). The selector may be chosen with outermost [j−1](U p) matching the final B'. Thus the two blocks always return the state. Get Pad(n) by choosing 2d−1 phases to make n plus the cumulative increments a multiple of 2d, then using the corresponding even K run in front. Similarly get any single allowed coefficient followed by Pad(n) by choosing an odd K run. In reverse control order this yields K blocks then copies of one coefficient. A U in first position can only meet U, even when r is odd. In particular there is no F U K requirement on the third slot.
+
+After Pad(t) and U the first A stores x exactly. Inductively remove every higher layer with the K control after Pad(C−2) for A and Pad(C−1) for B'. There are two or one final copies of the selector. For the removal of the second layer only, the other control can give U p (U x). This implements First(x)=U x and Last(x)=U L* (U x) since the final B' ensures at least two layers.
+
+Program an appender L* of length h as in C069. For Z=[a]ρ_g(x), A*=[h+2M−2](U Z), Y=U A*, T=U L* (U Y), F=U T, obtain T by g then Pad(a), First, Pad(h+2M−2), First, Last. Acting on y, T gives L* Y ρ_Y(ρ_(L*)(y)) {Y}ʳ {L*}ʳ. The initial slot c=U Q sends L* Y to U Z by two U calls. Hence T writes
+
+    S=(S_(L*))^w, C operands of ρ_Y, Z,ρ_Z(Y),{Z}ʳ,{Y}^(r−1),{L*}ʳ
+    N=Jh+D+C+3r+1.
+
+Choose u at least the largest width plus 2M+6. Prescribe c,c,α,α,p at the same positions as C069. Slot three is free because U in first position meets only U. Prescribe at j−1 and j respectively [N−j+2M−2]U and [N−j+3M−2]U. Check all returns via the same selector and first two copies calculations. Exit g=U ([N−3r−1]K) selects Z on 5r slots after erasing the successor. Include r−2 remaining copies and n=a+2−6r external operands. Result x with C operands. Check literal controls, notably r=2 and r=3. Combine with C069 and the C068 converse to decide the entire m=1,r≥2 family.

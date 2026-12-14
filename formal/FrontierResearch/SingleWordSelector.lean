@@ -77,4 +77,75 @@ theorem twice (v : Layout d l) (w : Writes f (dataList s a l z)) :
     rw [List.length_drop,List.length_append,b,skipN];omega
   exact k
 
+theorem small (v : Layout d l) (w : Writes f (dataList s a l z)) (m : s.m=2) :
+    Conv (f ⬝ f) (pad (2*M s-3) (U s)) := by
+  obtain ⟨t,r,h⟩ := twice v w
+  have := M3 d
+  have := Hlow d
+  have := Nlow d
+  rw [p,if_pos m] at h
+  exact h.trans (SingleSpot.extra (by omega))
+
+theorem big (v : Layout d l) (w : Writes f (dataList s a l z)) (m : 3 ≤ s.m) :
+    Conv (f ⬝ f) (pad (s.m-3) (A d)) := by
+  obtain ⟨t,r,h⟩ := twice v w
+  have := M3 d
+  have := Hlow d
+  have := Nlow d
+  rw [p,if_neg (show s.m ≠ 2 by omega)] at h
+  exact h.trans (SingleSpot.extra (by omega))
+
+theorem main (v : Layout d l) (h : Writes a l)
+    (w : Writes f (dataList s a l z)) (x : T 1) :
+    Conv (U s ⬝ f ⬝ (U s ⬝ a) ⬝ x) (U s ⬝ f) := by
+  obtain ⟨r,b,q,g⟩ := place d w a x
+  have m := M3 d
+  have u := Nlow d
+  have i := Hlow d
+  have k := B4 d
+  let t := dataList s a l z
+  have sizeT : t.length=N d := length v _ _
+  obtain ⟨j,e⟩ : ∃ j, t = c d :: j := by
+    obtain ⟨_,u⟩ := begins v a z
+    exact ⟨_,u⟩
+  have jlen : j.length+1=N d := by rw [e,List.length_cons] at sizeT;exact sizeT
+  have hit : Hit t (N d-d.h+(M s+1)) (late d) := lateHit v a z
+  rw [e] at hit
+  have mid : Hit j (N d-d.h+M s) (late d) := hit
+  have pos : Hit (l ++ (j ++ r)) (skipN d) (late d) :=
+    SingleSpot.left _ (SingleSpot.right _ mid) (by rw [v.length,skipN];omega)
+  have head : Hit l 0 (c d) := by obtain ⟨_,b⟩ := v.start;exact ⟨_,b⟩
+  have n : (l ++ (j ++ r)).length = d.h+N d+2*M s-2 := by
+    rw [List.length_append,List.length_append,v.length];omega
+  have f' : skipN d+2 < (l ++ (j ++ r)).length := by rw [n,skipN];omega
+  change Conv _ (app a (t ++ r)) at g
+  rw [e,List.cons_append,app] at g
+  refine g.trans ((SingleList.take (h _) (j ++ r)).trans
+    ((select d (SingleSpot.right _ head) pos (Nat.le_of_lt f')).trans ?_))
+  exact SingleSpot.leave (SingleSpot.after (SingleSpot.keep l (SingleSpot.keep j q)) f')
+    (by rw [List.length_drop,n,skipN];omega)
+
+theorem adjust (v : Layout d l) (w : Writes f (dataList s a l z)) (x : T 1) :
+    Conv (U s ⬝ f ⬝ (U s ⬝ SingleWordAdjust.P d.b) ⬝ x) (U s ⬝ f) := by
+  obtain ⟨r,b,q,g⟩ := place d w (SingleWordAdjust.P d.b) x
+  have m := M3 d
+  have u := Nlow d
+  have i := Hlow d
+  have k := B4 d
+  let t := dataList s a l z
+  have sizeT : t.length=N d := length v _ _
+  have hit : Hit t (M s) (y d) := firstHit _ _ _ v.atY
+  have n : (t++r).length=N d+2*M s-1 := by rw [List.length_append,sizeT];omega
+  obtain ⟨j,e⟩ := SingleSpot.right r hit
+  have jl := congrArg List.length e
+  rw [List.length_drop,n,List.length_cons] at jl
+  have endJ := SingleSpot.after (SingleSpot.keep t q) (n := M s) (by omega)
+  rw [e] at endJ
+  have f' := SingleSpot.lastOne endJ (by omega)
+  obtain ⟨l,h,c⟩ := unpack (SingleWordAdjust.adds d.v d.b.headed (y d))
+  have s' := SingleDeck.discard d.b.a (t++r) (d := M s) (by omega)
+  rw [e,app] at s'
+  refine g.trans (s'.trans ((SingleList.take c j).trans ?_))
+  exact SingleSpot.leave (SingleSpot.keep l f') (by rw [List.length_append,h];omega)
+
 end FrontierResearch.SingleWordSelector

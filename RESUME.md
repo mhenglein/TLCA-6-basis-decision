@@ -1,12 +1,12 @@
 # TLCA 6 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-6-basis-decision/tree/0c0b348fff58522f87c2afdf84375926ce5701bf) · [Research issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Previous snapshot](https://github.com/mhenglein/TLCA-6-basis-decision/tree/1883274b034b4e8a54df0ca29dccd3dd629a81f1)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-6-basis-decision/tree/14be514156d1d47b8564decbad0584ae5a33f6bf) · [Research issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Previous snapshot](https://github.com/mhenglein/TLCA-6-basis-decision/tree/440d1e4aad8ace30336e16198af21e998d344578)
 
-Main includes the verified work through `f6186e5f3f3289715e7216ca27a71a0ffcba4147` and supersedes the earlier draft for those results. This snapshot uses research revision `f6186e5f3f3289715e7216ca27a71a0ffcba4147`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `7c11af4c59bad7fa3da0cece82b52fb1fce95865` and supersedes the earlier draft for those results. This snapshot uses research revision `0076fce8bcd352397f6c2f311ad8493bc6dae040`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-C064 excludes a solitary last D before the final run of L letters. For the multiple-D case of C065 test the proposed gain construction for 1 ≤ d ≤ r. Check the word hypotheses before adding it to the main inventory. Q004 and Q005 remain open.
+Check the gain construction for a final L and the proposed decision for one leading and at least two trailing copies. Rerun the literal word controls and both audits. Separate the case with just one trailing copy.
 
 ## Verification
 
@@ -20,12 +20,35 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/FrontierResearch/SingleWordAdjust.lean`
-- `formal/FrontierResearch/SingleWordConfig.lean`
-- `formal/FrontierResearch/SingleWordCut.lean`
-- `formal/FrontierResearch/SingleWordList.lean`
-- `formal/FrontierResearch/SingleWordPayload.lean`
-- `formal/FrontierResearch/SingleWordPhase.lean`
-- `formal/FrontierResearch/SingleWordPrescribe.lean`
-- `formal/FrontierResearch/SingleWordSelector.lean`
+- `formal/AxiomAudit.lean`
+- `formal/FrontierResearch/SingleFinalDecision.lean`
+- `formal/FrontierResearch/SingleFinalExit.lean`
+- `formal/FrontierResearch/SingleFinalFlow.lean`
+- `formal/FrontierResearch/SingleFinalLayout.lean`
+- `formal/FrontierResearch/SingleFinalPad.lean`
+- `formal/FrontierResearch/SingleFinalPair.lean`
+- `formal/FrontierResearch/SingleFinalPeel.lean`
+- `formal/FrontierResearch/SingleFinalPieces.lean`
+- `formal/FrontierResearch/SingleFinalReset.lean`
+- `formal/FrontierResearch/SingleFinalValue.lean`
+- `formal/FrontierResearch/SingleFinalWidth.lean`
+- `formal/FrontierResearch/SingleRackConfig.lean`
+- `formal/FrontierResearch/SingleRackCut.lean`
+- `formal/FrontierResearch/SingleRackExit.lean`
+- `formal/FrontierResearch/SingleRackLayer.lean`
+- `formal/FrontierResearch/SingleRackLayout.lean`
+- `formal/FrontierResearch/SingleRackPrescribe.lean`
+- `formal/FrontierResearch/SingleRackProgram.lean`
+- `formal/FrontierResearch/SingleRackReturn.lean`
+- `formal/FrontierResearch/SingleRackSelect.lean`
+- `formal/FrontierResearch/SingleRackStart.lean`
+- `formal/FrontierResearch/SingleRackTuning.lean`
+- `formal/FrontierResearch/SingleRackValue.lean`
+- `formal/audit.json`
+- `notes/2026-12-14-single-ld.md`
+- `notes/2026-12-14-single-ld.py`
+- `notes/2026-12-14-single-rack.md`
+- `notes/2026-12-14-single-rack.py`
 - `notes/2026-12-14-single-route.md`
+- `results/single-ld.txt`
+- `results/single-rack.txt`
