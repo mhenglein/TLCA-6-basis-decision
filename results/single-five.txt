@@ -1,0 +1,11 @@
+checker SHA-256 2a2226c2f91ccde06722329427e7f9fc1f6a5b922987846672076520988a86cc
+limits: nodes 220000 frames 8192 row 128
+width 219 programmed positions 7 29 42 53 59 89 105 129 160 176 179 200 203 206 209 212
+width 645 programmed positions 55 123 253 264 270 339 626 629 632 635 638
+D leaves 45582 K 43204 U 2378
+D prefix SHA-256 c24b7ad87cd6c125e5a3000dfe96aa218a6ecfb52191509df2ab7e7e9daec246
+D F X X -> F PASS, grouped steps 19910109464840830
+D F X Y Z -> F Z PASS, grouped steps 19910109464840830
+three erasures and decoder PASS, grouped steps 101343826
+table checks PASS, 14 inner and 10 outer
+replay PASS, rows 172913 positive 169831 max operations per row 9 nodes 185374
