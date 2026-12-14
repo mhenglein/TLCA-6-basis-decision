@@ -1715,14 +1715,15 @@
       "status": "established",
       "path": "research/claims/C057.md",
       "owner": "",
-      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
+      "next_step": "Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.",
       "depends_on": [
         "C038",
         "C040",
         "C042",
         "C044",
         "C054",
-        "C055"
+        "C055",
+        "C059"
       ],
       "evidence": [
         "notes/2026-12-14-single-powers.md",
@@ -1760,6 +1761,40 @@
         "formal/FrontierResearch/SingleDirect.lean",
         "formal/FrontierResearch/SingleRecognize.lean",
         "formal/FrontierResearch/SingleSimple.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "Closed gain with no leading copies",
+      "status": "established",
+      "path": "research/claims/C059.md",
+      "owner": "",
+      "next_step": "Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.",
+      "depends_on": [
+        "C044",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-powers.py",
+        "notes/2026-12-14-single-nolead.py",
+        "results/single-nolead.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleList.lean",
+        "formal/FrontierResearch/SingleLine.lean",
+        "formal/FrontierResearch/SingleGrid.lean",
+        "formal/FrontierResearch/SingleLift.lean",
+        "formal/FrontierResearch/SingleDeck.lean",
+        "formal/FrontierResearch/SingleRamp.lean",
+        "formal/FrontierResearch/SingleSchedule.lean",
+        "formal/FrontierResearch/SingleStrip.lean",
+        "formal/FrontierResearch/SingleExit.lean",
+        "formal/FrontierResearch/SingleNoLead.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

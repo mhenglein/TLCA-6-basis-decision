@@ -238,11 +238,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C057: Exact decision for all repeated-first powers](../research/claims/C057.md) (established)
   - Owner: unassigned
-  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
+  - Next: Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.
 
 - [C058: Decision without a direct self argument](../research/claims/C058.md) (established)
   - Owner: unassigned
   - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
+
+- [C059: Closed gain with no leading copies](../research/claims/C059.md) (established)
+  - Owner: unassigned
+  - Next: Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.
 
 ## Experiments
 

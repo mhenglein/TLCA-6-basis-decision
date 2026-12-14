@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,825 audited declarations](../results/single-axioms.txt) across 163 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,930 audited declarations](../results/single-axioms.txt) across 173 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -79,6 +79,7 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleParity](FrontierResearch/SingleParity.lean) gives a [leaf criterion](../notes/2026-12-14-single-parity.md) given any projection of depth at least two. [SinglePump](FrontierResearch/SinglePump.lean) characterizes unbounded depth by [net arity](../notes/2026-12-14-single-gain.md). [SingleGain](FrontierResearch/SingleGain.lean) and [SingleLeading](FrontierResearch/SingleLeading.lean) apply it to both orders and the earlier-repeat powers. [SingleEqual](FrontierResearch/SingleEqual.lean) resolves [J = R = 1](../notes/2026-12-14-single-even.md) for every leading count.
 - [SingleThreshold](FrontierResearch/SingleThreshold.lean) proves [the net arity criterion](../notes/2026-12-14-single-threshold.md) at arbitrary last multiplicity. `last` includes the complete shape reduction. `bounded` gives a universal inequality under the order and parity hypotheses. Neither Q004 nor Q005 is settled in general.
 - [SingleBuried](FrontierResearch/SingleBuried.lean) forces a positive depth for every visible operator on a nested family. [SingleShield.branches](FrontierResearch/SingleShield.lean) completes the two-branch exclusion. [SingleDirect](FrontierResearch/SingleDirect.lean) exhausts the earlier-repeat syntax with no direct self argument. [SingleSimple](FrontierResearch/SingleSimple.lean) checks the [combined test](../notes/2026-12-14-single-direct.md) and the implication from finite simple typing. Its sufficiency proof takes [SingleRecognize.Powers](FrontierResearch/SingleRecognize.lean) as a premise supplied by the [ordinary construction](../notes/2026-12-14-single-powers.md).
+- [SingleNoLead.complete](FrontierResearch/SingleNoLead.lean) verifies the positive powers with no leading copies, J ≥ 1 and r ≥ 2. [SingleList](FrontierResearch/SingleList.lean) handles arbitrary operands and conversions, [SingleSchedule](FrontierResearch/SingleSchedule.lean) checks each reset and [SingleExit](FrontierResearch/SingleExit.lean) proves strict gain.
 
 ## Why this model covers ordinary inputs
 
