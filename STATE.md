@@ -16,7 +16,7 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C041](research/claims/C041.md) decides arbitrary blocks when the inner child is last. [C042](research/claims/C042.md) rules out unbounded prefix and iterate families. [C043](research/claims/C043.md) gives a positive family with the first parameter repeated, covering `b (t (t x)) t` with arbitrary leading copies and further nested t applications. [C044](research/claims/C044.md) extends the construction to any positive trailing count below the number of nested applications. One closed projection is the exact remaining test for that whole family.
 
-[C045](research/claims/C045.md) reduces every remaining last-repeat shape, and the C044 family, to a [single head trace](notes/2026-12-14-single-tail.md). The existence of a witness in general remains **open**. See the [proofs and limits](notes/2026-12-14-single.md), [construction](notes/2026-12-14-single-series.md), [review](reviews/2026-12-14-single.md) and [2,121-declaration replay](results/single.json). These results are separate from the five papers.
+[C045](research/claims/C045.md) reduces every remaining last-repeat shape, and the C044 family, to a [single head trace](notes/2026-12-14-single-tail.md). The existence of a witness in general remains **open**. See the [proofs and limits](notes/2026-12-14-single.md), [construction](notes/2026-12-14-single-series.md), [review](reviews/2026-12-14-single.md) and [2,435-declaration replay](results/single.json). These results are separate from the five papers.
 
 [C046](research/claims/C046.md) excludes both orders of `a x (aⁿ d)` for n ≥ 1. [C047](research/claims/C047.md) proves that the fixed target `λa b y x.a x (b y)` tests every K and ternary pair. Its representability remains undecidable on unrestricted inputs. [C048](research/claims/C048.md) proves that `b (t x) b` works, completing [all 180 four-leaf bodies](notes/2026-12-14-single-four.md) using all three names. Exactly three work.
 
@@ -33,6 +33,12 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 [C058](research/claims/C058.md) extends that decision beyond simple typing. For earlier repetition, rule out a direct operand equal to its own repeated head. For last repetition, rule out the literal x x. The [Boolean test](formal/FrontierResearch/SingleSimple.lean) has an unconditional negative direction under this syntax promise. Its positive direction uses C057.
 
 [C059](research/claims/C059.md) verifies the zero-leading construction in Lean for all J ≥ 1 and r ≥ 2. [C060](research/claims/C060.md) checks all remaining leading counts, so [SinglePowers](formal/FrontierResearch/SinglePowers.lean) proves the full decision and its typed corollary. In particular the intersection of [Q004](research/questions/Q004.md) and [Q005](research/questions/Q005.md) is decided in Lean. Both questions separately remain **open**.
+
+[C061](research/claims/C061.md) goes beyond the syntax promise. For the [specified path](notes/2026-12-14-single-word.md) from x, count t v as +1 and v t as −1, from the inside out. A negative prefix or a nonpositive total rules out completeness. In two families a positive total up to the trailing count also fails. No general converse is known.
+
+[C062](research/claims/C062.md) removes the weight bound for both endings by testing closed exchange. It allows arbitrary leading trees at m ≥ 2 and a sequence of [sections with different coefficients](notes/2026-12-14-single-return.md). [C063](research/claims/C063.md) proves that open exchange and every closed first-input projection can coexist with failure of open composition and closed exchange.
+
+For literal lists with m ≥ 2, [C064](research/claims/C064.md) excludes a single D before the final L's. With two or more consecutive D's instead, [C065](research/claims/C065.md) gives an [exact gain condition](notes/2026-12-14-single-ending.md) under nonnegative prefix balances and positive total d. All d > r work here. The global decision problem remains **open**.
 
 [C039](research/claims/C039.md) proves the arity bound for [βη](research/questions/Q006.md) and gives a proper pair on which the two conventions differ. This ordinary argument leaves the βη decision question open. See the [readings, public release checks and gaps](reviews/2026-12-13-variants.md).
 

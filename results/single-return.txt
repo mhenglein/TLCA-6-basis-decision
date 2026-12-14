@@ -1,0 +1,15 @@
+group rules U trials unknown visible direct extended extension_unknown
+last 30 391 96173 3543 3131 18836 3081 0
+short 6 80 19222 271 665 4003 652 0
+sections 12 156 38472 2004 1206 7250 1192 0
+internal 6 80 19222 643 602 3627 587 0
+outside ending-L X 7 F 4
+outside unmatched-coefficients X 8 F 5
+case m r E0 E1 E2 E(m+r) E((r+3)r) exchange
+separate 2 1 19 1 7 13 19 61
+separate 2 2 29 1 8 22 64 127
+separate 3 1 29 1 8 22 22 92
+separate 4 3 71 1 11 61 171 381
+separate 6 2 89 1 12 78 100 375
+separate 5 7 181 1 16 166 1036 1726
+separate 9 12 505 1 25 481 4297 7345

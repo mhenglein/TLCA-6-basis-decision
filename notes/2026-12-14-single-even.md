@@ -49,4 +49,4 @@ The Lean proof does not rely on these reported counts. [SingleEval](../formal/Fr
 
 ## Replay and scope
 
-Run `python3.12 -B notes/2026-12-14-single-even.py`. The [independent reducer](2026-12-14-single-even.py) checks the net and bare heads on literal K,U trees at each even m from 2 to 26. The [recorded step counts](../results/single-even.txt) use distinct inert arguments. All unbounded quantifiers are handled by the proof. The question for larger trailing counts at J ≤ R is still open.
+Run `python3.12 -B notes/2026-12-14-single-even.py`. The [independent reducer](2026-12-14-single-even.py) checks the net and bare heads on literal K,U trees at each even m from 2 to 26. The [recorded step counts](../results/single-even.txt) use distinct inert arguments. All unbounded quantifiers are handled by the proof. The question for larger trailing counts at J ≤ R was open at this stage. [C060](../research/claims/C060.md) now settles it positively.

@@ -1,0 +1,9 @@
+4095 scores agree with independent cancellation
+mode rules traces visible bare UNKNOWN action_UNKNOWN
+bare 40 94200 19107 592 2092 0
+lastD 24 56520 10938 380 1920 0
+endDD 12 28260 5895 187 417 0
+outside 1 LLD ('X', 8) ('f', 9)
+outside 0 LDL ('X', 2) ('f', 2)
+outside 1 LDL ('X', 5) ('f', 3)
+outside 2 LDL ('X', 7) ('f', 4)
