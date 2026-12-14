@@ -94,6 +94,15 @@ import FrontierResearch.SingleGuard
 import FrontierResearch.SingleHarness
 import FrontierResearch.SingleHead
 import FrontierResearch.SingleHeat
+import FrontierResearch.SingleHitDecision
+import FrontierResearch.SingleHitEmit
+import FrontierResearch.SingleHitGrammar
+import FrontierResearch.SingleHitOrdinary
+import FrontierResearch.SingleHitPrefix
+import FrontierResearch.SingleHitReplay
+import FrontierResearch.SingleHitSpecial
+import FrontierResearch.SingleHitTargets
+import FrontierResearch.SingleHitValid
 import FrontierResearch.SingleHot
 import FrontierResearch.SingleInitial
 import FrontierResearch.SingleInside
@@ -1816,6 +1825,50 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleHeat.holds
 #print axioms FrontierResearch.SingleHeat.hidden
 #print axioms FrontierResearch.SingleHeat.zero
+#print axioms FrontierResearch.SingleHitDecision.pair
+#print axioms FrontierResearch.SingleHitDecision.standard
+#print axioms FrontierResearch.SingleHitDecision.denied
+#print axioms FrontierResearch.SingleHitDecision.excluded
+#print axioms FrontierResearch.SingleHitEmit.join
+#print axioms FrontierResearch.SingleHitEmit.tail
+#print axioms FrontierResearch.SingleHitEmit.before
+#print axioms FrontierResearch.SingleHitEmit.fireB
+#print axioms FrontierResearch.SingleHitEmit.stock
+#print axioms FrontierResearch.SingleHitEmit.emit
+#print axioms FrontierResearch.SingleHitEmit.all
+#print axioms FrontierResearch.SingleHitGrammar.reflect
+#print axioms FrontierResearch.SingleHitGrammar.fire
+#print axioms FrontierResearch.SingleHitGrammar.eq
+#print axioms FrontierResearch.SingleHitGrammar.hit
+#print axioms FrontierResearch.SingleHitGrammar.later
+#print axioms FrontierResearch.SingleHitOrdinary.ordinary
+#print axioms FrontierResearch.SingleHitOrdinary.onLeft
+#print axioms FrontierResearch.SingleHitOrdinary.atX
+#print axioms FrontierResearch.SingleHitOrdinary.partial1
+#print axioms FrontierResearch.SingleHitOrdinary.atU
+#print axioms FrontierResearch.SingleHitOrdinary.middle
+#print axioms FrontierResearch.SingleHitPrefix.laterStack
+#print axioms FrontierResearch.SingleHitPrefix.afterU
+#print axioms FrontierResearch.SingleHitPrefix.noBad
+#print axioms FrontierResearch.SingleHitPrefix.extend
+#print axioms FrontierResearch.SingleHitReplay.body
+#print axioms FrontierResearch.SingleHitReplay.parts
+#print axioms FrontierResearch.SingleHitReplay.simulate
+#print axioms FrontierResearch.SingleHitReplay.replay
+#print axioms FrontierResearch.SingleHitReplay.operands
+#print axioms FrontierResearch.SingleHitReplay.again
+#print axioms FrontierResearch.SingleHitSpecial.returns
+#print axioms FrontierResearch.SingleHitSpecial.finish
+#print axioms FrontierResearch.SingleHitSpecial.exceptional
+#print axioms FrontierResearch.SingleHitTargets.closed
+#print axioms FrontierResearch.SingleHitTargets.composition
+#print axioms FrontierResearch.SingleHitValid.fromValid
+#print axioms FrontierResearch.SingleHitValid.prior
+#print axioms FrontierResearch.SingleHitValid.apply
+#print axioms FrontierResearch.SingleHitValid.first
+#print axioms FrontierResearch.SingleHitValid.select
+#print axioms FrontierResearch.SingleHitValid.invert
+#print axioms FrontierResearch.SingleHitValid.keep
 #print axioms FrontierResearch.SingleHot.init
 #print axioms FrontierResearch.SingleHot.begin
 #print axioms FrontierResearch.SingleHot.stackHot
