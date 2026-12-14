@@ -264,6 +264,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Find a change of head that suffices for composition when projections are available.
 
+- [C064: A single final D before L blocks closed exchange and open composition](../research/claims/C064.md) (established)
+  - Owner: unassigned
+  - Next: Test what the invariant permits with zero or one leading slot.
+
+- [C065: Multiple final D letters before L reduce completeness to one gain test](../research/claims/C065.md) (established)
+  - Owner: unassigned
+  - Next: Test for a uniform action when the balance is positive and no larger than the trailing count.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
