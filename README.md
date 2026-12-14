@@ -28,7 +28,7 @@ With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity
 
 For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
 
-If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. Lean checks the exclusions. The [general positive construction](notes/2026-12-14-single-powers.md) is an ordinary proof.
+If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. [Lean checks both directions](formal/FrontierResearch/SinglePowers.lean), including a [larger class defined by syntax](research/claims/C060.md).
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -42,7 +42,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 1,825 declarations](results/single-axioms.txt) and replays 163 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 2,121 declarations](results/single-axioms.txt) and replays 197 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
