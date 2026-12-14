@@ -300,6 +300,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether this extra rejection and the three word checks suffice at zero leading and two or more trailing copies.
 
+- [C073: With no leading and at least two trailing copies, four checks and one projection suffice and are necessary](../research/claims/C073.md) (established)
+  - Owner: unassigned
+  - Next: Supply the strict gain from the first three tests, including the LLD exclusions.
+
+- [C074: Four word checks decide every zero-leading rule with at least two trailing copies](../research/claims/C074.md) (established)
+  - Owner: unassigned
+  - Next: Decide the zero-leading, one-trailing case, including its excess-one corner.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.",
       "depends_on": [
         "C035",
         "C036",
@@ -1108,7 +1108,9 @@
         "C070",
         "C071",
         "C072",
-        "C073"
+        "C073",
+        "C074",
+        "C075"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1141,7 +1143,9 @@
         "notes/2026-12-14-single-ld.md",
         "notes/2026-12-14-single-cycle.md",
         "notes/2026-12-14-single-hits.md",
-        "notes/2026-12-14-single-blank.md"
+        "notes/2026-12-14-single-blank.md",
+        "notes/2026-12-14-single-zero.md",
+        "notes/2026-12-14-single-unit.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1386,7 +1390,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.",
       "depends_on": [
         "C041",
         "C042",
@@ -1591,7 +1595,7 @@
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.",
       "depends_on": [
         "C045"
       ],
@@ -1643,7 +1647,7 @@
       "status": "established",
       "path": "research/claims/C054.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.",
       "depends_on": [
         "C044",
         "C045",
@@ -1701,7 +1705,7 @@
       "status": "established",
       "path": "research/claims/C056.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.",
       "depends_on": [
         "C041",
         "C045",
@@ -2324,6 +2328,118 @@
         "formal/FrontierResearch/SingleBlankPass.lean",
         "formal/FrontierResearch/SingleBlankCompose.lean",
         "formal/FrontierResearch/SingleBlankCriterion.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "Four word checks decide every zero-leading rule with at least two trailing copies",
+      "status": "established",
+      "path": "research/claims/C074.md",
+      "owner": "",
+      "next_step": "Decide the zero-leading, one-trailing case, including its excess-one corner.",
+      "depends_on": [
+        "C060",
+        "C072",
+        "C073"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-zero.md",
+        "notes/2026-12-14-single-zero.py",
+        "notes/2026-12-14-single-zero-literal.py",
+        "results/single-zero.txt",
+        "results/single-zero.tsv",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleZeroFlow.lean",
+        "formal/FrontierResearch/SingleZeroCorrect.lean",
+        "formal/FrontierResearch/SingleZeroStock.lean",
+        "formal/FrontierResearch/SingleZeroPrescribe.lean",
+        "formal/FrontierResearch/SingleZeroSelector.lean",
+        "formal/FrontierResearch/SingleZeroPeel.lean",
+        "formal/FrontierResearch/SingleZeroReceive.lean",
+        "formal/FrontierResearch/SingleZeroFrame.lean",
+        "formal/FrontierResearch/SingleZeroList.lean",
+        "formal/FrontierResearch/SingleZeroEntries.lean",
+        "formal/FrontierResearch/SingleZeroResponse.lean",
+        "formal/FrontierResearch/SingleZeroApply.lean",
+        "formal/FrontierResearch/SingleZeroReset.lean",
+        "formal/FrontierResearch/SingleZeroReturn.lean",
+        "formal/FrontierResearch/SingleZeroExit.lean",
+        "formal/FrontierResearch/SingleZeroGate.lean",
+        "formal/FrontierResearch/SingleZeroAction.lean",
+        "formal/FrontierResearch/SingleZeroRun.lean",
+        "formal/FrontierResearch/SingleZeroLeft.lean",
+        "formal/FrontierResearch/SingleZeroMark.lean",
+        "formal/FrontierResearch/SingleZeroMarked.lean",
+        "formal/FrontierResearch/SingleZeroStart.lean",
+        "formal/FrontierResearch/SingleZeroTwo.lean",
+        "formal/FrontierResearch/SingleZeroRepeat.lean",
+        "formal/FrontierResearch/SingleZeroRight.lean",
+        "formal/FrontierResearch/SingleZeroDecision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "A Boolean test decides every literal word with at least one trailing copy",
+      "status": "established",
+      "path": "research/claims/C075.md",
+      "owner": "",
+      "next_step": "Find exact tests for nonleaf substitutions in the word or the external lists.",
+      "depends_on": [
+        "C066",
+        "C067",
+        "C071",
+        "C074"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-unit.md",
+        "notes/2026-12-14-single-unit.py",
+        "notes/2026-12-14-single-sole-controls.py",
+        "notes/2026-12-14-single-unit-controls.py",
+        "results/single-unit.txt",
+        "results/single-sole-controls.txt",
+        "results/single-unit-controls.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleSoleApply.lean",
+        "formal/FrontierResearch/SingleSoleBase.lean",
+        "formal/FrontierResearch/SingleSoleCorrect.lean",
+        "formal/FrontierResearch/SingleSoleCriterion.lean",
+        "formal/FrontierResearch/SingleSoleFire.lean",
+        "formal/FrontierResearch/SingleSoleGain.lean",
+        "formal/FrontierResearch/SingleSoleLast.lean",
+        "formal/FrontierResearch/SingleSolePair.lean",
+        "formal/FrontierResearch/SingleSolePut.lean",
+        "formal/FrontierResearch/SingleSoleShift.lean",
+        "formal/FrontierResearch/SingleSoleStages.lean",
+        "formal/FrontierResearch/SingleSoleTriple.lean",
+        "formal/FrontierResearch/SingleUnitAction.lean",
+        "formal/FrontierResearch/SingleUnitApply.lean",
+        "formal/FrontierResearch/SingleUnitBase.lean",
+        "formal/FrontierResearch/SingleUnitDecision.lean",
+        "formal/FrontierResearch/SingleUnitEntries.lean",
+        "formal/FrontierResearch/SingleUnitFill.lean",
+        "formal/FrontierResearch/SingleUnitFlow.lean",
+        "formal/FrontierResearch/SingleUnitFrame.lean",
+        "formal/FrontierResearch/SingleUnitFront.lean",
+        "formal/FrontierResearch/SingleUnitLayout.lean",
+        "formal/FrontierResearch/SingleUnitLetters.lean",
+        "formal/FrontierResearch/SingleUnitLong.lean",
+        "formal/FrontierResearch/SingleUnitLongReset.lean",
+        "formal/FrontierResearch/SingleUnitSelect.lean",
+        "formal/FrontierResearch/SingleUnitShort.lean",
+        "formal/FrontierResearch/SingleUnitShortReset.lean",
+        "formal/FrontierResearch/SingleUnitStart.lean",
+        "formal/FrontierResearch/SingleUnitSwitch.lean",
+        "formal/FrontierResearch/SingleUnitTable.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

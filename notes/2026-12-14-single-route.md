@@ -469,3 +469,116 @@ The stages U,U f(selector) give consecutive positive net increments P+δ+t−3 a
 For open composition, select σ(x) from V(x) with a fixed number of additional slots and hand it to any older term p. The endpoint A uses [r]p and one trigger. From any noninitial A, use delayed exchange on the next layer. A B at r≥3 selects its final h. At r=2 a B can pass to its predecessor whenever the latter admits selectors with arbitrarily large extra counts. The first B immediately after A is special. At terminal D, Q can be any older term by taking y=[P]Q. Choose Q to be a delayed exchange supplying [r]p, and enough external operands that ρ_Q(h) leaves h on that selector and one trigger. At terminal L an earlier DD leaves a literal h=U σ(x) in the expansion of ρ_h, which can be selected and supplied with a delayed exchange. Without DD a first B immediately after A is exactly the C072 exclusion.
 
 Use an appender with arbitrary initial selector to send V(x) to g(σ(x)), followed by f, after consuming surplus via the delayed action. Correct the input to absorb σ. Use SingleUniform.two_tests for the closed conclusion. Seek literal independent controls for both endings, each count and the two special selections. Keep capped probes UNKNOWN. Test the automatic gain separately.
+
+### Supply the projection in C073
+
+Goal C074. For every mixed word satisfying the first three tests at m=0,r≥2, construct a closed K,U tree with strictly sufficient net gain. Even the C072 negatives should have all projections. Only invoke C073 sufficiency after checking them separately. Use a bounded literal head evaluator with independent startup, controls and exit checks. Scope of the theorem remains literal copies and a single path.
+
+The following is the ordinary route before formalization. Use zero-based slots throughout. Keep the definitions from C073. Each inner sequence of stages has a list of closed controls, each K,U or U p. The initial appender g is separate. The selector controls produced during peeling can also be actual Q terms. For every receiver b there is a closed program sending x to b on the transformed x, then the control list. Stage lists concatenate in reverse order at the receiver. Program Corr(n) as above to cancel n slots, including 0 by the empty program. Its list length depends only on n and the rule. In particular at a final LD one may put p after x by Corr(C−1),U p.
+
+Prescribe any finite prefix on a fixed list appender L. Use W(U K,U K) for the initial appender. At terminal LD, W(U p,A) with A an appender gains C slots ending p ahead of the old list. Prefix Corr(C−1) to keep just p and the old list, leaving fixed controls at the back. At terminal L keep one dummy in front, consume it as trigger and use the same cut to keep a fresh dummy and p. Finally cut the dummy. Thus choose widths in advance for L and a second appender g, then fill slots using those widths.
+
+Mark a prefix α of one or two copies of v, possibly empty. From Y build by stages F=F(Y) such that F z gives z with N slots starting with the list of L and containing Z=α(σ(Y)) at position u. The rest need not be independent of z. Write W₀=JN+D, H=W₀+N+r. Then G=U F F sends any z to z with H slots E. They start with the programmed list, contain it again at W₀, end F,F, and E_(W₀+u)=Z. Keep at least three slots after Z. The following controls restore G.
+
+Take a large a, above the initial selector bounds specified below by at least 2r+10 and additionally above them by n when the startup has special width n. Prescribe through position a+4. Set
+
+    E₀=[a]K,    E₁=[H+r−4]U,    E_(a+2)=[H−a−6]U.
+    E_i=[H−i−4]U,   i=a+1−r, except in case III.
+
+At K the head E₀ selects E_(a+2) erasing the following slot. At U, E₁ receives H+r−2 slots. At U p, E₀ now has H+r−1 slots and selects E_i. In each case U receives exactly F,F after the skip. Also reset the f(p) controls for each prefix selector p with endpoint [r−1]U. They have shape [c]U or [c] (U z). In the former case j=c+1 and in the latter j=c. Put E_j=[H+r−j−3]U. The positions are ≥3 at terminal L and ≥4 at terminal LD. The bound on c is taken over all nonempty prefixes of v before choosing a. Where r=2 gives Q instead of f(p), use the applied equality with the first control, with no η.
+
+Append Corr(t),U after the stages constructing F and use receiver U f(selector) with the selector of v ending [r−1]U. Thus v(F) receives its selector with 2r−1 controls, each U or f(selector). The peeling rules in C073 expose G with only resetting controls left. This also consumes the controls of all earlier stages except g, including an arbitrarily long run of K's.
+
+I. Final L with k≥1 terminal L's. Apply U to Y as a stage, giving U Z with α omitting the last A of v. Append Corr((J−k)r+D),U L. On one trigger z the final transform after the cut supplies k iterations of ρ_L on z and rk slots L. This gives z on k copies of the emitted word list of L, then ρ_Z(L), r copies of Z and rk−1 copies of L. Hence N=k(Jh+D)+r(k+1) where h is the width of L. Mark the first Z.
+
+II and III. Final LD. Apply U,Corr(t),U to Y to get vv on σ(Y), ending in B(h₁). The predecessor h₁ is a nonempty sequence of layers. Use F=U L m, where m is either h₁ or its predecessor. If m has increment q then F z gives z on the emitted word list of L followed by q+r more slots. The second of these is a marker. For m=U z′ it is z′. At B after a previous layer the same position survives by the innermost L in ρ and the nonempty trigger list. Thus Z is the prefix before the last A in m.
+
+IIa. At r≥3 put [width(B(h₁))−1] (U L) after the result, selecting the last slot h₁. There is no special startup position here or in case I.
+
+IIb. At r=2 with h₁ ending B of width n>2, put [Jn+D−1] (U L) after the result. Q=F with m=h₁ by the final D and trigger-free action of h₁. Now h₁ ρ_F(h₁) F F gives E₀ on W₀+2n+1 slots ending F,F. At j=a+1−n install E_j=[W₀+n−j−2]K. E₀ selects it and the remaining K F F gives F.
+
+III. At r=2 with h₁=U m, m is nonempty because two copies of v were used. Put [C−1] (U L), giving Q=F. Now n=2 and h₁ ρ_F(h₁) F F gives E₀ on W₀+5 slots ending F. The selected slot j equals i. Put E_i=[W₀−i+1]K, E₃=[N−5]U. This leaves K F in the startup. Put K to recover F. During a U p reset that same E_i reaches the fourth position of the final emitted list and erases its successor. E₃ there gets N−5+2 operands ending F,F and restores G.
+
+Set ℓ=W₀+u. Choose g of width h′ with its slot a set to [h′−a−2+ℓ−1]p. Then G g gives E₀ on the g list followed by the tail of E, and selects p at Z after erasures. If α is empty use p=K to reach Y with e=H−ℓ−2+t slots. Otherwise p=U f(selector) with the selector of α ending [r−1]K. Then e=H−ℓ−1+r+δ(α)−2+t. Start the stages with g followed by b copies of K, giving Y=[bd]ρ_g(x). There are r−1 copies of g left after the exit. Supply bd+1−r−e extra operands to reach x on Jh′+D slots. Increasing b gives unbounded gain independently of all widths. Use SingleWordDepth.deepen on one strict gain. This proof only needs applied actions and explicitly stored operators under application.
+
+## No leading copy and exactly one trailing copy
+
+Work on the remaining mixed words after C074. The question is whether
+the last extra C067 rejection is the only change in the three tests.
+Keep the all-L case separate, including the failed length one. Use the
+actual row U a b x → b ρₐ(x) a. Read each word from x outwards.
+
+1. Take a score d=J−D>0 with all prefixes nonnegative, no terminal DD
+   and a false short-block test at parameters 0,0. Write the word as u
+   followed by groups L (LD)*. Here u is empty or ends DDD. Prove by
+   simultaneous induction on earlier prefixes h that h and h U take
+   a strong first operand and any second to the marker with at least
+   two arguments. Apply this to the two calls at a triple D. Read back
+   a fixed t such that the prefix u at U adds t arguments to x, allowing
+   their values to depend on x.
+2. Show that a group on two inputs sends the first to a list ending
+   in the child below that group. L gives two slots. At each LD the
+   length q+1 becomes λ+1+(J+1)q+D where λ is one at a final L and
+   two at a final D. Use a padded receiver to select that final slot.
+   Strip one group at a time. The number of groups is at most d.
+3. At d>1 the K gain is already strict. Seek two shifts differing by
+   two via the final slot, then all lengths by the odd downward step
+   when d is even. At odd d, use the same two actions modulo d to
+   cancel arbitrary positive cuts. Two U applications followed by K,
+   a selector and a trigger can exploit two adjacent slots at the
+   first LL to break parity. Check the final LD case separately for
+   the exact delay needed. If a second slot in a group is essential,
+   locate the two child slots at that same first LL. Seek an open
+   test construction using just these actions and deep projections.
+4. At d=1 there is one group and K stages give all padding directly.
+   Program two fixed appenders and the two states in the reviewed
+   one-copy construction. Check all six reset actions, especially LLD
+   where the selector lands on the very first slot. Compile arbitrary
+   stage lists by absorbing their reversed controls after a parity
+   adjustment. Test exchange and composition with zero surplus.
+5. Validate exact inputs and bound exceptions independently of proof
+   search. Use literal K,U reductions for both endings, independent
+   readback, axiom inventory and pinned clean replay. If a route fails,
+   keep the strongest proved residual condition and the failed step.
+   No implication from finite controls to an unbounded exclusion.
+
+Refinement before implementation. To correct every positive cut for
+both parities, vary the final receiver between K, U K and the seed
+U (U K) (U K). On the child and one arbitrary input these give the
+child on 0, 2 and P+3 slots where P=J+D. A pair of stages therefore
+gives net gains δ, δ+2, δ+P+3 on every nonempty stack. Allow δ=0.
+Since P and d have the same parity, these suffice modulo d. Select
+the last child repeatedly to compile applications. The two adjacent
+positions in the first LL now yield consecutive increases in appender
+length by using the same number of stages. Thus the common residual
+test is again a single projection. At d=1 use the reset construction
+just to supply a strict gain, with direct compilation an independent
+ordinary control.
+
+For an explicit common correction, bundle D+1 of the second choices
+with one first, or D+1 of the first with one third and an initial K.
+The gains differ by exactly one since P−d=2D. The two lists can have
+different lengths here. Later, to shift appender length, use identical
+lengths at the two adjacent positions, fixing every cut before choosing
+the payload there.
+
+Implementation details at one trailing copy. Use three triggers after
+the adjacent pair selector, so even a terminal LL would leave a positive
+increment at either slot. The proof of the projection criterion does
+not require the first such pair. Any LL suffices.
+
+At excess one the last argument of the unique group is the value of
+the stripped prefix. Use K stages to clear that prefix and use a fixed
+list ending in two suitable arguments to address the group. The
+restricted controls will be K, U and H(v)=U F (U v), for one fixed
+appender F. A second fixed appender L stores the receiver program.
+Generate both prefixes by ordinary single-slot appends and a terminal
+width-one appender, fixing the width before the entries. Put
+B(v)=U K (U v), B=B([a−2]K), V=B(B), R=U V U. For a payload X form
+Y=U L (U X). The two states are U Y and U Y applied to the last letter
+of the expansion of V. Program L so any two successive letters cancel
+on U Y. An odd word length makes R alternate. Arrange the two programs
+so U Z V on each restricted control gives R Z. A separate final control
+reads X from the long state. Choose a sufficiently long run of padding
+K's with the required parity to leave arbitrarily many of them after
+that exit. Prove a strict gain with an arbitrary surplus argument list.
