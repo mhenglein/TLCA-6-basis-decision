@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,182 audited declarations](../results/single-axioms.txt) across 96 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,273 audited declarations](../results/single-axioms.txt) across 103 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -70,7 +70,8 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SinglePower.smallest](FrontierResearch/SinglePower.lean) and [SingleIterate.blocked](FrontierResearch/SingleIterate.lean) exclude earlier-repeat families. The simple-type grammar that motivates them is an ordinary argument.
 - [SinglePair.complete](FrontierResearch/SinglePair.lean) handles all m ≥ 0 and J ≥ 2 for the [first-repeat construction](../notes/2026-12-14-single-series.md). [SingleWire](FrontierResearch/SingleWire.lean) constructs an actual abstraction, and [SingleCompose](FrontierResearch/SingleCompose.lean) provides the wiring. The stronger conclusion removes the earlier coprimality premise.
 - [SingleProject.criterion](FrontierResearch/SingleProject.lean) gives an exact [closed projection test](../notes/2026-12-14-single-project.md) for every positive trailing count R and iteration count J. All J > R give bases.
-- [SingleProbe.exact_test](FrontierResearch/SingleProbe.lean) recovers all binders of a closed projection from a trace on one distinguished and several identical inert names. [SingleCriterion.last](FrontierResearch/SingleCriterion.lean) gives a [projection trace characterization](../notes/2026-12-14-single-tail.md) for all the unresolved last-repeat shapes. The question of trace existence remains open. Neither Q004 nor Q005 is settled in general.
+- [SingleProbe.exact_test](FrontierResearch/SingleProbe.lean) recovers all binders of a closed projection from a trace on one distinguished and several identical inert names. [SingleCriterion.last](FrontierResearch/SingleCriterion.lean) gives a [projection trace characterization](../notes/2026-12-14-single-tail.md) for all the unresolved last-repeat shapes. The question of trace existence remains open.
+- [SingleExtract.extract](FrontierResearch/SingleExtract.lean) preserves a trace length bound when isolating a stored operand. [SingleDiagonal.blocked](FrontierResearch/SingleDiagonal.lean) excludes a x (aⁿ d) at all positive powers in both orders. [SingleAll.reduce](FrontierResearch/SingleAll.lean) leaves one of the [180 four-leaf cases](../notes/2026-12-14-single-four.md) open. Neither Q004 nor Q005 is settled in general.
 
 ## Why this model covers ordinary inputs
 

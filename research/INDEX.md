@@ -192,6 +192,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide whether the bare f trace exists for b (t x) (x x).
 
+- [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
+  - Owner: unassigned
+  - Next: Decide whether b (t x) b permits a closed representative of identity.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

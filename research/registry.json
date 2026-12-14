@@ -1081,7 +1081,8 @@
         "C042",
         "C043",
         "C044",
-        "C045"
+        "C045",
+        "C046"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1089,7 +1090,8 @@
         "notes/2026-12-14-single.md",
         "notes/2026-12-14-single-series.md",
         "notes/2026-12-14-single-project.md",
-        "notes/2026-12-14-single-tail.md"
+        "notes/2026-12-14-single-tail.md",
+        "notes/2026-12-14-single-four.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1342,6 +1344,36 @@
         "formal/FrontierResearch/SingleFirst.lean",
         "formal/FrontierResearch/SingleCopy.lean",
         "formal/FrontierResearch/SingleCriterion.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "Iterated diagonals and the four-leaf reduction",
+      "status": "established",
+      "path": "research/claims/C046.md",
+      "owner": "",
+      "next_step": "Decide whether b (t x) b permits a closed representative of identity.",
+      "depends_on": [
+        "C040",
+        "C042"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-four.md",
+        "notes/2026-12-14-single-four.py",
+        "results/single-four.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleGuard.lean",
+        "formal/FrontierResearch/SingleFirstHead.lean",
+        "formal/FrontierResearch/SingleFour.lean",
+        "formal/FrontierResearch/SingleExtract.lean",
+        "formal/FrontierResearch/SingleVisible.lean",
+        "formal/FrontierResearch/SingleDiagonal.lean",
+        "formal/FrontierResearch/SingleAll.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
