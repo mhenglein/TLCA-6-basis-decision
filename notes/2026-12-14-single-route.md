@@ -658,3 +658,111 @@ Uniform leaf parity implies rank zero or one. Compare against literal
 K,U steps, including the first passing and last failing chain lengths
 at different positions. Separate finite comparisons from kernel proof.
 Neither mechanism is assumed necessary on arbitrary trees.
+
+## Selected origins for arbitrary U and repeated inner subtrees
+
+The next target is a uniform exclusion argument with no fixed
+multiplicity, including new families that change the application
+tree of each repeated block. Generalize C049 by separating selection
+within an arbitrary right-hand side from the three rules for passing
+through a partial U. The first test is the inner list of C077, especially Q=(z z) (z z)
+which passes the δ and parity tests.
+
+Use the grouped steps and exact closed β consequence already checked.
+A Pass p t E R n stops just before inspecting the selected copy of t,
+after n whole calls from p t with stack E, leaving stack R. Walk
+through the rule tree to one specified slot. At a left edge push the
+other child. At a right edge pass through the left child. A Pass with
+operator K erases one operand. For U, U a, U a b select the first,
+second or third slot respectively, charging two, one or zero operands
+to saturate U. Steps internal to p are allowed. Active means that
+the final head X originates inside the displayed term. Use splits
+and reverse head steps to transfer ordinary paths to these derivations.
+Index Active by the final height, including height zero. Do not assume a marked operator or stack is
+X-free until the final extraction.
+
+Seek a simultaneous induction for nonempty inner lists. For each
+pass through p on t with stacks E,R, prove gain |E|−|R|≤1. At equality
+prove that p t reduces by grouped head steps to some K s, and to K t
+if t also reduces to a K with one operand. No such K-headed term can
+pass its first argument. Try bounding each path to a leaf in Qᵢ by
+n−i for i<n. Charge −1 for a left step and +1 for a right step, except
+when that node was itself the left sibling at some earlier right step.
+Charge zero then. Indeed that sibling passed its argument, precluding
+a maximal pass at this node. In Qₙ allow one unit on paths starting
+right with at least one right step through a literal z on the left.
+At equality such a first step gives Qₙ[t] →* K s. The left z rules
+out t →* K w. Test closure back through the two enclosing passes
+and the two final bare z cases. Exclude by the free head with no
+residual arguments on two inert fillers.
+
+Prove the condition executable on arbitrary lists and verify all
+nonempty lists of iterated perfect squares, with unbounded height,
+as a strict improvement on the δ bound. Compare an independent
+path enumerator with the Lean checker and C077 at matching small
+inputs. The goal is a sound exclusion. Failure remains open.
+
+### Strengthening before implementation
+
+At an earlier Qᵢ try the larger allowance n−i+1 as well. For a
+positive allowance j, prove gain ≤j and at equality a K at the head
+at each of the first j levels. Supplying an arbitrary operand reduces
+the guarantee by one level. At level one add the preceding implication
+when t is K-headed. This propagates through a left edge by cancellation
+and through a maximal right edge because a K-headed child is returned
+literally under K. At a marked right edge, use the bound zero for the
+pass and require strictly less than j for the rest. At the last
+unit on an unmarked right edge use the literal z test above. Thus
+a positive guarantee need not start with a right step. At earlier
+stages in a feed of blocks, the required allowance is the number
+of blocks remaining plus two. Step it down one place at a time.
+
+### Generalize to the full ternary tree
+
+The only properties used outside a selected block concern the
+charge for saturating U. Test the whole body with separate allowances
+−2, −1 and 1 on the three slots. On the first two the combined gains
+will be ≤0. On the third require a tower of height one at equality.
+This removes the shape and multiplicity restrictions. Pass through a
+literal third slot anywhere on a path can rule out a K-headed t.
+An edge ending at the literal selected slot needs no such condition.
+
+Use two queries. A loose bound at integer j optionally rules out a
+K-headed selected term at equality. A tight bound at positive j
+guarantees the tower. A marked node with loose allowance j≥0 can
+ask for a tight bound of j+2 on the left when no extra condition is
+needed. Equality after stepping left would give a tower of height j+1
+at the marked node, contradicting its earlier use. Similarly at a
+marked node asking for a loose zero with the additional condition,
+a tight bound of one on the left suffices. Equality on the left then
+gives →* K t when t is K-headed, so the whole node would be K-headed.
+Use structural equality and well-founded recursion on proper subtrees.
+Test the pass principle independently of the boolean checker.
+
+### Unbounded lists in all three positions
+
+Apply the whole-tree test to A P (B Q z) R z where P,Q,R denote
+lists of operands, A,B are a,b in either order, and either A=a or
+Q,R together are nonempty. Check the first two slots by offsets,
+independent of P,Q,R. For the third pass a tight budget ≥2 back
+through each list. A power obtained by repeated squaring satisfies
+every positive tight allowance. The key subsidiary estimate for a
+marked nonleaf square is loose zero with a K-headed input ruled out
+at equality. It propagates to the right until the left sibling is
+a literal z. Aim to allow an adequate tight budget separately at
+each list position, then specialize to all lists of perfect trees.
+Use C077 for the empty inner list when no other blocks occur.
+
+### Exact threshold with unbounded perfect factors
+
+Contract any nonleaf perfect square tree to a single unit in the
+δ recursion. Prove the resulting value ρ still necessary in the
+C077 threshold test. At a fork one unit less on the right and
+one more on the left suffice. With only one unit left in total a
+right child of ρ zero must be the literal z. Use the positive half
+of C077 for a chain with any fixed perfect factor, including a
+single leaf as factor. This should decide all mixtures of isolated
+perfect trees and such chains by counting only the chain lengths.
+Compare the resulting formula with independent path tests. Check
+the empty list separately and retain the whole-body test even when
+the estimate ρ is too large.
