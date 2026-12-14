@@ -377,3 +377,20 @@ Set V=U L*, T=ρ_V(Φ_P([db](U Z))), F=U T. Then T appends S=S_(L*)^w,Z,ρ_Z(L*)
 At F K z get T {T}ʳ and apply T T through c on S,S[2..]. The p selection leaves [r−2]U, returning F. At F U z get z on S^w,T,ρ_T(T),{T}^(2r−1) with t₀ operands. At z=K, c receives e₀ first then e₀ on t₀+M−3 ending T gives F. At z=U the second c receives c,ρ_c(e₀),{c}ʳ and the old stack from position 4, t₀+M−2 inputs. The second S begins at N+1 or N+2 in S^w by balance, so c selects α. For F (U q) z get T q on 2M−1 further operands ending T. At q=P the M erasures give Q on y, hence y has N+M−2+l operands ending T. At q=L* the stack before selection by c is S_(L*),S[2..] and the extras. Slot i selects v and returns F.
 
 Take g₀=U ([N−B](U R)). Use receiver U and coefficients g₀, {K}ᵃ, U, {K}ᵇ, U, U P, V for arbitrarily large odd a. Thus Z=Z([ad]ρ_g₀(x)). The reversed control blocks up to g₀ have even lengths in pairs of blocks. A first U meets U or K. Others permit any partner. On g₀ and one trigger select Z after N−B slots, giving Z R with B+3M−3 more and thus [ad]ρ_g₀(x) with e. Choose n=ad+3−e−r so e+r+n−2=ad+1. This gives x with C+1 operands. Check a full raw execution, α positions and both kinds of Q. Test r=2, d=1 and both second letters.
+
+### One leading copy and a terminal LD, r≥2
+
+Suppose the C068 checks pass. Use the final-D action without a trigger. Aim to prove an unbounded gain with a fixed residual C=JM+D, M=1+r and B=M+r. The following controls avoid a special construction at r=2.
+
+A letter A=U(v) acts on a selector and one trigger with M+1 operands ending v,v. A letter B'=U(v)U acts on a selector alone with j=Jq+D+B operands ending v,v. Here q=M after A and q is the preceding such width after B'. The length follows from C068. Use j=M+1 for A. The two controls are U([j−2]K), U([j−1](U p)). Widths are at least two apart by the modulus J and the gap from M+1. Bound them by a computable function of w.
+
+Let a state F be stable if it returns after K with every partner, U U, and each of those controls with every partner. Build an operation x↦f(x) by sending it to any old receiver, with the guarantee that a stable state reached by the receiver persists. Use composition. Each C068 phase pair adds s or s+1 arguments (s=small). The selector may be chosen with outermost [j−1](U p) matching the final B'. Thus the two blocks always return the state. Get Pad(n) by choosing 2d−1 phases to make n plus the cumulative increments a multiple of 2d, then using the corresponding even K run in front. Similarly get any single allowed coefficient followed by Pad(n) by choosing an odd K run. In reverse control order this yields K blocks then copies of one coefficient. A U in first position can only meet U, even when r is odd. In particular there is no F U K requirement on the third slot.
+
+After Pad(t) and U the first A stores x exactly. Inductively remove every higher layer with the K control after Pad(C−2) for A and Pad(C−1) for B'. There are two or one final copies of the selector. For the removal of the second layer only, the other control can give U p (U x). This implements First(x)=U x and Last(x)=U L* (U x) since the final B' ensures at least two layers.
+
+Program an appender L* of length h as in C069. For Z=[a]ρ_g(x), A*=[h+2M−2](U Z), Y=U A*, T=U L* (U Y), F=U T, obtain T by g then Pad(a), First, Pad(h+2M−2), First, Last. Acting on y, T gives L* Y ρ_Y(ρ_(L*)(y)) {Y}ʳ {L*}ʳ. The initial slot c=U Q sends L* Y to U Z by two U calls. Hence T writes
+
+    S=(S_(L*))^w, C operands of ρ_Y, Z,ρ_Z(Y),{Z}ʳ,{Y}^(r−1),{L*}ʳ
+    N=Jh+D+C+3r+1.
+
+Choose u at least the largest width plus 2M+6. Prescribe c,c,α,α,p at the same positions as C069. Slot three is free because U in first position meets only U. Prescribe at j−1 and j respectively [N−j+2M−2]U and [N−j+3M−2]U. Check all returns via the same selector and first two copies calculations. Exit g=U ([N−3r−1]K) selects Z on 5r slots after erasing the successor. Include r−2 remaining copies and n=a+2−6r external operands. Result x with C operands. Check literal controls, notably r=2 and r=3. Combine with C069 and the C068 converse to decide the entire m=1,r≥2 family.

@@ -42,6 +42,17 @@ import FrontierResearch.SingleExit
 import FrontierResearch.SingleExtract
 import FrontierResearch.SingleFactor
 import FrontierResearch.SingleFew
+import FrontierResearch.SingleFinalDecision
+import FrontierResearch.SingleFinalExit
+import FrontierResearch.SingleFinalFlow
+import FrontierResearch.SingleFinalLayout
+import FrontierResearch.SingleFinalPad
+import FrontierResearch.SingleFinalPair
+import FrontierResearch.SingleFinalPeel
+import FrontierResearch.SingleFinalPieces
+import FrontierResearch.SingleFinalReset
+import FrontierResearch.SingleFinalValue
+import FrontierResearch.SingleFinalWidth
 import FrontierResearch.SingleFirst
 import FrontierResearch.SingleFirstHead
 import FrontierResearch.SingleFour
@@ -1420,6 +1431,61 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleFew.oneU
 #print axioms FrontierResearch.SingleFew.twoK
 #print axioms FrontierResearch.SingleFew.twoU
+#print axioms FrontierResearch.SingleFinalDecision.complete
+#print axioms FrontierResearch.SingleFinalDecision.criterion
+#print axioms FrontierResearch.SingleFinalDecision.reflects
+#print axioms FrontierResearch.SingleFinalDecision.decision
+#print axioms FrontierResearch.SingleFinalExit.extract
+#print axioms FrontierResearch.SingleFinalExit.exit
+#print axioms FrontierResearch.SingleFinalExit.construct
+#print axioms FrontierResearch.SingleFinalExit.action
+#print axioms FrontierResearch.SingleFinalFlow.existsEnd
+#print axioms FrontierResearch.SingleFinalFlow.identity
+#print axioms FrontierResearch.SingleFinalFlow.join
+#print axioms FrontierResearch.SingleFinalFlow.replace
+#print axioms FrontierResearch.SingleFinalFlow.ret
+#print axioms FrontierResearch.SingleFinalFlow.pair
+#print axioms FrontierResearch.SingleFinalLayout.oldEntry
+#print axioms FrontierResearch.SingleFinalLayout.start
+#print axioms FrontierResearch.SingleFinalLayout.marks
+#print axioms FrontierResearch.SingleFinalLayout.positions
+#print axioms FrontierResearch.SingleFinalLayout.choose
+#print axioms FrontierResearch.SingleFinalPad.even
+#print axioms FrontierResearch.SingleFinalPad.odd
+#print axioms FrontierResearch.SingleFinalPad.padding
+#print axioms FrontierResearch.SingleFinalPad.stage
+#print axioms FrontierResearch.SingleFinalPad.stopStage
+#print axioms FrontierResearch.SingleFinalPad.passStage
+#print axioms FrontierResearch.SingleFinalPair.pairAt
+#print axioms FrontierResearch.SingleFinalPair.sequence
+#print axioms FrontierResearch.SingleFinalPeel.sendOne
+#print axioms FrontierResearch.SingleFinalPeel.sendTwo
+#print axioms FrontierResearch.SingleFinalPeel.single
+#print axioms FrontierResearch.SingleFinalPeel.dual
+#print axioms FrontierResearch.SingleFinalPeel.peel
+#print axioms FrontierResearch.SingleFinalPeel.operations
+#print axioms FrontierResearch.SingleFinalPieces.hold
+#print axioms FrontierResearch.SingleFinalPieces.lastTwo
+#print axioms FrontierResearch.SingleFinalPieces.pick
+#print axioms FrontierResearch.SingleFinalPieces.projectB
+#print axioms FrontierResearch.SingleFinalPieces.projectA
+#print axioms FrontierResearch.SingleFinalReset.bound
+#print axioms FrontierResearch.SingleFinalReset.recover
+#print axioms FrontierResearch.SingleFinalReset.forward
+#print axioms FrontierResearch.SingleFinalReset.stable
+#print axioms FrontierResearch.SingleFinalValue.expose
+#print axioms FrontierResearch.SingleFinalValue.apply
+#print axioms FrontierResearch.SingleFinalValue.store
+#print axioms FrontierResearch.SingleFinalValue.stable
+#print axioms FrontierResearch.SingleFinalWidth.atLeast
+#print axioms FrontierResearch.SingleFinalWidth.mono
+#print axioms FrontierResearch.SingleFinalWidth.low
+#print axioms FrontierResearch.SingleFinalWidth.high
+#print axioms FrontierResearch.SingleFinalWidth.limits
+#print axioms FrontierResearch.SingleFinalWidth.minShape
+#print axioms FrontierResearch.SingleFinalWidth.gap
+#print axioms FrontierResearch.SingleFinalWidth.single
+#print axioms FrontierResearch.SingleFinalWidth.mul
 #print axioms FrontierResearch.SingleFirst.receive_old
 #print axioms FrontierResearch.SingleFirst.receive_act
 #print axioms FrontierResearch.SingleFirst.part_old
