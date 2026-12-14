@@ -1101,7 +1101,9 @@
         "C063",
         "C064",
         "C065",
-        "C066"
+        "C066",
+        "C067",
+        "C068"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1127,7 +1129,9 @@
         "notes/2026-12-14-single-word.md",
         "notes/2026-12-14-single-return.md",
         "notes/2026-12-14-single-ending.md",
-        "notes/2026-12-14-single-word-decision.md"
+        "notes/2026-12-14-single-word-decision.md",
+        "notes/2026-12-14-single-short.md",
+        "notes/2026-12-14-single-one.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2056,6 +2060,71 @@
         "formal/FrontierResearch/SingleWordExit.lean",
         "formal/FrontierResearch/SingleWordProgram.lean",
         "formal/FrontierResearch/SingleWordDecision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "A suffix starting LD obstructs exchange at zero or one leading copy",
+      "status": "established",
+      "path": "research/claims/C067.md",
+      "owner": "",
+      "next_step": "Check sufficiency of projection depth at zero leading copies, first for LLDL and r=2.",
+      "depends_on": [
+        "C061",
+        "C062",
+        "C064"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-short.md",
+        "notes/2026-12-14-single-short.py",
+        "results/single-short.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleShortPair.lean",
+        "formal/FrontierResearch/SingleShortHold.lean",
+        "formal/FrontierResearch/SingleShortBlock.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "One leading copy reduces every bare word to a closed projection after syntax checks",
+      "status": "established",
+      "path": "research/claims/C068.md",
+      "owner": "",
+      "next_step": "Settle whether every surviving word with one leading copy admits the projection when 1 ≤ d ≤ r.",
+      "depends_on": [
+        "C047",
+        "C060",
+        "C061",
+        "C062",
+        "C065",
+        "C066",
+        "C067"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-one.md",
+        "notes/2026-12-14-single-one.py",
+        "results/single-one.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleInternal.lean",
+        "formal/FrontierResearch/SingleOneTail.lean",
+        "formal/FrontierResearch/SingleOneLoad.lean",
+        "formal/FrontierResearch/SingleOneLayer.lean",
+        "formal/FrontierResearch/SingleOnePass.lean",
+        "formal/FrontierResearch/SingleOneRamp.lean",
+        "formal/FrontierResearch/SingleOneGain.lean",
+        "formal/FrontierResearch/SingleOneDepth.lean",
+        "formal/FrontierResearch/SingleOneDelay.lean",
+        "formal/FrontierResearch/SingleOneCriterion.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

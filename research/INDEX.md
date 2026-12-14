@@ -276,6 +276,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine the exact test at zero or one leading copy, especially when one copy trails.
 
+- [C067: A suffix starting LD obstructs exchange at zero or one leading copy](../research/claims/C067.md) (established)
+  - Owner: unassigned
+  - Next: Check sufficiency of projection depth at zero leading copies, first for LLDL and r=2.
+
+- [C068: One leading copy reduces every bare word to a closed projection after syntax checks](../research/claims/C068.md) (established)
+  - Owner: unassigned
+  - Next: Settle whether every surviving word with one leading copy admits the projection when 1 ≤ d ≤ r.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

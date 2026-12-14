@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [2,531 audited declarations](../results/single-axioms.txt) across 244 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [2,622 audited declarations](../results/single-axioms.txt) across 257 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -85,6 +85,7 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleEnding](FrontierResearch/SingleEnding.lean) and [SingleSections](FrontierResearch/SingleSections.lean) exclude the [closed exchange target](../notes/2026-12-14-single-return.md) without a bound on weight. [SingleSeparation.separate](FrontierResearch/SingleSeparation.lean) checks the failure of composition despite all projections and open exchange.
 - [SingleSolitary.denied](FrontierResearch/SingleSolitary.lean) excludes a single D before the final L's when there are at least two leading copies. [SingleWordDepth](FrontierResearch/SingleWordDepth.lean) amplifies one successful probe. [SingleWordOpen.criterion](FrontierResearch/SingleWordOpen.lean) checks [the converse from unbounded projections](../notes/2026-12-14-single-ending.md) for a multiple D-run followed by L's.
 - [SingleWordProgram.action](FrontierResearch/SingleWordProgram.lean) supplies the gain for all these words with positive total and nonnegative prefix balances. [SingleWordDecision.decision](FrontierResearch/SingleWordDecision.lean) gives the [Boolean test](../notes/2026-12-14-single-word-decision.md) for every literal word with at least two leading and one trailing copies.
+- [SingleShortBlock.reject](FrontierResearch/SingleShortBlock.lean) checks the [LD and double-D exclusions](../notes/2026-12-14-single-short.md) at zero or one leading copy. [SingleOneCriterion.projection](FrontierResearch/SingleOneCriterion.lean) covers [every word at one leading copy](../notes/2026-12-14-single-one.md) by a single closed projection test after the syntax checks.
 
 ## Why this model covers ordinary inputs
 
