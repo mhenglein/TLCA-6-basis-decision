@@ -101,7 +101,7 @@ def adjust(total, j, r):
     return ops + [K]
 
 
-def positive(m, j, r):
+def positive(m, j, r, *, formal=False):
     def W(a, b):
         return (U, a), pad(m, b)
 
@@ -135,8 +135,13 @@ def positive(m, j, r):
         k = j*n+2*r-1
     v = pad(depth(h+n+2*total-2), U)
     b = pad(k+total if short else n+2*total-3, U)
-    w = K if short else pad(depth(k)+(m == 1), U)
-    y = total+1 if short else depth(k+total+extra)
+    if formal:
+        # Total natural subtraction, including unused coefficients.
+        w = pad(max(0, depth(k))+(m == 1), U)
+        y = max(0, depth(k+total+extra))
+    else:
+        w = K if short else pad(depth(k)+(m == 1), U)
+        y = total+1 if short else depth(k+total+extra)
     a = pad(y+(distance == 2*r), U)
     c = pad(i-1, (U, pad(y+h0-1, U)))
     middle = W(H(K, K), (U, a))
@@ -155,7 +160,8 @@ def positive(m, j, r):
         p = pad(depth(2*n-1)+r-1, U)
     g = U, pad(n-2*r+1, (U, peel(total, 2*j-1, 0)))
     ops = adjust(total, j, r)
-    d = 10*total+20+(len(ops)+1) % 2
+    parity = (len(ops)+3)*r if formal else len(ops)+1
+    d = 10*total+20+parity % 2
     program = chain(m, [g]+[K]*d+[U, U]+ops+[(U, make(c, b, p, v))], U)
     erased = (2*j+1)*total+2*r-4*j-1
     return program, j*d-erased+3-r, j*total+1

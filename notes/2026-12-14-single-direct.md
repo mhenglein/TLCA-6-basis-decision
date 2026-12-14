@@ -1,6 +1,6 @@
 # A syntactic decision beyond individual simple typing
 
-14 December 2026 · [Issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Ordinary construction](2026-12-14-single-powers.md) · [Tests](2026-12-14-single-direct.py)
+14 December 2026 · [Issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Construction](2026-12-14-single-powers.md) · [Lean decision](../formal/FrontierResearch/SinglePowers.lean) · [Tests](2026-12-14-single-direct.py)
 
 Work under [closed untyped β](../research/problem.md) with K and U t b x. Two names occur once each. Let the remaining name have arbitrary multiplicity. In a subterm a P₁ … Pₖ call each Pᵢ a direct operand of a. When the remaining name is an earlier binder a, assume **no direct operand of a is a itself**. For x the weaker assumption of no literal x x suffices.
 
@@ -9,7 +9,7 @@ Work under [closed untyped β](../research/problem.md) with K and U t b x. Two n
 * A {x}ᵐ (B {x}ⁿ) with m,n positive, A,B the first two binders in either order.
 * b {t}ᵐ (tᴶ x) {t}ʳ with J,r positive, m nonnegative and m+J+r ≥ 3.
 
-Every accepted tree gives a basis. For the first form this is [C040](../research/claims/C040.md). For the second use [C057](../research/claims/C057.md). [SingleSimple.necessary](../formal/FrontierResearch/SingleSimple.lean) proves the negative direction unconditionally under the stated syntax promises. Its decision equivalence takes the positive powers theorem as an explicit premise. This note distinguishes that ordinary proof from the Lean exclusions.
+Every accepted tree gives a basis. For the first form this is [C040](../research/claims/C040.md). For the second use [C057](../research/claims/C057.md). [SingleSimple.necessary](../formal/FrontierResearch/SingleSimple.lean) proves the negative direction unconditionally under the stated syntax promises. [SinglePowers.decision](../formal/FrontierResearch/SinglePowers.lean) combines both directions, discharging the positive premise. Its corollary `typed` requires the two occurrence counts and a finite simple typing of the primitive.
 
 The restriction holds whenever U is simply typable in isolation. For a finite simple type give each leaf of the type size one and each arrow one plus the sizes of its two parts. The result type of a prefix headed by a is no larger than the type of a. Its next argument has strictly smaller type size, so cannot be a itself. [SingleSimple](../formal/FrontierResearch/SingleSimple.lean) formalizes the usual assignment of a single type to each binder. One base type suffices since distinct atomic types in a successful typing can be identified. The restriction also permits untypable inputs. For instance t x (t b) has no direct t argument at a t head. Writing the type of t as α → β → γ would force β = β → γ. Conversely b (t x) b, a [known basis](2026-12-14-single-loop.md), illustrates why the direct-operand hypothesis cannot simply be dropped when the middle binder repeats.
 
