@@ -1,0 +1,8 @@
+blocks 65 fine 23
+visits 6045 (cycle, C079) [((False, False), 5144), ((False, True), 54), ((True, False), 811), ((True, True), 36)]
+right triple at 2..9 [(2, True), (3, True), (4, True), (5, True), (6, True), (7, True), (8, True), (9, True)]
+path comparison PASS
+block z trailing 2 [('UNKNOWN', 561), ('lower', 14410), ('one', 1680), ('other', 40340)]
+block z trailing 3 [('UNKNOWN', 2166), ('lower', 14336), ('one', 1920), ('other', 38569)]
+block ('z', 'z') trailing 3 [('UNKNOWN', 2219), ('lower', 14336), ('one', 1560), ('other', 38876)]
+block (('z', 'z'), 'z') trailing 4 [('UNKNOWN', 2499), ('lower', 14217), ('one', 1680), ('other', 38595)]
