@@ -1006,3 +1006,29 @@ or invokes v C on the nonleaf right child. So replace the left-spine
 restriction by nonleaf alone and rerun the first-block comparison.
 The right-triple induction supplies a conditional spine under the
 time comparison and liveness. It requires no global minimum.
+
+## A closed program when the first leading block is a leaf
+
+Test U a b z → b z F_h[z] (a z) z with h≥7. The active controls
+used to break the first-leaf extension of the bound can themselves
+be supplied as stages. Use W(f,g)=U f (K (K g)) so W(f,g) z acts
+as g (f z) z and H=W(K,U). Take t=3 for odd h and t=4 for even h.
+Set b=t+3. Construct two pure terms L and Lr, write r=W(Lr,U x),
+y=[t]r (brackets count K layers), q=W(L,U y), v₀=q, vᵢ₊₁=H vᵢ.
+Make q q return H q, q vᵢ return [3i−1]H for 0<i<b and
+[3b−1]K at b. Arrange q cᵢ → [3i−2]K for cᵢ=[i]r up to t,
+then U y, K(U y), K(K(U y)). Arrange q r → [t−1]r.
+
+Program these responses by extending A(v)=U(K v)K with three-
+and four-slot appenders. Dispatch on the head of each input with
+K selectors. Count indices from zero and check disjoint gaps, in
+particular the fourth control needed for even heights. Obtain
+vᵢ vᵢ → vᵢ₊₁ below b, K v_b at b, so F_h[q] → K v_b.
+Successive controls recover vᵢ₋₁. Thus stages K repeated t times,
+U,K,K,U L ending in U K (K K) yield a term G with G r → [t−1]r.
+Group the nine stages K five times,U,K,K,U Lr into groups erased
+by G to obtain P F → r for x=[5]F. Arrange r ([25]K) → [4]F.
+W(P,A([25]K)) F X X then converts to F. Use the actual probe
+convention, closing the projection at the required variable.
+Check independently on raw terms for both parities. No sharp
+threshold or conclusion for other block orders is assumed.
