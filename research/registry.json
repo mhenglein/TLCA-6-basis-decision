@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.",
       "depends_on": [
         "C035",
         "C036",
@@ -1109,7 +1109,10 @@
         "C071",
         "C072",
         "C073",
-        "C074"
+        "C074",
+        "C075",
+        "C076",
+        "C077"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1143,7 +1146,10 @@
         "notes/2026-12-14-single-cycle.md",
         "notes/2026-12-14-single-hits.md",
         "notes/2026-12-14-single-blank.md",
-        "notes/2026-12-14-single-zero.md"
+        "notes/2026-12-14-single-zero.md",
+        "notes/2026-12-14-single-unit.md",
+        "notes/2026-12-14-single-reuse.md",
+        "notes/2026-12-14-single-inner.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1388,7 +1394,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
       "depends_on": [
         "C041",
         "C042",
@@ -1569,7 +1575,7 @@
       "status": "established",
       "path": "research/claims/C051.md",
       "owner": "",
-      "next_step": "Decide which shorter chains have a projection.",
+      "next_step": "Use C077 for inner chains and test unrestricted inner blocks.",
       "depends_on": [
         "C045"
       ],
@@ -1593,7 +1599,7 @@
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
       "depends_on": [
         "C045"
       ],
@@ -1620,7 +1626,7 @@
       "status": "established",
       "path": "research/claims/C053.md",
       "owner": "",
-      "next_step": "Find the least sufficient height for square chains.",
+      "next_step": "Extend C076 to factors with unequal weights.",
       "depends_on": [
         "C051",
         "C052"
@@ -1645,7 +1651,7 @@
       "status": "established",
       "path": "research/claims/C054.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
       "depends_on": [
         "C044",
         "C045",
@@ -1703,7 +1709,7 @@
       "status": "established",
       "path": "research/claims/C056.md",
       "owner": "",
-      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
       "depends_on": [
         "C041",
         "C045",
@@ -2337,7 +2343,7 @@
       "status": "established",
       "path": "research/claims/C074.md",
       "owner": "",
-      "next_step": "Decide the zero-leading, one-trailing case, including its excess-one corner.",
+      "next_step": "Use C075 for one trailing copy and investigate nonleaf substitutions.",
       "depends_on": [
         "C060",
         "C072",
@@ -2378,6 +2384,127 @@
         "formal/FrontierResearch/SingleZeroRepeat.lean",
         "formal/FrontierResearch/SingleZeroRight.lean",
         "formal/FrontierResearch/SingleZeroDecision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "A Boolean test decides every literal word with at least one trailing copy",
+      "status": "established",
+      "path": "research/claims/C075.md",
+      "owner": "",
+      "next_step": "Find exact tests for nonleaf substitutions in the word or the external lists.",
+      "depends_on": [
+        "C066",
+        "C067",
+        "C071",
+        "C074"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-unit.md",
+        "notes/2026-12-14-single-unit.py",
+        "notes/2026-12-14-single-sole-controls.py",
+        "notes/2026-12-14-single-unit-controls.py",
+        "results/single-unit.txt",
+        "results/single-sole-controls.txt",
+        "results/single-unit-controls.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleSoleApply.lean",
+        "formal/FrontierResearch/SingleSoleBase.lean",
+        "formal/FrontierResearch/SingleSoleCorrect.lean",
+        "formal/FrontierResearch/SingleSoleCriterion.lean",
+        "formal/FrontierResearch/SingleSoleFire.lean",
+        "formal/FrontierResearch/SingleSoleGain.lean",
+        "formal/FrontierResearch/SingleSoleLast.lean",
+        "formal/FrontierResearch/SingleSolePair.lean",
+        "formal/FrontierResearch/SingleSolePut.lean",
+        "formal/FrontierResearch/SingleSoleShift.lean",
+        "formal/FrontierResearch/SingleSoleStages.lean",
+        "formal/FrontierResearch/SingleSoleTriple.lean",
+        "formal/FrontierResearch/SingleUnitAction.lean",
+        "formal/FrontierResearch/SingleUnitApply.lean",
+        "formal/FrontierResearch/SingleUnitBase.lean",
+        "formal/FrontierResearch/SingleUnitDecision.lean",
+        "formal/FrontierResearch/SingleUnitEntries.lean",
+        "formal/FrontierResearch/SingleUnitFill.lean",
+        "formal/FrontierResearch/SingleUnitFlow.lean",
+        "formal/FrontierResearch/SingleUnitFrame.lean",
+        "formal/FrontierResearch/SingleUnitFront.lean",
+        "formal/FrontierResearch/SingleUnitLayout.lean",
+        "formal/FrontierResearch/SingleUnitLetters.lean",
+        "formal/FrontierResearch/SingleUnitLong.lean",
+        "formal/FrontierResearch/SingleUnitLongReset.lean",
+        "formal/FrontierResearch/SingleUnitSelect.lean",
+        "formal/FrontierResearch/SingleUnitShort.lean",
+        "formal/FrontierResearch/SingleUnitShortReset.lean",
+        "formal/FrontierResearch/SingleUnitStart.lean",
+        "formal/FrontierResearch/SingleUnitSwitch.lean",
+        "formal/FrontierResearch/SingleUnitTable.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "All nonempty equal-weight chains work, including every nonleaf factor with a final leaf",
+      "status": "established",
+      "path": "research/claims/C076.md",
+      "owner": "",
+      "next_step": "Decide the other three-leaf association and test the limits of a uniform return.",
+      "depends_on": [
+        "C049",
+        "C052",
+        "C053"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-reuse.md",
+        "notes/2026-12-14-single-reuse.py",
+        "results/single-reuse.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleReuse.lean",
+        "formal/FrontierResearch/SingleSymbol.lean",
+        "formal/FrontierResearch/SingleSymbolBound.lean",
+        "formal/FrontierResearch/SingleSymbolParity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "An exact inner-list threshold for square chains and right combs",
+      "status": "established",
+      "path": "research/claims/C077.md",
+      "owner": "",
+      "next_step": "Test whether repeated subtrees prevent a gain despite meeting the path threshold.",
+      "depends_on": [
+        "C051",
+        "C056",
+        "C076"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-inner.md",
+        "notes/2026-12-14-single-inner.py",
+        "results/single-inner.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleInnerBase.lean",
+        "formal/FrontierResearch/SingleInnerSave.lean",
+        "formal/FrontierResearch/SingleInnerDecode.lean",
+        "formal/FrontierResearch/SingleInnerPath.lean",
+        "formal/FrontierResearch/SingleInnerPrefix.lean",
+        "formal/FrontierResearch/SingleInnerRelay.lean",
+        "formal/FrontierResearch/SingleInnerRank.lean",
+        "formal/FrontierResearch/SingleInnerChain.lean",
+        "formal/FrontierResearch/SingleInnerDecision.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

@@ -500,3 +500,161 @@ IIb. At r=2 with h₁ ending B of width n>2, put [Jn+D−1] (U L) after the resu
 III. At r=2 with h₁=U m, m is nonempty because two copies of v were used. Put [C−1] (U L), giving Q=F. Now n=2 and h₁ ρ_F(h₁) F F gives E₀ on W₀+5 slots ending F. The selected slot j equals i. Put E_i=[W₀−i+1]K, E₃=[N−5]U. This leaves K F in the startup. Put K to recover F. During a U p reset that same E_i reaches the fourth position of the final emitted list and erases its successor. E₃ there gets N−5+2 operands ending F,F and restores G.
 
 Set ℓ=W₀+u. Choose g of width h′ with its slot a set to [h′−a−2+ℓ−1]p. Then G g gives E₀ on the g list followed by the tail of E, and selects p at Z after erasures. If α is empty use p=K to reach Y with e=H−ℓ−2+t slots. Otherwise p=U f(selector) with the selector of α ending [r−1]K. Then e=H−ℓ−1+r+δ(α)−2+t. Start the stages with g followed by b copies of K, giving Y=[bd]ρ_g(x). There are r−1 copies of g left after the exit. Supply bd+1−r−e extra operands to reach x on Jh′+D slots. Increasing b gives unbounded gain independently of all widths. Use SingleWordDepth.deepen on one strict gain. This proof only needs applied actions and explicitly stored operators under application.
+
+## No leading copy and exactly one trailing copy
+
+Work on the remaining mixed words after C074. The question is whether
+the last extra C067 rejection is the only change in the three tests.
+Keep the all-L case separate, including the failed length one. Use the
+actual row U a b x → b ρₐ(x) a. Read each word from x outwards.
+
+1. Take a score d=J−D>0 with all prefixes nonnegative, no terminal DD
+   and a false short-block test at parameters 0,0. Write the word as u
+   followed by groups L (LD)*. Here u is empty or ends DDD. Prove by
+   simultaneous induction on earlier prefixes h that h and h U take
+   a strong first operand and any second to the marker with at least
+   two arguments. Apply this to the two calls at a triple D. Read back
+   a fixed t such that the prefix u at U adds t arguments to x, allowing
+   their values to depend on x.
+2. Show that a group on two inputs sends the first to a list ending
+   in the child below that group. L gives two slots. At each LD the
+   length q+1 becomes λ+1+(J+1)q+D where λ is one at a final L and
+   two at a final D. Use a padded receiver to select that final slot.
+   Strip one group at a time. The number of groups is at most d.
+3. At d>1 the K gain is already strict. Seek two shifts differing by
+   two via the final slot, then all lengths by the odd downward step
+   when d is even. At odd d, use the same two actions modulo d to
+   cancel arbitrary positive cuts. Two U applications followed by K,
+   a selector and a trigger can exploit two adjacent slots at the
+   first LL to break parity. Check the final LD case separately for
+   the exact delay needed. If a second slot in a group is essential,
+   locate the two child slots at that same first LL. Seek an open
+   test construction using just these actions and deep projections.
+4. At d=1 there is one group and K stages give all padding directly.
+   Program two fixed appenders and the two states in the reviewed
+   one-copy construction. Check all six reset actions, especially LLD
+   where the selector lands on the very first slot. Compile arbitrary
+   stage lists by absorbing their reversed controls after a parity
+   adjustment. Test exchange and composition with zero surplus.
+5. Validate exact inputs and bound exceptions independently of proof
+   search. Use literal K,U reductions for both endings, independent
+   readback, axiom inventory and pinned clean replay. If a route fails,
+   keep the strongest proved residual condition and the failed step.
+   No implication from finite controls to an unbounded exclusion.
+
+Refinement before implementation. To correct every positive cut for
+both parities, vary the final receiver between K, U K and the seed
+U (U K) (U K). On the child and one arbitrary input these give the
+child on 0, 2 and P+3 slots where P=J+D. A pair of stages therefore
+gives net gains δ, δ+2, δ+P+3 on every nonempty stack. Allow δ=0.
+Since P and d have the same parity, these suffice modulo d. Select
+the last child repeatedly to compile applications. The two adjacent
+positions in the first LL now yield consecutive increases in appender
+length by using the same number of stages. Thus the common residual
+test is again a single projection. At d=1 use the reset construction
+just to supply a strict gain, with direct compilation an independent
+ordinary control.
+
+For an explicit common correction, bundle D+1 of the second choices
+with one first, or D+1 of the first with one third and an initial K.
+The gains differ by exactly one since P−d=2D. The two lists can have
+different lengths here. Later, to shift appender length, use identical
+lengths at the two adjacent positions, fixing every cut before choosing
+the payload there.
+
+Implementation details at one trailing copy. Use three triggers after
+the adjacent pair selector, so even a terminal LL would leave a positive
+increment at either slot. The proof of the projection criterion does
+not require the first such pair. Any LL suffices.
+
+At excess one the last argument of the unique group is the value of
+the stripped prefix. Use K stages to clear that prefix and use a fixed
+list ending in two suitable arguments to address the group. The
+restricted controls will be K, U and H(v)=U F (U v), for one fixed
+appender F. A second fixed appender L stores the receiver program.
+Generate both prefixes by ordinary single-slot appends and a terminal
+width-one appender, fixing the width before the entries. Put
+B(v)=U K (U v), B=B([a−2]K), V=B(B), R=U V U. For a payload X form
+Y=U L (U X). The two states are U Y and U Y applied to the last letter
+of the expansion of V. Program L so any two successive letters cancel
+on U Y. An odd word length makes R alternate. Arrange the two programs
+so U Z V on each restricted control gives R Z. A separate final control
+reads X from the long state. Choose a sufficiently long run of padding
+K's with the required parity to leave arbitrarily many of them after
+that exit. Prove a strict gain with an arbitrary surplus argument list.
+
+## Reusing the five-argument term at any positive height
+
+Target the unresolved U a b x → b (a x) ((x x) x) first, then
+arbitrary R in place of ((x x) x). Let W(a,b)=U a b. Keep the
+five-argument T(y) and the weight w of C053. Its strongest usable
+hypothesis is a conversion R[T(y)] = [h]T(y) for every y and one
+fixed h≥1. Test such certificates on symbolic K,T trees by letting
+T z give z A and four fresh unconstrained entries. Use the same
+proof for every nonempty equal-weight chain, hence all R=S x with
+nonleaf S. Check S=x against C049.
+
+Under the hypothesis G=W(K,K K) gives G T(y)=[h+1]T(y).
+Insert h−1 copies of W(K,·) around the old initial builder. It
+now stores [h−1]x. If P stores [j]x, surround W(P,G) with h
+copies of W(K,·). The h+1 extra operands exactly discharge the
+new padding, so the new operator stores [j+h]x. Repeat until j is
+large. The existing fourth-position decoder costs two and leaves
+[j−2]x. Expose the real binder. Apply the parity decision C052.
+Compare direct K,U reductions against the symbolic test, including
+distinct filler names and a surplus. Inspect the separate 63-leaf
+composition witness for ((x x) x) as a cross-check on the 59-leaf
+depth-two witness. Neither test is a negative decision for general R.
+
+For an executable positive test evaluate R bottom up using abstract
+values K, the stored term t, a value [1]v and unknown. K supplied v
+becomes [1]v, and [1]v discards any input. For t z use z A ⋆ ⋆ ⋆ ⋆
+with A=[w]K and ⋆ representing any value. Only t t needs a second
+expansion, to A A and eight stars. Erasing arbitrary entries from t
+itself must give unknown. A final [h]t with h≥1 gives the hypothesis
+of the preceding proof. Try weights below the weight of R. Prove
+soundness for every positive result by instantiating ⋆ separately at
+each step. Compare against literal symbolic head reduction. Failure
+of the test does not imply incompleteness.
+
+Try to remove the extra parity test in the executable positive branch.
+For a subtree with uniform leaf parity e, track the returned value at
+that parity. K can occur only at the parity of w and t only at even
+parity. [1]t needs even w and odd parity. [2]t is therefore impossible,
+since K on [1]t would require both parities of w. Propagate the stronger
+invariant through every value constructor. Also check the weight cutoff
+by proving any larger w gives just a K tower on a nonleaf tree.
+
+## Decision by a path inequality for inner blocks
+
+Set U a b z → b (a Q₁[z] … Qₙ[z] z) z. At a leaf of Qᵢ let δ
+be the number of right edges minus the number of left edges inside
+the block. If every such δ≤n−i+1 then apply SinglePath.weight.
+Seek a converse for simultaneous lists of square chains, then
+arbitrary trees. A positive case at any one position may leave all
+other positions arbitrary.
+
+Write W(f,g)=U ([n]f) g, so W(f,g) z=g (f z) z. Set T(y)=W(C,U y)
+where C z v gives z on k further operands followed by v. This
+weakened form of the initial plan matters for a square chain. Do not
+cancel the test argument v. Then T(y) z gives z on those k operands
+followed by y Q₁[z] … Qₙ[z] z and z. If Qᵢ
+returns [H]T(y) at T(y) uniformly, H≥n−i+2, an operator selecting
+that slot gives [d]T(y) where d=H−(n−i). Use the C076 initialization
+and reuse with this operator. Each repeat increases the stored depth
+by d−1. A decoder selects the marker in position k+1 and loses n+2
+operands. Thus projections can be arbitrarily deep. Apply C056
+with its independent parity check. The last bare z has the SAME
+parity as its binder, so one cannot omit that check in general.
+
+For a square chain use k=1, slot [5]K. The same construction works
+with nonleaf factors of equal weight calculated with base two.
+The first two factors guarantee mixed parity. For rank, assign 0 to a
+leaf. At an application decrease a positive left rank by one, otherwise
+add one to the right rank. Program a long prefix so that T(y) on
+[q]T(y) returns [q+1]T(y) for every q needed by the tree. The final
+slot is exactly the input. This should compute the rank by substitution.
+Uniform leaf parity implies rank zero or one. Compare against literal
+K,U steps, including the first passing and last failing chain lengths
+at different positions. Separate finite comparisons from kernel proof.
+Neither mechanism is assumed necessary on arbitrary trees.

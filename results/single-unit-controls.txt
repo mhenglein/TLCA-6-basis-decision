@@ -1,0 +1,16 @@
+plan LLD h,N,Q,W,t,e 89 181 363 733 0 551 width,c,n,stages,dag 6 557 6 1647 3429
+startup done 6839 11987
+resets done 7806707 33784 {'long-H': 2, 'short-K': 821, 'long-K': 819, 'long-U': 2, 'short-H': 1, 'short-U': 1}
+PASS LLD n,P,total,U,executed,hits,depth,nodes 6 3 7809095 3015860 24080 3298 2728 37280
+plan LLDLD h,N,Q,W,t,e 145 439 1319 3967 0 3527 width,c,n,stages,dag 36 3537 10 7495 13945
+startup done 39721 56310
+resets done 235089358 191296 {'long-H': 2, 'short-K': 3745, 'long-K': 3743, 'long-U': 2, 'short-H': 1, 'short-U': 1}
+PASS LLDLD n,P,total,U,executed,hits,depth,nodes 10 5 235106490 72468483 142414 14997 9577 218305
+plan LLLDDDL h,N,Q,W,t,e 209 841 3367 13481 32 12639 width,c,n,stages,dag 1 12651 12 22849 41942
+startup done 170539 222282
+resets done 4518216768 1061681 {'long-H': 2, 'short-K': 11422, 'long-K': 11420, 'long-U': 2, 'short-H': 1, 'short-U': 1}
+PASS LLLDDDL n,P,total,U,executed,hits,depth,nodes 12 7 4518322314 1077169646 770451 45710 37650 1240935
+plan LDLLLDDDL h,N,Q,W,t,e 281 1411 7059 35311 22 33899 width,c,n,stages,dag 1 33915 16 55159 101074
+startup done 473982 557512
+resets done 29152097583 2816139 {'long-H': 2, 'short-K': 27577, 'long-K': 27575, 'long-U': 2, 'short-H': 1, 'short-U': 1}
+PASS LDLLLDDDL n,P,total,U,executed,hits,depth,nodes 16 9 29152427963 5898326420 2099192 110334 99359 3392519
