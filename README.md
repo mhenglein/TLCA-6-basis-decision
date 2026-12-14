@@ -4,7 +4,7 @@
 
 [Read the review manuscript (PDF)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [All sources (ZIP)](output/TLCA-6-LaTeX.zip) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md) · [Review record](reviews/2026-12-13-journal.md) · [Release v1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0)
 
-For [literal words with one leading copy](research/claims/C071.md) and any positive number of trailing copies, three syntax checks now decide the basis question. With no leading copy and two trailing copies, [another exclusion](research/claims/C072.md) applies. The general one-repeat question remains open.
+When only one argument repeats, [a word test](research/claims/C075.md) decides an infinite class with no bound on multiplicity. The [general case](research/questions/Q004.md) remains open.
 
 **Both bounds are sharp.** [Craig’s theorem](formal/FrontierResearch/Minimum.lean#L51) rules out a single proper combinator. [Legrand’s bound](formal/FrontierResearch/BinaryBridge.lean#L188) rules out any number of rules if each takes at most two arguments. We prove undecidability at both limits together. The [first release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) used thirteen rules.
 
@@ -32,11 +32,9 @@ For arbitrarily many copies of `x`, [one criterion covers every shape](notes/202
 
 If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. [Lean checks both directions](formal/FrontierResearch/SinglePowers.lean), including a [larger class defined by syntax](research/claims/C060.md).
 
-For repetition of the first argument, [an infinite family](notes/2026-12-14-single-return.md) passes every first-input projection test, including identity, yet cannot express `λx y.y x`. For `b {t}ᵐ ρₜ(x) {t}ʳ` with m ≥ 2 and r ≥ 1, read a word starting from x. Each L replaces v by t v and each D replaces v by v t. Start with L. [The pair works exactly when](notes/2026-12-14-single-word-decision.md) every prefix has at least as many L's as D's, the whole word has more L's, and either D is absent or the word ends in DD followed by one or more L's.
+For `b {t}ᵐ ρₜ(x) {t}ʳ`, m ≥ 0 and r ≥ 1, [a word test decides every case](notes/2026-12-14-single-unit.md). Read from x outwards, starting with L. Each L replaces v by t v, each D replaces v by v t. Every prefix needs at least as many L's as D's, with strictly more L's overall. The remaining tests depend on the leading and trailing counts. The [three checks for one leading copy](research/claims/C071.md) and [four for no leading copy and at least two trailing copies](research/claims/C074.md) are part of the [full table](notes/2026-12-14-single-unit.md).
 
-With one leading copy and any positive trailing count, [the same balance tests apply](notes/2026-12-14-single-cycle.md). Exclude terminal DD and any suffix starting LD after the last run of two or more D's. If there is no such run, test the whole word for initial LD. For example `LLDL` works with one leading copy. A second leading copy rules it out. With no leading copy and two trailing copies, [it fails again](notes/2026-12-14-single-hits.md), as does every word starting LLD, ending L and containing no DD.
-
-With no leading copy and at least two trailing copies, [these checks decide every word](notes/2026-12-14-single-zero.md). For example `LLDL` works with three trailing copies. With two it still gives every first-input projection, yet fails closed exchange and open composition.
+For example, with no leading copy, `LLDL` works with one trailing copy and with three or more. With two it [gives every first-input projection](notes/2026-12-14-single-zero.md) including identity, yet cannot express `λx y.y x`. [Other families](notes/2026-12-14-single-return.md) also separate these tests.
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -50,7 +48,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 3,136 declarations](results/single-axioms.txt) and replays 355 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 3,313 declarations](results/single-axioms.txt) and replays 386 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 

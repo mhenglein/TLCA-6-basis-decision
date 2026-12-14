@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [3,136 audited declarations](../results/single-axioms.txt) across 355 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [3,313 audited declarations](../results/single-axioms.txt) across 386 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -91,6 +91,7 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleHitDecision.denied](FrontierResearch/SingleHitDecision.lean) excludes [an LLD prefix with no DD and last letter L](../notes/2026-12-14-single-hits.md) for zero leading and two trailing copies. The proof replays head steps after replacing arbitrary subtrees that reach head F.
 - [SingleBlankCriterion.projection](FrontierResearch/SingleBlankCriterion.lean) reduces zero leading and at least two trailing copies to [four checks and one closed projection](../notes/2026-12-14-single-blank.md). The same file gives the equivalent gain test and a sufficient condition on the final balance.
 - [SingleZeroDecision.decision](FrontierResearch/SingleZeroDecision.lean) proves the [four checks alone suffice](../notes/2026-12-14-single-zero.md) at zero leading and at least two trailing copies. Its trailing parameter counts copies beyond two. `projections` uses the first three checks. `separation` proves every projection and both exchange and composition failures for the extra exclusion at two copies.
+- [SingleUnitDecision.all](FrontierResearch/SingleUnitDecision.lean) decides [all literal words with one or more trailing copies](../notes/2026-12-14-single-unit.md). Its second argument counts copies beyond one. At zero leading and one trailing copy [SingleSoleCriterion](FrontierResearch/SingleSoleCriterion.lean) uses grouped selection to reduce mixed words to one projection. [SingleUnitAction.action](FrontierResearch/SingleUnitAction.lean) supplies arbitrary gains at balance one.
 
 ## Why this model covers ordinary inputs
 
