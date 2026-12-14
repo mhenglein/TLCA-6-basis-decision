@@ -1,0 +1,11 @@
+grammar words 32767 rejected 376
+word cases 54 direct paths 6642 max steps 94 cap 512
+LLD head before trigger Y non-hit slots after trigger 1
+LLDDL head before trigger U non-hit slots after trigger 1
+closed 102 one name 471 words 5 cap 96
+composition UNKNOWN 23
+composition missed bare F 15
+composition missed unary X 0 2200
+composition missed unary X 1 117
+turn UNKNOWN 31
+turn missed unary X 0 479

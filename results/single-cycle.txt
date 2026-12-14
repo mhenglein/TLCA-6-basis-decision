@@ -1,0 +1,5 @@
+word t n T0 T1 stages inputs residual checks max-steps mode executed U-steps hits binder-checks binder-classes (three further inputs retained)
+LLD 0 11300 46742 23804 23900 20 17 22 504506 memo 5562920 1501930 47782 0 0
+LLDDL 12 1928 7715 32879 236 38 35 24 303849 memo-binder 12410876 2777361 458 7 1
+LDLLDDL 18 3422 17114 88934 380 62 59 18 876855 separate - - - - -
+LLDLD 0 54416 493202 165692 165984 39 35 16 5072481 separate - - - - -

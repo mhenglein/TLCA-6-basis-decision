@@ -356,3 +356,95 @@ At a=U strip the prefix through the last DD if any. That prefix H exposes x with
 The remaining word is a sequence of A(v)=U v and B(v)=U v U, starting with A, interpreting each LD as B. Each layer T over v has a selector T ([b]p) on ε further operands giving p v. At A take b=M and ε=1. At B use ε=0 since B(v)y gives ρ_v(y) v ρ_v(v) {v}^(2r−1), and take b to be one less than the resulting length on y. Induct along the sequence. At A, applying the whole word at U v on a trigger adds JM+D+1 operands starting v. At B, use the fixed length on y to repeat in any word. At k=0 terminal D, the whole word at U v already adds JM+D on an empty stack. In both shapes the last added slot at the required number of triggers is v.
 
 Compose selectors [b](U p) to remove all layers down to U H(x). Each use replaces 2+ε slots by M+1 starting p, gain M−1−ε ≥ 0. End with K or [M](U K), gaining r−2 or r−1 in every case. This simplifies the boosts of the earlier argument by treating r=1 and r>1 uniformly. Use the consecutive shifts from two W stages, the seed W(U K,U K), and the downward shift from deep projections to obtain all depths using C065. For L endings delayed exchange uses the old J−1 chain. For D endings instead use d−1 boost pairs of suitable gains (zero triggers), K stages before, U f after, projection receiver erasing all controls. Leave one final f. With delayed exchange and packing, one step of peeling now works on either A or B. Obtain every delayed pass to H and U H. Repeat H exactly J times on [Jt]x to obtain passes to x and U x, then C065's composition plus C047. Check closure, both endpoints, arbitrary r including one, and the exact gain criterion. Next test if the probe exists automatically.
+
+### Is the one-leading projection automatic for words ending L, r≥2?
+
+Use C068. Take physical m=1,r≥2, d=J−D>0, nonnegative prefixes and the checks, D≥1, last letter L. Seek unbounded closed actions. Let M=1+r, B=M+r, C=JM+D, one less than in C066. Call the penultimate value of the mixed sequence Z(x), so ρ_U(x)=U Z(x). Set n₀=C−r, N=Jh+D+B, h the length of a fixed appender L*.
+
+Use the consecutive shifts of C068 to cut any positive number of leading entries from a fixed appender as in C066. Start with H(K,K)=W(U K,U K). At terminal L, W(U q,A) with one dummy from A as trigger gives C+1 slots ending in q before the old tail. Cut_(C−1) leaves a dummy then q, and Cut_1 after all prepends removes the dummy. At terminal LD no dummy is necessary as C slots end in q without a trigger. Choose the total length before specifying the prefix.
+
+For terminal L use Φ_P on n₀ operands, yielding x when started at [db]x for odd b. Use [M]E for the innermost selector in OneRamp, E=H(K,K) with 2d−1 shifts. For E length s choose among 2d consecutive values to arrange db=n₀+C+g−2+t+s. The outermost P must be [M]Q with Q increasing length on one trigger by l, either Q=E with l=s if there is just one A, or Q=U p with l=M otherwise. Choose old R so Z(x) R on B+3M−3 further operands gives x with a fixed e operands. If only one A take any R since Z(x)=H(x), otherwise use OneRamp.lift on the shorter sequence and the final [M]K selector.
+
+Set V=U L*, T=ρ_V(Φ_P([db](U Z))), F=U T. Then T appends S=S_(L*)^w,Z,ρ_Z(L*),{Z}ʳ,{L*}^(r−1) of length N. Prescribe the following one-based slots in S_(L*). Choose u=2M+6, i=N+u−1, t₀=JN+D+B, h≥u+B+2. Use c=U ([i+2M−3]K), λ(n)=n−i−2. On n operands starting c two U calls and padding select slot i and discard the successor leaving n−i−1. Set
+
+    1,2          c
+    3            e₀=[t₀+M−4]U
+    M+1          y=[N+M−3+l]U
+    u−M,u−M+1    α=[λ(t₀+M−2)]U
+    u            p=[λ(2N−1)+r−1]U
+    u+B          v=[λ(h+N+2M−2)]U
+
+At F K z get T {T}ʳ and apply T T through c on S,S[2..]. The p selection leaves [r−2]U, returning F. At F U z get z on S^w,T,ρ_T(T),{T}^(2r−1) with t₀ operands. At z=K, c receives e₀ first then e₀ on t₀+M−3 ending T gives F. At z=U the second c receives c,ρ_c(e₀),{c}ʳ and the old stack from position 4, t₀+M−2 inputs. The second S begins at N+1 or N+2 in S^w by balance, so c selects α. For F (U q) z get T q on 2M−1 further operands ending T. At q=P the M erasures give Q on y, hence y has N+M−2+l operands ending T. At q=L* the stack before selection by c is S_(L*),S[2..] and the extras. Slot i selects v and returns F.
+
+Take g₀=U ([N−B](U R)). Use receiver U and coefficients g₀, {K}ᵃ, U, {K}ᵇ, U, U P, V for arbitrarily large odd a. Thus Z=Z([ad]ρ_g₀(x)). The reversed control blocks up to g₀ have even lengths in pairs of blocks. A first U meets U or K. Others permit any partner. On g₀ and one trigger select Z after N−B slots, giving Z R with B+3M−3 more and thus [ad]ρ_g₀(x) with e. Choose n=ad+3−e−r so e+r+n−2=ad+1. This gives x with C+1 operands. Check a full raw execution, α positions and both kinds of Q. Test r=2, d=1 and both second letters.
+
+### One leading copy and a terminal LD, r≥2
+
+Suppose the C068 checks pass. Use the final-D action without a trigger. Aim to prove an unbounded gain with a fixed residual C=JM+D, M=1+r and B=M+r. The following controls avoid a special construction at r=2.
+
+A letter A=U(v) acts on a selector and one trigger with M+1 operands ending v,v. A letter B'=U(v)U acts on a selector alone with j=Jq+D+B operands ending v,v. Here q=M after A and q is the preceding such width after B'. The length follows from C068. Use j=M+1 for A. The two controls are U([j−2]K), U([j−1](U p)). Widths are at least two apart by the modulus J and the gap from M+1. Bound them by a computable function of w.
+
+Let a state F be stable if it returns after K with every partner, U U, and each of those controls with every partner. Build an operation x↦f(x) by sending it to any old receiver, with the guarantee that a stable state reached by the receiver persists. Use composition. Each C068 phase pair adds s or s+1 arguments (s=small). The selector may be chosen with outermost [j−1](U p) matching the final B'. Thus the two blocks always return the state. Get Pad(n) by choosing 2d−1 phases to make n plus the cumulative increments a multiple of 2d, then using the corresponding even K run in front. Similarly get any single allowed coefficient followed by Pad(n) by choosing an odd K run. In reverse control order this yields K blocks then copies of one coefficient. A U in first position can only meet U, even when r is odd. In particular there is no F U K requirement on the third slot.
+
+After Pad(t) and U the first A stores x exactly. Inductively remove every higher layer with the K control after Pad(C−2) for A and Pad(C−1) for B'. There are two or one final copies of the selector. For the removal of the second layer only, the other control can give U p (U x). This implements First(x)=U x and Last(x)=U L* (U x) since the final B' ensures at least two layers.
+
+Program an appender L* of length h as in C069. For Z=[a]ρ_g(x), A*=[h+2M−2](U Z), Y=U A*, T=U L* (U Y), F=U T, obtain T by g then Pad(a), First, Pad(h+2M−2), First, Last. Acting on y, T gives L* Y ρ_Y(ρ_(L*)(y)) {Y}ʳ {L*}ʳ. The initial slot c=U Q sends L* Y to U Z by two U calls. Hence T writes
+
+    S=(S_(L*))^w, C operands of ρ_Y, Z,ρ_Z(Y),{Z}ʳ,{Y}^(r−1),{L*}ʳ
+    N=Jh+D+C+3r+1.
+
+Choose u at least the largest width plus 2M+6. Prescribe c,c,α,α,p at the same positions as C069. Slot three is free because U in first position meets only U. Prescribe at j−1 and j respectively [N−j+2M−2]U and [N−j+3M−2]U. Check all returns via the same selector and first two copies calculations. Exit g=U ([N−3r−1]K) selects Z on 5r slots after erasing the successor. Include r−2 remaining copies and n=a+2−6r external operands. Result x with C operands. Check literal controls, notably r=2 and r=3. Combine with C069 and the C068 converse to decide the entire m=1,r≥2 family.
+
+### Single controls for one copy on each side at total one
+
+Try to remove the last projection hypothesis in C068. Take physical m=r=d=1, D>0 with all checks. The mixed sequence is one A followed by any number of B′. Let δ flag a terminal D. Attempt the two-state construction below for both endings. All slot numbers here start at one.
+
+Set C=2J+D, s=C+3, H(p,q)=W(U p,U q). Each H appends s entries beginning p and ending q. The C069 cuts prescribe long arbitrary prefixes. With p fixed, operation lists using just K,U,H(p,q) can form First(x)=U x and f x for any closed K,U application tree f. Pad by the prefix count t then use U. Each B′ layer of width j is removed by Js+D−2 copies of K and H(p,[j−1]K), appending [j−1]K,H. To give U x the selector [2]f and one trigger at terminal D use the same count then H(p,[2]f). At terminal L use two separate applications of Js+D−1 copies of K then H(p,q), leaving q each time.
+
+Use L,L′,A for three fixed appenders of lengths h,h′,a. V=U L, R=W(V,U), Y=W(L′,U X) carries an arbitrary X. Its list is S_Y=S_(L′)^w,X,ρ_X(L′),X. Write n=Jh′+D+3, P=Jh+D, Q=Jn+D, W₀=Q+a. Prescribe slots to give ρ_L(L)=ρ_L(V)=[2]U, L Y=A, Y L=[2]U and v S_Y^w S_A = U for v=L,V,[2]U. Thus U Y c v gives U Y for each c,v among those three. Also U Y L z gives z S_Y^w S_A Y on arbitrary z.
+
+The states are G_i=U Z_i V. At terminal L take Z₀=W(L,U Y), Z₁=U L (U Y). Their lists are S_L^w,Y,ρ_Y(L),Y and S_L^w,S_Y^w,S_A,Y,L. At terminal D take Z₀=U Y L with list S_Y^w,S_A,Y and Z₁=U Y. They satisfy Z₀ L=U Y, Z₁ L=U Y L. Transformation Z↦ρ_V(Z) changes i to i+D modulo two. At L, apply to z to give Z L then C−2 intermediate controls from L,V,[2]U ending L, then ρ_L(z),L. At D there is no trigger and C−1 intermediate controls end L. Carry the actual transformed Z with its appender or partial action, avoiding any inference by η.
+
+In state i the list B_i at G_i starts with the expansion of ρ_(Z_i). It ends in the list of the corresponding terminal L state followed by Z_i. At D for i=1 the expansion of ρ_(U Y) starts Y,ρ_Y(v),Y with v=Y or U Y. Set lengths T_i as follows.
+
+    L    T₀=(J+1)(P+3)+D+1, T₁=(J+1)(P+W₀+2)+D+1
+    D    T₀=J(W₀+1)+D+P+4, T₁=C+P+W₀+3.
+
+Use the following table proposed in the independent argument. In Lean prescribe A through 55, L through 70, and L′ through k+3 in both cases. Indices L_i,M_i,A_i refer to the entries of those lists.
+
+    b=60, q=20, j=30, z=b+s+10, k=C+P+z−3
+    p=[b+s−1]K,
+    F_0(m)=[m−2]H([14]K,K),    F_1(m)=[m−3] (U ([11]K)).
+
+    L_1=U ([q−1]K),                  M_1=U ([j−1]K)
+    L_2=M_2=[b−1]K,                  L_3=M_3=K
+    L_(q−2)=L_q=[h+P−q+2]U,          M_(q−2)=[n+h−q]A
+    L_(j−2)=[n+h−j+2]U,              L_j=[h+W₀−j]U
+    M_12=[n−11]R,                    M_15=[n+s−17]R
+    M_(b+3)=[W₀−n−b−5]U,             M_4=[v−1]K,     v=Q−n+48
+    M_(50+δ)=[W₀−v−3]U,              A_50=[a−51]U
+    L_(q+3)=[b−q−5]K,                M_(j+3)=[b−j−5]K.
+
+The last two entries Y,Z₀ allow F₀ to obtain R Z₀ through M₁₅. The last three entries Y,L,Z₁ allow F₁ to obtain R Z₁ through M₁₂. K,U,H(p,q′) for arbitrary q′ reach slot b and discard its successor when the list starts S_L or S_Y.
+
+For ending L both states initially have S_L. Put
+
+    L_b=[P+20−b−2]K,   L_16=L_17=F_0(T_0−P−21),    M_20=F_1(T_1−P−21).
+
+For ending D, i=0 starts S_Y. Put M_b=F_0(T_0−b−1). For i=1 put
+
+    M_(b+s)=F_1(n+T_1−b−3),     M_(j−2)=[2n−j] ([k−1]K)
+    M_z=F_1(T_1−C−P−z−1),       M_(k−1)=M_k=[Q−n−k−1]F_1(T_1)
+    M_j=[n+Q−j]F_1(T_1).
+
+For L the b selector takes B_i[P+20]. For D and i=1, Y Y=[k−1]K so ρ_Y(Y) selects M_(k−1) or M_k, and ρ_Y(U Y) selects M_j. Both give F₁(T₁). Hence B₁ starts Y,F₁(T₁),Y up to conversion. U reaches F₁(T₁) directly. K reaches M_z by Y Y. H reaches M_(b+s) by p. Thus each ordinary control returns R Z_i and the state advances.
+
+Choose E=[n−3]K and g=H([T₁+s−3] (U E),K) at L or H(E,K) at D. Exit G₁ g reaches X with e=4 or s+T₁−1 respectively. Start with g then an arbitrarily long K run of length c. Set X=[c]ρ_g(x). Build Y via First, K, and application of U L′. Apply First to get U Y and at L additionally apply U L. Use R as receiver. Choose c so the controls before g are odd in number. Including the first transition from R there are evenly many, returning to state 1. Taking c−e further operands leaves x on Js+D, sufficient by C068. Check transitions, tails, control parity and both exits with direct head programs. Preserve cap events as UNKNOWN.
+
+### No leading copy, two trailing copies and an initial LLD
+
+At physical m=0,r=2 test the proposed extra obstruction for every word beginning LLD, with no DD, ending L. Try to exclude closed exchange and open composition. Here F is the payload, X is the other name. A hit means reaching head F by deterministic grouped head steps, with no additional input. On a path to bare X or U we can replace any marked hit subterm by an arbitrary tree. Replay head steps inductively, since facing a marked node would force head F. Use this for arbitrary lists of hits of a given length.
+
+Extend the validity predicate of SingleValid by backwards steps, a partial U whose contractum is valid at every input, and U (a v) a when a reaches bare U and v reaches bare F. The latter partial term is needed when the first two L letters meet the first D. Check stuck inversions, preservation, both readbacks and absence of any principle of η.
+
+Write B=a v and Q=ρ_B(y). An arbitrary z makes Q z reach y with N=2J+D+1 hits, each reversed L replacing a trigger with ρ_v(trigger),v,v and consuming every D insertion. Also Q alone reaches a partial U. The special partial term on y reaches y on N hits followed by ρ_v(Q),v,v,Q. If a prefix of length at most N+1 with any hits can reach X or U, replay to this prefix. The next two hits suffice for a large X head or an eventual F head. At length N+2, the X case has v,Q left. The U case gives U v Q and its contractum at every input returns U by replay on N+2 hits. All other prefixes can be built by ordinary valid application. Also Q is then valid since its contractum under its exposed final argument reaches y on N hits. This leaves only the ordinary pairing with the first trailing a, where a is assumed unable to reach bare F. Use double negation at the decision points, with no classical choice. Match the resulting grammar against an independent direct word test, check raw traces with caps treated as UNKNOWN and use nearby positives to test the boundaries.

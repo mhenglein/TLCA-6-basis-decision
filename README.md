@@ -4,6 +4,8 @@
 
 [Read the review manuscript (PDF)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [All sources (ZIP)](output/TLCA-6-LaTeX.zip) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md) · [Review record](reviews/2026-12-13-journal.md) · [Release v1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0)
 
+For [literal words with one leading copy](research/claims/C071.md) and any positive number of trailing copies, three syntax checks now decide the basis question. With no leading copy and two trailing copies, [another exclusion](research/claims/C072.md) applies. The general one-repeat question remains open.
+
 **Both bounds are sharp.** [Craig’s theorem](formal/FrontierResearch/Minimum.lean#L51) rules out a single proper combinator. [Legrand’s bound](formal/FrontierResearch/BinaryBridge.lean#L188) rules out any number of rules if each takes at most two arguments. We prove undecidability at both limits together. The [first release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) used thirteen rules.
 
 **Scope.** This answers [Statman’s question](https://tlca.di.unito.it/opltlca/problem6.pdf) for all closed pure lambda terms under β-conversion. The sheet leaves equality implicit. We follow Barendregt. Broda and Damas solved the linear and affine cases for their respective targets. See [sources, credit and limits](sources/README.md). The proof is complete for this convention. We make no claim about decidability under βη or historical priority.
@@ -32,7 +34,7 @@ If each primitive also has a finite simple type, [a syntactic test decides every
 
 For repetition of the first argument, [an infinite family](notes/2026-12-14-single-return.md) passes every first-input projection test, including identity, yet cannot express `λx y.y x`. For `b {t}ᵐ ρₜ(x) {t}ʳ` with m ≥ 2 and r ≥ 1, read a word starting from x. Each L replaces v by t v and each D replaces v by v t. Start with L. [The pair works exactly when](notes/2026-12-14-single-word-decision.md) every prefix has at least as many L's as D's, the whole word has more L's, and either D is absent or the word ends in DD followed by one or more L's.
 
-With just one leading copy, [a different test](notes/2026-12-14-single-one.md) reduces the question to one closed projection after three syntax checks. For example `LLDL` works with one leading and one trailing copy. A second leading copy rules it out.
+With one leading copy and any positive trailing count, [the same balance tests apply](notes/2026-12-14-single-cycle.md). Exclude terminal DD and any suffix starting LD after the last run of two or more D's. If there is no such run, test the whole word for initial LD. For example `LLDL` works with one leading copy. A second leading copy rules it out. With no leading copy and two trailing copies, [it fails again](notes/2026-12-14-single-hits.md), as does every word starting LLD, ending L and containing no DD.
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -46,7 +48,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 2,622 declarations](results/single-axioms.txt) and replays 257 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 2,944 declarations](results/single-axioms.txt) and replays 316 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
