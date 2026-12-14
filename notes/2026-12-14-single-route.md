@@ -582,3 +582,45 @@ so U Z V on each restricted control gives R Z. A separate final control
 reads X from the long state. Choose a sufficiently long run of padding
 K's with the required parity to leave arbitrarily many of them after
 that exit. Prove a strict gain with an arbitrary surplus argument list.
+
+## Reusing the five-argument term at any positive height
+
+Target the unresolved U a b x → b (a x) ((x x) x) first, then
+arbitrary R in place of ((x x) x). Let W(a,b)=U a b. Keep the
+five-argument T(y) and the weight w of C053. Its strongest usable
+hypothesis is a conversion R[T(y)] = [h]T(y) for every y and one
+fixed h≥1. Test such certificates on symbolic K,T trees by letting
+T z give z A and four fresh unconstrained entries. Use the same
+proof for every nonempty equal-weight chain, hence all R=S x with
+nonleaf S. Check S=x against C049.
+
+Under the hypothesis G=W(K,K K) gives G T(y)=[h+1]T(y).
+Insert h−1 copies of W(K,·) around the old initial builder. It
+now stores [h−1]x. If P stores [j]x, surround W(P,G) with h
+copies of W(K,·). The h+1 extra operands exactly discharge the
+new padding, so the new operator stores [j+h]x. Repeat until j is
+large. The existing fourth-position decoder costs two and leaves
+[j−2]x. Expose the real binder. Apply the parity decision C052.
+Compare direct K,U reductions against the symbolic test, including
+distinct filler names and a surplus. Inspect the separate 63-leaf
+composition witness for ((x x) x) as a cross-check on the 59-leaf
+depth-two witness. Neither test is a negative decision for general R.
+
+For an executable positive test evaluate R bottom up using abstract
+values K, the stored term t, a value [1]v and unknown. K supplied v
+becomes [1]v, and [1]v discards any input. For t z use z A ⋆ ⋆ ⋆ ⋆
+with A=[w]K and ⋆ representing any value. Only t t needs a second
+expansion, to A A and eight stars. Erasing arbitrary entries from t
+itself must give unknown. A final [h]t with h≥1 gives the hypothesis
+of the preceding proof. Try weights below the weight of R. Prove
+soundness for every positive result by instantiating ⋆ separately at
+each step. Compare against literal symbolic head reduction. Failure
+of the test does not imply incompleteness.
+
+Try to remove the extra parity test in the executable positive branch.
+For a subtree with uniform leaf parity e, track the returned value at
+that parity. K can occur only at the parity of w and t only at even
+parity. [1]t needs even w and odd parity. [2]t is therefore impossible,
+since K on [1]t would require both parities of w. Propagate the stronger
+invariant through every value constructor. Also check the weight cutoff
+by proving any larger w gives just a K tower on a nonleaf tree.

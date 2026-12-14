@@ -197,6 +197,7 @@ import FrontierResearch.SingleReply
 import FrontierResearch.SingleResolve
 import FrontierResearch.SingleRetract
 import FrontierResearch.SingleReturn
+import FrontierResearch.SingleReuse
 import FrontierResearch.SingleRoll
 import FrontierResearch.SingleRoute
 import FrontierResearch.SingleSchedule
@@ -242,6 +243,9 @@ import FrontierResearch.SingleStore
 import FrontierResearch.SingleStrip
 import FrontierResearch.SingleSuffix
 import FrontierResearch.SingleSurplus
+import FrontierResearch.SingleSymbol
+import FrontierResearch.SingleSymbolBound
+import FrontierResearch.SingleSymbolParity
 import FrontierResearch.SingleTFill
 import FrontierResearch.SingleTMark
 import FrontierResearch.SingleTSwap
@@ -2713,6 +2717,18 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleReturn.target
 #print axioms FrontierResearch.SingleReturn.cannot
 #print axioms FrontierResearch.SingleReturn.noU
+#print axioms FrontierResearch.SingleReuse.start
+#print axioms FrontierResearch.SingleReuse.old_sendK
+#print axioms FrontierResearch.SingleReuse.supply
+#print axioms FrontierResearch.SingleReuse.next
+#print axioms FrontierResearch.SingleReuse.many
+#print axioms FrontierResearch.SingleReuse.decode
+#print axioms FrontierResearch.SingleReuse.unbounded
+#print axioms FrontierResearch.SingleReuse.criterion
+#print axioms FrontierResearch.SingleReuse.chain
+#print axioms FrontierResearch.SingleReuse.right
+#print axioms FrontierResearch.SingleReuse.triple
+#print axioms FrontierResearch.SingleReuse.cascade
 #print axioms FrontierResearch.SingleRoll.oldL
 #print axioms FrontierResearch.SingleRoll.oldg
 #print axioms FrontierResearch.SingleRoll.slots
@@ -3106,6 +3122,41 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleSurplus.reduce
 #print axioms FrontierResearch.SingleSurplus.reduce_more
 #print axioms FrontierResearch.SingleSurplus.universal
+#print axioms FrontierResearch.SingleSymbol.earlier
+#print axioms FrontierResearch.SingleSymbol.discard
+#print axioms FrontierResearch.SingleSymbol.forget
+#print axioms FrontierResearch.SingleSymbol.fitA
+#print axioms FrontierResearch.SingleSymbol.twice
+#print axioms FrontierResearch.SingleSymbol.fire
+#print axioms FrontierResearch.SingleSymbol.applyVal
+#print axioms FrontierResearch.SingleSymbol.sound
+#print axioms FrontierResearch.SingleSymbol.readHeight
+#print axioms FrontierResearch.SingleSymbol.certificate
+#print axioms FrontierResearch.SingleSymbol.covers
+#print axioms FrontierResearch.SingleSymbolBound.skipTower
+#print axioms FrontierResearch.SingleSymbolBound.markTower
+#print axioms FrontierResearch.SingleSymbolBound.markTwice
+#print axioms FrontierResearch.SingleSymbolBound.large
+#print axioms FrontierResearch.SingleSymbolBound.noHeight
+#print axioms FrontierResearch.SingleSymbolBound.bound
+#print axioms FrontierResearch.SingleSymbolBound.exact_range
+#print axioms FrontierResearch.SingleSymbolBound.weightChain
+#print axioms FrontierResearch.SingleSymbolBound.acceptsChain
+#print axioms FrontierResearch.SingleSymbolBound.other
+#print axioms FrontierResearch.SingleSymbolBound.rightTriple
+#print axioms FrontierResearch.SingleSymbolBound.square
+#print axioms FrontierResearch.SingleSymbolParity.wrap
+#print axioms FrontierResearch.SingleSymbolParity.erase
+#print axioms FrontierResearch.SingleSymbolParity.four
+#print axioms FrontierResearch.SingleSymbolParity.towerShape
+#print axioms FrontierResearch.SingleSymbolParity.fixed
+#print axioms FrontierResearch.SingleSymbolParity.twiceShape
+#print axioms FrontierResearch.SingleSymbolParity.onMarker
+#print axioms FrontierResearch.SingleSymbolParity.transfer
+#print axioms FrontierResearch.SingleSymbolParity.uniform
+#print axioms FrontierResearch.SingleSymbolParity.aligned
+#print axioms FrontierResearch.SingleSymbolParity.odd
+#print axioms FrontierResearch.SingleSymbolParity.complete
 #print axioms FrontierResearch.SingleTFill.old_chain
 #print axioms FrontierResearch.SingleTFill.pass
 #print axioms FrontierResearch.SingleTFill.old_send
