@@ -26,3 +26,11 @@ For T^(j+1) x (B T … T) with at least one T after B, aim for a direct exchange
 ## Three copies
 
 The input enumeration leaves a single unknown at three copies. Derive the same implication without enumeration. If an outer suffix survives and the Q list ends in x, there are at least two one-letter blocks. With exactly three leaves, three blocks must all be leaves and the path test applies. With two blocks the trailing argument is x x. Use the first-head exclusion in one order and keep the other as a literal open proposition.
+
+## Earlier repetitions can be positive
+
+Test U t b x = b (tʲ(x)) t for j ≥ 2. The exchange expression L(a) = U K (U (U a) K) suggests an identity via counting appended arguments, at least when j is even. To recover ordinary composition, first produce a term acting as A after j−1 unary U applications by U U (L(K A)). Try to descend to one application using I. Then use K to undo extra repetitions. Check the generic action of every macro on arbitrary terms.
+
+To avoid any unproved implication from open to closed equations, work one level under the last binder. Older inputs are literally weakenings of trees. Build contexts linear in one argument from older terms, abstract them using identity, exchange and composition. In U (K x) b K, the two useful operands of b are x and K x. Aim for b y z = f y (g (z K)) by abstracting y in composition of f y with the composition of g and exchange on K. Abstract x, then use a final composition with I whose head is a partially supplied U. Verify a real lambda before using RankOpen.enough.
+
+A stronger construction inserts m earlier t slots before the iterated child. Pad b by m copies of K to recover the two-slot action. To account for uses of U *inside* terms, track the number of arguments appended to a variable. Under a numerical coprimality condition, positive and negative shifts should give all lengths by Euclid's algorithm. Use them to supply the correct number of nested K terms for exchange. Check the m = 0 and j = 2 boundaries, and seek counterexamples to necessity of the arithmetic condition.

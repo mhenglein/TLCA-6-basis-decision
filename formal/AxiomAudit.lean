@@ -1,19 +1,26 @@
+import FrontierResearch.SingleAppend
 import FrontierResearch.SingleBoundary
+import FrontierResearch.SingleCompose
 import FrontierResearch.SingleDecision
 import FrontierResearch.SingleHead
 import FrontierResearch.SingleIterate
+import FrontierResearch.SingleLength
 import FrontierResearch.SingleLive
 import FrontierResearch.SinglePath
+import FrontierResearch.SinglePeel
 import FrontierResearch.SinglePower
 import FrontierResearch.SinglePrefix
 import FrontierResearch.SingleRetract
+import FrontierResearch.SingleSeries
 import FrontierResearch.SingleShape
+import FrontierResearch.SingleShift
 import FrontierResearch.SingleStack
 import FrontierResearch.SingleStore
 import FrontierResearch.SingleSuffix
 import FrontierResearch.SingleThree
 import FrontierResearch.SingleTrace
 import FrontierResearch.SingleTrailing
+import FrontierResearch.SingleWire
 import FrontierResearch.LastBlock
 import FrontierResearch.Binary
 import FrontierResearch.Bracket
@@ -822,11 +829,29 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.LastBlock.classification
 #print axioms FrontierResearch.LastBlock.swapped
 #print axioms FrontierResearch.LastBlock.doubled
+#print axioms FrontierResearch.SingleAppend.first
+#print axioms FrontierResearch.SingleAppend.up
+#print axioms FrontierResearch.SingleAppend.down
+#print axioms FrontierResearch.SingleAppend.alignment
+#print axioms FrontierResearch.SingleAppend.every
+#print axioms FrontierResearch.SingleAppend.identity
+#print axioms FrontierResearch.SingleAppend.ramp
+#print axioms FrontierResearch.SingleAppend.tower
+#print axioms FrontierResearch.SingleAppend.exchange
 #print axioms FrontierResearch.SingleBoundary.inner
 #print axioms FrontierResearch.SingleBoundary.necessary
 #print axioms FrontierResearch.SingleBoundary.exact_last
 #print axioms FrontierResearch.SingleBoundary.outer_square
 #print axioms FrontierResearch.SingleBoundary.inner_square
+#print axioms FrontierResearch.SingleCompose.older
+#print axioms FrontierResearch.SingleCompose.roll
+#print axioms FrontierResearch.SingleCompose.under
+#print axioms FrontierResearch.SingleCompose.pop
+#print axioms FrontierResearch.SingleCompose.recover
+#print axioms FrontierResearch.SingleCompose.compose
+#print axioms FrontierResearch.SingleCompose.build
+#print axioms FrontierResearch.SingleCompose.complete
+#print axioms FrontierResearch.SingleCompose.double
 #print axioms FrontierResearch.SingleDecision.one_block
 #print axioms FrontierResearch.SingleDecision.simple_feed
 #print axioms FrontierResearch.SingleDecision.stronger
@@ -876,6 +901,22 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleIterate.exposes
 #print axioms FrontierResearch.SingleIterate.checked
 #print axioms FrontierResearch.SingleIterate.blocked
+#print axioms FrontierResearch.SingleLength.before
+#print axioms FrontierResearch.SingleLength.merge
+#print axioms FrontierResearch.SingleLength.strip
+#print axioms FrontierResearch.SingleLength.cancel
+#print axioms FrontierResearch.SingleLength.zero
+#print axioms FrontierResearch.SingleLength.pad_add
+#print axioms FrontierResearch.SingleLength.remove
+#print axioms FrontierResearch.SingleLength.many
+#print axioms FrontierResearch.SingleLength.nested
+#print axioms FrontierResearch.SingleLength.extend
+#print axioms FrontierResearch.SingleLength.stack
+#print axioms FrontierResearch.SingleLength.block_act
+#print axioms FrontierResearch.SingleLength.block_linear
+#print axioms FrontierResearch.SingleLength.stock
+#print axioms FrontierResearch.SingleLength.simple_k
+#print axioms FrontierResearch.SingleLength.initial
 #print axioms FrontierResearch.SingleLive.equation
 #print axioms FrontierResearch.SingleLive.spill
 #print axioms FrontierResearch.SingleLive.no_zero
@@ -900,6 +941,12 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SinglePath.weight
 #print axioms FrontierResearch.SinglePath.depths
 #print axioms FrontierResearch.SinglePath.odd
+#print axioms FrontierResearch.SinglePeel.linear
+#print axioms FrontierResearch.SinglePeel.strip
+#print axioms FrontierResearch.SinglePeel.start
+#print axioms FrontierResearch.SinglePeel.fixed
+#print axioms FrontierResearch.SinglePeel.shorten
+#print axioms FrontierResearch.SinglePeel.one
 #print axioms FrontierResearch.SinglePower.initial
 #print axioms FrontierResearch.SinglePower.no_stop
 #print axioms FrontierResearch.SinglePower.repeat_head
@@ -944,6 +991,23 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleRetract.eval_at
 #print axioms FrontierResearch.SingleRetract.tower
 #print axioms FrontierResearch.SingleRetract.complete
+#print axioms FrontierResearch.SingleSeries.iter_zero
+#print axioms FrontierResearch.SingleSeries.iter_succ
+#print axioms FrontierResearch.SingleSeries.list_zero
+#print axioms FrontierResearch.SingleSeries.list_succ
+#print axioms FrontierResearch.SingleSeries.read_iter
+#print axioms FrontierResearch.SingleSeries.read_list
+#print axioms FrontierResearch.SingleSeries.act
+#print axioms FrontierResearch.SingleSeries.pad_succ
+#print axioms FrontierResearch.SingleSeries.drop
+#print axioms FrontierResearch.SingleSeries.run
+#print axioms FrontierResearch.SingleSeries.extract
+#print axioms FrontierResearch.SingleSeries.pad_context
+#print axioms FrontierResearch.SingleSeries.old_pad
+#print axioms FrontierResearch.SingleSeries.call_context
+#print axioms FrontierResearch.SingleSeries.old_call
+#print axioms FrontierResearch.SingleSeries.ready
+#print axioms FrontierResearch.SingleSeries.copy
 #print axioms FrontierResearch.SingleShape.feed_append
 #print axioms FrontierResearch.SingleShape.empty
 #print axioms FrontierResearch.SingleShape.block_head
@@ -958,6 +1022,11 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleShape.needs_inner
 #print axioms FrontierResearch.SingleShape.needs_outer
 #print axioms FrontierResearch.SingleShape.position
+#print axioms FrontierResearch.SingleShift.increase
+#print axioms FrontierResearch.SingleShift.decrease
+#print axioms FrontierResearch.SingleShift.both
+#print axioms FrontierResearch.SingleShift.gcd_period
+#print axioms FrontierResearch.SingleShift.all
 #print axioms FrontierResearch.SingleStack.stuck
 #print axioms FrontierResearch.SingleStack.fixed
 #print axioms FrontierResearch.SingleStack.last_starts
@@ -1046,3 +1115,12 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleTrailing.live
 #print axioms FrontierResearch.SingleTrailing.blocked
 #print axioms FrontierResearch.SingleTrailing.square
+#print axioms FrontierResearch.SingleWire.old_k
+#print axioms FrontierResearch.SingleWire.old_u
+#print axioms FrontierResearch.SingleWire.old_ap
+#print axioms FrontierResearch.SingleWire.expose_u
+#print axioms FrontierResearch.SingleWire.close_under
+#print axioms FrontierResearch.SingleWire.plug
+#print axioms FrontierResearch.SingleWire.nest
+#print axioms FrontierResearch.SingleWire.abstract_one
+#print axioms FrontierResearch.SingleWire.enough
