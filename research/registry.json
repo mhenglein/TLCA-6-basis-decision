@@ -1115,7 +1115,9 @@
         "C077",
         "C078",
         "C079",
-        "C080"
+        "C080",
+        "C081",
+        "C082"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1154,7 +1156,8 @@
         "notes/2026-12-14-single-reuse.md",
         "notes/2026-12-14-single-inner.md",
         "notes/2026-12-14-single-shadow.md",
-        "notes/2026-12-14-single-fourth.md"
+        "notes/2026-12-14-single-fourth.md",
+        "notes/2026-12-14-single-returns.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2605,6 +2608,62 @@
         "formal/FrontierResearch/SingleFourWitness.lean",
         "formal/FrontierResearch/SingleFourthCases.lean",
         "formal/FrontierResearch/SingleFourth.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "A single perfect tree after b (a z) always fails",
+      "status": "established",
+      "path": "research/claims/C081.md",
+      "owner": "",
+      "next_step": "Can a single right triple ever give a gain of two?",
+      "depends_on": [
+        "C049",
+        "C078",
+        "C079"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-returns.md",
+        "notes/2026-12-14-single-returns.py",
+        "results/single-returns.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleSoloForm.lean",
+        "formal/FrontierResearch/SingleSoloLayer.lean",
+        "formal/FrontierResearch/SingleSoloJoin.lean",
+        "formal/FrontierResearch/SingleSoloWalk.lean",
+        "formal/FrontierResearch/SingleSoloProof.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "Two return equations give three families of bases with arbitrary terminal trees",
+      "status": "established",
+      "path": "research/claims/C082.md",
+      "owner": "",
+      "next_step": "What happens at height two with one leading slot?",
+      "depends_on": [
+        "C080"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-returns.md",
+        "notes/2026-12-14-single-returns.py",
+        "results/single-returns.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleOrbitBase.lean",
+        "formal/FrontierResearch/SingleOrbitStages.lean",
+        "formal/FrontierResearch/SingleOrbitSides.lean",
+        "formal/FrontierResearch/SingleOrbitInner.lean",
+        "formal/FrontierResearch/SingleOrbitCheck.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

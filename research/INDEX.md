@@ -332,6 +332,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide the right triple by constructing or excluding one depth-two projection.
 
+- [C081: A single perfect tree after b (a z) always fails](../research/claims/C081.md) (established)
+  - Owner: unassigned
+  - Next: Can a single right triple ever give a gain of two?
+
+- [C082: Two return equations give three families of bases with arbitrary terminal trees](../research/claims/C082.md) (established)
+  - Owner: unassigned
+  - Next: What happens at height two with one leading slot?
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

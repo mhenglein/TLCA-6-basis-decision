@@ -2112,6 +2112,40 @@
 'FrontierResearch.SingleOpen.compose' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleOpen.build' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleOpen.criterion' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitBase.read' does not depend on any axioms
+'FrontierResearch.SingleOrbitBase.step' does not depend on any axioms
+'FrontierResearch.SingleOrbitBase.applyK' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitBase.plug' does not depend on any axioms
+'FrontierResearch.SingleOrbitBase.left' does not depend on any axioms
+'FrontierResearch.SingleOrbitBase.strip' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitBase.erase' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitBase.odd' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitCheck.carry' does not depend on any axioms
+'FrontierResearch.SingleOrbitCheck.soundAct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitCheck.sound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitCheck.holds' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitCheck.sends' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitCheck.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.emit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.three' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.seven' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.send' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitInner.pairTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.returnTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.start' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.purePad' does not depend on any axioms
+'FrontierResearch.SingleOrbitInner.pureArms' does not depend on any axioms
+'FrontierResearch.SingleOrbitInner.innerYes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitInner.odd' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitSides.fireA' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitSides.fireB' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitSides.fireC' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitSides.frontYes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitSides.backYes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitSides.odd' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleOrbitStages.give' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitStages.runSeq' depends on axioms: [Quot.sound]
+'FrontierResearch.SingleOrbitStages.complete' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleOrigin.source' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleOrigin.unary' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleOrigin.bare' depends on axioms: [propext, Quot.sound]
@@ -2781,6 +2815,33 @@
 'FrontierResearch.SingleSolitary.keeps' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSolitary.denied' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSolitary.excluded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloForm.read' does not depend on any axioms
+'FrontierResearch.SingleSoloForm.fire' does not depend on any axioms
+'FrontierResearch.SingleSoloForm.lower' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloForm.terminal' does not depend on any axioms
+'FrontierResearch.SingleSoloForm.casesPass' does not depend on any axioms
+'FrontierResearch.SingleSoloForm.first' does not depend on any axioms
+'FrontierResearch.SingleSoloJoin.size' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloJoin.through' does not depend on any axioms
+'FrontierResearch.SingleSoloJoin.weak' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloJoin.use' does not depend on any axioms
+'FrontierResearch.SingleSoloJoin.join' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloJoin.self' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloJoin.strict_self' does not depend on any axioms
+'FrontierResearch.SingleSoloLayer.live' does not depend on any axioms
+'FrontierResearch.SingleSoloLayer.next' does not depend on any axioms
+'FrontierResearch.SingleSoloLayer.part' does not depend on any axioms
+'FrontierResearch.SingleSoloLayer.notK' does not depend on any axioms
+'FrontierResearch.SingleSoloLayer.notU' does not depend on any axioms
+'FrontierResearch.SingleSoloProof.basic' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloProof.strict' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloProof.together' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloProof.bound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloProof.excluded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloProof.every' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloWalk.weakWalk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloWalk.strictWalk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleSoloWalk.resume' does not depend on any axioms
 'FrontierResearch.SingleSpec.three' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleSpec.rise' does not depend on any axioms
 'FrontierResearch.SingleSpec.start' does not depend on any axioms
