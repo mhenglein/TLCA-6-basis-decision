@@ -1,0 +1,10 @@
+V bounded trials 56991 [('equality', 2226), ('other head', 40842), ('other x', 13923)]
+V excluded by SingleArity.blocked, leaving six positive bodies out of 280
+(('b', 'x'), (('t', 'x'), 'x'))
+(('b', ('x', 'x')), ('t', 'x'))
+((('b', 'x'), 'x'), ('t', 'x'))
+(('t', 'x'), (('b', 'x'), 'x'))
+(('t', ('x', 'x')), ('b', 'x'))
+((('t', 'x'), 'x'), ('b', 'x'))
+25 closed odd-prefix controls (prefix length, leaves, contractions)
+[(1, 16, 20), (3, 41, 66), (5, 64, 120), (7, 118, 280)] ... (49, 3265, 34528)

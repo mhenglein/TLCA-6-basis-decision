@@ -12,7 +12,7 @@ Let K and U be the only primitives. Write U t b x for a ternary rule in which t,
 
 Braces denote separate operand slots. The free names f,x are distinct, all inert slots may use the same x, and f at the end must be bare. Each step contracts a whole saturated K or U at the head, preserving all surplus operands. The criterion is uniform in the shapes and counts of the blocks. Existence of a tree or a finite trace can still be **open**. There is no search bound in this theorem.
 
-In particular the remaining input at three copies, V t b x = b (t x) (x x), is a basis exactly when some D satisfies D f x x →* f. The other 279 inputs are settled by [C041](../research/claims/C041.md) and [C042](../research/claims/C042.md). The same kind of trace tests the [earlier power family](2026-12-14-single-project.md), there with ⌊R/J⌋+1 inert slots.
+In particular the last input to be settled at three copies, V t b x = b (t x) (x x), is a basis exactly when some D satisfies D f x x →* f. The other 279 inputs are settled by [C041](../research/claims/C041.md) and [C042](../research/claims/C042.md). The same kind of trace tests the [earlier power family](2026-12-14-single-project.md), there with ⌊R/J⌋+1 inert slots.
 
 ## The closed convention
 
@@ -80,4 +80,4 @@ The r−1 remaining operands are exactly the ones erased. For h the number of ar
 
 Run `python3.12 -B notes/2026-12-14-single-tail.py`. The [checker](2026-12-14-single-tail.py) uses the literal input body and an extra primitive P at depth r+1. It contracts explicit trees for identity, exchange, composition and the S action for all 333 shapes satisfying the conditions of step 3 through six copies of x, including shapes for which the earlier weight test excludes the pair. See the [counts](../results/single-tail.txt). This is a check of the conditional construction only. The theorem and the closed interpretation are in Lean.
 
-**Open.** Does the projection trace exist for V? Inert-input tests on isolated intermediate terms can miss activations. For instance V f on inert inputs reaches the first supplied name as soon as two are supplied, whereas (V f) (V f) x reaches f x (f (x x)) ((x x) (x x)). This reaches an applied f, so it does not answer the question.
+The [arity estimate](2026-12-14-single-arity.md) excludes this projection trace for V. Some [larger cases](2026-12-14-single-cascade.md) admit it. Inert-input tests on isolated intermediate terms can miss activations. For instance V f on inert inputs reaches the first supplied name as soon as two are supplied, whereas (V f) (V f) x reaches f x (f (x x)) ((x x) (x x)). This reaches an applied f, so this example alone does not decide the question.

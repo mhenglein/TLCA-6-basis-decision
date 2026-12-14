@@ -10,7 +10,7 @@ Let m ≥ 0 and J,R ≥ 1. Write {t}ᵐ for m separate argument slots, tᴶ x fo
 
 **Corollary.** Every J > R gives a basis, for every m. Here d = 1 and K suffices. [SingleProject.complete](../formal/FrontierResearch/SingleProject.lean) also proves this directly.
 
-When J ≤ R the theorem still requires a representation test. It does not bound the size of a witness or decide that search. In particular a conditional check using the projection as an extra primitive proves nothing about its availability. The opposite binder order is excluded by [SinglePrefix](../formal/FrontierResearch/SinglePrefix.lean). The [ordinary simple-type grammar](2026-12-13-simple.md), together with [the other exclusions](2026-12-14-single.md), reduces all the surviving earlier-repeat cases under that typing promise to this family. The grammar is outside the Lean statements.
+When J ≤ R the theorem still requires a representation test. An [odd-prefix construction](2026-12-14-single-odd.md) solves it for J = R = 1 and m odd. It does not bound the size of a witness or decide that search. In particular a conditional check using the projection as an extra primitive proves nothing about its availability. The opposite binder order is excluded by [SinglePrefix](../formal/FrontierResearch/SinglePrefix.lean). The [ordinary simple-type grammar](2026-12-13-simple.md), together with [the other exclusions](2026-12-14-single.md), reduces all the surviving earlier-repeat cases under that typing promise to this family. The grammar is outside the Lean statements.
 
 ## Producing the required projection depths
 

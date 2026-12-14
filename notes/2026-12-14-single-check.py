@@ -82,7 +82,7 @@ def offsets(tree, current=0):
         yield from offsets(tree[1], current+1)
 
 
-def classify(body):
+def early(body):
     a, args = spine(body)
     if a == "x":
         return "head"
@@ -110,6 +110,12 @@ def classify(body):
     return "hidden"
 
 
+def classify(body):
+    if body == (("b", ("t", "x")), ("x", "x")):
+        return "arity"
+    return early(body)
+
+
 def no_square(p):
     return isinstance(p, str) or p != ("x", "x") and all(map(no_square, p))
 
@@ -131,8 +137,7 @@ def check():
         pos, unk = counts["positive"], counts["UNKNOWN"]
         print(n, len(pool), len(pool)-pos-unk, pos, unk, simple.total(), simple["positive"])
         if n == 3:
-            assert {p for p, v in outcomes.items() if v == "UNKNOWN"} == {
-                (("b", ("t", "x")), ("x", "x"))}
+            assert not unk and pos == 6 and counts["arity"] == 1
 
     # For the swapped rule the failed exchange invariant would make
     # V (K f) K x live, yet this term reduces to f.
