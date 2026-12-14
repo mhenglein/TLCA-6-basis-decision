@@ -1511,6 +1511,50 @@
 'FrontierResearch.SingleHeat.holds' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleHeat.hidden' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleHeat.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitDecision.pair' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitDecision.standard' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitDecision.denied' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitDecision.excluded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitEmit.join' depends on axioms: [propext]
+'FrontierResearch.SingleHitEmit.tail' depends on axioms: [propext]
+'FrontierResearch.SingleHitEmit.before' does not depend on any axioms
+'FrontierResearch.SingleHitEmit.fireB' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitEmit.stock' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitEmit.emit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitEmit.all' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitGrammar.reflect' does not depend on any axioms
+'FrontierResearch.SingleHitGrammar.fire' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitGrammar.eq' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitGrammar.hit' depends on axioms: [propext]
+'FrontierResearch.SingleHitGrammar.later' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitOrdinary.ordinary' does not depend on any axioms
+'FrontierResearch.SingleHitOrdinary.onLeft' does not depend on any axioms
+'FrontierResearch.SingleHitOrdinary.atX' depends on axioms: [propext]
+'FrontierResearch.SingleHitOrdinary.partial1' does not depend on any axioms
+'FrontierResearch.SingleHitOrdinary.atU' does not depend on any axioms
+'FrontierResearch.SingleHitOrdinary.middle' depends on axioms: [propext]
+'FrontierResearch.SingleHitPrefix.laterStack' does not depend on any axioms
+'FrontierResearch.SingleHitPrefix.afterU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitPrefix.noBad' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitPrefix.extend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitReplay.body' does not depend on any axioms
+'FrontierResearch.SingleHitReplay.parts' does not depend on any axioms
+'FrontierResearch.SingleHitReplay.simulate' does not depend on any axioms
+'FrontierResearch.SingleHitReplay.replay' does not depend on any axioms
+'FrontierResearch.SingleHitReplay.operands' does not depend on any axioms
+'FrontierResearch.SingleHitReplay.again' does not depend on any axioms
+'FrontierResearch.SingleHitSpecial.returns' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitSpecial.finish' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitSpecial.exceptional' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitTargets.closed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitTargets.composition' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleHitValid.fromValid' does not depend on any axioms
+'FrontierResearch.SingleHitValid.prior' does not depend on any axioms
+'FrontierResearch.SingleHitValid.apply' does not depend on any axioms
+'FrontierResearch.SingleHitValid.first' does not depend on any axioms
+'FrontierResearch.SingleHitValid.select' does not depend on any axioms
+'FrontierResearch.SingleHitValid.invert' does not depend on any axioms
+'FrontierResearch.SingleHitValid.keep' does not depend on any axioms
 'FrontierResearch.SingleHot.init' does not depend on any axioms
 'FrontierResearch.SingleHot.begin' does not depend on any axioms
 'FrontierResearch.SingleHot.stackHot' depends on axioms: [propext, Quot.sound]

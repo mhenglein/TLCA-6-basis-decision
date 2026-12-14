@@ -296,6 +296,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide literal words without a leading copy, including the extra obstruction when one copy trails.
 
+- [C072: With two trailing copies and none leading, words starting LLD and ending L without DD obstruct exchange](../research/claims/C072.md) (established)
+  - Owner: unassigned
+  - Next: Test whether this extra rejection and the three word checks suffice at zero leading and two or more trailing copies.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

@@ -1106,7 +1106,8 @@
         "C068",
         "C069",
         "C070",
-        "C071"
+        "C071",
+        "C072"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1137,7 +1138,8 @@
         "notes/2026-12-14-single-one.md",
         "notes/2026-12-14-single-rack.md",
         "notes/2026-12-14-single-ld.md",
-        "notes/2026-12-14-single-cycle.md"
+        "notes/2026-12-14-single-cycle.md",
+        "notes/2026-12-14-single-hits.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2251,6 +2253,38 @@
         "formal/FrontierResearch/SingleDualSwitch.lean",
         "formal/FrontierResearch/SingleDualTable.lean",
         "formal/FrontierResearch/SingleDualValue.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "With two trailing copies and none leading, words starting LLD and ending L without DD obstruct exchange",
+      "status": "established",
+      "path": "research/claims/C072.md",
+      "owner": "",
+      "next_step": "Test whether this extra rejection and the three word checks suffice at zero leading and two or more trailing copies.",
+      "depends_on": [
+        "C064",
+        "C067"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-hits.md",
+        "notes/2026-12-14-single-hits.py",
+        "results/single-hits.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleHitReplay.lean",
+        "formal/FrontierResearch/SingleHitValid.lean",
+        "formal/FrontierResearch/SingleHitTargets.lean",
+        "formal/FrontierResearch/SingleHitGrammar.lean",
+        "formal/FrontierResearch/SingleHitEmit.lean",
+        "formal/FrontierResearch/SingleHitPrefix.lean",
+        "formal/FrontierResearch/SingleHitSpecial.lean",
+        "formal/FrontierResearch/SingleHitOrdinary.lean",
+        "formal/FrontierResearch/SingleHitDecision.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
