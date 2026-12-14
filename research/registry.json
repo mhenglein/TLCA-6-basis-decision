@@ -1107,7 +1107,8 @@
         "C069",
         "C070",
         "C071",
-        "C072"
+        "C072",
+        "C073"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1139,7 +1140,8 @@
         "notes/2026-12-14-single-rack.md",
         "notes/2026-12-14-single-ld.md",
         "notes/2026-12-14-single-cycle.md",
-        "notes/2026-12-14-single-hits.md"
+        "notes/2026-12-14-single-hits.md",
+        "notes/2026-12-14-single-blank.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2285,6 +2287,43 @@
         "formal/FrontierResearch/SingleHitSpecial.lean",
         "formal/FrontierResearch/SingleHitOrdinary.lean",
         "formal/FrontierResearch/SingleHitDecision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "With no leading and at least two trailing copies, four checks and one projection suffice and are necessary",
+      "status": "established",
+      "path": "research/claims/C073.md",
+      "owner": "",
+      "next_step": "Supply the strict gain from the first three tests, including the LLD exclusions.",
+      "depends_on": [
+        "C068",
+        "C071",
+        "C072"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-blank.md",
+        "notes/2026-12-14-single-blank.py",
+        "results/single-blank.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleBlankBase.lean",
+        "formal/FrontierResearch/SingleBlankTrigger.lean",
+        "formal/FrontierResearch/SingleBlankLayer.lean",
+        "formal/FrontierResearch/SingleBlankChoice.lean",
+        "formal/FrontierResearch/SingleBlankPeel.lean",
+        "formal/FrontierResearch/SingleBlankDepth.lean",
+        "formal/FrontierResearch/SingleBlankSelect.lean",
+        "formal/FrontierResearch/SingleBlankDelay.lean",
+        "formal/FrontierResearch/SingleBlankMark.lean",
+        "formal/FrontierResearch/SingleBlankReach.lean",
+        "formal/FrontierResearch/SingleBlankPass.lean",
+        "formal/FrontierResearch/SingleBlankCompose.lean",
+        "formal/FrontierResearch/SingleBlankCriterion.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
