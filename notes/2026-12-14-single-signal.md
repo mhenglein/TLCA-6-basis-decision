@@ -164,7 +164,7 @@ case is unknown. The proof checks every definite answer.
 | i=0, h=3,4,5,6 | Unknown |
 
 Separate ordinary proofs and raw checks supply positive witnesses at
-[height five](2026-12-14-single-five.md) and [height six](2026-12-14-single-six.md).
+[height four](2026-12-14-single-height-four.md), [height five](2026-12-14-single-five.md) and [height six](2026-12-14-single-six.md).
 The general [one-repeat decision question](../research/questions/Q004.md)
 remains open.
 

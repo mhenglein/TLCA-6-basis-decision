@@ -1141,3 +1141,36 @@ Group the nine decoder stages as 3+2+2+2. Check the recomputed
 indices, purity, all dispatch responses, literal projection and
 every row by a separate head stack. This is ordinary verification
 outside the combined Lean replay.
+
+## Finite tables on inner trees
+
+For b (a Q₁ … Qₙ z) z, improve the positive test by allowing a pure
+finite set of intermediate results as well as every padded marker.
+Use a name for each new pair not marked for a return. When an
+unpadded operator meets a marker at depth j choose either a return
+at depth j+1 or a new name. A padded operator must lose a layer.
+Equal pairs share a choice. Look for depth at least two plus the
+number of later blocks, with the independent whole-body parity test.
+
+Construct each named program as an appender, choosing distinct
+widths. The first selector can detect a pure input by its width.
+On a marker at depth j the selector at position j decides the
+return. For pure inputs to a returning row the desired slots are
+near the end. Use extensions of length four and two to program
+exactly those positions, keeping the decoder at the end of the
+marker. Depend only on later names. Check all slots, repeated
+symbols, β purity, ordering, and explicit program traces. Compare
+the test with the existing bounded tree corpus, including the
+empty list, without interpreting any unknown negatively. Test if
+independent perfect factors of unequal heights can be covered by
+a single formula. Any new results here are ordinary arguments.
+
+## Two different lists at height four
+
+At height four use a separate state chain at q′=U B q with B J assigning a different
+offset and B c9 giving [4]K. Let w_i=H^i q'. Program q J→[1]K so q detects
+different states. Get W(U B,p) q→w2 since w3 q triggers q(K v3). This
+bypasses the dangerous duplicated c9=U y. Use m=8 split 2,2,2,2,1,3 and
+program q' c4, q' c2 with an appender T distinguishing w1 from R[c4],R[c2]
+to make the safe overlaps compatible. Target three erasures as at h5.
+Try the small table entries first then a bounded literal projection.

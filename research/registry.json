@@ -1124,7 +1124,9 @@
         "C086",
         "C087",
         "C088",
-        "C089"
+        "C089",
+        "C090",
+        "C091"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1169,7 +1171,9 @@
         "notes/2026-12-14-single-beacon.md",
         "notes/2026-12-14-single-signal.md",
         "notes/2026-12-14-single-five.md",
-        "notes/2026-12-14-single-six.md"
+        "notes/2026-12-14-single-six.md",
+        "notes/2026-12-14-single-height-four.md",
+        "notes/2026-12-14-single-table.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2872,7 +2876,7 @@
       "status": "established",
       "path": "research/claims/C089.md",
       "owner": "",
-      "next_step": "Evaluate the repeated control at the two lower undecided heights.",
+      "next_step": "Try the change of state list in C090 at height three.",
       "depends_on": [
         "C045",
         "C086",
@@ -2887,6 +2891,56 @@
         "results/single-six.txt",
         "formal/FrontierResearch/SingleCriterion.lean",
         "formal/FrontierResearch/SingleProbe.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "Two state lists give a closed basis at perfect height four",
+      "status": "established",
+      "path": "research/claims/C090.md",
+      "owner": "",
+      "next_step": "At height three, can one pass from a two-transition list to another while keeping an extra erasure?",
+      "depends_on": [
+        "C045",
+        "C086",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-height-four.md",
+        "notes/2026-12-14-single-height-four.py",
+        "results/single-height-four.txt",
+        "formal/FrontierResearch/SingleCriterion.lean",
+        "formal/FrontierResearch/SingleProbe.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "A finite return table decides inner chains with independently chosen factors",
+      "status": "established",
+      "path": "research/claims/C091.md",
+      "owner": "",
+      "next_step": "Can unequal perfect factors ending in a leaf be decided when that last pair also occurs in an earlier factor?",
+      "depends_on": [
+        "C056",
+        "C077",
+        "C078"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-table.md",
+        "notes/2026-12-14-single-table.py",
+        "results/single-table.txt",
+        "formal/FrontierResearch/SingleInnerSave.lean",
+        "formal/FrontierResearch/SingleInnerDecode.lean",
+        "formal/FrontierResearch/SingleInnerPrefix.lean",
+        "formal/FrontierResearch/SingleShadowRho.lean",
+        "formal/FrontierResearch/SingleThreshold.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
