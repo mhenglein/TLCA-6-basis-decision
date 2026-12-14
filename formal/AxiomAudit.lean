@@ -1,3 +1,11 @@
+import FrontierResearch.SingleBoundary
+import FrontierResearch.SingleDecision
+import FrontierResearch.SinglePath
+import FrontierResearch.SingleRetract
+import FrontierResearch.SingleShape
+import FrontierResearch.SingleStack
+import FrontierResearch.SingleSuffix
+import FrontierResearch.SingleTrace
 import FrontierResearch.LastBlock
 import FrontierResearch.Binary
 import FrontierResearch.Bracket
@@ -806,3 +814,124 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.LastBlock.classification
 #print axioms FrontierResearch.LastBlock.swapped
 #print axioms FrontierResearch.LastBlock.doubled
+#print axioms FrontierResearch.SingleBoundary.inner
+#print axioms FrontierResearch.SingleBoundary.necessary
+#print axioms FrontierResearch.SingleBoundary.exact_last
+#print axioms FrontierResearch.SingleBoundary.outer_square
+#print axioms FrontierResearch.SingleBoundary.inner_square
+#print axioms FrontierResearch.SingleDecision.one_block
+#print axioms FrontierResearch.SingleDecision.simple_feed
+#print axioms FrontierResearch.SingleDecision.stronger
+#print axioms FrontierResearch.SingleDecision.push
+#print axioms FrontierResearch.SingleDecision.padding
+#print axioms FrontierResearch.SingleDecision.letter_bound
+#print axioms FrontierResearch.SingleDecision.shift
+#print axioms FrontierResearch.SingleDecision.trailing
+#print axioms FrontierResearch.SingleDecision.nonzero
+#print axioms FrontierResearch.SingleDecision.ordinary
+#print axioms FrontierResearch.SingleDecision.classification
+#print axioms FrontierResearch.SingleDecision.chain_iff
+#print axioms FrontierResearch.SingleDecision.read
+#print axioms FrontierResearch.SingleDecision.write
+#print axioms FrontierResearch.SingleDecision.decision
+#print axioms FrontierResearch.SingleDecision.positive_count
+#print axioms FrontierResearch.SingleDecision.count_feed
+#print axioms FrontierResearch.SingleDecision.small_block
+#print axioms FrontierResearch.SingleDecision.short_feed
+#print axioms FrontierResearch.SingleDecision.sixty
+#print axioms FrontierResearch.SinglePath.unmarked
+#print axioms FrontierResearch.SinglePath.substitute
+#print axioms FrontierResearch.SinglePath.transfer
+#print axioms FrontierResearch.SinglePath.necessary
+#print axioms FrontierResearch.SinglePath.increase
+#print axioms FrontierResearch.SinglePath.offsets
+#print axioms FrontierResearch.SinglePath.weight
+#print axioms FrontierResearch.SinglePath.depths
+#print axioms FrontierResearch.SinglePath.odd
+#print axioms FrontierResearch.SingleRetract.retract
+#print axioms FrontierResearch.SingleRetract.unpad
+#print axioms FrontierResearch.SingleRetract.row_eq
+#print axioms FrontierResearch.SingleRetract.block_eval
+#print axioms FrontierResearch.SingleRetract.make
+#print axioms FrontierResearch.SingleRetract.compose
+#print axioms FrontierResearch.SingleRetract.project
+#print axioms FrontierResearch.SingleRetract.apply_at
+#print axioms FrontierResearch.SingleRetract.old_at
+#print axioms FrontierResearch.SingleRetract.eval_at
+#print axioms FrontierResearch.SingleRetract.tower
+#print axioms FrontierResearch.SingleRetract.complete
+#print axioms FrontierResearch.SingleShape.feed_append
+#print axioms FrontierResearch.SingleShape.empty
+#print axioms FrontierResearch.SingleShape.block_head
+#print axioms FrontierResearch.SingleShape.block_pure
+#print axioms FrontierResearch.SingleShape.block_guarded
+#print axioms FrontierResearch.SingleShape.hide_feed
+#print axioms FrontierResearch.SingleShape.shallow_feed
+#print axioms FrontierResearch.SingleShape.one
+#print axioms FrontierResearch.SingleShape.two
+#print axioms FrontierResearch.SingleShape.guarded_feed
+#print axioms FrontierResearch.SingleShape.has_dot
+#print axioms FrontierResearch.SingleShape.needs_inner
+#print axioms FrontierResearch.SingleShape.needs_outer
+#print axioms FrontierResearch.SingleShape.position
+#print axioms FrontierResearch.SingleStack.stuck
+#print axioms FrontierResearch.SingleStack.fixed
+#print axioms FrontierResearch.SingleStack.last_starts
+#print axioms FrontierResearch.SingleStack.trail_split
+#print axioms FrontierResearch.SingleStack.trail_run
+#print axioms FrontierResearch.SingleStack.trail_step
+#print axioms FrontierResearch.SingleStack.hidden_fails
+#print axioms FrontierResearch.SingleStack.old_protected
+#print axioms FrontierResearch.SingleStack.closed_run
+#print axioms FrontierResearch.SingleStack.protected_step
+#print axioms FrontierResearch.SingleStack.arg_loose
+#print axioms FrontierResearch.SingleStack.pure_run
+#print axioms FrontierResearch.SingleStack.solid_run
+#print axioms FrontierResearch.SingleStack.guarded_run
+#print axioms FrontierResearch.SingleStack.shallow_run
+#print axioms FrontierResearch.SingleStack.loose_step
+#print axioms FrontierResearch.SingleStack.shallow_fails
+#print axioms FrontierResearch.SingleStack.absent_run
+#print axioms FrontierResearch.SingleStack.tail_step
+#print axioms FrontierResearch.SingleStack.last_fails
+#print axioms FrontierResearch.SingleSuffix.left
+#print axioms FrontierResearch.SingleSuffix.unique
+#print axioms FrontierResearch.SingleSuffix.dead_ap
+#print axioms FrontierResearch.SingleSuffix.dead_step
+#print axioms FrontierResearch.SingleSuffix.not_dead
+#print axioms FrontierResearch.SingleSuffix.admits
+#print axioms FrontierResearch.SingleSuffix.dead_guard
+#print axioms FrontierResearch.SingleSuffix.see
+#print axioms FrontierResearch.SingleSuffix.split
+#print axioms FrontierResearch.SingleSuffix.loose_step
+#print axioms FrontierResearch.SingleSuffix.admit_step
+#print axioms FrontierResearch.SingleSuffix.guard_step
+#print axioms FrontierResearch.SingleSuffix.persist
+#print axioms FrontierResearch.SingleSuffix.never
+#print axioms FrontierResearch.SingleSuffix.old_guard
+#print axioms FrontierResearch.SingleSuffix.fails
+#print axioms FrontierResearch.SingleSuffix.strong_block
+#print axioms FrontierResearch.SingleSuffix.applied_block
+#print axioms FrontierResearch.SingleSuffix.weak_block
+#print axioms FrontierResearch.SingleSuffix.strong_feed
+#print axioms FrontierResearch.SingleSuffix.loose_feed
+#print axioms FrontierResearch.SingleSuffix.strong_extension
+#print axioms FrontierResearch.SingleSuffix.at_letter
+#print axioms FrontierResearch.SingleSuffix.blocked
+#print axioms FrontierResearch.SingleTrace.preserve
+#print axioms FrontierResearch.SingleTrace.run_old
+#print axioms FrontierResearch.SingleTrace.step_old
+#print axioms FrontierResearch.SingleTrace.interp_run
+#print axioms FrontierResearch.SingleTrace.simulate
+#print axioms FrontierResearch.SingleTrace.neutral_interp
+#print axioms FrontierResearch.SingleTrace.classify
+#print axioms FrontierResearch.SingleTrace.partial_lam
+#print axioms FrontierResearch.SingleTrace.follow
+#print axioms FrontierResearch.SingleTrace.grouped
+#print axioms FrontierResearch.SingleTrace.bare
+#print axioms FrontierResearch.SingleTrace.unary
+#print axioms FrontierResearch.SingleTrace.from_built
+#print axioms FrontierResearch.SingleTrace.probe
+#print axioms FrontierResearch.SingleTrace.identity
+#print axioms FrontierResearch.SingleTrace.exchange
+#print axioms FrontierResearch.SingleTrace.twice
