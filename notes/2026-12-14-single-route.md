@@ -414,7 +414,7 @@ Use the following table proposed in the independent argument. In Lean prescribe 
 
     b=60, q=20, j=30, z=b+s+10, k=C+P+z−3
     p=[b+s−1]K,
-    F_0(m)=[m−2]H([14]K,K),    F_1(m)=[m−3](U ([11]K)).
+    F_0(m)=[m−2]H([14]K,K),    F_1(m)=[m−3] (U ([11]K)).
 
     L_1=U ([q−1]K),                  M_1=U ([j−1]K)
     L_2=M_2=[b−1]K,                  L_3=M_3=K
@@ -433,10 +433,10 @@ For ending L both states initially have S_L. Put
 
 For ending D, i=0 starts S_Y. Put M_b=F_0(T_0−b−1). For i=1 put
 
-    M_(b+s)=F_1(n+T_1−b−3),     M_(j−2)=[2n−j]([k−1]K)
+    M_(b+s)=F_1(n+T_1−b−3),     M_(j−2)=[2n−j] ([k−1]K)
     M_z=F_1(T_1−C−P−z−1),       M_(k−1)=M_k=[Q−n−k−1]F_1(T_1)
     M_j=[n+Q−j]F_1(T_1).
 
 For L the b selector takes B_i[P+20]. For D and i=1, Y Y=[k−1]K so ρ_Y(Y) selects M_(k−1) or M_k, and ρ_Y(U Y) selects M_j. Both give F₁(T₁). Hence B₁ starts Y,F₁(T₁),Y up to conversion. U reaches F₁(T₁) directly. K reaches M_z by Y Y. H reaches M_(b+s) by p. Thus each ordinary control returns R Z_i and the state advances.
 
-Choose E=[n−3]K and g=H([T₁+s−3](U E),K) at L or H(E,K) at D. Exit G₁ g reaches X with e=4 or s+T₁−1 respectively. Start with g then an arbitrarily long K run of length c. Set X=[c]ρ_g(x). Build Y via First, K, and application of U L′. Apply First to get U Y and at L additionally apply U L. Use R as receiver. Choose c so the controls before g are odd in number. Including the first transition from R there are evenly many, returning to state 1. Taking c−e further operands leaves x on Js+D, sufficient by C068. Check transitions, tails, control parity and both exits with direct head programs. Preserve cap events as UNKNOWN.
+Choose E=[n−3]K and g=H([T₁+s−3] (U E),K) at L or H(E,K) at D. Exit G₁ g reaches X with e=4 or s+T₁−1 respectively. Start with g then an arbitrarily long K run of length c. Set X=[c]ρ_g(x). Build Y via First, K, and application of U L′. Apply First to get U Y and at L additionally apply U L. Use R as receiver. Choose c so the controls before g are odd in number. Including the first transition from R there are evenly many, returning to state 1. Taking c−e further operands leaves x on Js+D, sufficient by C068. Check transitions, tails, control parity and both exits with direct head programs. Preserve cap events as UNKNOWN.
