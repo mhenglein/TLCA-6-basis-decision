@@ -1,36 +1,31 @@
-# Draft · TLCA 6 · Even leading counts for repeated operands
+# TLCA 6 · Research checkpoint
 
-14 Dec 2026, 13:28 UTC · [Coordination issue #69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Published results](https://github.com/mhenglein/TLCA-6-basis-decision/tree/main)
+14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-6-basis-decision/tree/a61c3ecf4fc5ac90f478b2c03193f4d2fea65a5b) · [Coordination issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Previous draft](https://github.com/mhenglein/TLCA-6-basis-decision/tree/0c7112d3b6d2ded5f9e879db754f5178a647cee0)
 
-**Work in progress.** The last reviewed research commit is `93c6eb77d9be773ca13ac0bf5f9d47c3119784eb`. This snapshot uses `db01171425e8d2dc63f3bf4e6c95a6d935649e86` plus the working changes listed below, if any. Treat all additions as provisional. Use the published results for citations.
+Main is at `a61c3ecf4fc5ac90f478b2c03193f4d2fea65a5b`. The research checkout was at `a61c3ecf4fc5ac90f478b2c03193f4d2fea65a5b` when these files were selected. Use main for citations. Treat any additions below as provisional.
 
 ## Where to resume
 
-Start with research/claims/C054.md and notes/2026-12-14-single-route.md. Test positive even leading counts at J = R = 1. Track the projection premise separately and check that no extra primitive has slipped into the proposed K,U basis.
-
-Read the latest issue comments and check ownership before editing. Compare with the latest main branch and any subsequent drafts. Work on a fresh branch. Carry forward only the intended changes.
+C055 is on main. For J ≤ R and R ≥ 2, test whether the net gain argument produces the required projection in both orders of the final repeat. Check the new Single modules individually before adding them to the audit.
 
 ## Verification
 
-Run from the repository root with the project's pinned toolchain.
+Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-These are the starting checks. Include any new modules in the relevant audit and replay them before publication. Verify the exact theorem hypotheses, record independent review and update the issue with evidence and limitations. A successful test of the base does not validate unfinished additions.
+The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
 
-## Snapshot contents
+## Differences from main
 
-The following files differ from the last reviewed research commit. Some modules may be incomplete or missing imports, audit entries or tests.
-
-- `formal/AxiomAudit.lean`
-- `formal/FrontierResearch/SingleEqual.lean`
-- `formal/FrontierResearch/SingleEval.lean`
-- `formal/FrontierResearch/SingleEven.lean`
-- `formal/FrontierResearch/SingleRoll.lean`
-- `formal/audit.json`
-- `notes/2026-12-14-single-even.md`
-- `notes/2026-12-14-single-even.py`
-- `notes/2026-12-14-single-route.md`
-- `results/single-even.txt`
+- `formal/FrontierResearch/SingleDeliver.lean`
+- `formal/FrontierResearch/SingleDouble.lean`
+- `formal/FrontierResearch/SingleGrade.lean`
+- `formal/FrontierResearch/SingleLink.lean`
+- `formal/FrontierResearch/SingleOuterB.lean`
+- `formal/FrontierResearch/SingleOuterT.lean`
+- `formal/FrontierResearch/SingleTFill.lean`
+- `formal/FrontierResearch/SingleTMark.lean`
+- `formal/FrontierResearch/SingleTerms.lean`

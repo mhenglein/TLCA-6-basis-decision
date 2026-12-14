@@ -186,7 +186,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: One closed projection tests all repeated-first powers](../research/claims/C044.md) (established)
   - Owner: unassigned
-  - Next: Test the even leading counts at J = R = 1 and the general case J ≤ R.
+  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
 
 - [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
   - Owner: unassigned
@@ -210,7 +210,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C050: Odd leading counts give bases at J = R = 1](../research/claims/C050.md) (established)
   - Owner: unassigned
-  - Next: Test even positive leading counts.
+  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
 
 - [C051: Two unbounded positive families with a trailing argument](../research/claims/C051.md) (established)
   - Owner: unassigned
@@ -227,6 +227,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C054: Net gain above a threshold gives unbounded projections](../research/claims/C054.md) (established)
   - Owner: unassigned
   - Next: Decide whether the threshold can be breached for the outstanding four-copy shapes.
+
+- [C055: All leading counts at J = R = 1](../research/claims/C055.md) (established)
+  - Owner: unassigned
+  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
 
 ## Experiments
 
@@ -282,7 +286,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Decide whether net gain exceeds the C054 threshold for even positive leading counts and for J ≤ R.
+  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
 
 - [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
   - Owner: unassigned
