@@ -162,7 +162,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C038: Necessary shapes for simply typable single-repeat candidates](../research/claims/C038.md) (established)
   - Owner: unassigned
-  - Next: Use C042 and C044 to test the projection boundary.
+  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
 
 - [C039: The sharp arity bound survives βη but the class of bases changes](../research/claims/C039.md) (established)
   - Owner: unassigned
@@ -186,11 +186,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: One closed projection tests all repeated-first powers](../research/claims/C044.md) (established)
   - Owner: unassigned
-  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
+  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
 
 - [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
   - Owner: unassigned
-  - Next: Decide the remaining four-copy traces, starting with b (t x) ((x x) x).
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
   - Owner: unassigned
@@ -210,7 +210,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C050: Odd leading counts give bases at J = R = 1](../research/claims/C050.md) (established)
   - Owner: unassigned
-  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
+  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
 
 - [C051: Two unbounded positive families with a trailing argument](../research/claims/C051.md) (established)
   - Owner: unassigned
@@ -218,7 +218,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C052: A conditional leaf test for one trailing tree](../research/claims/C052.md) (established)
   - Owner: unassigned
-  - Next: Test whether the leaf criterion extends to arbitrary prefixes.
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [C053: Chains of factors with equal weight give bases](../research/claims/C053.md) (established)
   - Owner: unassigned
@@ -226,11 +226,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C054: Net gain above a threshold gives unbounded projections](../research/claims/C054.md) (established)
   - Owner: unassigned
-  - Next: Decide whether the threshold can be breached for the outstanding four-copy shapes.
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [C055: All leading counts at J = R = 1](../research/claims/C055.md) (established)
   - Owner: unassigned
-  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
+  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
+
+- [C056: Net arity criterion for all last-repeat forms](../research/claims/C056.md) (established)
+  - Owner: unassigned
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
+
+- [C057: Exact decision for all repeated-first powers](../research/claims/C057.md) (established)
+  - Owner: unassigned
+  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
 
 ## Experiments
 
@@ -282,11 +290,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Determine whether a trace for b (t x) ((x x) x) can remove two net operands.
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
+  - Next: Test the individually simply typable case with two repeated binders.
 
 - [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
   - Owner: unassigned

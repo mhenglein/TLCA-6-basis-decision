@@ -16,7 +16,7 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C041](research/claims/C041.md) decides arbitrary blocks when the inner child is last. [C042](research/claims/C042.md) rules out unbounded prefix and iterate families. [C043](research/claims/C043.md) gives a positive family with the first parameter repeated, covering `b (t (t x)) t` with arbitrary leading copies and further nested t applications. [C044](research/claims/C044.md) extends the construction to any positive trailing count below the number of nested applications. One closed projection is the exact remaining test for that whole family.
 
-[C045](research/claims/C045.md) reduces every remaining last-repeat shape, and the C044 family, to a [single head trace](notes/2026-12-14-single-tail.md). The existence of a witness in general remains **open**. See the [proofs and limits](notes/2026-12-14-single.md), [construction](notes/2026-12-14-single-series.md), [review](reviews/2026-12-14-single.md) and [1,664-declaration replay](results/single.json). These results are separate from the five papers.
+[C045](research/claims/C045.md) reduces every remaining last-repeat shape, and the C044 family, to a [single head trace](notes/2026-12-14-single-tail.md). The existence of a witness in general remains **open**. See the [proofs and limits](notes/2026-12-14-single.md), [construction](notes/2026-12-14-single-series.md), [review](reviews/2026-12-14-single.md) and [1,774-declaration replay](results/single.json). These results are separate from the five papers.
 
 [C046](research/claims/C046.md) excludes both orders of `a x (aⁿ d)` for n ≥ 1. [C047](research/claims/C047.md) proves that the fixed target `λa b y x.a x (b y)` tests every K and ternary pair. Its representability remains undecidable on unrestricted inputs. [C048](research/claims/C048.md) proves that `b (t x) b` works, completing [all 180 four-leaf bodies](notes/2026-12-14-single-four.md) using all three names. Exactly three work.
 
@@ -24,9 +24,13 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C052](research/claims/C052.md) gives an exact leaf test for `b (t x) R[x]` once any projection of depth at least two is available. [C053](research/claims/C053.md) supplies such projections on chains of five or more factors of equal weight. [C054](research/claims/C054.md) reduces unbounded projection depth to a strict net gain on a single trace. No search bound is known.
 
-[C055](research/claims/C055.md) closes the even leading counts at J = R = 1. Exactly the positive counts work. The earlier-repeat test is open at J ≤ R with R ≥ 2.
+[C055](research/claims/C055.md) closes the even leading counts at J = R = 1. Exactly the positive counts work.
 
-[C038](research/claims/C038.md) narrows the [individually simply typable case](research/questions/Q005.md) when two parameters occur once. [C039](research/claims/C039.md) proves the arity bound for [βη](research/questions/Q006.md) and gives a proper pair on which the two conventions differ. These two arguments are on paper. Neither gives a decision result for the corresponding variant. See the [readings, public release checks and gaps](reviews/2026-12-13-variants.md).
+[C056](research/claims/C056.md) gives a uniform exclusion target for every last-repeat form. After the order and parity checks, incompleteness means all traces have gain at most the trailing block count. Deciding that inequality is **open**.
+
+[C057](research/claims/C057.md) supplies the missing gains for J ≤ R with R ≥ 2. Its [ordinary proof](notes/2026-12-14-single-powers.md), [C038](research/claims/C038.md) and the earlier exclusions decide the [individually simply typable case](research/questions/Q005.md) when two parameters occur once. Either restriction alone remains open.
+
+[C039](research/claims/C039.md) proves the arity bound for [βη](research/questions/Q006.md) and gives a proper pair on which the two conventions differ. This ordinary argument leaves the βη decision question open. See the [readings, public release checks and gaps](reviews/2026-12-13-variants.md).
 
 ## Sharp bounds and halting
 
