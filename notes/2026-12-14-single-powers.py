@@ -51,7 +51,7 @@ def run(body, p, n, k):
     raise RuntimeError("Control limit reached, no conclusion")
 
 
-def zero(j, r):
+def zero(j, r, stages=None):
     def W(a, b):
         return (U, a), b
 
@@ -76,8 +76,10 @@ def zero(j, r):
     v = U, W(H(c, a), H(p, b))
     g = U, pad(t-j*r-1, (U, (K, peel(2*j-1, K))))
     receiver = W(U, (U, (K, peel(j, U))))
-    program = chain(0, [g]+[K]*(7*r-4)+[U, U, v], receiver)
-    return program, (4*j-2)*r+2, j*r+1
+    if stages is None:
+        stages = 7*r-4
+    program = chain(0, [g]+[K]*stages+[U, U, v], receiver)
+    return program, (4*j-2)*r+2 + j*(stages-(7*r-4)), j*r+1
 
 
 def peel(total, s, e):
