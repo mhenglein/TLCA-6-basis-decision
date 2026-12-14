@@ -1,0 +1,15 @@
+626 trees (1-8 leaves) x 128 use-only codes: only right7 with HHHHHHK
+weight 4 among trees with 1-8 leaves: 41 trees, maximum delta 4
+bound 0 (16384 codes per tree), accepted on short, right7, last: 1024 1 0
+case leaves weight tag good test probe_leaves grouped_calls raw
+short 17 14 guard6 True True 70732 1869038242 PASS
+right7 8 67 guard6 True True 175902 18327589858 PASS
+perfect7 128 7 guard6 True True 55582 84477420514 PASS
+last 9 2 guard6 True True 51732 11915789866 PASS
+spend 16 3 guard6 True True 51942 12210710986 PASS
+previous 24 5 guard6 True True 56274 16348298050 PASS
+erase 24 5 guard6 True True 56434 12211492234 PASS
+gap5 17 4 guard6 True True 51640 12063836362 PASS
+gap5_give 19 4 guard6 True True 51392 1783393930 PASS
+right7_wrong 8 67 value7 True False - - U_head
+short_wrong 17 14 unknown True False - - SKIPPED

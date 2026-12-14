@@ -271,6 +271,23 @@ import FrontierResearch.SingleShift
 import FrontierResearch.SingleShortBlock
 import FrontierResearch.SingleShortHold
 import FrontierResearch.SingleShortPair
+import FrontierResearch.SingleSignalCap
+import FrontierResearch.SingleSignalCode
+import FrontierResearch.SingleSignalControl
+import FrontierResearch.SingleSignalDecision
+import FrontierResearch.SingleSignalEval
+import FrontierResearch.SingleSignalExamples
+import FrontierResearch.SingleSignalForced
+import FrontierResearch.SingleSignalGap
+import FrontierResearch.SingleSignalLinear
+import FrontierResearch.SingleSignalPath
+import FrontierResearch.SingleSignalPerfect
+import FrontierResearch.SingleSignalProgram
+import FrontierResearch.SingleSignalSearch
+import FrontierResearch.SingleSignalSize
+import FrontierResearch.SingleSignalSlice
+import FrontierResearch.SingleSignalTest
+import FrontierResearch.SingleSignalWeight
 import FrontierResearch.SingleSimple
 import FrontierResearch.SingleSoleApply
 import FrontierResearch.SingleSoleBase
@@ -1311,11 +1328,14 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleBeaconBuild.space
 #print axioms FrontierResearch.SingleBeaconBuild.program
 #print axioms FrontierResearch.SingleBeaconFront.zero
+#print axioms FrontierResearch.SingleBeaconFront.oneAt
 #print axioms FrontierResearch.SingleBeaconFront.one
 #print axioms FrontierResearch.SingleBeaconFront.two
 #print axioms FrontierResearch.SingleBeaconFront.three
 #print axioms FrontierResearch.SingleBeaconFront.four
+#print axioms FrontierResearch.SingleBeaconFront.firstAt
 #print axioms FrontierResearch.SingleBeaconFront.first
+#print axioms FrontierResearch.SingleBeaconFront.secondAt
 #print axioms FrontierResearch.SingleBeaconFront.second
 #print axioms FrontierResearch.SingleBeaconFront.third
 #print axioms FrontierResearch.SingleBeaconGate.elevenK
@@ -1354,6 +1374,8 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleBeaconSlot.four
 #print axioms FrontierResearch.SingleBeaconSlot.place
 #print axioms FrontierResearch.SingleBeaconSlot.fill
+#print axioms FrontierResearch.SingleBeaconSlot.initial
+#print axioms FrontierResearch.SingleBeaconSlot.present
 #print axioms FrontierResearch.SingleBeaconSlot.slots
 #print axioms FrontierResearch.SingleBeaconStage.openArm
 #print axioms FrontierResearch.SingleBeaconStage.project
@@ -3315,6 +3337,108 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleShortPair.pairD
 #print axioms FrontierResearch.SingleShortPair.formEnd
 #print axioms FrontierResearch.SingleShortPair.ok
+#print axioms FrontierResearch.SingleSignalCap.lower
+#print axioms FrontierResearch.SingleSignalCap.reply
+#print axioms FrontierResearch.SingleSignalCap.original
+#print axioms FrontierResearch.SingleSignalCap.next
+#print axioms FrontierResearch.SingleSignalCap.below
+#print axioms FrontierResearch.SingleSignalCap.preserve
+#print axioms FrontierResearch.SingleSignalControl.finish
+#print axioms FrontierResearch.SingleSignalControl.controls
+#print axioms FrontierResearch.SingleSignalControl.descend
+#print axioms FrontierResearch.SingleSignalDecision.allCuts
+#print axioms FrontierResearch.SingleSignalDecision.exactCheck
+#print axioms FrontierResearch.SingleSignalDecision.complete
+#print axioms FrontierResearch.SingleSignalDecision.seven
+#print axioms FrontierResearch.SingleSignalDecision.throughEight
+#print axioms FrontierResearch.SingleSignalEval.carry
+#print axioms FrontierResearch.SingleSignalEval.applyOp_sound
+#print axioms FrontierResearch.SingleSignalEval.response_sound
+#print axioms FrontierResearch.SingleSignalEval.combine_sound
+#print axioms FrontierResearch.SingleSignalEval.compute_sound
+#print axioms FrontierResearch.SingleSignalEval.sound
+#print axioms FrontierResearch.SingleSignalExamples.eligible
+#print axioms FrontierResearch.SingleSignalExamples.fits
+#print axioms FrontierResearch.SingleSignalExamples.exactly
+#print axioms FrontierResearch.SingleSignalExamples.result
+#print axioms FrontierResearch.SingleSignalExamples.guard
+#print axioms FrontierResearch.SingleSignalExamples.onP
+#print axioms FrontierResearch.SingleSignalExamples.start
+#print axioms FrontierResearch.SingleSignalExamples.spend
+#print axioms FrontierResearch.SingleSignalExamples.pass
+#print axioms FrontierResearch.SingleSignalExamples.basisForList
+#print axioms FrontierResearch.SingleSignalForced.needs
+#print axioms FrontierResearch.SingleSignalForced.last
+#print axioms FrontierResearch.SingleSignalForced.forward
+#print axioms FrontierResearch.SingleSignalForced.initial
+#print axioms FrontierResearch.SingleSignalForced.lower
+#print axioms FrontierResearch.SingleSignalGap.putFirst
+#print axioms FrontierResearch.SingleSignalGap.early
+#print axioms FrontierResearch.SingleSignalGap.repair
+#print axioms FrontierResearch.SingleSignalLinear.transfer
+#print axioms FrontierResearch.SingleSignalLinear.pull
+#print axioms FrontierResearch.SingleSignalLinear.two
+#print axioms FrontierResearch.SingleSignalLinear.force
+#print axioms FrontierResearch.SingleSignalLinear.command
+#print axioms FrontierResearch.SingleSignalLinear.required
+#print axioms FrontierResearch.SingleSignalLinear.threshold
+#print axioms FrontierResearch.SingleSignalLinear.length
+#print axioms FrontierResearch.SingleSignalLinear.possible
+#print axioms FrontierResearch.SingleSignalPath.cost
+#print axioms FrontierResearch.SingleSignalPath.need
+#print axioms FrontierResearch.SingleSignalPath.upper
+#print axioms FrontierResearch.SingleSignalPath.small
+#print axioms FrontierResearch.SingleSignalPath.unit
+#print axioms FrontierResearch.SingleSignalPath.maximal
+#print axioms FrontierResearch.SingleSignalPath.minSize
+#print axioms FrontierResearch.SingleSignalPath.sharp
+#print axioms FrontierResearch.SingleSignalPerfect.shift
+#print axioms FrontierResearch.SingleSignalPerfect.diagonal
+#print axioms FrontierResearch.SingleSignalPerfect.next
+#print axioms FrontierResearch.SingleSignalPerfect.aligned
+#print axioms FrontierResearch.SingleSignalPerfect.odd
+#print axioms FrontierResearch.SingleSignalPerfect.alternating
+#print axioms FrontierResearch.SingleSignalPerfect.weightSquare
+#print axioms FrontierResearch.SingleSignalPerfect.works
+#print axioms FrontierResearch.SingleSignalPerfect.exactPerfect
+#print axioms FrontierResearch.SingleSignalPerfect.even
+#print axioms FrontierResearch.SingleSignalProgram.clean
+#print axioms FrontierResearch.SingleSignalProgram.stages
+#print axioms FrontierResearch.SingleSignalProgram.space
+#print axioms FrontierResearch.SingleSignalProgram.existsL
+#print axioms FrontierResearch.SingleSignalProgram.locate
+#print axioms FrontierResearch.SingleSignalProgram.member
+#print axioms FrontierResearch.SingleSignalProgram.onJ
+#print axioms FrontierResearch.SingleSignalProgram.onState
+#print axioms FrontierResearch.SingleSignalProgram.install
+#print axioms FrontierResearch.SingleSignalSearch.member
+#print axioms FrontierResearch.SingleSignalSearch.sameCombine
+#print axioms FrontierResearch.SingleSignalSearch.sameCompute
+#print axioms FrontierResearch.SingleSignalSearch.sameAccepts
+#print axioms FrontierResearch.SingleSignalSearch.sameTest
+#print axioms FrontierResearch.SingleSignalSearch.found
+#print axioms FrontierResearch.SingleSignalSearch.find
+#print axioms FrontierResearch.SingleSignalSearch.exactSearch
+#print axioms FrontierResearch.SingleSignalSize.pos
+#print axioms FrontierResearch.SingleSignalSize.operate
+#print axioms FrontierResearch.SingleSignalSize.bound
+#print axioms FrontierResearch.SingleSignalSize.join
+#print axioms FrontierResearch.SingleSignalSlice.readBack
+#print axioms FrontierResearch.SingleSignalSlice.tall
+#print axioms FrontierResearch.SingleSignalSlice.low
+#print axioms FrontierResearch.SingleSignalSlice.leaf
+#print axioms FrontierResearch.SingleSignalSlice.sound
+#print axioms FrontierResearch.SingleSignalSlice.pairTest
+#print axioms FrontierResearch.SingleSignalSlice.perfectPair
+#print axioms FrontierResearch.SingleSignalSlice.decided
+#print axioms FrontierResearch.SingleSignalTest.recover
+#print axioms FrontierResearch.SingleSignalTest.roll
+#print axioms FrontierResearch.SingleSignalTest.close
+#print axioms FrontierResearch.SingleSignalTest.positive
+#print axioms FrontierResearch.SingleSignalTest.complete
+#print axioms FrontierResearch.SingleSignalWeight.nonzero
+#print axioms FrontierResearch.SingleSignalWeight.effect
+#print axioms FrontierResearch.SingleSignalWeight.gate
 #print axioms FrontierResearch.SingleSimple.origin
 #print axioms FrontierResearch.SingleSimple.mismatch
 #print axioms FrontierResearch.SingleSimple.clean
