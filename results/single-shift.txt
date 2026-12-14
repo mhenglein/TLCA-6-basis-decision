@@ -1,0 +1,7 @@
+selectors [30, 31, 36, 33, 35, 44, 45, 47, 50, 52, 57, 59, 30, 30] initial test 74
+p,k,last width 236 473 970751
+C actual path 706 471 3592
+C prefix checked 1178 471 3592
+base actions 104 686505 226868
+loaded 13917127455 432 687649 230220
+complete 11688973 literal leaves 13920637757 grouped reductions via congruence 687801 230807

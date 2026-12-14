@@ -376,6 +376,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can unequal perfect factors ending in a leaf be decided when that last pair also occurs in an earlier factor?
 
+- [C092: Changing the returned term gives bases beyond the fixed table](../research/claims/C092.md) (established)
+  - Owner: unassigned
+  - Next: For Q=z ((z z) (z z)), can a closed program both change the term and gain a layer at the second square?
+
+- [C093: A second leading block with an arbitrary subtree at every multiplicity from 28](../research/claims/C093.md) (established)
+  - Owner: unassigned
+  - Next: Can a different transfer cross the two divergent controls at perfect height three?
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

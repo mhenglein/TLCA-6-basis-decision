@@ -1174,3 +1174,16 @@ bypasses the dangerous duplicated c9=U y. Use m=8 split 2,2,2,2,1,3 and
 program q' c4, q' c2 with an appender T distinguishing w1 from R[c4],R[c2]
 to make the safe overlaps compatible. Target three erasures as at h5.
 Try the small table entries first then a bounded literal projection.
+
+## Beyond the fixed-marker table
+
+At one inner block Q=(z z) (z (z z)), C091 is stuck at depth zero.
+Use a sequence S₀=t, Sᵢ₊₁=W(Sᵢ,Sᵢ) with W(f,g) z → g (f z) z.
+Aim for Q[Sᵢ] → [2]Sᵢ₊₁ at every needed i. Establish the table
+on S₀ using different prefix lengths to detect each Sᵢ. Check the
+mixed trigger independently from the layer count, then explicitly
+compose a certificate for a pure depth-two program. Try a smaller
+slot allocation by choosing disjoint response positions first and
+packing the pairs of tests next. Generalize to arbitrary Q by a
+bottom-up test, compare with C091, and explain all remaining gaps.
+Treat the proof as ordinary, with computational checks.

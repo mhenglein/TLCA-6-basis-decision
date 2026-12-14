@@ -1126,7 +1126,9 @@
         "C088",
         "C089",
         "C090",
-        "C091"
+        "C091",
+        "C092",
+        "C093"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1173,7 +1175,9 @@
         "notes/2026-12-14-single-five.md",
         "notes/2026-12-14-single-six.md",
         "notes/2026-12-14-single-height-four.md",
-        "notes/2026-12-14-single-table.md"
+        "notes/2026-12-14-single-table.md",
+        "notes/2026-12-14-single-shift-test.md",
+        "notes/2026-12-14-single-height-mixed.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2941,6 +2945,57 @@
         "formal/FrontierResearch/SingleInnerPrefix.lean",
         "formal/FrontierResearch/SingleShadowRho.lean",
         "formal/FrontierResearch/SingleThreshold.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C092",
+      "title": "Changing the returned term gives bases beyond the fixed table",
+      "status": "established",
+      "path": "research/claims/C092.md",
+      "owner": "",
+      "next_step": "For Q=z ((z z) (z z)), can a closed program both change the term and gain a layer at the second square?",
+      "depends_on": [
+        "C045",
+        "C056",
+        "C091"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-shift-test.md",
+        "notes/2026-12-14-single-shift-test.py",
+        "results/single-shift-test.txt",
+        "notes/2026-12-14-single-shift.md",
+        "notes/2026-12-14-single-shift.py",
+        "results/single-shift.txt",
+        "formal/FrontierResearch/SingleCriterion.lean",
+        "formal/FrontierResearch/SingleThreshold.lean",
+        "formal/FrontierResearch/SingleInnerPrefix.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "A second leading block with an arbitrary subtree at every multiplicity from 28",
+      "status": "established",
+      "path": "research/claims/C093.md",
+      "owner": "",
+      "next_step": "Can a different transfer cross the two divergent controls at perfect height three?",
+      "depends_on": [
+        "C045",
+        "C090"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-height-mixed.md",
+        "notes/2026-12-14-single-height-mixed.patch",
+        "results/single-height-mixed.txt",
+        "notes/2026-12-14-single-height-three.md",
+        "notes/2026-12-14-single-height-four.py",
+        "formal/FrontierResearch/SingleCriterion.lean",
+        "formal/FrontierResearch/SingleProbe.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
