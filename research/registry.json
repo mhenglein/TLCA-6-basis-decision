@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Determine whether a trace for b (t x) ((x x) x) can remove two net operands.",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C035",
         "C036",
@@ -1091,7 +1091,8 @@
         "C052",
         "C053",
         "C054",
-        "C055"
+        "C055",
+        "C056"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1109,7 +1110,8 @@
         "notes/2026-12-14-single-parity.md",
         "notes/2026-12-14-single-chain.md",
         "notes/2026-12-14-single-gain.md",
-        "notes/2026-12-14-single-even.md"
+        "notes/2026-12-14-single-even.md",
+        "notes/2026-12-14-single-threshold.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1348,7 +1350,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "",
-      "next_step": "Decide the remaining four-copy traces, starting with b (t x) ((x x) x).",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C041",
         "C042",
@@ -1553,7 +1555,7 @@
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "",
-      "next_step": "Test whether the leaf criterion extends to arbitrary prefixes.",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C045"
       ],
@@ -1605,7 +1607,7 @@
       "status": "established",
       "path": "research/claims/C054.md",
       "owner": "",
-      "next_step": "Decide whether the threshold can be breached for the outstanding four-copy shapes.",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C044",
         "C045",
@@ -1652,6 +1654,48 @@
         "formal/FrontierResearch/SingleEven.lean",
         "formal/FrontierResearch/SingleEval.lean",
         "formal/FrontierResearch/SingleEqual.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "Net arity criterion for all last-repeat forms",
+      "status": "established",
+      "path": "research/claims/C056.md",
+      "owner": "",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "depends_on": [
+        "C041",
+        "C045",
+        "C052",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-threshold.md",
+        "notes/2026-12-14-single-threshold.py",
+        "results/single-threshold.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleGrade.lean",
+        "formal/FrontierResearch/SingleTerms.lean",
+        "formal/FrontierResearch/SingleDeliver.lean",
+        "formal/FrontierResearch/SingleDouble.lean",
+        "formal/FrontierResearch/SingleOuterB.lean",
+        "formal/FrontierResearch/SingleOuterT.lean",
+        "formal/FrontierResearch/SingleTFill.lean",
+        "formal/FrontierResearch/SingleTMark.lean",
+        "formal/FrontierResearch/SingleLink.lean",
+        "formal/FrontierResearch/SingleCompose3.lean",
+        "formal/FrontierResearch/SingleBSwap.lean",
+        "formal/FrontierResearch/SingleTSwap.lean",
+        "formal/FrontierResearch/SingleBindOdd.lean",
+        "formal/FrontierResearch/SinglePair3.lean",
+        "formal/FrontierResearch/SingleDecode.lean",
+        "formal/FrontierResearch/SingleParityRead.lean",
+        "formal/FrontierResearch/SingleThreshold.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

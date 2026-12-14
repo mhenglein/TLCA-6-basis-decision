@@ -190,7 +190,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
   - Owner: unassigned
-  - Next: Decide the remaining four-copy traces, starting with b (t x) ((x x) x).
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
   - Owner: unassigned
@@ -218,7 +218,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C052: A conditional leaf test for one trailing tree](../research/claims/C052.md) (established)
   - Owner: unassigned
-  - Next: Test whether the leaf criterion extends to arbitrary prefixes.
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [C053: Chains of factors with equal weight give bases](../research/claims/C053.md) (established)
   - Owner: unassigned
@@ -226,11 +226,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C054: Net gain above a threshold gives unbounded projections](../research/claims/C054.md) (established)
   - Owner: unassigned
-  - Next: Decide whether the threshold can be breached for the outstanding four-copy shapes.
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [C055: All leading counts at J = R = 1](../research/claims/C055.md) (established)
   - Owner: unassigned
   - Next: Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.
+
+- [C056: Net arity criterion for all last-repeat forms](../research/claims/C056.md) (established)
+  - Owner: unassigned
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 ## Experiments
 
@@ -282,7 +286,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Determine whether a trace for b (t x) ((x x) x) can remove two net operands.
+  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
