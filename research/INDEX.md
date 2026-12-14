@@ -170,11 +170,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C040: Exact classification without self-application of the repeated last parameter](../research/claims/C040.md) (established)
   - Owner: unassigned
-  - Next: Use C041 and C042 to test b (t x) (x x).
+  - Next: Decide the remaining four-copy traces, starting with b (t x) ((x x) x).
 
 - [C041: The inner list ends at a leaf, with an exact test when the child is last](../research/claims/C041.md) (established)
   - Owner: unassigned
-  - Next: Decide the projection test in C045.
+  - Next: Decide the remaining four-copy traces, starting with b (t x) ((x x) x).
 
 - [C042: Free-head exclusions for prefixes and unary iterates](../research/claims/C042.md) (established)
   - Owner: unassigned
@@ -186,11 +186,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: One closed projection tests all repeated-first powers](../research/claims/C044.md) (established)
   - Owner: unassigned
-  - Next: Decide existence of the projection when J ≤ R.
+  - Next: Test the even leading counts at J = R = 1 and the general case J ≤ R.
 
 - [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
   - Owner: unassigned
-  - Next: Decide whether the bare f trace exists for b (t x) (x x).
+  - Next: Decide the remaining four-copy traces, starting with b (t x) ((x x) x).
 
 - [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
   - Owner: unassigned
@@ -203,6 +203,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C048: Exactly three bases among the 180 four-leaf bodies using all binders](../research/claims/C048.md) (established)
   - Owner: unassigned
   - Next: Which U t b x = b (t x) {b}^r admit a depth-two projection?
+
+- [C049: A stack bound and the six bases with three copies of the last argument](../research/claims/C049.md) (established)
+  - Owner: unassigned
+  - Next: Extend selected-occurrence bounds to iterated squares.
+
+- [C050: Odd leading counts give bases at J = R = 1](../research/claims/C050.md) (established)
+  - Owner: unassigned
+  - Next: Test even positive leading counts.
+
+- [C051: Two unbounded positive families with a trailing argument](../research/claims/C051.md) (established)
+  - Owner: unassigned
+  - Next: Decide which shorter chains have a projection.
 
 ## Experiments
 
@@ -254,11 +266,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Decide whether the bare f trace exists for b (t x) (x x).
+  - Next: Decide the remaining four-copy traces, starting with b (t x) ((x x) x).
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Test whether the projection in C044 is possible when J ≤ R.
+  - Next: Test even positive leading counts and the general projection boundary.
 
 - [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
   - Owner: unassigned

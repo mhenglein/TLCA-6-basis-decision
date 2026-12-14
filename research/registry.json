@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Decide whether the bare f trace exists for b (t x) (x x).",
+      "next_step": "Decide the remaining four-copy traces, starting with b (t x) ((x x) x).",
       "depends_on": [
         "C035",
         "C036",
@@ -1084,7 +1084,10 @@
         "C045",
         "C046",
         "C047",
-        "C048"
+        "C048",
+        "C049",
+        "C050",
+        "C051"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1095,7 +1098,10 @@
         "notes/2026-12-14-single-tail.md",
         "notes/2026-12-14-single-four.md",
         "notes/2026-12-14-single-uniform.md",
-        "notes/2026-12-14-single-loop.md"
+        "notes/2026-12-14-single-loop.md",
+        "notes/2026-12-14-single-arity.md",
+        "notes/2026-12-14-single-odd.md",
+        "notes/2026-12-14-single-cascade.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1148,7 +1154,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Test whether the projection in C044 is possible when J ≤ R.",
+      "next_step": "Test even positive leading counts and the general projection boundary.",
       "depends_on": [
         "C038",
         "C040",
@@ -1156,13 +1162,15 @@
         "C042",
         "C043",
         "C044",
-        "C045"
+        "C045",
+        "C050"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
         "notes/2026-12-14-single-series.md",
         "notes/2026-12-14-single-project.md",
-        "notes/2026-12-14-single-tail.md"
+        "notes/2026-12-14-single-tail.md",
+        "notes/2026-12-14-single-odd.md"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1192,7 +1200,7 @@
       "status": "established",
       "path": "research/claims/C040.md",
       "owner": "",
-      "next_step": "Use C041 and C042 to test b (t x) (x x).",
+      "next_step": "Decide the remaining four-copy traces, starting with b (t x) ((x x) x).",
       "depends_on": [
         "C036",
         "C037",
@@ -1215,7 +1223,7 @@
       "status": "established",
       "path": "research/claims/C041.md",
       "owner": "",
-      "next_step": "Decide the projection test in C045.",
+      "next_step": "Decide the remaining four-copy traces, starting with b (t x) ((x x) x).",
       "depends_on": [
         "C037",
         "C040",
@@ -1300,7 +1308,7 @@
       "status": "established",
       "path": "research/claims/C044.md",
       "owner": "",
-      "next_step": "Decide existence of the projection when J ≤ R.",
+      "next_step": "Test the even leading counts at J = R = 1 and the general case J ≤ R.",
       "depends_on": [
         "C043"
       ],
@@ -1328,7 +1336,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "",
-      "next_step": "Decide whether the bare f trace exists for b (t x) (x x).",
+      "next_step": "Decide the remaining four-copy traces, starting with b (t x) ((x x) x).",
       "depends_on": [
         "C041",
         "C042",
@@ -1446,6 +1454,82 @@
         "results/single-formal.txt",
         "formal/FrontierResearch/SingleLoop.lean",
         "formal/FrontierResearch/SingleLoopBasis.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "A stack bound and the six bases with three copies of the last argument",
+      "status": "established",
+      "path": "research/claims/C049.md",
+      "owner": "",
+      "next_step": "Extend selected-occurrence bounds to iterated squares.",
+      "depends_on": [
+        "C041",
+        "C042",
+        "C046"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-arity.md",
+        "notes/2026-12-14-single-arity.py",
+        "results/single-arity.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SinglePass.lean",
+        "formal/FrontierResearch/SingleClock.lean",
+        "formal/FrontierResearch/SingleZero.lean",
+        "formal/FrontierResearch/SingleLoss.lean",
+        "formal/FrontierResearch/SingleArity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "Odd leading counts give bases at J = R = 1",
+      "status": "established",
+      "path": "research/claims/C050.md",
+      "owner": "",
+      "next_step": "Test even positive leading counts.",
+      "depends_on": [
+        "C044"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-odd.md",
+        "notes/2026-12-14-single-arity.py",
+        "results/single-arity.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleOdd.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "Two unbounded positive families with a trailing argument",
+      "status": "established",
+      "path": "research/claims/C051.md",
+      "owner": "",
+      "next_step": "Decide which shorter chains have a projection.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-cascade.md",
+        "notes/2026-12-14-single-cascade.py",
+        "results/single-cascade.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleCascade.lean",
+        "formal/FrontierResearch/SingleInside.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
