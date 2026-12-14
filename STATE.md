@@ -24,11 +24,13 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C052](research/claims/C052.md) gives an exact leaf test for `b (t x) R[x]` once any projection of depth at least two is available. [C053](research/claims/C053.md) supplies such projections on chains of five or more factors of equal weight. [C054](research/claims/C054.md) reduces unbounded projection depth to a strict net gain on a single trace. No search bound is known.
 
-[C055](research/claims/C055.md) closes the even leading counts at J = R = 1. Exactly the positive counts work. The earlier-repeat test is open at J ≤ R with R ≥ 2.
+[C055](research/claims/C055.md) closes the even leading counts at J = R = 1. Exactly the positive counts work.
 
 [C056](research/claims/C056.md) gives a uniform exclusion target for every last-repeat form. After the order and parity checks, incompleteness means all traces have gain at most the trailing block count. Deciding that inequality is **open**.
 
-[C038](research/claims/C038.md) narrows the [individually simply typable case](research/questions/Q005.md) when two parameters occur once. [C039](research/claims/C039.md) proves the arity bound for [βη](research/questions/Q006.md) and gives a proper pair on which the two conventions differ. These two arguments are on paper. Neither gives a decision result for the corresponding variant. See the [readings, public release checks and gaps](reviews/2026-12-13-variants.md).
+[C057](research/claims/C057.md) supplies the missing gains for J ≤ R with R ≥ 2. Its [ordinary proof](notes/2026-12-14-single-powers.md), [C038](research/claims/C038.md) and the earlier exclusions decide the [individually simply typable case](research/questions/Q005.md) when two parameters occur once. Either restriction alone remains open.
+
+[C039](research/claims/C039.md) proves the arity bound for [βη](research/questions/Q006.md) and gives a proper pair on which the two conventions differ. This ordinary argument leaves the βη decision question open. See the [readings, public release checks and gaps](reviews/2026-12-13-variants.md).
 
 ## Sharp bounds and halting
 

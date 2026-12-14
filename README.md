@@ -28,7 +28,7 @@ With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity
 
 For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
 
-Repeating the first argument can work too. [Lean proves](formal/FrontierResearch/SinglePair.lean) that `b (t (t x)) t` works, even with any number of extra `t` arguments before the parenthesis and any number of extra nested applications of `t` inside. More generally, any positive number of trailing copies works if there are more nested applications than trailing copies. With one nested application and one trailing copy, [exactly the positive leading counts work](notes/2026-12-14-single-even.md). See the [general test](notes/2026-12-14-single-project.md).
+If each primitive also has a finite simple type, [an ordinary proof decides every case](notes/2026-12-14-single-powers.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped.
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 

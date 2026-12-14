@@ -1092,7 +1092,8 @@
         "C053",
         "C054",
         "C055",
-        "C056"
+        "C056",
+        "C057"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1111,7 +1112,8 @@
         "notes/2026-12-14-single-chain.md",
         "notes/2026-12-14-single-gain.md",
         "notes/2026-12-14-single-even.md",
-        "notes/2026-12-14-single-threshold.md"
+        "notes/2026-12-14-single-threshold.md",
+        "notes/2026-12-14-single-powers.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1124,7 +1126,7 @@
       "status": "established",
       "path": "research/claims/C038.md",
       "owner": "",
-      "next_step": "Use C042 and C044 to test the projection boundary.",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
       "depends_on": [
         "C005",
         "C037"
@@ -1164,7 +1166,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Test the individually simply typable case with two repeated binders.",
       "depends_on": [
         "C038",
         "C040",
@@ -1175,7 +1177,8 @@
         "C045",
         "C050",
         "C054",
-        "C055"
+        "C055",
+        "C057"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
@@ -1184,7 +1187,8 @@
         "notes/2026-12-14-single-tail.md",
         "notes/2026-12-14-single-odd.md",
         "notes/2026-12-14-single-gain.md",
-        "notes/2026-12-14-single-even.md"
+        "notes/2026-12-14-single-even.md",
+        "notes/2026-12-14-single-powers.md"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1322,7 +1326,7 @@
       "status": "established",
       "path": "research/claims/C044.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
       "depends_on": [
         "C043"
       ],
@@ -1508,7 +1512,7 @@
       "status": "established",
       "path": "research/claims/C050.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
       "depends_on": [
         "C044"
       ],
@@ -1636,7 +1640,7 @@
       "status": "established",
       "path": "research/claims/C055.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
       "depends_on": [
         "C044",
         "C045",
@@ -1696,6 +1700,30 @@
         "formal/FrontierResearch/SingleDecode.lean",
         "formal/FrontierResearch/SingleParityRead.lean",
         "formal/FrontierResearch/SingleThreshold.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "Exact decision for all repeated-first powers",
+      "status": "established",
+      "path": "research/claims/C057.md",
+      "owner": "",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
+      "depends_on": [
+        "C038",
+        "C040",
+        "C042",
+        "C044",
+        "C054",
+        "C055"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-powers.py",
+        "results/single-powers.txt"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
