@@ -162,7 +162,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C038: Necessary shapes for simply typable single-repeat candidates](../research/claims/C038.md) (established)
   - Owner: unassigned
-  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
+  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
 
 - [C039: The sharp arity bound survives βη but the class of bases changes](../research/claims/C039.md) (established)
   - Owner: unassigned
@@ -178,7 +178,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C042: Free-head exclusions for prefixes and unary iterates](../research/claims/C042.md) (established)
   - Owner: unassigned
-  - Next: Find a replacement for the failed reversed-prefix invariant.
+  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
 
 - [C043: Bases with a repeated first argument and one trailing copy](../research/claims/C043.md) (established)
   - Owner: unassigned
@@ -194,7 +194,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
   - Owner: unassigned
-  - Next: The isolated four-leaf case is positive by C048. Seek a longer repeated-b analogue.
+  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
 
 - [C047: One linear target tests every ternary rule with K](../research/claims/C047.md) (established)
   - Owner: unassigned
@@ -238,7 +238,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C057: Exact decision for all repeated-first powers](../research/claims/C057.md) (established)
   - Owner: unassigned
-  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
+  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
+
+- [C058: Decision without a direct self argument](../research/claims/C058.md) (established)
+  - Owner: unassigned
+  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
 
 ## Experiments
 

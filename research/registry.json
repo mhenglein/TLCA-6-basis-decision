@@ -1093,7 +1093,8 @@
         "C054",
         "C055",
         "C056",
-        "C057"
+        "C057",
+        "C058"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1113,7 +1114,8 @@
         "notes/2026-12-14-single-gain.md",
         "notes/2026-12-14-single-even.md",
         "notes/2026-12-14-single-threshold.md",
-        "notes/2026-12-14-single-powers.md"
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-direct.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1126,7 +1128,7 @@
       "status": "established",
       "path": "research/claims/C038.md",
       "owner": "",
-      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
       "depends_on": [
         "C005",
         "C037"
@@ -1178,7 +1180,8 @@
         "C050",
         "C054",
         "C055",
-        "C057"
+        "C057",
+        "C058"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
@@ -1188,7 +1191,8 @@
         "notes/2026-12-14-single-odd.md",
         "notes/2026-12-14-single-gain.md",
         "notes/2026-12-14-single-even.md",
-        "notes/2026-12-14-single-powers.md"
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-direct.md"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1269,7 +1273,7 @@
       "status": "established",
       "path": "research/claims/C042.md",
       "owner": "",
-      "next_step": "Find a replacement for the failed reversed-prefix invariant.",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
       "depends_on": [
         "C021",
         "C032"
@@ -1385,7 +1389,7 @@
       "status": "established",
       "path": "research/claims/C046.md",
       "owner": "",
-      "next_step": "The isolated four-leaf case is positive by C048. Seek a longer repeated-b analogue.",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
       "depends_on": [
         "C040",
         "C042"
@@ -1711,7 +1715,7 @@
       "status": "established",
       "path": "research/claims/C057.md",
       "owner": "",
-      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
       "depends_on": [
         "C038",
         "C040",
@@ -1724,6 +1728,38 @@
         "notes/2026-12-14-single-powers.md",
         "notes/2026-12-14-single-powers.py",
         "results/single-powers.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "Decision without a direct self argument",
+      "status": "established",
+      "path": "research/claims/C058.md",
+      "owner": "",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
+      "depends_on": [
+        "C040",
+        "C042",
+        "C044",
+        "C046",
+        "C055",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-direct.md",
+        "notes/2026-12-14-single-direct.py",
+        "results/single-direct.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleBuried.lean",
+        "formal/FrontierResearch/SingleShield.lean",
+        "formal/FrontierResearch/SingleDirect.lean",
+        "formal/FrontierResearch/SingleRecognize.lean",
+        "formal/FrontierResearch/SingleSimple.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
