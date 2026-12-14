@@ -26,7 +26,7 @@ The [general question](research/questions/Q004.md) remains **open**. When `t,b` 
 
 For **any** ternary rule with K, [one test suffices](notes/2026-12-14-single-uniform.md). Can the pair express `λa b y x.a x (b y)`? Each argument occurs just once in this target. The search for a witness is unbounded.
 
-With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity.md). The last exclusion, `b (t x) (x x)`, can remove at most one net operand on the way to a fresh head. [Larger repeated blocks](notes/2026-12-14-single-chain.md) can erase arbitrarily many.
+With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity.md). The last exclusion, `b (t x) (x x)`, can remove at most one net operand on the way to a fresh head. Changing that last block to `S[x] x` for **any** nonleaf tree S on x [gives a basis](notes/2026-12-14-single-reuse.md). For example `b (t x) ((x x) x)` works.
 
 For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
 
@@ -48,7 +48,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 3,313 declarations](results/single-axioms.txt) and replays 386 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 3,360 declarations](results/single-axioms.txt) and replays 390 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 

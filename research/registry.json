@@ -1110,7 +1110,8 @@
         "C072",
         "C073",
         "C074",
-        "C075"
+        "C075",
+        "C076"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1145,7 +1146,8 @@
         "notes/2026-12-14-single-hits.md",
         "notes/2026-12-14-single-blank.md",
         "notes/2026-12-14-single-zero.md",
-        "notes/2026-12-14-single-unit.md"
+        "notes/2026-12-14-single-unit.md",
+        "notes/2026-12-14-single-reuse.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1571,7 +1573,7 @@
       "status": "established",
       "path": "research/claims/C051.md",
       "owner": "",
-      "next_step": "Decide which shorter chains have a projection.",
+      "next_step": "Find the exact threshold for the inner chain in C051.",
       "depends_on": [
         "C045"
       ],
@@ -1622,7 +1624,7 @@
       "status": "established",
       "path": "research/claims/C053.md",
       "owner": "",
-      "next_step": "Find the least sufficient height for square chains.",
+      "next_step": "Extend C076 to factors with unequal weights.",
       "depends_on": [
         "C051",
         "C052"
@@ -2339,7 +2341,7 @@
       "status": "established",
       "path": "research/claims/C074.md",
       "owner": "",
-      "next_step": "Decide the zero-leading, one-trailing case, including its excess-one corner.",
+      "next_step": "Use C075 for one trailing copy and investigate nonleaf substitutions.",
       "depends_on": [
         "C060",
         "C072",
@@ -2440,6 +2442,34 @@
         "formal/FrontierResearch/SingleUnitStart.lean",
         "formal/FrontierResearch/SingleUnitSwitch.lean",
         "formal/FrontierResearch/SingleUnitTable.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "All nonempty equal-weight chains work, including every nonleaf factor with a final leaf",
+      "status": "established",
+      "path": "research/claims/C076.md",
+      "owner": "",
+      "next_step": "Decide the other three-leaf association and test the limits of a uniform return.",
+      "depends_on": [
+        "C049",
+        "C052",
+        "C053"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-reuse.md",
+        "notes/2026-12-14-single-reuse.py",
+        "results/single-reuse.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleReuse.lean",
+        "formal/FrontierResearch/SingleSymbol.lean",
+        "formal/FrontierResearch/SingleSymbolBound.lean",
+        "formal/FrontierResearch/SingleSymbolParity.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

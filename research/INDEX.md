@@ -214,7 +214,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C051: Two unbounded positive families with a trailing argument](../research/claims/C051.md) (established)
   - Owner: unassigned
-  - Next: Decide which shorter chains have a projection.
+  - Next: Find the exact threshold for the inner chain in C051.
 
 - [C052: A conditional leaf test for one trailing tree](../research/claims/C052.md) (established)
   - Owner: unassigned
@@ -222,7 +222,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C053: Chains of factors with equal weight give bases](../research/claims/C053.md) (established)
   - Owner: unassigned
-  - Next: Find the least sufficient height for square chains.
+  - Next: Extend C076 to factors with unequal weights.
 
 - [C054: Net gain above a threshold gives unbounded projections](../research/claims/C054.md) (established)
   - Owner: unassigned
@@ -306,11 +306,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C074: Four word checks decide every zero-leading rule with at least two trailing copies](../research/claims/C074.md) (established)
   - Owner: unassigned
-  - Next: Decide the zero-leading, one-trailing case, including its excess-one corner.
+  - Next: Use C075 for one trailing copy and investigate nonleaf substitutions.
 
 - [C075: A Boolean test decides every literal word with at least one trailing copy](../research/claims/C075.md) (established)
   - Owner: unassigned
   - Next: Find exact tests for nonleaf substitutions in the word or the external lists.
+
+- [C076: All nonempty equal-weight chains work, including every nonleaf factor with a final leaf](../research/claims/C076.md) (established)
+  - Owner: unassigned
+  - Next: Decide the other three-leaf association and test the limits of a uniform return.
 
 ## Experiments
 

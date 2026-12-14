@@ -22,4 +22,4 @@ Let V = W(K,K K) and start with Q = W(U,W(U L,V)). Replace Q by W(K,Q) exactly h
 
 Indeed [3]K skips the first three operands in the display for t, then K selects the fourth. The depth h−3 and odd leaf now imply completeness by the leaf test. See [SingleChain](../formal/FrontierResearch/SingleChain.lean).
 
-Run `python3.12 -B notes/2026-12-14-single-parity.py`. Its [closed controls](../results/single-parity.txt) check heights five through ten with Sᵢ = z z, then eight examples with alternating distinct factors. The initial depth and final depth two are checked by actual contractions with distinct inert names. No E₃ primitive is used for these runs. The immediate open question is which shorter chains work.
+Run `python3.12 -B notes/2026-12-14-single-parity.py`. Its [closed controls](../results/single-parity.txt) check heights five through ten with Sᵢ = z z, then eight examples with alternating distinct factors. The initial depth and final depth two are checked by actual contractions with distinct inert names. No E₃ primitive is used for these runs. The [reuse argument](2026-12-14-single-reuse.md) settles the shorter chains. Every positive height works.
