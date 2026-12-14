@@ -1,0 +1,8 @@
+P supplied at depth r+1. Counts by outer binder and maximum contractions per witness.
+x  t  b   identity  exchange  composition  S
+2 0 1 19 14 5 171
+3 1 4 46 38 9 391
+4 5 14 85 74 14 701
+5 20 48 149 130 20 1101
+6 75 165 236 212 27 1591
+Conditional witnesses and activation control passed
