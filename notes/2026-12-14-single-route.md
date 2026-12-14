@@ -766,3 +766,269 @@ perfect trees and such chains by counting only the chain lengths.
 Compare the resulting formula with independent path tests. Check
 the empty list separately and retain the whole-body test even when
 the estimate ρ is too large.
+
+## Activation and the last nonleaf block
+
+Try a second whole-body test that charges zero for a right step at
+literal self-application as well as at a marked node. This extra saving
+is conditional. The hypothesis from C078 alone does not justify it.
+Retain on each pass a continuation in which the final exposed X comes
+from the selected operand. For comparing p with t ask whether every
+such activation of p on some stack gives an activation of t on some
+possibly different stack, no later or strictly earlier. Read these
+implications as comparisons of least activation times, infinity when
+dead. Prove the step inversion for C078's selected origins.
+
+Induct on pass length for gain ≤1 and at equality a one-level K
+residue together with either dead p or a strict delay of p t against
+t t. Thus the self pass on a live input t cannot gain one. Require
+the same whole-body budgets as C078 with the revised charges. At
+the first right step exhausting the last unit of a tight query,
+require the right child to be built entirely from pairs z z and
+require a literal z to have been passed on ties. Its time is then
+at least that of t t. Before this point require full charge for
+right steps on ties. Left steps respect the comparison because
+a K-headed term must erase its next operand. Right steps respect
+it by maximality. Restore the U step to make the comparison strict.
+
+Test the theorem on simultaneous lists as in C078, now with at least
+one trailing block before a final nonleaf perfect tree. Compare the
+clock checker with explicitly enumerated leaf paths. Test failure
+when that extra trailing block is absent. For the narrower rule
+b (a z) F_h[z] adapt C049 itself, retaining its separate zero-gain
+and composition invariants. Each self pass within F_h contributes
+at most zero, and the rightmost path gains strictly less than zero
+on a layered input. Other cases may remain open.
+
+### Testing the sharp boundary at one final block
+
+Try to refute the unqualified self-application saving with positive
+programs for b z (a z) (z z), a z (b z) (z z), and b (a z z) (z z).
+In each rule realize W(f,g) x → g (f x) (x x). Set G=W(K,K K).
+For a list of closed stages write v for H applied to their successive
+outputs starting from F. Seek v v → K v and L v (F F) X X → F.
+Starting with H, prefix each stage f in reverse construction order
+by W(f,W(previous,G)). If the previous program on f x gives v, this
+program on x gives G v ((f x)(f x)) (x x) → v v (x x) → v. Finish
+by W(program,L) and use the C045 raw projection criterion. Check
+the short subcomputations by a verified stack evaluator and literal
+long reductions with arbitrary surplus controls. Bound only the
+certificate checks. No failure of the evaluator implies a negative.
+Apply C041, C076 and the clock exclusion to reduce the four-copy
+case to these programs and the last unresolved right triple.
+
+## A lone perfect tree
+
+Prove the net bound uniformly for b (a z) F_h[z] at every positive
+height. The first slot may now achieve gain one, so the K residue
+in C079 cannot be assumed. Carry the richer C049 alternative through
+SingleFollow. Invert each U pass as before using a separate walk in
+the last tree. The previous dead-operator certificate and composition
+are uniform in the terminal tree. For F_h compare its activation time
+with that of z z. Bound a walk inside F_h by induction, retaining
+its continuation. At each left edge lose one. At each right edge use
+the active self-pass bound on the equal children. On the all-right
+path at the last pair obtain a strict loss on layered input. This
+should close the strict and basic arguments simultaneously with the
+certificate composition. Test a singleton and at least two further
+heights on literal finite pass witnesses. Use C077 at height zero.
+
+For adjacent positions with extra slots investigate the odd-height
+positive constructions as a contrast. Try a common return law over
+arbitrary trees applied to stages satisfying s s → K s or t t → K.
+The transfer must instantiate every occurrence in the actual rule.
+Use the three C080 witnesses as controls. Check the height-dependent
+padding separately for the inner extra slot.
+
+### The two return equations
+
+For a final tree R and each fixed rule c, test all t against
+
+    t t =β K t   implies   R[t] =β K t,
+    t t =β K     implies   R[t] =β K.
+
+The first alone should suffice for b z (a z) R[z]. Both should
+suffice for a z (b z) R[z] and b (a z z) R[z]. In each case fire
+W(f,g) z to g (f z) R[z] and carry the staged state s satisfying
+s s =β K s. Use the same prefix checks as C080 with R treated as
+an opaque application, except where the first two returns are needed.
+In the second and third rules reduce the initial H t to an equivalent
+s using R[t]=K. For the third rule prove the three-slot prefix equation
+using R[[d]v] =β v where d is the left spine length of R. This was the
+failure when reusing the first program unmodified at height three.
+
+Prove both returns for all odd perfect trees by induction. Additionally
+derive a finite evaluation giving sufficient tests for arbitrary R.
+Try discharging both returns by adapting the positive terminal-block
+machinery. Test where the new positive and negative checks disagree
+or leave inputs unknown. A return equation is never assumed necessary.
+
+## Block of the form A[z] (z z) twice at the end
+
+For every block A let T[z]=A[z] (z z). Try the following stronger
+clock assertion. In every selected pass of nonnegative gain through
+p on t, with continuing activation into t, p is dead or μ(p t)>μ(T[t]).
+In either case μ(p t)≥μ(t). Also require gain at most one. At gain
+one retain the extra condition that when A is a leaf either p is
+dead or t cannot expose K w. Require p t to expose K w at gain one.
+
+Score ordinary paths as in C079 with the equality discount but without
+the earlier-sibling discount. Require the paths to the first two
+inputs to have scores at most −2, so bare U can break even and U a
+must lose. Require paths in A to have scores at most one. Inside
+T the left case and the middle case each give gain at most zero.
+In the rightmost case suppose both component gains are nonnegative.
+Then μ(T[t])≥μ(t t)>μ(T[t]) using the live transmitting t, impossible.
+Thus one component loses at least one, cancelling any gain in the other.
+If A is a leaf and t exposes K w, only the strictly losing left route
+survives. Test the timing assertion on a body D T T with arbitrary D
+scoring at most one after marking T as zero. At the final two blocks
+any nonnegative gain must take a nonnegative passage through the
+receiver. Hence it inherits the clock comparison, strict on restoring
+the U step. For D=b(a z) also try A a leaf. A gain of two on D needs
+both a and b maximal. Either a is live, transmitting the comparison,
+or a t is K-headed, forcing b dead too. The prefix case has net gain
+zero at most. Give an unbounded instantiation with arbitrarily many
+right triples. Check small literal passes independently and show
+how the new check interacts with C079.
+
+Correction before implementation. The comparison is against T[t],
+not t t, and by itself supplies no self discount. Use the earlier
+sibling discount from C078 only. At a previous right turn through
+the very same node, a maximal receiving pass would leave the
+forbidden K head. No unconditional self-passage estimate is used.
+
+## Leading squares with a nonleaf first square
+
+Target U a b z → b P₁[z] … Pₘ[z] (a z) z, m positive. Begin with
+perfect Pᵢ, first height positive. Extend to ρ(Pᵢ)≤m−i+1 where
+ρ is C078's height with every nonleaf perfect tree charged one,
+if P₁ starts with z z on its left spine. The first square hypothesis
+is essential to the present method. The raw gain assertion for
+arbitrary active continuations can fail when P₁ is z.
+
+Avoid the informal transparent constants in the proposed proof by
+running two terms in parallel. Let Stop(W,q) say q head-reduces
+to W on some stack. Use Sim(W,p,q) allowing replacement of any
+subterm of p by such a stopped q, preserving constructors otherwise.
+Any head step of p is matched by the same step to a related result
+unless q has already stopped. A stopped head stays stopped after
+application to any argument.
+
+Prove by simultaneous induction on pass cost and the sum for composition
+that gain is ≤1 on a continuing activation and that a maximal pass
+through p on t carries, for EVERY W,p′,t′ simulating p,t, the following.
+First, p′ t′ stops or both p t and p′ t′ reduce on the empty stack
+to the same shape, K t, U t, or U d t with their own last input.
+Second, a paired certificate is provided as in C081 with simultaneous
+head steps and the matching constructors on both sides. Allow an
+escape when the second term stops, still retaining the activation
+transfer on the original. In the U case remember Sim t t′. In the
+pair case require Sim on both children and a paired certificate on
+the first. Record the unmodified pass witnesses on the original side
+only. The activations and gain accounting always concern this first
+side. Compose when the first certificate consumes an argument t,
+the second consumes its output and itself has the stated shape.
+The transformed first argument is t′. Peeling U yields U d t directly.
+The pair clause uses the gain-one induction at the intermediate call,
+as in C081. Keep the two cost inequalities strict by removing one
+constructor or one counted head step. At the last literal z recurse
+directly through the receiver. In the inner route use composition.
+
+To prove the gain bound one inside each perfect tree, cancel each
+gain-one right edge against the next edge up. The latter must strictly
+lose. For a gain-one right edge v=q q and parent W=v v, the first
+invocation of the shorter pass result with identity simulations and
+a stopped head equal to a different inert name gives the literal
+shape of v. The K t case forbids a pass and U t loses in the second
+slot. For U d t, firing W exposes q P₁[v] with a nonempty suffix.
+Simulate q q again replacing only the second q by P₁[v], which
+starts with W. Either q P₁[v] stops at W or it reaches U d′ P₁[v]
+by determinism of the original endpoints. In the latter case one
+more step again reaches W on some stack. Hence any live W activates
+itself sooner, impossible. This uses no unproved stability of the
+unselected copies. Lift the perfect bound to ρ by ordinary path
+induction and check that the two retained operands make the earlier
+branches strict. Conclude by the exact closed projection. Check
+small literal controls and record the failure at a first leaf.
+
+## Necessary form of a first positive passage in z (z z)
+
+Focus on the remaining four-copy case under closed β. Work with
+Q=t t, R[t]=t Q. Search over all actual origin passes continuing to
+bare X, including open terms and arbitrary suffixes. Inside R[t]
+define an event from stack E to D by a walk to one selected t,
+followed by activation of t from D. The target is a positive event
+with |E|>|D|. If none exists then no pass can gain two. Prove this
+inductively, then take a least positive event over all terms, stacks
+and costs. For a pass strictly shorter than this event, prove gain
+at most one and μ(p t)≥μ(t) whenever it has nonnegative gain.
+If such a pass goes through the outer block, strengthen this to
+μ(p t)>μ(R[t]). Continuing subpasses keep the actual activation.
+
+Only the rightmost t can now succeed. The two intervening passes
+through t have nonnegative gains, one of them maximal. Their terms
+C=t Q, Q=t t and t are all live. The inequality μ(C)≥μ(Q) forces
+the nonnegative pass through t on t to keep selecting the inner
+route through a and b at every partial U a b on its left spine.
+Strip head steps. A nonnegative choice through a satisfies
+μ(a t)≤μ(b (a t))<μ(R[t]); otherwise restoring the U would give
+the reverse inequality. Each b transmits a t, also at nonnegative
+gain. This reaches bare K or U, ruling out a terminal partial
+primitive, inactive name or permanently looping head. Record
+stack data and gains along this chain. The sum of defects from
+gain one is at most one. Try to strengthen to gain zero and test
+against the live returns and saturation counterexamples. This is
+a necessary condition only unless a global contradiction or a
+closed projection is verified separately.
+
+Implementation improvement. Avoid a least-index choice principle.
+For each pass return either an explicit positive event with the
+required spine (strictly shorter) or the numerical bound and the
+disjunction at nonnegative gain, strict delay against R[t] or the
+recorded spine. This is local to the selected derivation and does
+not assert that all smaller unrelated passes are good. At a first
+positive rightmost branch the strict alternative for the passage
+through t on itself contradicts the comparison from the other
+pass, leaving the desired spine. Apply it directly to the closed
+witness. Try to extract a live intermediate receiver. No excluded
+middle on unbounded searches is needed.
+
+### Strengthening the first-block test after review
+
+Identity simulation in the implemented argument uses W=v v too.
+A stopped v would activate an indefinitely expanding sequence, by
+the same full-stack argument. A reviewer observed that v C stops
+at W whenever C does. Every tree on C then stops at W by descent
+on its left child. By induction every nonleaf tree on v stops at W,
+since at a fork with a leaf on the left one either gets W itself
+or invokes v C on the nonleaf right child. So replace the left-spine
+restriction by nonleaf alone and rerun the first-block comparison.
+The right-triple induction supplies a conditional spine under the
+time comparison and liveness. It requires no global minimum.
+
+## A closed program when the first leading block is a leaf
+
+Test U a b z → b z F_h[z] (a z) z with h≥7. The active controls
+used to break the first-leaf extension of the bound can themselves
+be supplied as stages. Use W(f,g)=U f (K (K g)) so W(f,g) z acts
+as g (f z) z and H=W(K,U). Take t=3 for odd h and t=4 for even h.
+Set b=t+3. Construct two pure terms L and Lr, write r=W(Lr,U x),
+y=[t]r (brackets count K layers), q=W(L,U y), v₀=q, vᵢ₊₁=H vᵢ.
+Make q q return H q, q vᵢ return [3i−1]H for 0<i<b and
+[3b−1]K at b. Arrange q cᵢ → [3i−2]K for cᵢ=[i]r up to t,
+then U y, K(U y), K(K(U y)). Arrange q r → [t−1]r.
+
+Program these responses by extending A(v)=U(K v)K with three-
+and four-slot appenders. Dispatch on the head of each input with
+K selectors. Count indices from zero and check disjoint gaps, in
+particular the fourth control needed for even heights. Obtain
+vᵢ vᵢ → vᵢ₊₁ below b, K v_b at b, so F_h[q] → K v_b.
+Successive controls recover vᵢ₋₁. Thus stages K repeated t times,
+U,K,K,U L ending in U K (K K) yield a term G with G r → [t−1]r.
+Group the nine stages K five times,U,K,K,U Lr into groups erased
+by G to obtain P F → r for x=[5]F. Arrange r ([25]K) → [4]F.
+W(P,A([25]K)) F X X then converts to F. Use the actual probe
+convention, closing the projection at the required variable.
+Check independently on raw terms for both parities. No sharp
+threshold or conclusion for other block orders is assumed.

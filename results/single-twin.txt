@@ -1,0 +1,14 @@
+pairs 4489 (leading, C079) [((False, False), 3408), ((True, False), 1081)]
+leading length 1 [('UNKNOWN', 2577), ('lower', 13828), ('one', 2280), ('other', 38306)]
+leading length 2 [('UNKNOWN', 2660), ('lower', 15185), ('one', 1560), ('other', 37586)]
+leading length 3 [('UNKNOWN', 3082), ('lower', 14968), ('one', 2280), ('other', 36661)]
+leading length 2 [('UNKNOWN', 2358), ('lower', 15185), ('one', 2160), ('other', 37288)]
+leaf first (height, active gain, calls to tag, calls to bare X)
+(1, 0, 244, 272)
+(2, 1, 890, 926)
+(3, 2, 3186, 3230)
+(4, 3, 11152, 11204)
+(5, 4, 38288, 38348)
+(6, 5, 129414, 129482)
+(7, 6, 431950, 432026)
+(8, 7, 1427036, 1427120)

@@ -318,7 +318,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C077: An exact inner-list threshold for square chains and right combs](../research/claims/C077.md) (established)
   - Owner: unassigned
-  - Next: Test whether repeated subtrees prevent a gain despite meeting the path threshold.
+  - Next: Use the strict counterexample in C078 to separate path necessity from sufficiency.
+
+- [C078: An exclusion test for ternary bodies and a decision for perfect-factor lists](../research/claims/C078.md) (established)
+  - Owner: unassigned
+  - Next: Test a strict activation-time comparison at self-application, especially for nonleaf final blocks.
+
+- [C079: Activation time excludes self-application paths and simultaneous perfect lists](../research/claims/C079.md) (established)
+  - Owner: unassigned
+  - Next: Determine what can replace the delay hypothesis with a single trailing block.
+
+- [C080: Four copies of the last slot reduce to the right triple](../research/claims/C080.md) (established)
+  - Owner: unassigned
+  - Next: Decide the right triple by constructing or excluding one depth-two projection.
+
+- [C081: A single perfect tree after b (a z) always fails](../research/claims/C081.md) (established)
+  - Owner: unassigned
+  - Next: Can a single right triple ever give a gain of two?
+
+- [C082: Two return equations give three families of bases with arbitrary terminal trees](../research/claims/C082.md) (established)
+  - Owner: unassigned
+  - Next: What happens at height two with one leading slot?
 
 ## Experiments
 

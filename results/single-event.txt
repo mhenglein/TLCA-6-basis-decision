@@ -1,0 +1,13 @@
+incoming, origin/square-height/copy-height, grouped calls to bare X
+1 !R/1/1 227
+2 !M/1/2 6031
+2 !M/1/2 6320
+2 !M/1/2 7128
+2 !M/1/2 9552
+2 !R/2/3 259085
+2 !R/3/3 260486
+2 !R/2/3 283557
+2 !R/3/3 285734
+2 !R/2/3 308029
+2 !R/3/3 310982
+small trials 22869 [('!L', 24), ('UNKNOWN', 1411), ('other', 21434)]

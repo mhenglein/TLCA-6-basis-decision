@@ -1,0 +1,14 @@
+census [('negative clock', 1), ('negative dots', 9), ('negative shape', 1214), ('negative unpadded', 9), ('negative weight', 4), ('open right', 1), ('positive left', 1), ('positive retract', 18), ('positive staged', 3)]
+clock exclusions among 1260 8
+clock ab 400 300
+clock ba 400 300
+program leaves h1-self-calls h1-decode-calls terminal-height full-calls nodes
+0 154 29 24 1 10097386 798
+0 154 29 24 3 4518872583706 1552
+0 154 29 24 5 2297602494161755786 2450
+1 144 69 32 1 2302906 888
+1 144 69 32 3 169109043434 1702
+1 144 69 32 5 14990458194429598 2676
+2 128 120 66 1 462560 908
+2 132 120 66 3 4961134606 1923
+2 136 120 66 5 59799023012622 3257
