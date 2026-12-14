@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Determine whether a trace for b (t x) ((x x) x) can remove two net operands.",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C035",
         "C036",
@@ -1091,7 +1091,10 @@
         "C052",
         "C053",
         "C054",
-        "C055"
+        "C055",
+        "C056",
+        "C057",
+        "C058"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1109,7 +1112,10 @@
         "notes/2026-12-14-single-parity.md",
         "notes/2026-12-14-single-chain.md",
         "notes/2026-12-14-single-gain.md",
-        "notes/2026-12-14-single-even.md"
+        "notes/2026-12-14-single-even.md",
+        "notes/2026-12-14-single-threshold.md",
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-direct.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1122,7 +1128,7 @@
       "status": "established",
       "path": "research/claims/C038.md",
       "owner": "",
-      "next_step": "Use C042 and C044 to test the projection boundary.",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
       "depends_on": [
         "C005",
         "C037"
@@ -1162,7 +1168,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Test the individually simply typable case with two repeated binders.",
       "depends_on": [
         "C038",
         "C040",
@@ -1173,7 +1179,9 @@
         "C045",
         "C050",
         "C054",
-        "C055"
+        "C055",
+        "C057",
+        "C058"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
@@ -1182,7 +1190,9 @@
         "notes/2026-12-14-single-tail.md",
         "notes/2026-12-14-single-odd.md",
         "notes/2026-12-14-single-gain.md",
-        "notes/2026-12-14-single-even.md"
+        "notes/2026-12-14-single-even.md",
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-direct.md"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1263,7 +1273,7 @@
       "status": "established",
       "path": "research/claims/C042.md",
       "owner": "",
-      "next_step": "Find a replacement for the failed reversed-prefix invariant.",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
       "depends_on": [
         "C021",
         "C032"
@@ -1320,7 +1330,7 @@
       "status": "established",
       "path": "research/claims/C044.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
       "depends_on": [
         "C043"
       ],
@@ -1348,7 +1358,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "",
-      "next_step": "Decide the remaining four-copy traces, starting with b (t x) ((x x) x).",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C041",
         "C042",
@@ -1379,7 +1389,7 @@
       "status": "established",
       "path": "research/claims/C046.md",
       "owner": "",
-      "next_step": "The isolated four-leaf case is positive by C048. Seek a longer repeated-b analogue.",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
       "depends_on": [
         "C040",
         "C042"
@@ -1506,7 +1516,7 @@
       "status": "established",
       "path": "research/claims/C050.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
       "depends_on": [
         "C044"
       ],
@@ -1553,7 +1563,7 @@
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "",
-      "next_step": "Test whether the leaf criterion extends to arbitrary prefixes.",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C045"
       ],
@@ -1605,7 +1615,7 @@
       "status": "established",
       "path": "research/claims/C054.md",
       "owner": "",
-      "next_step": "Decide whether the threshold can be breached for the outstanding four-copy shapes.",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
       "depends_on": [
         "C044",
         "C045",
@@ -1634,7 +1644,7 @@
       "status": "established",
       "path": "research/claims/C055.md",
       "owner": "",
-      "next_step": "Test J ≤ R for R ≥ 2, starting with J = 1 and m = 0.",
+      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
       "depends_on": [
         "C044",
         "C045",
@@ -1652,6 +1662,104 @@
         "formal/FrontierResearch/SingleEven.lean",
         "formal/FrontierResearch/SingleEval.lean",
         "formal/FrontierResearch/SingleEqual.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "Net arity criterion for all last-repeat forms",
+      "status": "established",
+      "path": "research/claims/C056.md",
+      "owner": "",
+      "next_step": "Decide the universal bound on inert traces, first for b (t x) ((x x) x).",
+      "depends_on": [
+        "C041",
+        "C045",
+        "C052",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-threshold.md",
+        "notes/2026-12-14-single-threshold.py",
+        "results/single-threshold.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleGrade.lean",
+        "formal/FrontierResearch/SingleTerms.lean",
+        "formal/FrontierResearch/SingleDeliver.lean",
+        "formal/FrontierResearch/SingleDouble.lean",
+        "formal/FrontierResearch/SingleOuterB.lean",
+        "formal/FrontierResearch/SingleOuterT.lean",
+        "formal/FrontierResearch/SingleTFill.lean",
+        "formal/FrontierResearch/SingleTMark.lean",
+        "formal/FrontierResearch/SingleLink.lean",
+        "formal/FrontierResearch/SingleCompose3.lean",
+        "formal/FrontierResearch/SingleBSwap.lean",
+        "formal/FrontierResearch/SingleTSwap.lean",
+        "formal/FrontierResearch/SingleBindOdd.lean",
+        "formal/FrontierResearch/SinglePair3.lean",
+        "formal/FrontierResearch/SingleDecode.lean",
+        "formal/FrontierResearch/SingleParityRead.lean",
+        "formal/FrontierResearch/SingleThreshold.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "Exact decision for all repeated-first powers",
+      "status": "established",
+      "path": "research/claims/C057.md",
+      "owner": "",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
+      "depends_on": [
+        "C038",
+        "C040",
+        "C042",
+        "C044",
+        "C054",
+        "C055"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-powers.py",
+        "results/single-powers.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "Decision without a direct self argument",
+      "status": "established",
+      "path": "research/claims/C058.md",
+      "owner": "",
+      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
+      "depends_on": [
+        "C040",
+        "C042",
+        "C044",
+        "C046",
+        "C055",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-direct.md",
+        "notes/2026-12-14-single-direct.py",
+        "results/single-direct.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleBuried.lean",
+        "formal/FrontierResearch/SingleShield.lean",
+        "formal/FrontierResearch/SingleDirect.lean",
+        "formal/FrontierResearch/SingleRecognize.lean",
+        "formal/FrontierResearch/SingleSimple.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

@@ -1,31 +1,54 @@
 # TLCA 6 · Research checkpoint
 
-14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-6-basis-decision/tree/a61c3ecf4fc5ac90f478b2c03193f4d2fea65a5b) · [Coordination issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Previous draft](https://github.com/mhenglein/TLCA-6-basis-decision/tree/0c7112d3b6d2ded5f9e879db754f5178a647cee0)
+14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-6-basis-decision/tree/c6da3d50ffb5f61c5dae4e1691f1a2e9e573c952) · [Coordination issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Previous snapshot](https://github.com/mhenglein/TLCA-6-basis-decision/tree/cd42e0e072690041625c9195f8df01c08395067b)
 
-Main is at `a61c3ecf4fc5ac90f478b2c03193f4d2fea65a5b`. The research checkout was at `a61c3ecf4fc5ac90f478b2c03193f4d2fea65a5b` when these files were selected. Use main for citations. Treat any additions below as provisional.
+Main now includes work through `9424db447e498757899e198dae4a77ef605c688d` and supersedes the earlier snapshot for that work. This draft uses source revision `df8fc0fe1588f43125fd329c11e439e23b7730c8` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
 
 ## Where to resume
 
-C055 is on main. For J ≤ R and R ≥ 2, test whether the net gain argument produces the required projection in both orders of the final repeat. Check the new Single modules individually before adding them to the audit.
+Start with C057 on main. Check the later C058 syntax restrictions and its mixed Lean and ordinary proof against the exact replay. Verify the new Single modules separately, including any dependence on the ordinary positive construction.
 
 ## Verification
 
-Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
+Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
+The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
 
 ## Differences from main
 
-- `formal/FrontierResearch/SingleDeliver.lean`
-- `formal/FrontierResearch/SingleDouble.lean`
-- `formal/FrontierResearch/SingleGrade.lean`
-- `formal/FrontierResearch/SingleLink.lean`
-- `formal/FrontierResearch/SingleOuterB.lean`
-- `formal/FrontierResearch/SingleOuterT.lean`
-- `formal/FrontierResearch/SingleTFill.lean`
-- `formal/FrontierResearch/SingleTMark.lean`
-- `formal/FrontierResearch/SingleTerms.lean`
+- `README.md`
+- `STATE.md`
+- `formal/AxiomAudit.lean`
+- `formal/FrontierResearch/SingleBuried.lean`
+- `formal/FrontierResearch/SingleDirect.lean`
+- `formal/FrontierResearch/SingleGrid.lean`
+- `formal/FrontierResearch/SingleLine.lean`
+- `formal/FrontierResearch/SingleList.lean`
+- `formal/FrontierResearch/SingleRecognize.lean`
+- `formal/FrontierResearch/SingleShield.lean`
+- `formal/FrontierResearch/SingleSimple.lean`
+- `formal/README.md`
+- `formal/audit.json`
+- `notes/2026-12-14-single-direct.md`
+- `notes/2026-12-14-single-direct.py`
+- `notes/2026-12-14-single-route.md`
+- `notes/2026-12-14-single.md`
+- `research/INDEX.md`
+- `research/claims/C038.md`
+- `research/claims/C040.md`
+- `research/claims/C042.md`
+- `research/claims/C046.md`
+- `research/claims/C057.md`
+- `research/claims/C058.md`
+- `research/questions/Q004.md`
+- `research/questions/Q005.md`
+- `research/registry.json`
+- `results/single-axioms.txt`
+- `results/single-direct.txt`
+- `results/single-formal.txt`
+- `results/single.json`
+- `reviews/2026-12-14-single.md`

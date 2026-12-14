@@ -24,9 +24,11 @@ The [general question](research/questions/Q004.md) remains **open**. When `t,b` 
 
 For **any** ternary rule with K, [one test suffices](notes/2026-12-14-single-uniform.md). Can the pair express `λa b y x.a x (b y)`? Each argument occurs just once in this target. The search for a witness is unbounded.
 
-With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity.md). The last exclusion, `b (t x) (x x)`, can remove at most one net operand on the way to a fresh head. [Larger repeated blocks](notes/2026-12-14-single-chain.md) can erase arbitrarily many. For `b (t x) R[x]` a basis requires [an odd-depth leaf of R](notes/2026-12-14-single-parity.md) and [a trace removing at least two net operands](notes/2026-12-14-single-gain.md). Together these suffice. The [projection criterion](notes/2026-12-14-single-tail.md) gives an exact but unbounded test for all remaining shapes with `x` repeated.
+With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity.md). The last exclusion, `b (t x) (x x)`, can remove at most one net operand on the way to a fresh head. [Larger repeated blocks](notes/2026-12-14-single-chain.md) can erase arbitrarily many.
 
-Repeating the first argument can work too. [Lean proves](formal/FrontierResearch/SinglePair.lean) that `b (t (t x)) t` works, even with any number of extra `t` arguments before the parenthesis and any number of extra nested applications of `t` inside. More generally, any positive number of trailing copies works if there are more nested applications than trailing copies. With one nested application and one trailing copy, [exactly the positive leading counts work](notes/2026-12-14-single-even.md). See the [general test](notes/2026-12-14-single-project.md).
+For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
+
+If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. Lean checks the exclusions. The [general positive construction](notes/2026-12-14-single-powers.md) is an ordinary proof.
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -40,7 +42,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 1,664 declarations](results/single-axioms.txt) and replays 141 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 1,825 declarations](results/single-axioms.txt) and replays 163 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
