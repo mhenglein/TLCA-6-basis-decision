@@ -1,0 +1,3 @@
+With P supplied: 405 bodies, 1620 ordered leaf pairs, max steps 10526
+Six nine-leaf extremes passed with P supplied
+All 12 three-leaf false positives checked without P

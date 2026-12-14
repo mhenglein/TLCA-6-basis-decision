@@ -1,8 +1,8 @@
-# One open body among the 180 with four leaves
+# The exclusions among the 180 bodies with four leaves
 
-Fix K and a rule U t b x whose body has one of the three permutations of counts 2,1,1. Use [closed untyped β-conversion](../research/problem.md), with all closed targets including divergent terms. The one open body is b (t x) b. Both t x (b x) and b x (t x) work. The other 177 fail.
+Fix K and a rule U t b x whose body has one of the three permutations of counts 2,1,1. Use [closed untyped β-conversion](../research/problem.md), with all closed targets including divergent terms. The [last positive construction](2026-12-14-single-loop.md) settles b (t x) b. Both t x (b x) and b x (t x) also work. The other 177 fail.
 
-[SingleAll.reduce](../formal/FrontierResearch/SingleAll.lean) checks the logical statement in Lean. [C040](../research/claims/C040.md) handles the 60 with two x leaves. For the remaining 120, first eliminate all except three by a syntax test, then use an argument valid at every positive power in two of those three. There is no simple typing assumption.
+[SingleAll.reduce](../formal/FrontierResearch/SingleAll.lean) isolates the last case in Lean. [SingleLoopBasis.four_leaves](../formal/FrontierResearch/SingleLoopBasis.lean) finishes the classification. [C040](../research/claims/C040.md) handles the 60 with two x leaves. For the remaining 120, first eliminate all except three by a syntax test, then use an argument valid at every positive power in two of those three. There is no simple typing assumption.
 
 ## The syntax tests
 
@@ -53,6 +53,6 @@ Finally [SingleVisible.need](../formal/FrontierResearch/SingleVisible.lean) star
 
 ## Checks and limits
 
-Run `python3.12 -B notes/2026-12-14-single-four.py`. The [checker](2026-12-14-single-four.py) permutes names, tests actual spines after literal replacements and replays action controls at powers 1 through 12. The [counts](../results/single-four.txt) combine the two earlier-repeat rows with C040. The numerical counts are external to the logical Lean theorem. The proof uses no bound on trace length or witness size.
+Run `python3.12 -B notes/2026-12-14-single-four.py`. The [checker](2026-12-14-single-four.py) permutes names, tests actual spines after literal replacements and replays action controls at powers 1 through 12. The [counts](../results/single-four.txt) combine the two earlier-repeat rows with C040 and the positive result C048. The numerical counts are external to the logical Lean theorem. The proof uses no bound on trace length or witness size.
 
-For U t b x = b (t x) b, an extraction from b (t X) b would force visibility of t. The last b can be active. Does any closed p admit a head path p X →* X for this rule? A negative answer would exclude the last body. The larger [decision question](../research/questions/Q004.md) remains open.
+For U t b x = b (t x) b, if t,b and the stack are X-free, a path from b (t X) b on that stack to bare X would force visibility of t by extraction. The last b can be active. The candidate obstruction at this point was that no closed p admits a head path p X →* X. [The positive theorem](../formal/FrontierResearch/SingleLoopBasis.lean) disproves it. The larger [decision question](../research/questions/Q004.md) remains open.

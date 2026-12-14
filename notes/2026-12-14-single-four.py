@@ -112,12 +112,14 @@ def check():
     loop = ("b", ("t", "x")), "b"
     assert rest == {loop, diag("b", "t", 1), diag("t", "b", 1)}
     print("Earlier repeats", len(earlier), "initial exclusions", len(earlier-rest))
-    print("Iterated diagonal base cases", len(rest-{loop}), "open", loop)
+    print("Iterated diagonal base cases", len(rest-{loop}), "residual", loop)
     positive = {(("t", "x"), ("b", "x")), (("b", "x"), ("t", "x"))}
     assert positive <= set(trees("x")) and not any(map(tests, positive))
-    # The full last-binder decision and witnesses have separate controls.
-    print("Combined with C040", len(full), "excluded", len(full)-len(positive)-1,
-          "positive", len(positive), "open", 1)
+    # Use the decision theorem C040 and the independently replayed C048.
+    positive.add(loop)
+    assert len(positive) == 3 and positive <= full
+    print("Combined with C040 and C048", len(full), "excluded", len(full)-len(positive),
+          "positive", len(positive))
     identity = put("U", "K", "K")
     for n in range(1, 13):
         rule = diag("t", "b", n)

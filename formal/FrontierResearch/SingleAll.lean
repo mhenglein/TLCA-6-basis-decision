@@ -16,7 +16,7 @@ def doubled (c : Row) :=
   early c ∨ (SingleShape.once c ∧ SingleDecision.copies c = 2)
 
 /-- All four-leaf bodies with counts 2,1,1 in any order. The last
-disjunct retains precisely the unresolved completeness assertion. -/
+disjunct isolates the case settled separately in SingleLoopBasis. -/
 theorem reduce (e : doubled c) :
     Complete (basis c) ↔ c = S.body ∨ c = shape true [] [] ∨
       (c = loop ∧ Complete (basis loop)) := by

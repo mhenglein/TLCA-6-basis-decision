@@ -1,4 +1,4 @@
 Earlier repeats 120 initial exclusions 117
-Iterated diagonal base cases 2 open (('b', ('t', 'x')), 'b')
-Combined with C040 180 excluded 177 positive 2 open 1
+Iterated diagonal base cases 2 residual (('b', ('t', 'x')), 'b')
+Combined with C040 and C048 180 excluded 177 positive 3
 Action checks passed for both orders, powers 1 through 12

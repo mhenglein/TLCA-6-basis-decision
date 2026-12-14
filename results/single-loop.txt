@@ -1,0 +1,9 @@
+Parity counterexample: 6 operands after 20 contractions
+D leaves 259 prefix SHA-256 2bb9a712a1a857edca7b361ba7c20e205aaf4e8f1429574eab117b53538068bf
+Seven triggers and D passed. D x a b takes 5832 contractions.
+composition 5834
+exchange 46681
+identity 52515
+Four-leaf probe on the open tree 495962
+Closed four-argument tree 78511 leaves, 2053874 contractions
+Closed prefix SHA-256 7bc39c1a3a8ccc8a4f0c8618c9ae713bd5f7be9c501bd753b0145ac67bc0fe30
