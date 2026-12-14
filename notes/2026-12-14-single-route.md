@@ -1125,3 +1125,19 @@ return false if i>0 or h≤2, true at i=0 and h≥7, and report no
 decision at just (0,3), (0,4), (0,5), (0,6). This last report
 only describes the algorithm, so further evidence at a gap
 should be recorded independently.
+
+## Shorten both state sequences to four
+
+Try the double construction at height five. The outer program
+must send q to p q instead of returning a fixed eraser. Use four
+states on controls six down to three and answer control two by
+K p so it skips control one. On the inside, use a five-layer marker,
+four stages, then three stages and the first program. Both lists
+use control five. Make it act normally at state one. At state four
+the first of three remaining triples begins with F₅[[5]r]=βr,
+so a response [6]K on r should select state three. The two remaining
+controls one and zero leave [3]r after returning the marker.
+Group the nine decoder stages as 3+2+2+2. Check the recomputed
+indices, purity, all dispatch responses, literal projection and
+every row by a separate head stack. This is ordinary verification
+outside the combined Lean replay.
