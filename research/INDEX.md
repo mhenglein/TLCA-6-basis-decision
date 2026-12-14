@@ -292,6 +292,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can one control at a time suffice at r=d=1?
 
+- [C071: The three word checks decide every one-leading rule with positive trailing count](../research/claims/C071.md) (established)
+  - Owner: unassigned
+  - Next: Decide literal words without a leading copy, including the extra obstruction when one copy trails.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

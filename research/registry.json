@@ -1105,7 +1105,8 @@
         "C067",
         "C068",
         "C069",
-        "C070"
+        "C070",
+        "C071"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1135,7 +1136,8 @@
         "notes/2026-12-14-single-short.md",
         "notes/2026-12-14-single-one.md",
         "notes/2026-12-14-single-rack.md",
-        "notes/2026-12-14-single-ld.md"
+        "notes/2026-12-14-single-ld.md",
+        "notes/2026-12-14-single-cycle.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2198,6 +2200,57 @@
         "formal/FrontierResearch/SingleFinalValue.lean",
         "formal/FrontierResearch/SingleFinalExit.lean",
         "formal/FrontierResearch/SingleFinalDecision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "The three word checks decide every one-leading rule with positive trailing count",
+      "status": "established",
+      "path": "research/claims/C071.md",
+      "owner": "",
+      "next_step": "Decide literal words without a leading copy, including the extra obstruction when one copy trails.",
+      "depends_on": [
+        "C068",
+        "C069",
+        "C070"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-cycle.md",
+        "notes/2026-12-14-single-cycle.py",
+        "results/single-cycle.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleDualAction.lean",
+        "formal/FrontierResearch/SingleDualAtoms.lean",
+        "formal/FrontierResearch/SingleDualBase.lean",
+        "formal/FrontierResearch/SingleDualBuild.lean",
+        "formal/FrontierResearch/SingleDualCalls.lean",
+        "formal/FrontierResearch/SingleDualChain.lean",
+        "formal/FrontierResearch/SingleDualControl.lean",
+        "formal/FrontierResearch/SingleDualDecision.lean",
+        "formal/FrontierResearch/SingleDualExit.lean",
+        "formal/FrontierResearch/SingleDualFlow.lean",
+        "formal/FrontierResearch/SingleDualHigh.lean",
+        "formal/FrontierResearch/SingleDualJump.lean",
+        "formal/FrontierResearch/SingleDualList.lean",
+        "formal/FrontierResearch/SingleDualLong.lean",
+        "formal/FrontierResearch/SingleDualOperations.lean",
+        "formal/FrontierResearch/SingleDualOrdinary.lean",
+        "formal/FrontierResearch/SingleDualPair.lean",
+        "formal/FrontierResearch/SingleDualProtect.lean",
+        "formal/FrontierResearch/SingleDualReturn.lean",
+        "formal/FrontierResearch/SingleDualShift.lean",
+        "formal/FrontierResearch/SingleDualShort.lean",
+        "formal/FrontierResearch/SingleDualSize.lean",
+        "formal/FrontierResearch/SingleDualSpecial.lean",
+        "formal/FrontierResearch/SingleDualState.lean",
+        "formal/FrontierResearch/SingleDualSwitch.lean",
+        "formal/FrontierResearch/SingleDualTable.lean",
+        "formal/FrontierResearch/SingleDualValue.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

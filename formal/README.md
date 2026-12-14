@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [2,738 audited declarations](../results/single-axioms.txt) across 280 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [2,900 audited declarations](../results/single-axioms.txt) across 307 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -87,6 +87,7 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleWordProgram.action](FrontierResearch/SingleWordProgram.lean) supplies the gain for all these words with positive total and nonnegative prefix balances. [SingleWordDecision.decision](FrontierResearch/SingleWordDecision.lean) gives the [Boolean test](../notes/2026-12-14-single-word-decision.md) for every literal word with at least two leading and one trailing copies.
 - [SingleShortBlock.reject](FrontierResearch/SingleShortBlock.lean) checks the [LD and double-D exclusions](../notes/2026-12-14-single-short.md) at zero or one leading copy. [SingleOneCriterion.projection](FrontierResearch/SingleOneCriterion.lean) covers [every word at one leading copy](../notes/2026-12-14-single-one.md) by a single closed projection test after the syntax checks.
 - With one leading and at least two trailing copies, [SingleRackProgram.decision](FrontierResearch/SingleRackProgram.lean) covers the [L ending](../notes/2026-12-14-single-rack.md). [SingleFinalDecision.decision](FrontierResearch/SingleFinalDecision.lean) proves the [Boolean test for all endings](../notes/2026-12-14-single-ld.md).
+- [SingleDualDecision.decision](FrontierResearch/SingleDualDecision.lean) extends that test to **any positive trailing count** with one leading copy. [SingleDualAction.action](FrontierResearch/SingleDualAction.lean) proves arbitrarily large gains by [two states](../notes/2026-12-14-single-cycle.md) when both multiplicities and the balance are one.
 
 ## Why this model covers ordinary inputs
 
