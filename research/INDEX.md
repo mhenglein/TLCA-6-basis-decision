@@ -304,6 +304,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Supply the strict gain from the first three tests, including the LLD exclusions.
 
+- [C074: Four word checks decide every zero-leading rule with at least two trailing copies](../research/claims/C074.md) (established)
+  - Owner: unassigned
+  - Next: Decide the zero-leading, one-trailing case, including its excess-one corner.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

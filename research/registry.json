@@ -1108,7 +1108,8 @@
         "C070",
         "C071",
         "C072",
-        "C073"
+        "C073",
+        "C074"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1141,7 +1142,8 @@
         "notes/2026-12-14-single-ld.md",
         "notes/2026-12-14-single-cycle.md",
         "notes/2026-12-14-single-hits.md",
-        "notes/2026-12-14-single-blank.md"
+        "notes/2026-12-14-single-blank.md",
+        "notes/2026-12-14-single-zero.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2324,6 +2326,58 @@
         "formal/FrontierResearch/SingleBlankPass.lean",
         "formal/FrontierResearch/SingleBlankCompose.lean",
         "formal/FrontierResearch/SingleBlankCriterion.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "Four word checks decide every zero-leading rule with at least two trailing copies",
+      "status": "established",
+      "path": "research/claims/C074.md",
+      "owner": "",
+      "next_step": "Decide the zero-leading, one-trailing case, including its excess-one corner.",
+      "depends_on": [
+        "C060",
+        "C072",
+        "C073"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-zero.md",
+        "notes/2026-12-14-single-zero.py",
+        "notes/2026-12-14-single-zero-literal.py",
+        "results/single-zero.txt",
+        "results/single-zero.tsv",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleZeroFlow.lean",
+        "formal/FrontierResearch/SingleZeroCorrect.lean",
+        "formal/FrontierResearch/SingleZeroStock.lean",
+        "formal/FrontierResearch/SingleZeroPrescribe.lean",
+        "formal/FrontierResearch/SingleZeroSelector.lean",
+        "formal/FrontierResearch/SingleZeroPeel.lean",
+        "formal/FrontierResearch/SingleZeroReceive.lean",
+        "formal/FrontierResearch/SingleZeroFrame.lean",
+        "formal/FrontierResearch/SingleZeroList.lean",
+        "formal/FrontierResearch/SingleZeroEntries.lean",
+        "formal/FrontierResearch/SingleZeroResponse.lean",
+        "formal/FrontierResearch/SingleZeroApply.lean",
+        "formal/FrontierResearch/SingleZeroReset.lean",
+        "formal/FrontierResearch/SingleZeroReturn.lean",
+        "formal/FrontierResearch/SingleZeroExit.lean",
+        "formal/FrontierResearch/SingleZeroGate.lean",
+        "formal/FrontierResearch/SingleZeroAction.lean",
+        "formal/FrontierResearch/SingleZeroRun.lean",
+        "formal/FrontierResearch/SingleZeroLeft.lean",
+        "formal/FrontierResearch/SingleZeroMark.lean",
+        "formal/FrontierResearch/SingleZeroMarked.lean",
+        "formal/FrontierResearch/SingleZeroStart.lean",
+        "formal/FrontierResearch/SingleZeroTwo.lean",
+        "formal/FrontierResearch/SingleZeroRepeat.lean",
+        "formal/FrontierResearch/SingleZeroRight.lean",
+        "formal/FrontierResearch/SingleZeroDecision.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

@@ -36,7 +36,7 @@ For repetition of the first argument, [an infinite family](notes/2026-12-14-sing
 
 With one leading copy and any positive trailing count, [the same balance tests apply](notes/2026-12-14-single-cycle.md). Exclude terminal DD and any suffix starting LD after the last run of two or more D's. If there is no such run, test the whole word for initial LD. For example `LLDL` works with one leading copy. A second leading copy rules it out. With no leading copy and two trailing copies, [it fails again](notes/2026-12-14-single-hits.md), as does every word starting LLD, ending L and containing no DD.
 
-With no leading copy and at least two trailing copies, [one projection remains to test](notes/2026-12-14-single-blank.md) after these checks. Its depth is the first integer above (D+r)/J, where J counts L's and D counts D's.
+With no leading copy and at least two trailing copies, [these checks decide every word](notes/2026-12-14-single-zero.md). For example `LLDL` works with three trailing copies. With two it still gives every first-input projection, yet fails closed exchange and open composition.
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -50,7 +50,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 3,022 declarations](results/single-axioms.txt) and replays 329 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 3,136 declarations](results/single-axioms.txt) and replays 355 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
