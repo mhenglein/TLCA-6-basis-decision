@@ -1103,7 +1103,9 @@
         "C065",
         "C066",
         "C067",
-        "C068"
+        "C068",
+        "C069",
+        "C070"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1131,7 +1133,9 @@
         "notes/2026-12-14-single-ending.md",
         "notes/2026-12-14-single-word-decision.md",
         "notes/2026-12-14-single-short.md",
-        "notes/2026-12-14-single-one.md"
+        "notes/2026-12-14-single-one.md",
+        "notes/2026-12-14-single-rack.md",
+        "notes/2026-12-14-single-ld.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2125,6 +2129,75 @@
         "formal/FrontierResearch/SingleOneDepth.lean",
         "formal/FrontierResearch/SingleOneDelay.lean",
         "formal/FrontierResearch/SingleOneCriterion.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "Every one-leading word ending L is decided with at least two trailing copies",
+      "status": "established",
+      "path": "research/claims/C069.md",
+      "owner": "",
+      "next_step": "Check the single trailing copy when the total is one.",
+      "depends_on": [
+        "C066",
+        "C068"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-rack.md",
+        "notes/2026-12-14-single-rack.py",
+        "results/single-rack.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleRackStart.lean",
+        "formal/FrontierResearch/SingleRackCut.lean",
+        "formal/FrontierResearch/SingleRackPrescribe.lean",
+        "formal/FrontierResearch/SingleRackConfig.lean",
+        "formal/FrontierResearch/SingleRackSelect.lean",
+        "formal/FrontierResearch/SingleRackReturn.lean",
+        "formal/FrontierResearch/SingleRackLayer.lean",
+        "formal/FrontierResearch/SingleRackTuning.lean",
+        "formal/FrontierResearch/SingleRackLayout.lean",
+        "formal/FrontierResearch/SingleRackValue.lean",
+        "formal/FrontierResearch/SingleRackExit.lean",
+        "formal/FrontierResearch/SingleRackProgram.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "A Boolean decision for every one-leading word with at least two trailing copies",
+      "status": "established",
+      "path": "research/claims/C070.md",
+      "owner": "",
+      "next_step": "Can one control at a time suffice at r=d=1?",
+      "depends_on": [
+        "C068",
+        "C069"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-ld.md",
+        "notes/2026-12-14-single-ld.py",
+        "results/single-ld.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleFinalWidth.lean",
+        "formal/FrontierResearch/SingleFinalPieces.lean",
+        "formal/FrontierResearch/SingleFinalFlow.lean",
+        "formal/FrontierResearch/SingleFinalPair.lean",
+        "formal/FrontierResearch/SingleFinalPad.lean",
+        "formal/FrontierResearch/SingleFinalPeel.lean",
+        "formal/FrontierResearch/SingleFinalLayout.lean",
+        "formal/FrontierResearch/SingleFinalReset.lean",
+        "formal/FrontierResearch/SingleFinalValue.lean",
+        "formal/FrontierResearch/SingleFinalExit.lean",
+        "formal/FrontierResearch/SingleFinalDecision.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
