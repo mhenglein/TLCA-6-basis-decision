@@ -270,7 +270,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C065: Multiple final D letters before L reduce completeness to one gain test](../research/claims/C065.md) (established)
   - Owner: unassigned
-  - Next: Test for a uniform action when the balance is positive and no larger than the trailing count.
+  - Next: Use the uniform action of C066 and investigate the gain condition for shorter leading lists.
+
+- [C066: A Boolean test decides all bare words with at least two leading copies](../research/claims/C066.md) (established)
+  - Owner: unassigned
+  - Next: Determine the exact test at zero or one leading copy, especially when one copy trails.
 
 ## Experiments
 

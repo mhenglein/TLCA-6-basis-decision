@@ -1100,7 +1100,8 @@
         "C062",
         "C063",
         "C064",
-        "C065"
+        "C065",
+        "C066"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1125,7 +1126,8 @@
         "formal/FrontierResearch/SinglePowers.lean",
         "notes/2026-12-14-single-word.md",
         "notes/2026-12-14-single-return.md",
-        "notes/2026-12-14-single-ending.md"
+        "notes/2026-12-14-single-ending.md",
+        "notes/2026-12-14-single-word-decision.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1994,7 +1996,7 @@
       "status": "established",
       "path": "research/claims/C065.md",
       "owner": "",
-      "next_step": "Test for a uniform action when the balance is positive and no larger than the trailing count.",
+      "next_step": "Use the uniform action of C066 and investigate the gain condition for shorter leading lists.",
       "depends_on": [
         "C047",
         "C054",
@@ -2016,6 +2018,44 @@
         "formal/FrontierResearch/SingleWordChain.lean",
         "formal/FrontierResearch/SingleWordPeel.lean",
         "formal/FrontierResearch/SingleWordOpen.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C066",
+      "title": "A Boolean test decides all bare words with at least two leading copies",
+      "status": "established",
+      "path": "research/claims/C066.md",
+      "owner": "",
+      "next_step": "Determine the exact test at zero or one leading copy, especially when one copy trails.",
+      "depends_on": [
+        "C060",
+        "C061",
+        "C062",
+        "C064",
+        "C065"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-word-decision.md",
+        "notes/2026-12-14-single-word-decision.py",
+        "results/single-word-decision.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleWordList.lean",
+        "formal/FrontierResearch/SingleWordPhase.lean",
+        "formal/FrontierResearch/SingleWordCut.lean",
+        "formal/FrontierResearch/SingleWordPrescribe.lean",
+        "formal/FrontierResearch/SingleWordAdjust.lean",
+        "formal/FrontierResearch/SingleWordConfig.lean",
+        "formal/FrontierResearch/SingleWordPayload.lean",
+        "formal/FrontierResearch/SingleWordSelector.lean",
+        "formal/FrontierResearch/SingleWordReturn.lean",
+        "formal/FrontierResearch/SingleWordExit.lean",
+        "formal/FrontierResearch/SingleWordProgram.lean",
+        "formal/FrontierResearch/SingleWordDecision.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
