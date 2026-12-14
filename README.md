@@ -4,6 +4,8 @@
 
 [Read the review manuscript (PDF)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [All sources (ZIP)](output/TLCA-6-LaTeX.zip) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md) · [Review record](reviews/2026-12-13-journal.md) · [Release v1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0)
 
+For [literal words with one leading copy](research/claims/C071.md) and any positive number of trailing copies, three syntax checks now decide the basis question. With no leading copy and two trailing copies, [another exclusion](research/claims/C072.md) applies. The general one-repeat question remains open.
+
 **Both bounds are sharp.** [Craig’s theorem](formal/FrontierResearch/Minimum.lean#L51) rules out a single proper combinator. [Legrand’s bound](formal/FrontierResearch/BinaryBridge.lean#L188) rules out any number of rules if each takes at most two arguments. We prove undecidability at both limits together. The [first release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) used thirteen rules.
 
 **Scope.** This answers [Statman’s question](https://tlca.di.unito.it/opltlca/problem6.pdf) for all closed pure lambda terms under β-conversion. The sheet leaves equality implicit. We follow Barendregt. Broda and Damas solved the linear and affine cases for their respective targets. See [sources, credit and limits](sources/README.md). The proof is complete for this convention. We make no claim about decidability under βη or historical priority.
