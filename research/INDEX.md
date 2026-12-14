@@ -162,7 +162,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C038: Necessary shapes for simply typable single-repeat candidates](../research/claims/C038.md) (established)
   - Owner: unassigned
-  - Next: Use C042 and C043 to examine the remaining trailing powers.
+  - Next: Use C042 and C044 to test the projection boundary.
 
 - [C039: The sharp arity bound survives βη but the class of bases changes](../research/claims/C039.md) (established)
   - Owner: unassigned
@@ -182,7 +182,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C043: Bases with a repeated first argument and one trailing copy](../research/claims/C043.md) (established)
   - Owner: unassigned
-  - Next: Determine the effect of a second trailing t.
+  - Next: C044 treats every number of trailing copies.
+
+- [C044: One closed projection tests all repeated-first powers](../research/claims/C044.md) (established)
+  - Owner: unassigned
+  - Next: Decide existence of the projection when J ≤ R.
 
 ## Experiments
 
@@ -238,7 +242,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
-  - Next: Decide the first-binder family for J = 1 or at least two trailing copies.
+  - Next: Test whether the projection in C044 is possible when J ≤ R.
 
 - [Q006: Is the closed βη basis problem decidable?](../research/questions/Q006.md) (open)
   - Owner: unassigned

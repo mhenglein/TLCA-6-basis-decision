@@ -6,7 +6,7 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,075 audited declarations](../results/single-axioms.txt) across 83 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [1,125 audited declarations](../results/single-axioms.txt) across 89 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -68,7 +68,8 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleTrace](FrontierResearch/SingleTrace.lean) derives whole head paths from closed representatives. [SingleShape.position](FrontierResearch/SingleShape.lean) checks C037. [SingleDecision](FrontierResearch/SingleDecision.lean) gives the Boolean test under the no-square promise and the two-copy theorem without that promise.
 - [SingleBoundary.exact_last](FrontierResearch/SingleBoundary.lean) handles arbitrary blocks and both orders of the older binders. [SinglePrefix.blocked](FrontierResearch/SinglePrefix.lean) obstructs exchange in the first-head order. [SingleThree.reduce](FrontierResearch/SingleThree.lean) leaves an explicit completeness proposition for one body. The cardinalities come from [separate counts](../results/single-counts.txt).
 - [SinglePower.smallest](FrontierResearch/SinglePower.lean) and [SingleIterate.blocked](FrontierResearch/SingleIterate.lean) exclude earlier-repeat families. The simple-type grammar that motivates them is an ordinary argument.
-- [SinglePair.complete](FrontierResearch/SinglePair.lean) handles all m ≥ 0 and J ≥ 2 for the [first-repeat construction](../notes/2026-12-14-single-series.md). [SingleWire](FrontierResearch/SingleWire.lean) constructs an actual abstraction, and [SingleCompose](FrontierResearch/SingleCompose.lean) provides the wiring. The stronger conclusion removes the earlier coprimality premise. Neither Q004 nor Q005 is settled in general.
+- [SinglePair.complete](FrontierResearch/SinglePair.lean) handles all m ≥ 0 and J ≥ 2 for the [first-repeat construction](../notes/2026-12-14-single-series.md). [SingleWire](FrontierResearch/SingleWire.lean) constructs an actual abstraction, and [SingleCompose](FrontierResearch/SingleCompose.lean) provides the wiring. The stronger conclusion removes the earlier coprimality premise.
+- [SingleProject.criterion](FrontierResearch/SingleProject.lean) gives an exact [closed projection test](../notes/2026-12-14-single-project.md) for every positive trailing count R and iteration count J. All J > R give bases. Neither Q004 nor Q005 is settled in general.
 
 ## Why this model covers ordinary inputs
 

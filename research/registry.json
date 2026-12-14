@@ -1079,13 +1079,15 @@
         "C040",
         "C041",
         "C042",
-        "C043"
+        "C043",
+        "C044"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
         "notes/2026-12-13-position.md",
         "notes/2026-12-14-single.md",
-        "notes/2026-12-14-single-series.md"
+        "notes/2026-12-14-single-series.md",
+        "notes/2026-12-14-single-project.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1098,7 +1100,7 @@
       "status": "established",
       "path": "research/claims/C038.md",
       "owner": "",
-      "next_step": "Use C042 and C043 to examine the remaining trailing powers.",
+      "next_step": "Use C042 and C044 to test the projection boundary.",
       "depends_on": [
         "C005",
         "C037"
@@ -1138,17 +1140,19 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Decide the first-binder family for J = 1 or at least two trailing copies.",
+      "next_step": "Test whether the projection in C044 is possible when J ≤ R.",
       "depends_on": [
         "C038",
         "C040",
         "C041",
         "C042",
-        "C043"
+        "C043",
+        "C044"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
-        "notes/2026-12-14-single-series.md"
+        "notes/2026-12-14-single-series.md",
+        "notes/2026-12-14-single-project.md"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1257,7 +1261,7 @@
       "status": "established",
       "path": "research/claims/C043.md",
       "owner": "",
-      "next_step": "Determine the effect of a second trailing t.",
+      "next_step": "C044 treats every number of trailing copies.",
       "depends_on": [
         "C001"
       ],
@@ -1275,6 +1279,34 @@
         "results/single.json",
         "results/single-axioms.txt",
         "results/single-formal.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "One closed projection tests all repeated-first powers",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "",
+      "next_step": "Decide existence of the projection when J ≤ R.",
+      "depends_on": [
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-project.md",
+        "notes/2026-12-14-single-project.py",
+        "results/single-project.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleDepth.lean",
+        "formal/FrontierResearch/SingleMany.lean",
+        "formal/FrontierResearch/SingleSurplus.lean",
+        "formal/FrontierResearch/SingleDelay.lean",
+        "formal/FrontierResearch/SingleTrim.lean",
+        "formal/FrontierResearch/SingleProject.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

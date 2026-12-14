@@ -22,7 +22,7 @@ Positive instances are recognizable. Search for expressions representing S and K
 
 The [general question](research/questions/Q004.md) remains **open**. When `t,b` occur once each and `x` occurs twice, [Lean proves](formal/FrontierResearch/SingleDecision.lean) that exactly two of the 60 bodies work with K, namely `t x (b x)` and `b x (t x)`. With three copies of `x`, [one case remains](formal/FrontierResearch/SingleThree.lean), `b (t x) (x x)`. The [argument](notes/2026-12-14-single.md) also gives exact tests for unbounded families.
 
-Repeating the first argument can work too. [Lean proves](formal/FrontierResearch/SinglePair.lean) that `b (t (t x)) t` works, even with any number of extra `t` arguments before the parenthesis and any number of extra nested applications of `t` inside. See the [construction](notes/2026-12-14-single-series.md).
+Repeating the first argument can work too. [Lean proves](formal/FrontierResearch/SinglePair.lean) that `b (t (t x)) t` works, even with any number of extra `t` arguments before the parenthesis and any number of extra nested applications of `t` inside. More generally, any positive number of trailing copies works if there are more nested applications than trailing copies. The [projection criterion](notes/2026-12-14-single-project.md) gives the precise remaining test for this family.
 
 A [separate argument](research/claims/C035.md) keeps two occurrence counts constant as the program grows. Both counts are still large.
 
@@ -36,7 +36,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 1,075 declarations](results/single-axioms.txt) and replays 83 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 1,125 declarations](results/single-axioms.txt) and replays 89 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
