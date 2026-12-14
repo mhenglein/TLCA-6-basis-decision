@@ -34,7 +34,7 @@
 
 \title{Undecidability for $K$ and one ternary proper combinator}
 \author{Marcus Henglein}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -612,6 +612,42 @@ The clauses are disjoint on the outer shape of the head and its argument count. 
 If $p$ steps to $p'$, the first step must give $p'q$. Use the smaller bound there and, if necessary, prepend the step on $p$. A name head of $p$ supplies itself. For bare binary $p$, the only possible clause for $p q$ requires a record in $q$. Otherwise $p$ is unary with no operands or binary with one stored operand $u$. The required step gives a body built from $q$ or from $u,q$. Apply the smaller bound's leaf statement. If $u$ supplies the name, storage gives it in $p$ at no extra cost. At bound zero the step cases are impossible.
 
 \paragraph{Bridge.} Interpret tags by their closed lambda terms. A whole step interprets as exactly one or two head steps, by substitution in each leaf of the body. Conversely a path to a bare name cannot stop partway through a group, where an unapplied lambda would remain. Induction on the path length therefore recovers a whole-step path and hence a record. Apply this to both tests on the enlarged alphabet. Neither bare projection tag records anything. No representation or replacement of either tag by a basis tree is needed. By application, $Z$ itself must therefore record both names, contradicting uniqueness. This finishes Theorem~\ref{th:main}.
+
+\section{What if only one parameter can repeat?}
+The halting reduction does not decide the following restricted
+question. Keep $K$ and a rule $U$ of arity three. Require two
+parameters to occur exactly once each in its body and allow the
+third any multiplicity. The target is still every closed pure
+term modulo $\beta$.
+
+Consider the case $U\,a\,b\,z\to b\,(a\,z)\,R$, where $R$ is
+an application tree on $z$. Parentheses matter. For
+$R=(z\,z)\,z$ the pair is a
+\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/3287a568b940782cb301df86f5a78f7a8383f572/research/claims/C076.md}{basis}. For $R=z\,(z\,z)$
+the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/3287a568b940782cb301df86f5a78f7a8383f572/formal/FrontierResearch/SingleFourth.lean}{four-copy reduction}
+leaves a specific projection question. Is there a closed application
+tree $D$ over the pair that sends $D\,F\,X\,X$ to $F$ by grouped
+head steps for fresh names $F,X$? This condition is equivalent to
+completeness for that body. It does not impose a size bound on $D$.
+
+In fact this is the only outstanding shape in the
+\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/3287a568b940782cb301df86f5a78f7a8383f572/research/claims/C080.md}{classification at four copies}
+of the last parameter at the cited revision. There are $42$ ordered
+binary shapes on six leaves and $6\cdot5$ placements of the two
+distinct single occurrences. A separate enumeration records
+$22$ positive and $1{,}237$ negative cases, leaving one of the
+$1{,}260$ unresolved. Lean checks the reduction over all bodies.
+
+For an infinite negative family put $R_0=z$ and
+$R_{h+1}=R_h\,R_h$. The
+\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/3287a568b940782cb301df86f5a78f7a8383f572/formal/FrontierResearch/SingleSoloProof.lean}{perfect-tree exclusion}
+rules out $b\,(a\,z)\,R_h$ at every height. Moving a copy of $z$
+changes the answer. For example $b\,z\,(a\,z)\,R_h$ works at
+every odd height by the
+\href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/3287a568b940782cb301df86f5a78f7a8383f572/research/claims/C082.md}{return equations}.
+A separate \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/3287a568b940782cb301df86f5a78f7a8383f572/research/claims/C075.md}{word test}
+handles unbounded repetition of the first parameter. Neither
+family settles the unrestricted single-repeat problem.
 
 \section{Formal scope and reproducibility}\label{sec:formal}
 The development uses Lean 4.33.1 with no external packages. Terms have
