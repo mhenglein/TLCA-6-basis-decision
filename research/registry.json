@@ -3019,6 +3019,8 @@
         "notes/2026-12-14-single-open.md",
         "notes/2026-12-14-single-open.py",
         "results/single-open.txt",
+        "notes/2026-12-14-single-open-even.py",
+        "results/single-open-even.txt",
         "formal/FrontierResearch/SingleFollow.lean",
         "formal/FrontierResearch/SingleFollowHead.lean",
         "formal/FrontierResearch/SingleThreshold.lean"

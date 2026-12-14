@@ -1197,3 +1197,11 @@ five copies separately, retain the full stack at the last encounter
 and verify the projection endpoint by an independent stack replay.
 Check Q[Y] separately. An open test cannot by itself certify a closed
 basis. Identify which closed input or which invariant is still missing.
+
+## Even perfect heights in the open counterexample
+
+Replace Q=z F₂ by z F_h, h positive even. Keep Y Y=K Y and
+use the alternation of successive squares. Retune the trigger
+using e_w=w+h−1. Check the selector spacing, the ordinary return
+equations including failure of reuse, and several literal head
+runs. Only claim exact pass costs for the checked instances.

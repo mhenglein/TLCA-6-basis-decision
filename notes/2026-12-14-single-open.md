@@ -105,3 +105,40 @@ K,U as surplus preserves them in order and leaves the gain unchanged.
 this gain from a fresh X, paying for its construction and every
 active operand? The [general question](../research/questions/Q004.md)
 remains open.
+
+## An infinite family of open equations
+
+Let d≥2 be even and replace Q by Q_d=z F_d where F₀=z and
+F_(i+1)=Fᵢ Fᵢ. Keep the payload h=[9]X. Take N=d+60, p=5N,
+k=10N+1 and A=J([d+7]K). Replace the slot table by the following.
+
+| Position | Entry |
+| --- | --- |
+| 0,1,2 | Seven(N), Seven(2N), Seven(3N) |
+| 44, N−6, N+1 | [10N−46]K, [9N+5]K, [13N−2]K |
+| 2N+1, 2N+41 | [22N+20]K, [8N−44]U |
+| 4N, 4N+1, 4N+11, 4N+22 | [10N+10]K, [6N−3]H, [6N−12]H, [6N−24]K |
+
+These positions are strictly increasing and below p. In the
+[trigger calculation](2026-12-14-single-shift-test.md), e_w(Q_d)=w+d−1,
+since the inner perfect tree drops d−1 more operands after its
+first square. Thus the H, U and M tests select N−6, 2N+41 and 44,
+and Q_d[A] gives K. The jump from N+1 lands at k+4N. On t this
+reads slot 4N+1, while on Y it reads 4N and jumps to
+2k+1+4N+10, reading 4N+11 in the tail. The jump from 2N+1
+lands at 2k+1+4N+20, reading slot 4N+22. The padding rules above
+give exactly the same three responses H t, H and [2]Y.
+
+Hence t t → Y and Y Y → K Y. Successive squares starting at Y
+alternate K Y and Y. At positive even d we obtain F_d[t] → K Y
+and F_d[Y] → Y. Therefore Q_d[t] → [2]Y and Q_d[Y] → K Y.
+The proof that a second two-layer return is impossible is unchanged.
+This is an ordinary argument about β equations. It asserts no
+uniform tagged pass or closed classification.
+
+Run `python3.12 -B notes/2026-12-14-single-open-even.py`.
+The [direct checks](../results/single-open-even.txt) at d=2,4,6
+all recovered the gain-two event and bare X. At d=8 the million
+stack operation cap was reached. The run is unknown there. The
+saved last line summarizes that timeout. The checker now catches
+the timeout and prints the summary directly.
