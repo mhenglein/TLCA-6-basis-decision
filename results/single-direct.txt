@@ -1,0 +1,7 @@
+copies, all, typed, no direct self argument, accepted with first repeated
+2 60 38 40 0
+3 280 86 100 3
+4 1260 166 210 6
+5 5544 290 392 10
+6 24024 472 672 15
+bounded head controls, bare hits, UNKNOWN 226080 2400 6661
