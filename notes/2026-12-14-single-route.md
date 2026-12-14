@@ -624,3 +624,37 @@ parity. [1]t needs even w and odd parity. [2]t is therefore impossible,
 since K on [1]t would require both parities of w. Propagate the stronger
 invariant through every value constructor. Also check the weight cutoff
 by proving any larger w gives just a K tower on a nonleaf tree.
+
+## Decision by a path inequality for inner blocks
+
+Set U a b z → b (a Q₁[z] … Qₙ[z] z) z. At a leaf of Qᵢ let δ
+be the number of right edges minus the number of left edges inside
+the block. If every such δ≤n−i+1 then apply SinglePath.weight.
+Seek a converse for simultaneous lists of square chains, then
+arbitrary trees. A positive case at any one position may leave all
+other positions arbitrary.
+
+Write W(f,g)=U ([n]f) g, so W(f,g) z=g (f z) z. Set T(y)=W(C,U y)
+where C z v gives z on k further operands followed by v. This
+weakened form of the initial plan matters for a square chain. Do not
+cancel the test argument v. Then T(y) z gives z on those k operands
+followed by y Q₁[z] … Qₙ[z] z and z. If Qᵢ
+returns [H]T(y) at T(y) uniformly, H≥n−i+2, an operator selecting
+that slot gives [d]T(y) where d=H−(n−i). Use the C076 initialization
+and reuse with this operator. Each repeat increases the stored depth
+by d−1. A decoder selects the marker in position k+1 and loses n+2
+operands. Thus projections can be arbitrarily deep. Apply C056
+with its independent parity check. The last bare z has the SAME
+parity as its binder, so one cannot omit that check in general.
+
+For a square chain use k=1, slot [5]K. The same construction works
+with nonleaf factors of equal weight calculated with base two.
+The first two factors guarantee mixed parity. For rank, assign 0 to a
+leaf. At an application decrease a positive left rank by one, otherwise
+add one to the right rank. Program a long prefix so that T(y) on
+[q]T(y) returns [q+1]T(y) for every q needed by the tree. The final
+slot is exactly the input. This should compute the rank by substitution.
+Uniform leaf parity implies rank zero or one. Compare against literal
+K,U steps, including the first passing and last failing chain lengths
+at different positions. Separate finite comparisons from kernel proof.
+Neither mechanism is assumed necessary on arbitrary trees.
