@@ -340,6 +340,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: What happens at height two with one leading slot?
 
+- [C083: A clock exclusion for repeated terminal right triples](../research/claims/C083.md) (established)
+  - Owner: unassigned
+  - Next: Test one right triple with the linked passes in C085.
+
+- [C084: Exclude a nonleaf first block under the perfect-tree cost bound](../research/claims/C084.md) (established)
+  - Owner: unassigned
+  - Next: Determine how a first leaf changes the classification.
+
+- [C085: A basis with one trailing right triple forces two linked passes](../research/claims/C085.md) (established)
+  - Owner: unassigned
+  - Next: Can the linked passes have strictly positive total gain?
+
+- [C086: A leading leaf and a tall perfect or irregular block give a basis](../research/claims/C086.md) (established)
+  - Owner: unassigned
+  - Next: Extend the dispatch construction beyond the square recurrence.
+
+- [C087: Existence of an accepting seven-command table is decidable](../research/claims/C087.md) (established)
+  - Owner: unassigned
+  - Next: Can a different family of tables capture all successful programs?
+
+- [C088: Two perfect leading blocks reduce to four exceptional pairs in Lean](../research/claims/C088.md) (established)
+  - Owner: unassigned
+  - Next: Close or exclude the remaining heights without assuming that a failed table is decisive.
+
+- [C089: Double descent supplies closed probes at heights five and six](../research/claims/C089.md) (established)
+  - Owner: unassigned
+  - Next: Evaluate the repeated control at the two lower undecided heights.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -390,7 +418,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.
+  - Next: Can the linked passes for one trailing right triple have positive total gain? Decide the general gain test and the earlier repeats beyond literal words.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned

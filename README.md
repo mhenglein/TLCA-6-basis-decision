@@ -32,9 +32,11 @@ With four copies of `x`, [22 bodies work and 1,237 fail](notes/2026-12-14-single
 
 For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
 
-For inner lists `b (t Q₁[x] … Qₙ[x] x) x` there is an [exact test for perfect trees and chains](notes/2026-12-14-single-shadow.md). A perfect tree starts at x and repeatedly squares itself. A chain starts at x and repeatedly applies one fixed perfect tree on the left. The pair is a basis exactly when some chain has at least two more links than there are later blocks.
+For inner lists `b (t Q₁[x] … Qₙ[x] x) x` there is an [exact test for perfect trees and chains](notes/2026-12-14-single-shadow.md). A perfect tree starts at x and repeatedly squares itself. A chain starts at x and repeatedly applies one fixed perfect tree on the left. The pair is a basis exactly when some chain has at least two more links than there are later blocks. The [empty list](formal/FrontierResearch/SingleShadowDecision.lean) fails.
 
 For a perfect tree F of any height, `b (t x) F` [always fails](notes/2026-12-14-single-returns.md). With one more x, `b x (t x) F`, `t x (b x) F` and `b (t x x) F` work at every odd height.
+
+For two perfect trees P and R, `b P R (t x) x` [fails when P is a nonleaf or R has height at most two](research/claims/C088.md). When P is x, the rule works for R of height [five or six by direct construction](research/claims/C089.md) and [seven or more in Lean](research/claims/C086.md). Heights three and four with P equal to x remain **open**.
 
 If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. [Lean checks both directions](formal/FrontierResearch/SinglePowers.lean), including a [larger class defined by syntax](research/claims/C060.md).
 
@@ -54,7 +56,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 3,625 declarations](results/single-axioms.txt) and replays 431 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 3,915 declarations](results/single-axioms.txt) and replays 477 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
