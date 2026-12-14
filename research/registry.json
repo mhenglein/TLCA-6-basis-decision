@@ -1128,7 +1128,8 @@
         "C090",
         "C091",
         "C092",
-        "C093"
+        "C093",
+        "C094"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1177,7 +1178,8 @@
         "notes/2026-12-14-single-height-four.md",
         "notes/2026-12-14-single-table.md",
         "notes/2026-12-14-single-shift-test.md",
-        "notes/2026-12-14-single-height-mixed.md"
+        "notes/2026-12-14-single-height-mixed.md",
+        "notes/2026-12-14-single-open.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2996,6 +2998,30 @@
         "notes/2026-12-14-single-height-four.py",
         "formal/FrontierResearch/SingleCriterion.lean",
         "formal/FrontierResearch/SingleProbe.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "An active open pass gains two but its next return loses a layer",
+      "status": "established",
+      "path": "research/claims/C094.md",
+      "owner": "",
+      "next_step": "Can a pure program realize the gain on a fresh variable with only inert extra operands?",
+      "depends_on": [
+        "C056",
+        "C078",
+        "C092"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-open.md",
+        "notes/2026-12-14-single-open.py",
+        "results/single-open.txt",
+        "formal/FrontierResearch/SingleFollow.lean",
+        "formal/FrontierResearch/SingleFollowHead.lean",
+        "formal/FrontierResearch/SingleThreshold.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

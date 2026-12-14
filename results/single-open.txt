@@ -1,0 +1,6 @@
+distinct surplus 0 start 6 last T4 height 4 gain 2 calls 29484 30774 PASS
+distinct surplus 2 start 8 last T4 height 6 gain 2 calls 29484 30774 PASS
+one surplus 0 start 6 last T4 height 4 gain 2 calls 29487 30777 PASS
+one surplus 2 start 8 last T4 height 6 gain 2 calls 29487 30777 PASS
+direct open run without tags PASS
+rows 30350 nodes 95154

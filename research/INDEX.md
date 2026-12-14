@@ -384,6 +384,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can a different transfer cross the two divergent controls at perfect height three?
 
+- [C094: An active open pass gains two but its next return loses a layer](../research/claims/C094.md) (established)
+  - Owner: unassigned
+  - Next: Can a pure program realize the gain on a fresh variable with only inert extra operands?
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)

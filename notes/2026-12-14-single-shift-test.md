@@ -145,4 +145,4 @@ checks one example by congruence. The other computational counts
 test the abstract rules. No necessity result is claimed. In particular for
 Q=z ((z z) (z z)) the output is only [1]S_(j+2). Neither this test
 nor C091 decides that rule. Can the square at the second stage
-both change the returned term and add a layer?
+both change the returned term and add a layer? The [open pass](2026-12-14-single-open.md) explains why a single observed gain would still need a closed construction.

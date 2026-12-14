@@ -1187,3 +1187,13 @@ slot allocation by choosing disjoint response positions first and
 packing the pairs of tests next. Generalize to arbitrary Q by a
 bottom-up test, compare with C091, and explain all remaining gaps.
 Treat the proof as ordinary, with computational checks.
+
+## An open pass on the other five-leaf block
+
+Set Q=z ((z z) (z z)) in the one-block rule. Test whether
+a stored open t with t t → Y, Y Y → K Y, t (K Y) → [2]Y can
+pass on to the rightmost t while removing two operands. Label the
+five copies separately, retain the full stack at the last encounter
+and verify the projection endpoint by an independent stack replay.
+Check Q[Y] separately. An open test cannot by itself certify a closed
+basis. Identify which closed input or which invariant is still missing.
