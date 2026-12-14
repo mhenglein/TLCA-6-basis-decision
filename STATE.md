@@ -16,7 +16,7 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C041](research/claims/C041.md) decides arbitrary blocks when the inner child is last. [C042](research/claims/C042.md) rules out unbounded prefix and iterate families. [C043](research/claims/C043.md) gives a positive family with the first parameter repeated, covering `b (t (t x)) t` with arbitrary leading copies and further nested t applications. [C044](research/claims/C044.md) extends the construction to any positive trailing count below the number of nested applications. One closed projection is the exact remaining test for that whole family.
 
-[C045](research/claims/C045.md) reduces every remaining last-repeat shape, and the C044 family, to a [single head trace](notes/2026-12-14-single-tail.md). The existence of a witness in general remains **open**. See the [proofs and limits](notes/2026-12-14-single.md), [construction](notes/2026-12-14-single-series.md), [review](reviews/2026-12-14-single.md) and [3,625-declaration replay](results/single.json). These results are separate from the five papers.
+[C045](research/claims/C045.md) reduces every remaining last-repeat shape, and the C044 family, to a [single head trace](notes/2026-12-14-single-tail.md). The existence of a witness in general remains **open**. See the [proofs and limits](notes/2026-12-14-single.md), [construction](notes/2026-12-14-single-series.md), [review](reviews/2026-12-14-single.md) and [3,915-declaration replay](results/single.json). These results are separate from the five papers.
 
 [C046](research/claims/C046.md) excludes both orders of `a x (aⁿ d)` for n ≥ 1. [C047](research/claims/C047.md) proves that the fixed target `λa b y x.a x (b y)` tests every K and ternary pair. Its representability remains undecidable on unrestricted inputs. [C048](research/claims/C048.md) proves that `b (t x) b` works, completing [all 180 four-leaf bodies](notes/2026-12-14-single-four.md) using all three names. Exactly three work.
 
@@ -28,9 +28,17 @@ The [problem](research/problem.md) allows erasure, repetition, arbitrary finite 
 
 [C078](research/claims/C078.md) gives a [selected-path exclusion](formal/FrontierResearch/SingleShadowTest.lean) for arbitrary ternary bodies. [Perfect trees and chains with a fixed perfect factor](notes/2026-12-14-single-shadow.md) can be mixed in C077. A chain must have at least two more links than there are later blocks, with one such chain sufficient. Alone, (z z) (z z) passes the old inner path and parity requirements but fails completeness.
 
+[C091](research/claims/C091.md) extends this decision in ordinary mathematics to chains with independently chosen perfect factors and a nonleaf last factor. Check the whole-body parity as well. A [finite table](notes/2026-12-14-single-table.md) gives 1,143 more positive answers through nine total block leaves. After parity exclusions, 640 of 6,918 lists remain undecided by these tests.
+
 [C079](research/claims/C079.md) compares activation times at self-application. For both orders it excludes [simultaneous lists of perfect trees](formal/FrontierResearch/SingleTimeLists.lean) with at least two trailing blocks. [C080](research/claims/C080.md) gives three new bases at a single trailing square. [SingleFourth.reduce](formal/FrontierResearch/SingleFourth.lean) leaves only b (a z) (z (z z)) **open** at four copies of z. [Counts and evidence](notes/2026-12-14-single-fourth.md) give 22 positive, 1,237 negative and one unresolved.
 
 [C081](research/claims/C081.md) excludes b (a z) F at every perfect height including zero. [C082](research/claims/C082.md) gives [two sufficient equations](notes/2026-12-14-single-returns.md) for terminal trees, with three positive families at every odd perfect height. The test is incomplete.
+
+[C083](research/claims/C083.md) excludes b (a z) with any number of trailing z (z z) blocks from two onwards. At one block [C085](research/claims/C085.md) forces two linked passes with positive total gain. Whether such passes can occur is **open**.
+
+[C084](research/claims/C084.md) excludes b P₁ … Pₘ (a z) z for m≥1 perfect blocks when the first is a nonleaf, and more generally under a path bound. For b z R (a z) z, [C086](research/claims/C086.md) gives bases for all perfect R of height at least seven and some irregular R. [C087](research/claims/C087.md) decides a sufficient table test with a linear padding bound. It misses infinitely many bases.
+
+[C088](research/claims/C088.md) combines these results for two leading blocks. For perfect blocks the Lean test leaves four pairs, with first height zero and second height three to six. [C089](research/claims/C089.md) supplies ordinary proofs with checked programs at five and six. [C090](research/claims/C090.md) supplies an ordinary proof at four. Only (0,3) remains **open** in this slice.
 
 [C055](research/claims/C055.md) closes the even leading counts at J = R = 1. Exactly the positive counts work.
 

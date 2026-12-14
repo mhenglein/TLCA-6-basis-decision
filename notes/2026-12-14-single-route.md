@@ -1032,3 +1032,158 @@ W(P,A([25]K)) F X X then converts to F. Use the actual probe
 convention, closing the projection at the required variable.
 Check independently on raw terms for both parities. No sharp
 threshold or conclusion for other block orders is assumed.
+
+## A programmable test on an arbitrary second leading block
+
+Use t=3. Only the finite control list and final decoder are fixed.
+Let a command at i in 0..6 send q vᵢ to [m]H or [m]K, or to H vᵢ
+or K vᵢ. Ordinary entries use val at j=s−3i, retaining commands
+use [s−j+4] of H or K so that the last vᵢ is applied. The same
+spacing proof applies. Allow independent commands at all seven
+positions. A supplied table suffices if bottom-up evaluation of
+R at q can certify K v₆. The earlier descent and closure now
+apply without any requirement on the values vᵢ vᵢ.
+
+Use tags for unknown, vᵢ, K vᵢ and [m]H or [m]K. Apply one K
+layer by deletion, H on vᵢ by increment, K on vᵢ by guarding.
+For vᵢ vⱼ inspect the command for j and the 3i operands after
+q vⱼ. A fully padded result loses 3i layers. One fewer exposes
+the last vⱼ and two fewer with final K selects vᵢ₋₁. At i=0
+read the command directly. Unproved cases go to unknown.
+Prove soundness for every successful evaluation.
+
+Only R[J] is inspected in the three-control version. For a
+nonleaf z B₁ … Bₗ put e=l−1 if B₁=z, else e=l−1+11+e(B₁).
+Then J J followed by e erasures determines R[J]. Use h=e+1
+as size parameter. Require the gap e+2 to be 3, 4 or ≥6.
+Compare literal programs with accepted labels, including a
+small nonperfect example and a family outside the first grammar.
+No converse is proposed.
+
+## Eliminate the search over arbitrary command paddings
+
+For N leaves, the index of any value or guard is at most the
+leaf count of its subtree. Cap each give command at 4N. Show by
+induction that the old and new evaluations are equal or are both
+padded with at least N+1 minus the current leaf count layers.
+In the latter case a higher fork can see at most one deletion
+on the way back up, or ignore the argument or apply bare K to it.
+A new discrepancy in a state product uses at most 3N layers.
+Consequently the final guarded-six test is unchanged. Enumerate
+the seven finite choices by nested short-circuit search. This
+decides existence of a passing table, without claiming that
+failure precludes another program. Use the supplied-code
+direction for concrete witnesses without enumerating every table.
+
+Strengthen the size check. Count a guarded state i at index i+1.
+The real bound on the index is the older maximum right-minus-left
+path delta. It follows by checking each action, including a
+preceding-state step on the left. Therefore delta < 7 can be
+discarded before this particular search. Equality at eight leaves
+requires the right comb. Test it by an explicit table and test an
+arbitrarily extended family with ignored subtrees. Contrast this
+certificate bound with the actual exclusion threshold.
+
+Repair the missing gap five. When h=4, the positions 53 and
+58 cannot be reached successively by steps three and four.
+Reach 51 from 42 using three threes with K, then replace C by
+W(C,A(v)). On x this appends v,C x,x to the arguments supplied
+by C x, so v is at 53 and the next extension starts at 54.
+A four reaches 58. Keep all later positions unchanged. Recheck
+the previous weight-four control with this new appender. The
+only remaining small weights are zero and one, both excluded
+from guard-six success by the path bound alone.
+
+Check the limit of the finite search on perfect blocks. When
+both children have the same tag, a state can rise by one, fall
+by one, become guarded at the same index or be lost. A guard
+loses one on the next squaring. A padded or unknown tag can
+never become a state or guard through further squarings. Thus
+any surviving state index, counting its guard, must have the
+parity of the perfect height. Guard six is impossible at even
+height, yet C086 proves all even heights at least eight positive.
+At odd heights at least seven exhibit the commands implementing
+the earlier transition and prove alternation. Check two families
+with arbitrary ignored arguments and the small examples directly.
+
+Test whether all accepting tables could instead have a constant
+padding bound. Put P = the six-edge right comb and Z=(z z)(z z).
+For n≥2 consider Tₙ = (z z) P Z … Z P with n copies of Z.
+A final guard six forces the last P to be state six, hence the
+first six commands all use H on their argument. Consequently
+Z is unknown. Two successive unknowns erase any chance of success
+unless (z z) P is padded. To give the last K at just the right
+point it must be [n]K, forcing command six to give [n+3]K. Prove
+the converse for arbitrary Z₁,…,Zₙ. Hence a linear bound in the
+number of leaves is order-optimal for this test alone.
+
+Combine the new positive search and both C086 parities with
+C084 and the ordinary path test on b P[z] R[z] (a z) z. Return
+a three-way answer. Prove every definite answer correct and
+evaluate the algorithm symbolically on P=F_i and R=F_h. It should
+return false if i>0 or h≤2, true at i=0 and h≥7, and report no
+decision at just (0,3), (0,4), (0,5), (0,6). This last report
+only describes the algorithm, so further evidence at a gap
+should be recorded independently.
+
+## Shorten both state sequences to four
+
+Try the double construction at height five. The outer program
+must send q to p q instead of returning a fixed eraser. Use four
+states on controls six down to three and answer control two by
+K p so it skips control one. On the inside, use a five-layer marker,
+four stages, then three stages and the first program. Both lists
+use control five. Make it act normally at state one. At state four
+the first of three remaining triples begins with F₅[[5]r]=βr,
+so a response [6]K on r should select state three. The two remaining
+controls one and zero leave [3]r after returning the marker.
+Group the nine decoder stages as 3+2+2+2. Check the recomputed
+indices, purity, all dispatch responses, literal projection and
+every row by a separate head stack. This is ordinary verification
+outside the combined Lean replay.
+
+## Finite tables on inner trees
+
+For b (a Q₁ … Qₙ z) z, improve the positive test by allowing a pure
+finite set of intermediate results as well as every padded marker.
+Use a name for each new pair not marked for a return. When an
+unpadded operator meets a marker at depth j choose either a return
+at depth j+1 or a new name. A padded operator must lose a layer.
+Equal pairs share a choice. Look for depth at least two plus the
+number of later blocks, with the independent whole-body parity test.
+
+Construct each named program as an appender, choosing distinct
+widths. The first selector can detect a pure input by its width.
+On a marker at depth j the selector at position j decides the
+return. For pure inputs to a returning row the desired slots are
+near the end. Use extensions of length four and two to program
+exactly those positions, keeping the decoder at the end of the
+marker. Depend only on later names. Check all slots, repeated
+symbols, β purity, ordering, and explicit program traces. Compare
+the test with the existing bounded tree corpus, including the
+empty list, without interpreting any unknown negatively. Test if
+independent perfect factors of unequal heights can be covered by
+a single formula. Any new results here are ordinary arguments.
+
+## Two different lists at height four
+
+At height four use a separate state chain at q′=U B q with B J assigning a different
+offset and B c9 giving [4]K. Let w_i=H^i q'. Program q J→[1]K so q detects
+different states. Get W(U B,p) q→w2 since w3 q triggers q(K v3). This
+bypasses the dangerous duplicated c9=U y. Use m=8 split 2,2,2,2,1,3 and
+program q' c4, q' c2 with an appender T distinguishing w1 from R[c4],R[c2]
+to make the safe overlaps compatible. Target three erasures as at h5.
+Try the small table entries first then a bounded literal projection.
+
+## Beyond the fixed-marker table
+
+At one inner block Q=(z z) (z (z z)), C091 is stuck at depth zero.
+Use a sequence S₀=t, Sᵢ₊₁=W(Sᵢ,Sᵢ) with W(f,g) z → g (f z) z.
+Aim for Q[Sᵢ] → [2]Sᵢ₊₁ at every needed i. Establish the table
+on S₀ using different prefix lengths to detect each Sᵢ. Check the
+mixed trigger independently from the layer count, then explicitly
+compose a certificate for a pure depth-two program. Try a smaller
+slot allocation by choosing disjoint response positions first and
+packing the pairs of tests next. Generalize to arbitrary Q by a
+bottom-up test, compare with C091, and explain all remaining gaps.
+Treat the proof as ordinary, with computational checks.

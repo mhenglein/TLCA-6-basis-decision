@@ -126,17 +126,16 @@ theorem fill (a : Built r J C i req) (d : Spaced i more s) :
     · exact .inl e
     · exact .inr (.inr e)
 
-theorem slots (r : Block) {J B : Raw} {req : List (Nat × Raw)} {s : Nat}
-    (p : pure J) (q : pure B) (h : Spaced 3 req s) :
+theorem initial (r : Block) {J : Raw} (p : pure J) : Built r J (A J) 3 [] := by
+  refine ⟨by simp [A,SingleMachine.pure,p], fun x => ⟨[],?_,rfl,by simp⟩⟩
+  apply (fire _ _ _ _).trans
+  exact left (plug (applyK _ _ _) (applyK _ _ _)) _
+
+theorem present (r : Block) {J B C : Raw} {req : List (Nat × Raw)} {s : Nat}
+    (q : pure B) (b : Built r J C s req) :
     ∃ L, pure L ∧ ∀ y z, ∃ xs : List Raw,
       E r (arm L y ⋄ z) (stack z ((J::eval r J::B::J::(U ⋄ (K ⋄ B) ⋄ z)::xs) ++ [y ⋄ z,z])) ∧
       xs.length = s ∧ (∀ j v, (j,v) ∈ req → xs[j-5]? = some v) := by
-  have start : Built r J (A J) 3 [] := by
-    refine ⟨by simp [A,SingleMachine.pure,p], fun x => ⟨[],?_,rfl,by simp⟩⟩
-    apply (fire _ _ _ _).trans
-    exact left (plug (applyK _ _ _) (applyK _ _ _)) _
-  obtain ⟨C,b⟩ := fill start h
-  rw [List.append_nil] at b
   refine ⟨W (U ⋄ (K ⋄ B)) C,by simp [W,pad,SingleMachine.pure,q,b.1],fun y z => ?_⟩
   let x := U ⋄ (K ⋄ B) ⋄ z
   obtain ⟨xs,g,w,f⟩ := b.2 x
@@ -150,5 +149,14 @@ theorem slots (r : Block) {J B : Raw} {req : List (Nat × Raw)} {s : Nat}
   simp only [stack]
   rw [stack_append]
   exact left (left (left (left l _) _) _) _
+
+theorem slots (r : Block) {J B : Raw} {req : List (Nat × Raw)} {s : Nat}
+    (p : pure J) (q : pure B) (h : Spaced 3 req s) :
+    ∃ L, pure L ∧ ∀ y z, ∃ xs : List Raw,
+      E r (arm L y ⋄ z) (stack z ((J::eval r J::B::J::(U ⋄ (K ⋄ B) ⋄ z)::xs) ++ [y ⋄ z,z])) ∧
+      xs.length = s ∧ (∀ j v, (j,v) ∈ req → xs[j-5]? = some v) := by
+  obtain ⟨C,b⟩ := fill (initial r p) h
+  rw [List.append_nil] at b
+  exact present r q b
 
 end FrontierResearch.SingleBeaconSlot

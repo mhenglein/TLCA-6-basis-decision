@@ -1,12 +1,25 @@
 # Standalone proof
 
+Run from the repository root with the pinned Lean toolchain.
+
+| Command | What it checks |
+| --- | --- |
+| `python3 scripts/check_formal.py --edit` | Rebuild changed dependencies with Lake and check every listed axiom set. Skips kernel replay. |
+| `python3 scripts/check_formal.py --verify` | Reuse the local Lake cache, audit axioms and replay the audit and its imports in a fresh kernel. This is the default. |
+| `python3 scripts/check_formal.py --release` | Run full verification in a temporary copy of the current formal sources without the local Lake cache. |
+
+Use edit mode for feedback in a trusted checkout. Before reporting a proof as
+checked, run full verification. It checks that every listed module is included
+in the replay. Release mode includes uncommitted source changes.
+Use a clean commit for a reproducible release.
+
 With Lean 4.33.1 and Python 3.12 available, run from the repository root
 
 ```sh
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs leanchecker for each module. The [3,625 audited declarations](../results/single-axioms.txt) across 431 modules use subsets of `propext` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs `leanchecker --fresh AxiomAudit` on the combined imports. The [3,915 audited declarations](../results/single-axioms.txt) across 477 modules use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 
@@ -82,6 +95,9 @@ The [proof guide](../notes/2026-12-14-single.md) explains the following results 
 - [SingleShadowTest.exclude](FrontierResearch/SingleShadowTest.lean) works for any ternary application body. [SingleShadowLists](FrontierResearch/SingleShadowLists.lean) allows three simultaneous lists. [SingleShadowDecision.sharp](FrontierResearch/SingleShadowDecision.lean) decides [inner lists of perfect trees and chains](../notes/2026-12-14-single-shadow.md), including the empty list.
 - [SingleTimeTest.exclude](FrontierResearch/SingleTimeTest.lean) and [SingleTimeLists.negative](FrontierResearch/SingleTimeLists.lean) compare activations. [SingleFourth.reduce](FrontierResearch/SingleFourth.lean) leaves [one open case among 1,260](../notes/2026-12-14-single-fourth.md). [SingleFourWitness](FrontierResearch/SingleFourWitness.lean) certifies three depth-two programs with [short stack runs](FrontierResearch/SingleMachine.lean).
 - [SingleSoloProof.every](FrontierResearch/SingleSoloProof.lean) excludes a lone perfect tree at all heights. [SingleOrbitCheck.positive](FrontierResearch/SingleOrbitCheck.lean) gives sufficient [return equations](../notes/2026-12-14-single-returns.md) for arbitrary final trees. [SingleOrbitSides.odd](FrontierResearch/SingleOrbitSides.lean) and [SingleOrbitInner.odd](FrontierResearch/SingleOrbitInner.lean) handle all odd heights.
+- [SingleCycleLists.triples](FrontierResearch/SingleCycleLists.lean) excludes repeated trailing right triples. [SingleRightEvent.projection](FrontierResearch/SingleRightEvent.lean) forces [two linked passes](../notes/2026-12-14-single-activation.md) for a single right triple. [SingleTwinProof.negative](FrontierResearch/SingleTwinProof.lean) excludes leading lists with a nonleaf first block under the stated cost bound.
+- [SingleBeaconTable.tall and irregular](FrontierResearch/SingleBeaconTable.lean) supply bases with one leaf followed by a tall perfect or irregular tree. [SingleSignalExamples.exactly](FrontierResearch/SingleSignalExamples.lean) decides existence of an accepting [seven-command table](../notes/2026-12-14-single-signal.md). [SingleSignalLinear.threshold](FrontierResearch/SingleSignalLinear.lean) gives the exact minimum cap on one family.
+- [SingleSignalSlice.decided](FrontierResearch/SingleSignalSlice.lean) classifies two perfect leading blocks outside four pairs. The [height-four](../research/claims/C090.md), [height-five and height-six constructions](../research/claims/C089.md) and the [inner list extension](../research/claims/C091.md) are separate ordinary proofs.
 - [SingleThreshold](FrontierResearch/SingleThreshold.lean) proves [the net arity criterion](../notes/2026-12-14-single-threshold.md) at arbitrary last multiplicity. `last` includes the complete shape reduction. `bounded` gives a universal inequality under the order and parity hypotheses. Neither Q004 nor Q005 is settled in general.
 - [SingleBuried](FrontierResearch/SingleBuried.lean) forces a positive depth for every visible operator on a nested family. [SingleShield.branches](FrontierResearch/SingleShield.lean) completes the two-branch exclusion. [SingleDirect](FrontierResearch/SingleDirect.lean) exhausts the earlier-repeat syntax with no direct self argument. [SingleSimple](FrontierResearch/SingleSimple.lean) checks the [combined test](../notes/2026-12-14-single-direct.md) and the implication from finite simple typing. [SinglePowers.decision and typed](FrontierResearch/SinglePowers.lean) close the positive powers premise in both statements.
 - [SingleNoLead.complete](FrontierResearch/SingleNoLead.lean) verifies the positive powers with no leading copies, J ≥ 1 and r ≥ 2. [SingleList](FrontierResearch/SingleList.lean) handles arbitrary operands and conversions, [SingleSchedule](FrontierResearch/SingleSchedule.lean) checks each reset and [SingleExit](FrontierResearch/SingleExit.lean) proves strict gain.

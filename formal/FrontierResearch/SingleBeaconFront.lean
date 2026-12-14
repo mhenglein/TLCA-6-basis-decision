@@ -26,10 +26,12 @@ theorem zero (r : Block) (h : Nat) : Hits r h (R h) (width h-36) :=
   spend (loadJ r h) [eval r (J h),B h,J h,U ⋄ (K ⋄ B h) ⋄ R h]
     (by simp; unfold width; omega)
 
-theorem one (a : Fits r h) : Hits r h (pad 1 (R h)) 29 := by
-  have d := loadK r h a.root (n := 27) rfl
+theorem oneAt (a : E r (eval r (J h)) (pad 54 K)) : Hits r h (pad 1 (R h)) 29 := by
+  have d := loadK r h a (n := 27) rfl
   have e := (left (applyK (rule r) (R h) (J h)) _).trans d
   exact spend e [B h,J h,U ⋄ (K ⋄ B h) ⋄ pad 1 (R h)] rfl
+
+theorem one (a : Fits r h) : Hits r h (pad 1 (R h)) 29 := oneAt a.root
 
 theorem two (r : Block) (h : Nat) : Hits r h (pad 2 (R h)) (offset h-24) := by
   have d : E r (R h ⋄ B h) (pad (offset h-27) K) :=
@@ -55,18 +57,22 @@ theorem four (a : Fits r h) : Hits r h (pad 4 (R h)) (width h-h-47) := by
   have d := loadK r h a.slot (n := width h-h-27) (by unfold width;omega)
   exact spend ((left g _).trans d) _ (by simp;unfold width;omega)
 
-theorem first (a : Fits r h) (y : Raw) : Hits r h (U ⋄ y) 42 := by
+theorem firstAt (a : E r (eval r (J h)) (pad 54 K)) (y : Raw) : Hits r h (U ⋄ y) 42 := by
   have g := fire r y (J h) (eval r (J h))
-  have d := elevenK r h a.root (n := 43) rfl
+  have d := elevenK r h a (n := 43) rfl
   have e := g.trans (left (left (left d _) _) _)
   apply (left (left (left e (B h)) (J h)) (U ⋄ (K ⋄ B h) ⋄ (U ⋄ y))).trans
   exact strip (strip (strip (strip (strip (applyK _ _ _) _) _) _) _) _
 
-theorem second (a : Fits r h) (y : Raw) : Hits r h (pad 1 (U ⋄ y)) 53 := by
+theorem first (a : Fits r h) (y : Raw) : Hits r h (U ⋄ y) 42 := firstAt a.root y
+
+theorem secondAt (a : E r (eval r (J h)) (pad 54 K)) (y : Raw) : Hits r h (pad 1 (U ⋄ y)) 53 := by
   have g := applyK (rule r) (U ⋄ y) (J h)
   have d := (left (left g (eval r (J h))) (B h)).trans (fire _ _ _ _)
   apply (left (left d (J h)) (U ⋄ (K ⋄ B h) ⋄ pad 1 (U ⋄ y))).trans
-  exact strip (strip (strip (strip (strip (strip a.root _) _) _) _) _) _
+  exact strip (strip (strip (strip (strip (strip a _) _) _) _) _) _
+
+theorem second (a : Fits r h) (y : Raw) : Hits r h (pad 1 (U ⋄ y)) 53 := secondAt a.root y
 
 theorem third (r : Block) (h : Nat) (y : Raw) : Hits r h (pad 2 (U ⋄ y)) (offset h) := by
   have g := strip (applyK (rule r) (K ⋄ (U ⋄ y)) (J h)) (eval r (J h))

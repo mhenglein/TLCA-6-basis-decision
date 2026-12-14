@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.",
+      "next_step": "Can the linked passes for one trailing right triple have positive total gain? Decide the general gain test and the earlier repeats beyond literal words.",
       "depends_on": [
         "C035",
         "C036",
@@ -1117,7 +1117,16 @@
         "C079",
         "C080",
         "C081",
-        "C082"
+        "C082",
+        "C083",
+        "C084",
+        "C085",
+        "C086",
+        "C087",
+        "C088",
+        "C089",
+        "C090",
+        "C091"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1157,7 +1166,14 @@
         "notes/2026-12-14-single-inner.md",
         "notes/2026-12-14-single-shadow.md",
         "notes/2026-12-14-single-fourth.md",
-        "notes/2026-12-14-single-returns.md"
+        "notes/2026-12-14-single-returns.md",
+        "notes/2026-12-14-single-activation.md",
+        "notes/2026-12-14-single-beacon.md",
+        "notes/2026-12-14-single-signal.md",
+        "notes/2026-12-14-single-five.md",
+        "notes/2026-12-14-single-six.md",
+        "notes/2026-12-14-single-height-four.md",
+        "notes/2026-12-14-single-table.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -2664,6 +2680,267 @@
         "formal/FrontierResearch/SingleOrbitSides.lean",
         "formal/FrontierResearch/SingleOrbitInner.lean",
         "formal/FrontierResearch/SingleOrbitCheck.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C083",
+      "title": "A clock exclusion for repeated terminal right triples",
+      "status": "established",
+      "path": "research/claims/C083.md",
+      "owner": "",
+      "next_step": "Test one right triple with the linked passes in C085.",
+      "depends_on": [
+        "C078",
+        "C079"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-activation.md",
+        "notes/2026-12-14-single-price.py",
+        "results/single-price.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleCycleBase.lean",
+        "formal/FrontierResearch/SingleCyclePrice.lean",
+        "formal/FrontierResearch/SingleCycleBody.lean",
+        "formal/FrontierResearch/SingleCycleTest.lean",
+        "formal/FrontierResearch/SingleCycleLists.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "Exclude a nonleaf first block under the perfect-tree cost bound",
+      "status": "established",
+      "path": "research/claims/C084.md",
+      "owner": "",
+      "next_step": "Determine how a first leaf changes the classification.",
+      "depends_on": [
+        "C078",
+        "C081"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-activation.md",
+        "notes/2026-12-14-single-twin.py",
+        "results/single-twin.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleTwinSim.lean",
+        "formal/FrontierResearch/SingleTwinForm.lean",
+        "formal/FrontierResearch/SingleTwinEnd.lean",
+        "formal/FrontierResearch/SingleTwinJoin.lean",
+        "formal/FrontierResearch/SingleTwinSide.lean",
+        "formal/FrontierResearch/SingleTwinLoop.lean",
+        "formal/FrontierResearch/SingleTwinPair.lean",
+        "formal/FrontierResearch/SingleTwinProof.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "A basis with one trailing right triple forces two linked passes",
+      "status": "established",
+      "path": "research/claims/C085.md",
+      "owner": "",
+      "next_step": "Can the linked passes have strictly positive total gain?",
+      "depends_on": [
+        "C079",
+        "C080",
+        "C084"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-activation.md",
+        "notes/2026-12-14-single-event.py",
+        "results/single-event.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleRightForm.lean",
+        "formal/FrontierResearch/SingleRightTrack.lean",
+        "formal/FrontierResearch/SingleRightEvent.lean",
+        "formal/FrontierResearch/SingleRightFilter.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "A leading leaf and a tall perfect or irregular block give a basis",
+      "status": "established",
+      "path": "research/claims/C086.md",
+      "owner": "",
+      "next_step": "Extend the dispatch construction beyond the square recurrence.",
+      "depends_on": [
+        "C045",
+        "C084"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-beacon.md",
+        "notes/2026-12-14-single-beacon.py",
+        "results/single-beacon.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleBeaconBase.lean",
+        "formal/FrontierResearch/SingleBeaconList.lean",
+        "formal/FrontierResearch/SingleBeaconPlain.lean",
+        "formal/FrontierResearch/SingleBeaconGate.lean",
+        "formal/FrontierResearch/SingleBeaconFront.lean",
+        "formal/FrontierResearch/SingleBeaconProgram.lean",
+        "formal/FrontierResearch/SingleBeaconSlot.lean",
+        "formal/FrontierResearch/SingleBeaconBuild.lean",
+        "formal/FrontierResearch/SingleBeaconStageChain.lean",
+        "formal/FrontierResearch/SingleBeaconStageSend.lean",
+        "formal/FrontierResearch/SingleBeaconStage.lean",
+        "formal/FrontierResearch/SingleBeaconStageTree.lean",
+        "formal/FrontierResearch/SingleBeaconTable.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "Existence of an accepting seven-command table is decidable",
+      "status": "established",
+      "path": "research/claims/C087.md",
+      "owner": "",
+      "next_step": "Can a different family of tables capture all successful programs?",
+      "depends_on": [
+        "C086"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-signal.md",
+        "notes/2026-12-14-single-signal.py",
+        "results/single-signal.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleSignalCode.lean",
+        "formal/FrontierResearch/SingleSignalWeight.lean",
+        "formal/FrontierResearch/SingleSignalGap.lean",
+        "formal/FrontierResearch/SingleSignalProgram.lean",
+        "formal/FrontierResearch/SingleSignalControl.lean",
+        "formal/FrontierResearch/SingleSignalEval.lean",
+        "formal/FrontierResearch/SingleSignalTest.lean",
+        "formal/FrontierResearch/SingleSignalSize.lean",
+        "formal/FrontierResearch/SingleSignalPath.lean",
+        "formal/FrontierResearch/SingleSignalCap.lean",
+        "formal/FrontierResearch/SingleSignalSearch.lean",
+        "formal/FrontierResearch/SingleSignalDecision.lean",
+        "formal/FrontierResearch/SingleSignalPerfect.lean",
+        "formal/FrontierResearch/SingleSignalExamples.lean",
+        "formal/FrontierResearch/SingleSignalForced.lean",
+        "formal/FrontierResearch/SingleSignalLinear.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "Two perfect leading blocks reduce to four exceptional pairs in Lean",
+      "status": "established",
+      "path": "research/claims/C088.md",
+      "owner": "",
+      "next_step": "Close or exclude the remaining heights without assuming that a failed table is decisive.",
+      "depends_on": [
+        "C084",
+        "C086",
+        "C087"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-signal.md",
+        "notes/2026-12-14-single-activation.md",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleSignalSlice.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "Double descent supplies closed probes at heights five and six",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "",
+      "next_step": "Try the change of state list in C090 at height three.",
+      "depends_on": [
+        "C045",
+        "C086",
+        "C088"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-five.md",
+        "notes/2026-12-14-single-five.py",
+        "results/single-five.txt",
+        "notes/2026-12-14-single-six.md",
+        "notes/2026-12-14-single-six.py",
+        "results/single-six.txt",
+        "formal/FrontierResearch/SingleCriterion.lean",
+        "formal/FrontierResearch/SingleProbe.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "Two state lists give a closed basis at perfect height four",
+      "status": "established",
+      "path": "research/claims/C090.md",
+      "owner": "",
+      "next_step": "At height three, can one pass from a two-transition list to another while keeping an extra erasure?",
+      "depends_on": [
+        "C045",
+        "C086",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-height-four.md",
+        "notes/2026-12-14-single-height-four.py",
+        "results/single-height-four.txt",
+        "formal/FrontierResearch/SingleCriterion.lean",
+        "formal/FrontierResearch/SingleProbe.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "A finite return table decides inner chains with independently chosen factors",
+      "status": "established",
+      "path": "research/claims/C091.md",
+      "owner": "",
+      "next_step": "Can unequal perfect factors ending in a leaf be decided when that last pair also occurs in an earlier factor?",
+      "depends_on": [
+        "C056",
+        "C077",
+        "C078"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-table.md",
+        "notes/2026-12-14-single-table.py",
+        "results/single-table.txt",
+        "formal/FrontierResearch/SingleInnerSave.lean",
+        "formal/FrontierResearch/SingleInnerDecode.lean",
+        "formal/FrontierResearch/SingleInnerPrefix.lean",
+        "formal/FrontierResearch/SingleShadowRho.lean",
+        "formal/FrontierResearch/SingleThreshold.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
