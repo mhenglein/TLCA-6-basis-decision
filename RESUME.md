@@ -1,18 +1,18 @@
 # TLCA 6 · Research checkpoint
 
-14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Earlier snapshot](https://github.com/mhenglein/TLCA-6-basis-decision/tree/48bb0e5f0e9542820484f7078a7afac261c9ab56)
+14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69) · [Earlier snapshot](https://github.com/mhenglein/TLCA-6-basis-decision/tree/29b0741e8cfdf074d060bbab277e070dfd0d393d)
 
 [Main at capture](https://github.com/mhenglein/TLCA-6-basis-decision/tree/3287a568b940782cb301df86f5a78f7a8383f572) is the published baseline and supersedes earlier drafts for results already there. Keep this file off main.
 
 ## Verification and limits
 
-Main supersedes the earlier four-copy and odd-height work through C082. The later C083–C085 changes and the beacon controls here are provisional. The four-copy right triple and the general one-repeat question remain open.
+The earlier results through C082 are on main. The further right-triple exclusions and beacon programs have yet to clear combined integration review.
 
-This snapshot includes work through `d88e63bc9772ef3d1b0fbc25db96291a9403425a` with 15 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
+This snapshot includes work through `1b02b75ab55505d68a70648be120c12aa8aa061e` with 0 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
 
 ## Next test
 
-Check whether a closed term supplies all seven required responses. Replay the complete declaration inventory and eight experiments on the final candidate.
+Verify the responses on the new closed program, check the axiom inventory and replay the library. Retain the open status of the isolated four-copy right triple and the unrestricted problem.
 
 Recheck ownership and the current default branch before resuming. Preserve later changes and keep source claims distinct from checked results.
 
@@ -50,10 +50,12 @@ Recheck ownership and the current default branch before resuming. Preserve later
 - `formal/FrontierResearch/SingleTwinSide.lean`
 - `formal/FrontierResearch/SingleTwinSim.lean`
 - `formal/audit.json`
+- `notes/2026-12-14-single-beacon.py`
 - `notes/2026-12-14-single-event.py`
 - `notes/2026-12-14-single-price.py`
 - `notes/2026-12-14-single-route.md`
 - `notes/2026-12-14-single-twin.py`
+- `results/single-beacon.txt`
 - `results/single-event.txt`
 - `results/single-price.txt`
 - `results/single-twin.txt`
