@@ -1,0 +1,20 @@
+60 bodies, whole-body exclusions 2
+leaves lists positive negative undecided whole compressed old
+0 1 0 1 0 0 1 1
+1 1 0 1 0 1 1 1
+2 2 0 2 0 2 2 2
+3 5 1 4 0 4 4 4
+4 14 2 11 1 11 11 10
+5 42 11 27 4 27 27 26
+6 132 30 79 23 79 77 73
+7 429 115 226 88 226 223 213
+8 1430 377 701 352 701 677 645
+9 4862 1365 2173 1324 2173 2104 2007
+length coded-lists positive negative
+1 24 12 12
+2 576 384 192
+3 13824 9984 3840
+factor-height links later depth leaves steps nodes
+2 2 0 2 67 187510 425
+3 2 0 2 68 195322 459
+2 3 1 2 93 12490421 602

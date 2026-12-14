@@ -190,7 +190,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
   - Owner: unassigned
-  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
+  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
 
 - [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
   - Owner: unassigned
@@ -214,19 +214,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C051: Two unbounded positive families with a trailing argument](../research/claims/C051.md) (established)
   - Owner: unassigned
-  - Next: Decide which shorter chains have a projection.
+  - Next: Use C077 for inner chains and test unrestricted inner blocks.
 
 - [C052: A conditional leaf test for one trailing tree](../research/claims/C052.md) (established)
   - Owner: unassigned
-  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
+  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
 
 - [C053: Chains of factors with equal weight give bases](../research/claims/C053.md) (established)
   - Owner: unassigned
-  - Next: Find the least sufficient height for square chains.
+  - Next: Extend C076 to factors with unequal weights.
 
 - [C054: Net gain above a threshold gives unbounded projections](../research/claims/C054.md) (established)
   - Owner: unassigned
-  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
+  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
 
 - [C055: All leading counts at J = R = 1](../research/claims/C055.md) (established)
   - Owner: unassigned
@@ -234,7 +234,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C056: Net arity criterion for all last-repeat forms](../research/claims/C056.md) (established)
   - Owner: unassigned
-  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
+  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
 
 - [C057: Exact decision for all repeated-first powers](../research/claims/C057.md) (established)
   - Owner: unassigned
@@ -306,7 +306,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C074: Four word checks decide every zero-leading rule with at least two trailing copies](../research/claims/C074.md) (established)
   - Owner: unassigned
-  - Next: Decide the zero-leading, one-trailing case, including its excess-one corner.
+  - Next: Use C075 for one trailing copy and investigate nonleaf substitutions.
+
+- [C075: A Boolean test decides every literal word with at least one trailing copy](../research/claims/C075.md) (established)
+  - Owner: unassigned
+  - Next: Find exact tests for nonleaf substitutions in the word or the external lists.
+
+- [C076: All nonempty equal-weight chains work, including every nonleaf factor with a final leaf](../research/claims/C076.md) (established)
+  - Owner: unassigned
+  - Next: Decide the other three-leaf association and test the limits of a uniform return.
+
+- [C077: An exact inner-list threshold for square chains and right combs](../research/claims/C077.md) (established)
+  - Owner: unassigned
+  - Next: Test whether repeated subtrees prevent a gain despite meeting the path threshold.
 
 ## Experiments
 
@@ -358,7 +370,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Decide the universal bound on inert traces, first for b (t x) ((x x) x).
+  - Next: Decide the gain test for unrestricted trailing blocks and the earlier repeats beyond literal words.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
