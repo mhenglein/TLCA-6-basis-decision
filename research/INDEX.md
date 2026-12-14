@@ -162,7 +162,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C038: Necessary shapes for simply typable single-repeat candidates](../research/claims/C038.md) (established)
   - Owner: unassigned
-  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
 
 - [C039: The sharp arity bound survives βη but the class of bases changes](../research/claims/C039.md) (established)
   - Owner: unassigned
@@ -178,7 +178,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C042: Free-head exclusions for prefixes and unary iterates](../research/claims/C042.md) (established)
   - Owner: unassigned
-  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
 
 - [C043: Bases with a repeated first argument and one trailing copy](../research/claims/C043.md) (established)
   - Owner: unassigned
@@ -186,7 +186,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: One closed projection tests all repeated-first powers](../research/claims/C044.md) (established)
   - Owner: unassigned
-  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
 
 - [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
   - Owner: unassigned
@@ -230,7 +230,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C055: All leading counts at J = R = 1](../research/claims/C055.md) (established)
   - Owner: unassigned
-  - Next: Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
 
 - [C056: Net arity criterion for all last-repeat forms](../research/claims/C056.md) (established)
   - Owner: unassigned
@@ -238,15 +238,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C057: Exact decision for all repeated-first powers](../research/claims/C057.md) (established)
   - Owner: unassigned
-  - Next: Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
 
 - [C058: Decision without a direct self argument](../research/claims/C058.md) (established)
   - Owner: unassigned
-  - Next: Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
 
 - [C059: Closed gain with no leading copies](../research/claims/C059.md) (established)
   - Owner: unassigned
-  - Next: Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
+
+- [C060: Verified decision under the two occurrence and syntax restrictions](../research/claims/C060.md) (established)
+  - Owner: unassigned
+  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
 
 ## Experiments
 

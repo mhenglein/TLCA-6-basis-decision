@@ -1094,7 +1094,8 @@
         "C055",
         "C056",
         "C057",
-        "C058"
+        "C058",
+        "C060"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1115,7 +1116,8 @@
         "notes/2026-12-14-single-even.md",
         "notes/2026-12-14-single-threshold.md",
         "notes/2026-12-14-single-powers.md",
-        "notes/2026-12-14-single-direct.md"
+        "notes/2026-12-14-single-direct.md",
+        "formal/FrontierResearch/SinglePowers.lean"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1128,7 +1130,7 @@
       "status": "established",
       "path": "research/claims/C038.md",
       "owner": "",
-      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
       "depends_on": [
         "C005",
         "C037"
@@ -1181,7 +1183,8 @@
         "C054",
         "C055",
         "C057",
-        "C058"
+        "C058",
+        "C060"
       ],
       "evidence": [
         "notes/2026-12-13-simple.md",
@@ -1192,7 +1195,8 @@
         "notes/2026-12-14-single-gain.md",
         "notes/2026-12-14-single-even.md",
         "notes/2026-12-14-single-powers.md",
-        "notes/2026-12-14-single-direct.md"
+        "notes/2026-12-14-single-direct.md",
+        "formal/FrontierResearch/SinglePowers.lean"
       ],
       "reviews": [
         "reviews/2026-12-13-variants.md",
@@ -1273,7 +1277,7 @@
       "status": "established",
       "path": "research/claims/C042.md",
       "owner": "",
-      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
       "depends_on": [
         "C021",
         "C032"
@@ -1330,7 +1334,7 @@
       "status": "established",
       "path": "research/claims/C044.md",
       "owner": "",
-      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
       "depends_on": [
         "C043"
       ],
@@ -1644,7 +1648,7 @@
       "status": "established",
       "path": "research/claims/C055.md",
       "owner": "",
-      "next_step": "Verify the two uniform constructions in Lean and test the syntactic boundary beyond simple types.",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
       "depends_on": [
         "C044",
         "C045",
@@ -1715,7 +1719,7 @@
       "status": "established",
       "path": "research/claims/C057.md",
       "owner": "",
-      "next_step": "Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
       "depends_on": [
         "C038",
         "C040",
@@ -1728,7 +1732,8 @@
       "evidence": [
         "notes/2026-12-14-single-powers.md",
         "notes/2026-12-14-single-powers.py",
-        "results/single-powers.txt"
+        "results/single-powers.txt",
+        "formal/FrontierResearch/SinglePowers.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
@@ -1740,7 +1745,7 @@
       "status": "established",
       "path": "research/claims/C058.md",
       "owner": "",
-      "next_step": "Discharge the positive powers premise and test the boundary when the repeated head takes itself as a later argument.",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
       "depends_on": [
         "C040",
         "C042",
@@ -1760,7 +1765,8 @@
         "formal/FrontierResearch/SingleShield.lean",
         "formal/FrontierResearch/SingleDirect.lean",
         "formal/FrontierResearch/SingleRecognize.lean",
-        "formal/FrontierResearch/SingleSimple.lean"
+        "formal/FrontierResearch/SingleSimple.lean",
+        "formal/FrontierResearch/SinglePowers.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
@@ -1772,7 +1778,7 @@
       "status": "established",
       "path": "research/claims/C059.md",
       "owner": "",
-      "next_step": "Formalize the paired controls for m ≥ 1 and 1 ≤ J ≤ r with r ≥ 2.",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
       "depends_on": [
         "C044",
         "C054"
@@ -1795,6 +1801,60 @@
         "formal/FrontierResearch/SingleStrip.lean",
         "formal/FrontierResearch/SingleExit.lean",
         "formal/FrontierResearch/SingleNoLead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "Verified decision under the two occurrence and syntax restrictions",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "",
+      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
+      "depends_on": [
+        "C040",
+        "C044",
+        "C054",
+        "C055",
+        "C057",
+        "C058",
+        "C059"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-direct.md",
+        "notes/2026-12-14-single-powers.md",
+        "notes/2026-12-14-single-powers.py",
+        "notes/2026-12-14-single-paired.py",
+        "results/single-paired.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleAccumulator.lean",
+        "formal/FrontierResearch/SingleAdjacent.lean",
+        "formal/FrontierResearch/SingleBack.lean",
+        "formal/FrontierResearch/SingleBackSlots.lean",
+        "formal/FrontierResearch/SingleBands.lean",
+        "formal/FrontierResearch/SingleCycles.lean",
+        "formal/FrontierResearch/SingleDesign.lean",
+        "formal/FrontierResearch/SingleDispatch.lean",
+        "formal/FrontierResearch/SingleFew.lean",
+        "formal/FrontierResearch/SingleFree.lean",
+        "formal/FrontierResearch/SingleFront.lean",
+        "formal/FrontierResearch/SingleHarness.lean",
+        "formal/FrontierResearch/SingleInitial.lean",
+        "formal/FrontierResearch/SingleLaunch.lean",
+        "formal/FrontierResearch/SingleLayout.lean",
+        "formal/FrontierResearch/SingleMiddle.lean",
+        "formal/FrontierResearch/SinglePaired.lean",
+        "formal/FrontierResearch/SinglePanel.lean",
+        "formal/FrontierResearch/SinglePowers.lean",
+        "formal/FrontierResearch/SingleReply.lean",
+        "formal/FrontierResearch/SingleSecondList.lean",
+        "formal/FrontierResearch/SingleSeveral.lean",
+        "formal/FrontierResearch/SingleSpec.lean",
+        "formal/FrontierResearch/SingleSpot.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
