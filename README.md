@@ -42,7 +42,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 2,121 declarations](results/single-axioms.txt) and replays 197 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 2,266 declarations](results/single-axioms.txt) and replays 213 modules through Lean’s kernel. It uses no external Lean packages.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 

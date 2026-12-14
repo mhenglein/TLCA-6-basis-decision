@@ -1,1 +1,1 @@
-formal checks: PASS (v4.33.1; 2121 audited declaration(s); kernel replay)
+formal checks: PASS (v4.33.1; 2266 audited declaration(s); kernel replay)

@@ -1095,7 +1095,8 @@
         "C056",
         "C057",
         "C058",
-        "C060"
+        "C060",
+        "C061"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1117,7 +1118,8 @@
         "notes/2026-12-14-single-threshold.md",
         "notes/2026-12-14-single-powers.md",
         "notes/2026-12-14-single-direct.md",
-        "formal/FrontierResearch/SinglePowers.lean"
+        "formal/FrontierResearch/SinglePowers.lean",
+        "notes/2026-12-14-single-word.md"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
@@ -1812,7 +1814,7 @@
       "status": "established",
       "path": "research/claims/C060.md",
       "owner": "",
-      "next_step": "Determine which exclusions survive when an earlier repeated head takes itself as a later operand.",
+      "next_step": "Use the decision as a baseline for the word conditions of C061.",
       "depends_on": [
         "C040",
         "C044",
@@ -1855,6 +1857,44 @@
         "formal/FrontierResearch/SingleSeveral.lean",
         "formal/FrontierResearch/SingleSpec.lean",
         "formal/FrontierResearch/SingleSpot.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Prefix and total weight exclusions for repeated-first words",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "",
+      "next_step": "Test sufficiency at weight greater than r, and LLD with zero or one leading copy.",
+      "depends_on": [
+        "C046"
+      ],
+      "evidence": [
+        "notes/2026-12-14-single-word.md",
+        "notes/2026-12-14-single-word.py",
+        "results/single-word.txt",
+        "results/single.json",
+        "results/single-axioms.txt",
+        "results/single-formal.txt",
+        "formal/FrontierResearch/SingleBalance.lean",
+        "formal/FrontierResearch/SingleBare.lean",
+        "formal/FrontierResearch/SingleClash.lean",
+        "formal/FrontierResearch/SingleFreeze.lean",
+        "formal/FrontierResearch/SingleHeat.lean",
+        "formal/FrontierResearch/SingleHot.lean",
+        "formal/FrontierResearch/SingleLastD.lean",
+        "formal/FrontierResearch/SingleNaked.lean",
+        "formal/FrontierResearch/SingleNetwork.lean",
+        "formal/FrontierResearch/SingleSeal.lean",
+        "formal/FrontierResearch/SingleSeed.lean",
+        "formal/FrontierResearch/SingleSeen.lean",
+        "formal/FrontierResearch/SingleStation.lean",
+        "formal/FrontierResearch/SingleWord.lean",
+        "formal/FrontierResearch/SingleWordTest.lean",
+        "formal/FrontierResearch/SingleYield.lean"
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"

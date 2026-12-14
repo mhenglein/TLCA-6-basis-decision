@@ -250,7 +250,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C060: Verified decision under the two occurrence and syntax restrictions](../research/claims/C060.md) (established)
   - Owner: unassigned
-  - Next: Determine which exclusions survive when an earlier repeated head takes itself as a later operand.
+  - Next: Use the decision as a baseline for the word conditions of C061.
+
+- [C061: Prefix and total weight exclusions for repeated-first words](../research/claims/C061.md) (established)
+  - Owner: unassigned
+  - Next: Test sufficiency at weight greater than r, and LLD with zero or one leading copy.
 
 ## Experiments
 
