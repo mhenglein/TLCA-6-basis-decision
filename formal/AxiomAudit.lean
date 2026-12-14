@@ -11,6 +11,19 @@ import FrontierResearch.SingleBands
 import FrontierResearch.SingleBare
 import FrontierResearch.SingleBinary
 import FrontierResearch.SingleBindOdd
+import FrontierResearch.SingleBlankBase
+import FrontierResearch.SingleBlankChoice
+import FrontierResearch.SingleBlankCompose
+import FrontierResearch.SingleBlankCriterion
+import FrontierResearch.SingleBlankDelay
+import FrontierResearch.SingleBlankDepth
+import FrontierResearch.SingleBlankLayer
+import FrontierResearch.SingleBlankMark
+import FrontierResearch.SingleBlankPass
+import FrontierResearch.SingleBlankPeel
+import FrontierResearch.SingleBlankReach
+import FrontierResearch.SingleBlankSelect
+import FrontierResearch.SingleBlankTrigger
 import FrontierResearch.SingleBoundary
 import FrontierResearch.SingleBuried
 import FrontierResearch.SingleCascade
@@ -1169,6 +1182,84 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleBinary.peel
 #print axioms FrontierResearch.SingleBindOdd.build
 #print axioms FrontierResearch.SingleBindOdd.abstract_one
+#print axioms FrontierResearch.SingleBlankBase.layers
+#print axioms FrontierResearch.SingleBlankBase.word
+#print axioms FrontierResearch.SingleBlankBase.writes
+#print axioms FrontierResearch.SingleBlankBase.noLead
+#print axioms FrontierResearch.SingleBlankBase.count
+#print axioms FrontierResearch.SingleBlankBase.low
+#print axioms FrontierResearch.SingleBlankBase.choose
+#print axioms FrontierResearch.SingleBlankChoice.leading
+#print axioms FrontierResearch.SingleBlankChoice.head
+#print axioms FrontierResearch.SingleBlankChoice.seed
+#print axioms FrontierResearch.SingleBlankChoice.tip
+#print axioms FrontierResearch.SingleBlankChoice.oldForward
+#print axioms FrontierResearch.SingleBlankChoice.oldAt
+#print axioms FrontierResearch.SingleBlankChoice.atA
+#print axioms FrontierResearch.SingleBlankChoice.atB
+#print axioms FrontierResearch.SingleBlankChoice.atTwo
+#print axioms FrontierResearch.SingleBlankCompose.send
+#print axioms FrontierResearch.SingleBlankCompose.compose
+#print axioms FrontierResearch.SingleBlankCompose.sufficient
+#print axioms FrontierResearch.SingleBlankCriterion.short
+#print axioms FrontierResearch.SingleBlankCriterion.necessary
+#print axioms FrontierResearch.SingleBlankCriterion.converse
+#print axioms FrontierResearch.SingleBlankCriterion.criterion
+#print axioms FrontierResearch.SingleBlankCriterion.direct
+#print axioms FrontierResearch.SingleBlankCriterion.projection
+#print axioms FrontierResearch.SingleBlankDelay.change
+#print axioms FrontierResearch.SingleBlankDelay.read
+#print axioms FrontierResearch.SingleBlankDelay.atD
+#print axioms FrontierResearch.SingleBlankDepth.initial
+#print axioms FrontierResearch.SingleBlankDepth.up
+#print axioms FrontierResearch.SingleBlankDepth.all
+#print axioms FrontierResearch.SingleBlankDepth.left
+#print axioms FrontierResearch.SingleBlankDepth.tower
+#print axioms FrontierResearch.SingleBlankDepth.tune
+#print axioms FrontierResearch.SingleBlankDepth.right
+#print axioms FrontierResearch.SingleBlankDepth.delay
+#print axioms FrontierResearch.SingleBlankLayer.rewriteB
+#print axioms FrontierResearch.SingleBlankLayer.insideActs
+#print axioms FrontierResearch.SingleBlankLayer.whole
+#print axioms FrontierResearch.SingleBlankLayer.large
+#print axioms FrontierResearch.SingleBlankLayer.last
+#print axioms FrontierResearch.SingleBlankLayer.acts
+#print axioms FrontierResearch.SingleBlankLayer.underTwo
+#print axioms FrontierResearch.SingleBlankLayer.withOne
+#print axioms FrontierResearch.SingleBlankLayer.prepare
+#print axioms FrontierResearch.SingleBlankMark.has
+#print axioms FrontierResearch.SingleBlankMark.position
+#print axioms FrontierResearch.SingleBlankMark.firstB
+#print axioms FrontierResearch.SingleBlankMark.atL
+#print axioms FrontierResearch.SingleBlankPass.spare
+#print axioms FrontierResearch.SingleBlankPass.bottom
+#print axioms FrontierResearch.SingleBlankPass.full
+#print axioms FrontierResearch.SingleBlankPass.carries
+#print axioms FrontierResearch.SingleBlankPeel.peel
+#print axioms FrontierResearch.SingleBlankPeel.finish
+#print axioms FrontierResearch.SingleBlankPeel.oldArg
+#print axioms FrontierResearch.SingleBlankPeel.apply
+#print axioms FrontierResearch.SingleBlankPeel.up
+#print axioms FrontierResearch.SingleBlankPeel.whole
+#print axioms FrontierResearch.SingleBlankReach.any
+#print axioms FrontierResearch.SingleBlankReach.build
+#print axioms FrontierResearch.SingleBlankReach.ready
+#print axioms FrontierResearch.SingleBlankSelect.base
+#print axioms FrontierResearch.SingleBlankSelect.pass
+#print axioms FrontierResearch.SingleBlankSelect.one
+#print axioms FrontierResearch.SingleBlankSelect.wide
+#print axioms FrontierResearch.SingleBlankSelect.two
+#print axioms FrontierResearch.SingleBlankTrigger.fire
+#print axioms FrontierResearch.SingleBlankTrigger.basic
+#print axioms FrontierResearch.SingleBlankTrigger.on
+#print axioms FrontierResearch.SingleBlankTrigger.trigger
+#print axioms FrontierResearch.SingleBlankTrigger.send
+#print axioms FrontierResearch.SingleBlankTrigger.single
+#print axioms FrontierResearch.SingleBlankTrigger.range
+#print axioms FrontierResearch.SingleBlankTrigger.scale
+#print axioms FrontierResearch.SingleBlankTrigger.padded
+#print axioms FrontierResearch.SingleBlankTrigger.tailL
+#print axioms FrontierResearch.SingleBlankTrigger.tailD
 #print axioms FrontierResearch.SingleBoundary.inner
 #print axioms FrontierResearch.SingleBoundary.necessary
 #print axioms FrontierResearch.SingleBoundary.exact_last
