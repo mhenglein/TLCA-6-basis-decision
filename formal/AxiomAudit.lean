@@ -13,6 +13,9 @@ import FrontierResearch.SingleDecision
 import FrontierResearch.SingleDelay
 import FrontierResearch.SingleDepth
 import FrontierResearch.SingleDiagonal
+import FrontierResearch.SingleEqual
+import FrontierResearch.SingleEval
+import FrontierResearch.SingleEven
 import FrontierResearch.SingleExtract
 import FrontierResearch.SingleFactor
 import FrontierResearch.SingleFirst
@@ -55,6 +58,7 @@ import FrontierResearch.SinglePump
 import FrontierResearch.SingleRead
 import FrontierResearch.SingleRear
 import FrontierResearch.SingleRetract
+import FrontierResearch.SingleRoll
 import FrontierResearch.SingleRoute
 import FrontierResearch.SingleSecond
 import FrontierResearch.SingleSelect
@@ -1043,6 +1047,20 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleDiagonal.visible
 #print axioms FrontierResearch.SingleDiagonal.blocked
 #print axioms FrontierResearch.SingleDiagonal.base
+#print axioms FrontierResearch.SingleEqual.small
+#print axioms FrontierResearch.SingleEqual.two
+#print axioms FrontierResearch.SingleEqual.complete
+#print axioms FrontierResearch.SingleEval.clean
+#print axioms FrontierResearch.SingleEval.sound
+#print axioms FrontierResearch.SingleEval.test
+#print axioms FrontierResearch.SingleEven.old_pre
+#print axioms FrontierResearch.SingleEven.known
+#print axioms FrontierResearch.SingleEven.unfold_pre
+#print axioms FrontierResearch.SingleEven.start
+#print axioms FrontierResearch.SingleEven.pairs
+#print axioms FrontierResearch.SingleEven.middle
+#print axioms FrontierResearch.SingleEven.action
+#print axioms FrontierResearch.SingleEven.complete
 #print axioms FrontierResearch.SingleExtract.stack_append
 #print axioms FrontierResearch.SingleExtract.stack_step
 #print axioms FrontierResearch.SingleExtract.remains
@@ -1513,6 +1531,19 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SingleRetract.eval_at
 #print axioms FrontierResearch.SingleRetract.tower
 #print axioms FrontierResearch.SingleRetract.complete
+#print axioms FrontierResearch.SingleRoll.oldL
+#print axioms FrontierResearch.SingleRoll.oldg
+#print axioms FrontierResearch.SingleRoll.slots
+#print axioms FrontierResearch.SingleRoll.open_t
+#print axioms FrontierResearch.SingleRoll.tail
+#print axioms FrontierResearch.SingleRoll.full
+#print axioms FrontierResearch.SingleRoll.self
+#print axioms FrontierResearch.SingleRoll.read
+#print axioms FrontierResearch.SingleRoll.reset
+#print axioms FrontierResearch.SingleRoll.receive
+#print axioms FrontierResearch.SingleRoll.begin_pair
+#print axioms FrontierResearch.SingleRoll.exit_pair
+#print axioms FrontierResearch.SingleRoll.final_slots
 #print axioms FrontierResearch.SingleRoute.after
 #print axioms FrontierResearch.SingleRoute.body_slot
 #print axioms FrontierResearch.SingleRoute.linear
