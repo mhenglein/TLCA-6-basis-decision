@@ -117,6 +117,18 @@ import FrontierResearch.SinglePrefix
 import FrontierResearch.SingleProbe
 import FrontierResearch.SingleProject
 import FrontierResearch.SinglePump
+import FrontierResearch.SingleRackConfig
+import FrontierResearch.SingleRackCut
+import FrontierResearch.SingleRackExit
+import FrontierResearch.SingleRackLayer
+import FrontierResearch.SingleRackLayout
+import FrontierResearch.SingleRackPrescribe
+import FrontierResearch.SingleRackProgram
+import FrontierResearch.SingleRackReturn
+import FrontierResearch.SingleRackSelect
+import FrontierResearch.SingleRackStart
+import FrontierResearch.SingleRackTuning
+import FrontierResearch.SingleRackValue
 import FrontierResearch.SingleRamp
 import FrontierResearch.SingleRead
 import FrontierResearch.SingleRear
@@ -2101,6 +2113,67 @@ import FrontierResearch.Halting
 #print axioms FrontierResearch.SinglePump.project
 #print axioms FrontierResearch.SinglePump.deepen
 #print axioms FrontierResearch.SinglePump.equivalence
+#print axioms FrontierResearch.SingleRackConfig.M3
+#print axioms FrontierResearch.SingleRackConfig.high
+#print axioms FrontierResearch.SingleRackConfig.goodC
+#print axioms FrontierResearch.SingleRackConfig.marked
+#print axioms FrontierResearch.SingleRackConfig.program
+#print axioms FrontierResearch.SingleRackConfig.firstThree
+#print axioms FrontierResearch.SingleRackConfig.oneLeft
+#print axioms FrontierResearch.SingleRackConfig.twoLists
+#print axioms FrontierResearch.SingleRackCut.repeatGrow
+#print axioms FrontierResearch.SingleRackCut.wrap
+#print axioms FrontierResearch.SingleRackCut.cut
+#print axioms FrontierResearch.SingleRackExit.oldG
+#print axioms FrontierResearch.SingleRackExit.fetch
+#print axioms FrontierResearch.SingleRackExit.exit
+#print axioms FrontierResearch.SingleRackLayer.lifted
+#print axioms FrontierResearch.SingleRackLayer.exitAt
+#print axioms FrontierResearch.SingleRackLayout.oldEntry
+#print axioms FrontierResearch.SingleRackLayout.layout
+#print axioms FrontierResearch.SingleRackLayout.choose
+#print axioms FrontierResearch.SingleRackPrescribe.prepend
+#print axioms FrontierResearch.SingleRackPrescribe.reserve
+#print axioms FrontierResearch.SingleRackPrescribe.prescribe
+#print axioms FrontierResearch.SingleRackPrescribe.untriggered
+#print axioms FrontierResearch.SingleRackProgram.old
+#print axioms FrontierResearch.SingleRackProgram.lastBack
+#print axioms FrontierResearch.SingleRackProgram.resets
+#print axioms FrontierResearch.SingleRackProgram.half
+#print axioms FrontierResearch.SingleRackProgram.lastAct
+#print axioms FrontierResearch.SingleRackProgram.begin
+#print axioms FrontierResearch.SingleRackProgram.ready
+#print axioms FrontierResearch.SingleRackProgram.act
+#print axioms FrontierResearch.SingleRackProgram.gain
+#print axioms FrontierResearch.SingleRackProgram.arbitrary
+#print axioms FrontierResearch.SingleRackProgram.action
+#print axioms FrontierResearch.SingleRackProgram.complete
+#print axioms FrontierResearch.SingleRackProgram.decision
+#print axioms FrontierResearch.SingleRackReturn.input
+#print axioms FrontierResearch.SingleRackReturn.begin
+#print axioms FrontierResearch.SingleRackReturn.uk
+#print axioms FrontierResearch.SingleRackReturn.uu
+#print axioms FrontierResearch.SingleRackReturn.resets
+#print axioms FrontierResearch.SingleRackSelect.enter
+#print axioms FrontierResearch.SingleRackSelect.place
+#print axioms FrontierResearch.SingleRackSelect.select
+#print axioms FrontierResearch.SingleRackSelect.twice
+#print axioms FrontierResearch.SingleRackSelect.constK
+#print axioms FrontierResearch.SingleRackStart.slot
+#print axioms FrontierResearch.SingleRackStart.stock
+#print axioms FrontierResearch.SingleRackStart.tail
+#print axioms FrontierResearch.SingleRackStart.bare
+#print axioms FrontierResearch.SingleRackStart.seed
+#print axioms FrontierResearch.SingleRackTuning.stretch
+#print axioms FrontierResearch.SingleRackTuning.bounds
+#print axioms FrontierResearch.SingleRackTuning.tune
+#print axioms FrontierResearch.SingleRackTuning.existsEnd
+#print axioms FrontierResearch.SingleRackValue.writes
+#print axioms FrontierResearch.SingleRackValue.length
+#print axioms FrontierResearch.SingleRackValue.marks
+#print axioms FrontierResearch.SingleRackValue.lateHit
+#print axioms FrontierResearch.SingleRackValue.main
+#print axioms FrontierResearch.SingleRackValue.adjust
 #print axioms FrontierResearch.SingleRamp.bound
 #print axioms FrontierResearch.SingleRamp.space
 #print axioms FrontierResearch.SingleRamp.built
