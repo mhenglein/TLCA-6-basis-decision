@@ -71,3 +71,54 @@
 'FrontierResearch.SingleLinked1215.smaller' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.noEvent' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.closed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fullWalk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fullBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fastest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fromFast' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fullClosed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.reduceRank' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.transfer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.plainX' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.plainF' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.see' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.primitive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.kBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.uBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.pairBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.preserveRank' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.neutralOnly' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.baseRank' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.singleU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.capacity' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.reserveRank' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.spare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fullLoad' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noSplit' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.oneBarrier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.kSharp' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.uSharp' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.steppedNegative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.separate' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.toK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.toU' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.expandStep' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.expandPath' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.expandK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.atK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.checkHead' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.readSeed' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.readWord' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.readEnd' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.readSender' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.seedFront' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.seedReturns' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.seedPass' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.againSeed' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.priorPass' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.reward' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.sendFront' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.sendPass' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.liveFrom' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.wordRank' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.senderRank' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.liveMaximum' depends on axioms: [propext, Quot.sound]

@@ -3,8 +3,9 @@
 15 December 2026 · [route](../2026-12-15-linked-route.md) · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050) · [C085](../../research/claims/C085.md)
 · base `646f323255eb6c4f600c89e67f40d0a44353dc18`.
 
-See also [the loop and neutral-walk reductions](second.md). The
-linked-pass question remains open.
+See [the loop and neutral-walk reductions](second.md) and the
+[rank bound and live gain-one example](rank.md). The linked-pass
+question remains open.
 
 ## Problem
 
@@ -152,16 +153,18 @@ python3.12 -B notes/2026-12-15-linked/verify.py
 
 This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
 builds only the import closure in a new temporary directory using one
-Lean thread, compares [all 73 axiom lists](../../results/linked-axioms.txt)
-and calls `leanchecker --fresh SingleLinked1215Tower`.
-On the base above with these standalone files, 182 modules built,
-30 theorems used no axioms, and 43 used only `propext` and `Quot.sound`.
+Lean thread, compares [all 124 axiom lists](../../results/linked-axioms.txt)
+and calls `leanchecker --fresh SingleLinked1215Probe`.
+On the base above with these standalone files, 185 modules built,
+40 theorems used no axioms, 16 used only `propext`, and 68 used only
+`propext` and `Quot.sound`.
 Fresh replay passed. The first version of the script missed the bare
 `import FrontierResearch` and failed building `Parallel`. The repaired
 import scan includes it. The endpoint labels were then clarified and
 the controls rechecked. See the independent readings of the
-[containment tests](../../reviews/2026-12-15-linked-position.md) and
-[loop and chain tests](../../reviews/2026-12-15-linked-tower.md).
+[containment tests](../../reviews/2026-12-15-linked-position.md),
+[loop and chain tests](../../reviews/2026-12-15-linked-tower.md) and
+[rank test](../../reviews/2026-12-15-linked-rank.md).
 
 These are scoped checks. The files live here pending integration.
 They do not change the shared formal audit or represent a replay of
