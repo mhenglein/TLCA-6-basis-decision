@@ -3,9 +3,10 @@
 15 December 2026 · [route](../2026-12-15-linked-route.md) · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050) · [C085](../../research/claims/C085.md)
 · base `646f323255eb6c4f600c89e67f40d0a44353dc18`.
 
-The [three remaining cases](contact.md) follow from the linked
-passes by descent. Two involve a pair of neutral passes and the
-third has a specific final U application. The [maximal receiver test](cancel.md),
+The [pivot exclusion](regular.md) rules out both ordinary cases
+in the [three-way reduction](contact.md). A positive linked pair
+would require the exceptional contact ending in a specific U
+application. The [maximal receiver test](cancel.md),
 [square test](balance.md) and [receiver comparison](comparison.md)
 give the preceding reductions.
 The linked-pass question remains open. See also the [clock test](clock.md),
@@ -159,10 +160,10 @@ python3.12 -B notes/2026-12-15-linked/verify.py
 
 This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
 builds only the import closure in a new temporary directory using one
-Lean thread, compares [all 400 axiom lists](../../results/linked-axioms.txt)
-and calls `leanchecker --fresh SingleLinked1215Corner`.
-On the base above with these standalone files, 216 modules built,
-114 theorems used no axioms, 17 used only `propext`, and 269 used only
+Lean thread, compares [all 434 axiom lists](../../results/linked-axioms.txt)
+and calls `leanchecker --fresh SingleLinked1215Regular`.
+On the base above with these standalone files, 222 modules built,
+116 theorems used no axioms, 18 used only `propext`, and 300 used only
 `propext` and `Quot.sound`.
 Fresh replay passed. The first version of the script missed the bare
 `import FrontierResearch` and failed building `Parallel`. The repaired
@@ -173,8 +174,9 @@ the controls rechecked. See the independent readings of the
 [rank test](../../reviews/2026-12-15-linked-rank.md),
 [comparison](../../reviews/2026-12-15-linked-comparison.md),
 [square and receiver tests](../../reviews/2026-12-15-linked-balance.md),
-[cancellation and the two cases](../../reviews/2026-12-15-linked-cancel.md) and
-[the exceptional contact](../../reviews/2026-12-15-linked-contact.md).
+[cancellation and the two cases](../../reviews/2026-12-15-linked-cancel.md),
+[the exceptional contact](../../reviews/2026-12-15-linked-contact.md) and
+[the pivot exclusion](../../reviews/2026-12-15-linked-regular.md).
 
 The comparison work followed these short proof plans.
 

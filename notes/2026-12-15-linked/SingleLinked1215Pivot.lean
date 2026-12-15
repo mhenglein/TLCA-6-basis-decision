@@ -73,6 +73,35 @@ structure Pivot (d b x : Raw) (s r : List Raw) (k m : Nat) : Prop where
     Pass rule d x l r j ∧ l.length=r.length ∧
     Fold (R (d ⋄ x)) (Q x) s e (c+1) ∧ EvenWalk (d ⋄ x) e l (i-c)
 
+theorem pivotSelf (no : ¬Earn N) (free : ¬Encounter N) (le : k≤N)
+    (self : Pass rule (.u ⋄ a ⋄ b) (.u ⋄ a ⋄ b) s r k)
+    (right : s.length=r.length) (act : On rule (.u ⋄ a ⋄ b) r m)
+    (c : ahead (.u ⋄ a ⋄ b) (.u ⋄ a ⋄ b)) (z : Live rule (R (.u ⋄ a ⋄ b)))
+    (live : Live rule a) (guard : Guard b) : Pivot a b (.u ⋄ a ⋄ b) s r k m := by
+  have q := Active.right self act
+  obtain ⟨_,sp,eq⟩ := ((upper no (by omega) self act).2
+    (Nat.le_of_eq right.symm)).2 c z
+  have openFirst : ¬Guard a := fun g => SingleRightFilter.avoid sp (by omega) (.left g)
+  obtain ⟨_,_,_,cost,f,g,_,fast⟩ := enterPair no (by omega) c z self right act
+  have limit := (upper no (by omega) f (.right g act)).1
+  rw [List.length_cons] at limit
+  have bound := (upper no (by omega) g act).1
+  have small : ∀ {s i}, i≤N → Pass rule a (.u ⋄ a ⋄ b) s r i → s.length ≠ r.length+1 :=
+    fun n p l => maxDead no free n p act l fast z live
+  have bad := small (by omega) g
+  have clear : ¬Wall (.u ⋄ a ⋄ b) (b ⋄ (a ⋄ (.u ⋄ a ⋄ b)) ⋄ R (.u ⋄ a ⋄ b)) := fun w => mayEscape ⟨_,_,q⟩ fire (.base w)
+  obtain ⟨_,_,_,pos,price,v,w⟩ :=
+    lockedFold no free (by omega) guard f (.right g act) (by omega)
+      (t:=.u ⋄ a ⋄ b) (.core (.feed .root)) clear
+  have before : Later rule (R (.u ⋄ a ⋄ b)) (a ⋄ (.u ⋄ a ⋄ b)) :=
+    below c ((upper no (by omega) f (.right g act)).2
+      (by rw [List.length_cons];omega)).1
+  have delay : Later rule (Q (.u ⋄ a ⋄ b)) (R (a ⋄ (.u ⋄ a ⋄ b))) :=
+    SingleTimeBase.before fire (foldClock v)
+  exact ⟨rfl,openFirst,guard,delay,before,act,_,_,_,_,_,cost.symm,pos,by omega,
+    f,by omega,g,by omega,.step fire v,by rw [Nat.sub_eq_of_eq_add (Nat.add_comm _ _ |>.trans price).symm];exact w⟩
+
+
 theorem pivot (no : ¬Earn N) (free : ¬Encounter N)
     (le : i+(j+k)≤N) (h : DoubleZero (.u ⋄ a ⋄ b) e l s r i j k m)
     (live : Live rule a) (guard : Guard b) : Pivot a b (.u ⋄ a ⋄ b) s r k m := by
@@ -80,29 +109,7 @@ theorem pivot (no : ¬Earn N) (free : ¬Encounter N)
   have u := Active.right h.first q
   have c : ahead (.u ⋄ a ⋄ b) (.u ⋄ a ⋄ b) := ((upper no (by omega) h.first q).2 (Nat.le_of_eq h.left.symm)).1
   have z : Live rule (R (.u ⋄ a ⋄ b)) := ⟨_,_,u⟩
-  obtain ⟨_,sp,eq⟩ := ((upper no (by omega) h.second h.act).2
-    (Nat.le_of_eq h.right.symm)).2 c z
-  have right := h.right
-  have openFirst : ¬Guard a := fun g => SingleRightFilter.avoid sp (by omega) (.left g)
-  obtain ⟨_,_,_,cost,f,g,_,fast⟩ := enterPair no (by omega) c z h.second h.right h.act
-  have limit := (upper no (by omega) f (.right g h.act)).1
-  rw [List.length_cons] at limit
-  have bound := (upper no (by omega) g h.act).1
-  have small : ∀ {s i}, i≤N → Pass rule a (.u ⋄ a ⋄ b) s r i → s.length ≠ r.length+1 :=
-    fun n p l => maxDead no free n p h.act l fast z live
-  have bad := small (by omega) g
-  have clear : ¬Wall (.u ⋄ a ⋄ b) (b ⋄ (a ⋄ (.u ⋄ a ⋄ b)) ⋄ R (.u ⋄ a ⋄ b)) := fun w => mayEscape ⟨_,_,q⟩ fire (.base w)
-  obtain ⟨_,_,_,pos,price,v,w⟩ :=
-    lockedFold no free (by omega) guard f (.right g h.act) (by omega)
-      (t:=.u ⋄ a ⋄ b) (.core (.feed .root)) clear
-  have before : Later rule (R (.u ⋄ a ⋄ b)) (a ⋄ (.u ⋄ a ⋄ b)) :=
-    below c ((upper no (by omega) f (.right g h.act)).2
-      (by rw [List.length_cons];omega)).1
-  have delay : Later rule (Q (.u ⋄ a ⋄ b)) (R (a ⋄ (.u ⋄ a ⋄ b))) :=
-    SingleTimeBase.before fire (foldClock v)
-  exact ⟨rfl,openFirst,guard,delay,before,h.act,_,_,_,_,_,cost.symm,pos,by omega,
-    f,by omega,g,by omega,.step fire v,by rw [Nat.sub_eq_of_eq_add (Nat.add_comm _ _ |>.trans price).symm];exact w⟩
-
+  exact pivotSelf no free (by omega) h.second h.right h.act c z live guard
 
 theorem noPivotReturn (h : Pivot a b x s r k m) (w : ahead x x)
     (d : Shrink rule (a ⋄ x) x) : False := by
