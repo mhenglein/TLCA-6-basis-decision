@@ -65,23 +65,34 @@ theorem terminates (M : TM n a) {g : T 2} (h : Acts m g)
       obtain ⟨b,y⟩ := ih j lt next
       exact ⟨b,.left e y⟩
 
-theorem mustHalt (M : TM n a) (xs : List Bool) (ok : Complete (input (source M xs))) :
-    ∃ b, Runs M xs b := by
-  have v := ((Conv.ap (Conv.ap (necessary ok) (.refl witness)) (.refl k)).trans
-    (k_two witness k))
+/-- Compare to an equivalent source using only the operator of the
+actual input. There is no assumption that replacing m preserves its basis. -/
+theorem mustHaltFrom (M : TM n a) (xs : List Bool) (eq : Diagonal.Eqv m (source M xs))
+    (ok : Complete (input m)) : ∃ b, Runs M xs b := by
+  have rel := advanceLeft (ruleTerm m 2) (respect (acts m 2) (eq.app_right .k)) k
+  have testK := rel.symm.trans (necessary ok)
+  have v := ((Conv.ap (Conv.ap testK (.refl witness)) (.refl k)).trans (k_two witness k))
   obtain ⟨_,path⟩ := Timed.measure (expose_name v)
-  exact terminates M (acts (source M xs) 2) path
+  exact terminates M (acts m 2) path
 
-theorem acceptsZero (M : TM n a) (xs : List Bool) :
-    Complete (input (source M xs)) ↔ Runs M xs false := by
+theorem mustHalt (M : TM n a) (xs : List Bool) (ok : Complete (input (source M xs))) :
+    ∃ b, Runs M xs b :=
+  mustHaltFrom M xs (.refl _) ok
+
+theorem acceptsFrom (M : TM n a) (xs : List Bool) (eq : Diagonal.Eqv m (source M xs)) :
+    Complete (input m) ↔ Runs M xs false := by
   constructor
   · intro h
-    obtain ⟨b,y⟩ := mustHalt M xs h
+    obtain ⟨b,y⟩ := mustHaltFrom M xs eq h
     cases b with
     | false => exact y
-    | true => exact (one (m := source M xs) (simulate y) h).elim
+    | true => exact (one (eq.trans (simulate y)) h).elim
   · intro y
-    exact zero (simulate y)
+    exact zero (eq.trans (simulate y))
+
+theorem acceptsZero (M : TM n a) (xs : List Bool) :
+    Complete (input (source M xs)) ↔ Runs M xs false :=
+  acceptsFrom M xs (.refl _)
 
 def machineBody (M : TM n a) (xs : List Bool) : Body 3 :=
   body (source (Halting.forgetBit M) xs)
