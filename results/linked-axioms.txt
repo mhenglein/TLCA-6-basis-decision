@@ -174,7 +174,7 @@
 'FrontierResearch.SingleLinked1215.foldOn' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.walkPositive' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.press' depends on axioms: [propext, Quot.sound]
-'FrontierResearch.SingleLinked1215.Change' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.Change.erased' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.atPair' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.atU2' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.atK1' does not depend on any axioms

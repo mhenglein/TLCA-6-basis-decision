@@ -51,10 +51,14 @@ the middle-copy control from the activated rightmost example.
 I ran the [scoped command](../notes/2026-12-15-linked/verify.py)
 on the proof sources at this checkpoint with Lean 4.33.1, one
 thread. The controls, fresh build of the 253-module import closure,
-[643 exact axiom lists](../results/linked-axioms.txt) and
+[643 audit entries](https://github.com/mhenglein/TLCA-6-basis-decision/blob/7d383da167d5a3a5ff8172fa9fc653122fa8dfca/results/linked-axioms.txt) and
 `leanchecker --fresh SingleLinked1215Conclusion` passed.
 160 declarations needed no axioms, 19 used only `propext`, and
-464 used only `propext` and `Quot.sound`. The registry check and
+464 used only `propext` and `Quot.sound`. The subsequent
+[census review](2026-12-15-linked-census.md) found that one of
+these entries named `Change` in place of `Change.erased`. It fixed
+the scanner and rechecked all theorems. Neither declaration uses
+axioms, so the totals are unchanged. The registry check and
 49 infrastructure tests passed. Only prose changed in this proof
 package after the replay. The readers ran no builds. Their reviews
 are scoped readings, separate from the kernel check and external

@@ -2,7 +2,8 @@
 
 15 December 2026 · [Issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69)
 · [question Q004](../../research/questions/Q004.md)
-· [final declarations](SingleLinked1215Conclusion.lean)
+· [main declarations](SingleLinked1215Conclusion.lean)
+· [all four-copy bodies](census.md)
 · [verification](README.md#scoped-verification).
 
 Let K = λa b.a. Application associates to the left. Consider
@@ -36,7 +37,8 @@ E = [K,K,X,K]. K passes Q(K) to [K,X,K] and then K to [X,K].
 Now K X K → X. This gains two but selects an external X on
 the stack. The [formal control](SingleLinked1215.lean)
 proves that K itself is dead. The [seed](SingleLinked1215Probe.lean)
-gives an activated linked pair with both gains zero. Separately,
+gives an activated linked pair with both gains zero, as checked
+by [sharpLinked](SingleLinked1215Sharp.lean). Separately,
 the [6,348-step control](constant.md#4-a-zero-gain-example)
 gains one entering Q(t) and loses one by pushing the right
 child to enter the left child. This latter walk selects the
@@ -98,11 +100,22 @@ empty. Thus completeness is equivalent to representing
 [exact trace test](../../formal/FrontierResearch/SingleProbe.lean)
 this in turn is equivalent to a pure program P on K,U with
 P F X X →* F in grouped head steps. Neither exists.
+[noBetaProgram and missingFirst](SingleLinked1215Sharp.lean) also
+exclude the β-conversion P F X X =β F and representation of the
+literal closed term λf x y.f.
 The two choices of names in these statements are deliberate.
 The obstruction tracks X through an operand list of two F's.
 The trace test names the returned argument F.
 No inference from a positive open pass to a closed program
 is used.
+
+**Corollary.** Put R = z (z z). For every positive integer k,
+K with U a b z → b (a z) R₁ … Rₖ, where each Rᵢ = R, is incomplete.
+The case k = 1 is the result above. The cases k ≥ 2 were proved
+in [C083](../../research/claims/C083.md). In its
+[Lean statement](../../formal/FrontierResearch/SingleCycleLists.lean)
+take n = k − 2. This is a combination of those two results.
+It does not concern arbitrary trees substituted for R.
 
 ## Four copies of the last argument
 
@@ -132,8 +145,9 @@ cuts. The split is unique for any body because the non-z
 letters identify the two spines. This gives 2(2+4+3)+4 = 22.
 There are 42 binary tree shapes on six ordered leaves and
 6 × 5 placements for a,b. Thus **22 of 1,260 work and 1,238
-fail**. This count is an ordinary enumeration consequence of
-the formal classification.
+fail**. The [checked census](census.md) proves the same counts
+in Lean and independently compares [each body](../../results/linked-census.tsv)
+with the earlier classification.
 
 [Q004](../../research/questions/Q004.md) at arbitrary
 multiplicity remains open. The result does not classify

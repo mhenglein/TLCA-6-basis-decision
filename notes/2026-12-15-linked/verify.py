@@ -24,40 +24,59 @@ def run(*cmd, out):
         raise
 
 
-def build(name, out, seen, audit):
-    if name in seen:
+def collect(name, sources):
+    if name in sources:
         return
     src = FORMAL if name.startswith("FrontierResearch") else HERE
     stem = Path(*name.split("."))
     path = src / stem.with_suffix(".lean")
-    text = path.read_text()
-    for dep in re.findall(r"^import ((?:FrontierResearch|SingleLinked1215)\S*)", text, re.M):
-        build(dep, out, seen, audit)
-    obj = out / stem.with_suffix(".olean")
-    obj.parent.mkdir(exist_ok=True, parents=True)
-    report = run("lean", "-j1", f"--root={src}", "-o", obj, path, out=out)
-    if src == HERE:
-        if report.strip():
+    for dep in re.findall(r"^import ((?:FrontierResearch|SingleLinked1215)\S*)",
+                          path.read_text(), re.M):
+        collect(dep, sources)
+    sources[name] = src, path
+
+
+def build(sources, out):
+    for name, (src, path) in sources.items():
+        obj = out / Path(*name.split(".")).with_suffix(".olean")
+        obj.parent.mkdir(exist_ok=True, parents=True)
+        report = run("lean", "-j1", f"--root={src}", "-o", obj, path, out=out)
+        if src == HERE and report.strip():
             raise RuntimeError(report)
-        audit.extend(re.findall(r"^theorem (\w+)", text, re.M))
-    seen.add(name)
+    print(f"Built {len(sources)} modules", flush=True)
+
+
+def check_axioms(sources, out):
+    paths = [path for src, path in sources.values() if src == HERE]
+    if set(paths) != set(HERE.glob("SingleLinked1215*.lean")):
+        raise RuntimeError("the target does not cover all scoped modules")
+    audit = []
+    for path in paths:
+        # Preserve qualified names such as Change.erased.
+        audit.extend(re.findall(r"^theorem\s+(\S+)", path.read_text(), re.M))
+    if not audit or len(audit) != len(set(audit)):
+        raise RuntimeError("empty or duplicate theorem names")
+    audit_file = out / "Audit.lean"
+    audit_file.write_text(f"import {TARGET}\n" + "".join(
+        f"#print axioms FrontierResearch.SingleLinked1215.{name}\n" for name in audit))
+    actual = run("lean", "-j1", audit_file, out=out)
+    names = [f"'FrontierResearch.SingleLinked1215.{name}'" for name in audit]
+    if [line.split(" ", 1)[0] for line in actual.splitlines()] != names:
+        raise RuntimeError("axiom report names differ from theorem names")
+    if actual != (ROOT / "results/linked-axioms.txt").read_text():
+        sys.stderr.write(actual)
+        raise RuntimeError("axiom report differs")
+    print(f"Matched the exact axiom lists for {len(audit)} theorems", flush=True)
 
 
 def check(out):
     if (FORMAL / "lean-toolchain").read_text().strip() != "v4.33.1":
         raise RuntimeError("recheck the toolchain and imports")
     print(run("lean", "--version", out=out).strip(), flush=True)
-    seen, audit = set(), []
-    build(TARGET, out, seen, audit)
-    print(f"Built {len(seen)} modules", flush=True)
-    audit_file = out / "Audit.lean"
-    audit_file.write_text(f"import {TARGET}\n" + "".join(
-        f"#print axioms FrontierResearch.SingleLinked1215.{name}\n" for name in audit))
-    actual = run("lean", "-j1", audit_file, out=out)
-    if actual != (ROOT / "results/linked-axioms.txt").read_text():
-        sys.stderr.write(actual)
-        raise RuntimeError("axiom report differs")
-    print(f"Matched the exact axiom lists for {len(audit)} theorems", flush=True)
+    sources = {}
+    collect(TARGET, sources)
+    build(sources, out)
+    check_axioms(sources, out)
     census_file = out / "Census.lean"
     census_file.write_text(f"import {TARGET}\n" + census.LEAN_CHECK)
     census.cross_check(run("lean", "-j1", census_file, out=out),
