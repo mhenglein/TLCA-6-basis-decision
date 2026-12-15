@@ -46,12 +46,12 @@ In the following display K,U stand for the actual primitive rules, or for k,g wh
     P(a,b) = L([4]a,[3]b)
     P(a,b) K → a,     P(a,b) τ2 → b
     D(d,q) = P(d,P(U,q))
-    M(d,q,y) = W(L(τ21,[7]D(d,q)),U y)
+    M(d,q,y) = W(L(τ19,[7]D(d,q)),U y)
     T(y) = M(K,K,y),      C(q) = M(τ1,q,K).
 
-M h gives h the same six fields as L followed by y R[h], R[R[h]], S(R[h]), S(h). M M gives τ21 on 21 operands, hence K. Also M τ2 gives D and T(y) τ6 gives y R[τ6] S(R[τ6]) S(τ6). Thus k=K and g=U on both records. J reads d,q, selecting K on the return record and K applied to the interpreter step on the computing record. For a tag s=K or K K use s (s X) Y s to select X or Y.
+M h gives h the same six fields as L followed by y R[h], R[R[h]], S(R[h]), S(h). M M gives τ19 on 19 operands (the first A and two lists of nine), hence K. Also M τ2 gives D and T(y) τ6 gives y R[τ6] S(R[τ6]) S(τ6). Thus k=K and g=U on both records. J reads d,q, selecting K on the return record and K applied to the interpreter step on the computing record. For a tag s=K or K K use s (s X) Y s to select X or Y.
 
-Let G=W(K,K K), so G x → R[x]. On successful input R[T(y)] gives [4]T(y). Put L₀=L(τ21,[7]D(K,K)) and
+Let G=W(K,K K), so G x → R[x]. On successful input R[T(y)] gives [4]T(y). Put L₀=L(τ19,[7]D(K,K)) and
 
     P₀=W(U,W(U L₀,G)),      Pⱼ₊₁=W(K,W(Pⱼ,G)).
 
@@ -62,3 +62,7 @@ Then Pⱼ x =β T([j]x) since the two W calls supply four operands after the arg
 Encode SK syntax with two stop markers, one for acceptance and one for rejection, by constant tags and pairs. Use a stack machine starting at m with the reject and accept markers as its first two operands. At an application push the right child. At K pop two inputs and continue on the first. At S pop three inputs f,h,x and continue on f with inputs x and h x. Reject on an insufficient stack. Each move returns G C(q') at the new configuration q', on w additional copies of K. Stops return K or K K. Show strict descent of β head cost, with accumulated suffixes, if the closed test converts to K. Conversely a finite accepting run gives K.
 
 Interpret the same machine in ordinary λ-calculus, assigning distinct free names to the two stops, and interpret SK by its usual rules. A run to the accept marker with no extra operands means conversion to its name. Require the stack to be empty at acceptance. Prove the converse by standardization down to a name. Apply the existing SK source simulation and index diagonal. Bound the input-dependent H linearly on the fixed decoder series, using its unary form. Prove the full writer and promise, including counts. Independent literal testing and formal replay remain required.
+
+## Readback correction
+
+The first draft used 21 instead of 19 at self-application. The first operand of a ten-field call is consumed by the second expansion. The remaining path has one operand and two tails of nine. The Lean reduction to K exposed the discrepancy. The record and the return stage now use τ19.
