@@ -3,10 +3,10 @@
 15 December 2026 · [route](../2026-12-15-linked-route.md) · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050) · [C085](../../research/claims/C085.md)
 · base `646f323255eb6c4f600c89e67f40d0a44353dc18`.
 
-The [receiver comparison](comparison.md) is the latest reduction.
-It separates a forced change in the receiver's behaviour from the
-remaining case where an input exposes K y or U y. The linked-pass
-question remains open. See also the [clock test](clock.md),
+The [square and receiver tests](balance.md) strengthen the
+[receiver comparison](comparison.md). In its Flat alternative even
+the square alone cannot reach R(U t) or any iterate of that form.
+The linked-pass question remains open. See also the [clock test](clock.md),
 [loop and neutral-walk reductions](second.md) and
 [rank bound and live gain-one example](rank.md).
 
@@ -81,8 +81,9 @@ first output into the second input. Apply the result just proved. ∎
 
 Lean [SingleLinked1215](SingleLinked1215.lean) gives `advance`,
 `stored`, `sync`, `transport`, `returns`, `square`, `linked`, `prepared`
-and the necessary condition `necessary`. No claim of unchanged cost,
-activation, or spine under preparation is required.
+and the necessary condition `necessary`. The [transport lemmas](SingleLinked1215Prepare.lean)
+also preserve activation and bound the new costs by the old ones.
+There is no claim that the spine stays unchanged.
 
 ## A positional obstruction
 
@@ -156,10 +157,10 @@ python3.12 -B notes/2026-12-15-linked/verify.py
 
 This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
 builds only the import closure in a new temporary directory using one
-Lean thread, compares [all 233 axiom lists](../../results/linked-axioms.txt)
-and calls `leanchecker --fresh SingleLinked1215Flat`.
-On the base above with these standalone files, 195 modules built,
-75 theorems used no axioms, 17 used only `propext`, and 141 used only
+Lean thread, compares [all 291 axiom lists](../../results/linked-axioms.txt)
+and calls `leanchecker --fresh SingleLinked1215Balance`.
+On the base above with these standalone files, 200 modules built,
+89 theorems used no axioms, 17 used only `propext`, and 185 used only
 `propext` and `Quot.sound`.
 Fresh replay passed. The first version of the script missed the bare
 `import FrontierResearch` and failed building `Parallel`. The repaired
@@ -167,8 +168,9 @@ import scan includes it. The endpoint labels were then clarified and
 the controls rechecked. See the independent readings of the
 [containment tests](../../reviews/2026-12-15-linked-position.md),
 [loop and chain tests](../../reviews/2026-12-15-linked-tower.md),
-[rank test](../../reviews/2026-12-15-linked-rank.md) and
-[comparison](../../reviews/2026-12-15-linked-comparison.md).
+[rank test](../../reviews/2026-12-15-linked-rank.md),
+[comparison](../../reviews/2026-12-15-linked-comparison.md) and
+[square and receiver tests](../../reviews/2026-12-15-linked-balance.md).
 
 The comparison work followed these short proof plans.
 

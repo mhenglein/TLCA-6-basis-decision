@@ -233,42 +233,43 @@ theorem sync (d : Step c p q) (h : Shrink c p p') :
 
 def Smaller (c : Row) (N : Nat) := ∀ {p t e r i p' t' e'}, i < N → Pass c p t e r i →
   Shrink c p p' → Shrink c t t' → Short c e e' →
-  ∃ s j, Pass c p' t' e' s j ∧ Short c r s
+  ∃ s j, Pass c p' t' e' s j ∧ Short c r s ∧ j≤i
 
 theorem walk {N : Nat} {v₀ : V 3} (ih : Smaller c N) (bound : n<N)
     (h : Walk c a b z d v₀ e r n) (x : Shrink c a a') (y : Shrink c b b') (w : Shrink c z z')
-    (es : Short c e e') : ∃ s j, Walk c a' b' z' d v₀ e' s j ∧ Short c r s := by
+    (es : Short c e e') : ∃ s j, Walk c a' b' z' d v₀ e' s j ∧ Short c r s ∧ j≤n := by
   induction d generalizing e r n e' with
   | leaf =>
     cases h
-    exact ⟨_,_,.here,es⟩
+    exact ⟨_,_,.here,es,Nat.le_refl _⟩
   | fork _ _ l g =>
     cases h with
     | left h =>
-      obtain ⟨_,_,h',ss⟩ := l bound h (.cons (row _ x y w) es)
-      exact ⟨_,_,.left h',ss⟩
+      obtain ⟨_,_,h',ss,l₁⟩ := l bound h (.cons (row _ x y w) es)
+      exact ⟨_,_,.left h',ss,l₁⟩
     | right f h =>
-      obtain ⟨_,_,f',s⟩ := ih (by omega) f (row _ x y w) (row _ x y w) es
-      obtain ⟨_,_,h',ss⟩ := g (by omega) h s
-      exact ⟨_,_,.right f' h',ss⟩
+      obtain ⟨_,_,f',s,l₂⟩ := ih (by omega) f (row _ x y w) (row _ x y w) es
+      obtain ⟨_,_,h',ss,l₁⟩ := g (by omega) h s
+      exact ⟨_,_,.right f' h',ss,by omega⟩
 
-theorem transport (h : Pass c p t e r n) (f : Shrink c p p') (v : Shrink c t t')
-    (es : Short c e e') : ∃ s j, Pass c p' t' e' s j ∧ Short c r s := by
+theorem shortPass (h : Pass c p t e r n) (f : Shrink c p p') (v : Shrink c t t')
+    (es : Short c e e') : ∃ s j, Pass c p' t' e' s j ∧ Short c r s ∧ j≤n := by
   induction n using Nat.strongRecOn generalizing p t e r p' t' e' with
   | ind n ih =>
     have smaller : Smaller c n := fun b h p y e => ih _ b h p y e
     cases h with
     | step d g =>
       rcases sync d f with w | ⟨_,d',w⟩
-      · exact smaller (by omega) g w v es
-      obtain ⟨_,_,g',l⟩ := smaller (by omega) g w v es
-      exact ⟨_,_,.step d' g',l⟩
+      · obtain ⟨_,_,u,s,l⟩ := smaller (by omega) g w v es
+        exact ⟨_,_,u,s,Nat.le_succ_of_le l⟩
+      obtain ⟨_,_,g',l,k⟩ := smaller (by omega) g w v es
+      exact ⟨_,_,.step d' g',l,by omega⟩
     | k =>
       cases f with
       | step d => cases d
       | k =>
         cases es with
-        | cons _ s => exact ⟨_,_,.k,s⟩
+        | cons _ s => exact ⟨_,_,.k,s,Nat.le_refl _⟩
     | u g =>
       cases f with
       | step d => cases d
@@ -277,18 +278,23 @@ theorem transport (h : Pass c p t e r n) (f : Shrink c p p') (v : Shrink c t t')
         | cons y zs =>
           cases zs with
           | cons w s =>
-            obtain ⟨_,_,v',l⟩ := walk smaller (by omega) g v y w s
-            exact ⟨_,_,.u v',l⟩
+            obtain ⟨_,_,v',l,k⟩ := walk smaller (by omega) g v y w s
+            exact ⟨_,_,.u v',l,by omega⟩
     | one g =>
       obtain ⟨_,rfl,x⟩ := oneU f
       cases es with
       | cons w s =>
-        obtain ⟨_,_,v',l⟩ := walk smaller (by omega) g x v w s
-        exact ⟨_,_,.one v',l⟩
+        obtain ⟨_,_,v',l,k⟩ := walk smaller (by omega) g x v w s
+        exact ⟨_,_,.one v',l,by omega⟩
     | two g =>
       obtain ⟨_,_,rfl,x,y⟩ := twoU f
-      obtain ⟨_,_,v',l⟩ := walk smaller (by omega) g x y v es
-      exact ⟨_,_,.two v',l⟩
+      obtain ⟨_,_,v',l,k⟩ := walk smaller (by omega) g x y v es
+      exact ⟨_,_,.two v',l,by omega⟩
+
+theorem transport (h : Pass c p t e r n) (f : Shrink c p p') (v : Shrink c t t')
+    (es : Short c e e') : ∃ s j, Pass c p' t' e' s j ∧ Short c r s := by
+  obtain ⟨_,_,g,y,_⟩ := shortPass h f v es
+  exact ⟨_,_,g,y⟩
 
 theorem returns (u : Path rule (Q t) t)
     (h : Pass rule t (Q t) e s i) (g : Pass rule t t s r j) : e.length ≤ r.length := by
