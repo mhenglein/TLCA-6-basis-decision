@@ -34,3 +34,15 @@ The crucial point is the change of interpreted application. The first argument o
 * `seriesHalts` sends a machine and word to the code of K applied to the source with both halts returning zero. [Halt](SingleArbitrary1215Halt.lean) now permits any SK source equivalent to the machine program. It derives the halting test with the fixed U of the actual input. It never infers that arbitrary source replacement preserves completeness. `bothUnbounded` proves that both answers occur at arbitrarily large indices.
 
 All modules compiled with one thread. The exact count is checked by a calculation with ordinary addition in the kernel, without constructing an unfolded syntax tree of millions of leaves. The first versions of the count and unary-tape proofs lacked arithmetic rewrites. The final versions use the calculation for the instruction (3849) and explicit tape equations. These were proof implementation errors, with no change to the claimed counts.
+
+## Standalone scoped check
+
+From a clean checkout with Python 3.12, Lean 4.33.1 and its bundled leanchecker installed:
+
+```sh
+python3.12 -B notes/2026-12-15-arbitrary/verify.py
+```
+
+This builds the [Examples](SingleArbitrary1215Examples.lean) import closure in an empty temporary directory. It uses the [toolchain pin](../../formal/lean-toolchain) and one Lean thread. It checks the [axiom lists](../../results/arbitrary-axioms.txt) of every local theorem, then runs `leanchecker --fresh` on the entire target, including imports. This is replay by Lean's own kernel. The standalone modules in this directory are outside the base Lake audit until integration.
+
+[Controls](controls.py) reconstructs the two literal rule trees for the two output numerals. It knows how to contract K and the literal ternary body. [Samples](samples.py) compares all their binary input bits with Lean. It also reads the SK syntax emitted by Lean, checks parity and halving through 43 by an SK evaluator, checks the empty iteration and 42 blocks and counts every leaf in both expanded bodies. An early recursive Python leaf counter exceeded its recursion limit on these larger bodies. The replacement uses an explicit stack. A bounded check alone cannot prove a negative. The separate theorems `emptyIncomplete` and `exampleComplete` establish the actual verdicts.
