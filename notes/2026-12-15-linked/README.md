@@ -1,0 +1,164 @@
+# What a first gain must preserve
+
+15 December 2026 · [route](../2026-12-15-linked-route.md) · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050) · [C085](../../research/claims/C085.md)
+· base `646f323255eb6c4f600c89e67f40d0a44353dc18`.
+
+## Problem
+
+Take finite applicative trees on K, U and two inert names X and F.
+The only head contractions, including contractions in the operator, are
+
+    K a b   → a
+    U a b z → b (a z) (z (z z)).
+
+Write Q(t) = t t and R(t) = t Q(t). Application associates left.
+A pass of p on x from E to D starts at p x with stack E,
+next operand first. It stops at a copy of that x with stack D,
+before inspecting that copy. Other copies may run. The gain is
+|E| − |D|. The cost counts grouped contractions. An activation of t
+on D must reach bare X from an occurrence **in t**, with no remaining
+arguments. This is the origin convention of [Pass and Walk](../../formal/FrontierResearch/SingleFollow.lean)
+and [Active](../../formal/FrontierResearch/SingleFollow.lean).
+
+In the [linked event](../../formal/FrontierResearch/SingleRightTrack.lean),
+t passes Q(t) from E to S in i steps, then t passes t from **that S**
+to D in j steps. The selected rightmost t activates on D. Both gains
+are nonnegative, at least one is positive, and each is at most one.
+Keep the clock and spine conditions of `Earn N`, where i+j < N.
+If any event exists, the well-ordering of the natural numbers supplies
+a first event minimizing i+j globally, across all terms and stacks. The final activation cost is
+outside this sum.
+
+## Strict containment
+
+**Proposition 1.** Suppose the two linked passes above exist, even
+without the clock, spine or activation. If their total gain is positive
+and |D| ≤ |S|, every head reduct of Q(t) and
+every head reduct of R(t) contains t as a proper syntactic subtree.
+The same holds after any common preparation of t by the relation
+`Shrink` below. In particular a square returning t rules out this pair
+for all stacks.
+
+**Proof.** Track a route to one occurrence of a target x in a term p.
+A hit takes the whole current term with the prescribed stack. A left
+edge pushes the sibling. A right edge passes that sibling through the
+operator and continues from its exact output stack. At nonnegative
+gain either the route has hit the root, or a head contraction leaves
+such a route with the same starting and ending stacks. To see this,
+a hit strictly up the operator spine would have a longer ending stack.
+For K the retained operand survives and a pass into the erased operand
+is impossible. For U the defining walk in the contractum supplies the
+new route to the chosen operand. A step in the operator either advances
+the left route or removes the first step of its pass. If we bound each
+right-edge pass cost by N, this argument preserves that bound. It need
+not preserve a bound on the sum of the new costs.
+
+For positive total gain the route in R(t) can never hit the root.
+For Q(t) the second pass gives the same argument unless Q(t) reaches t.
+A return Q(t) →* t itself prevents any positive pass of t on t.
+If Q(t) returns t, use `pack` on that particular path and `transport`
+on the first pass with its operator and stack fixed and operand Q(t)
+prepared to t. This is the argument of `returns`. Here
+`Shrink` allows a head step followed by more preparation, or preparation
+separately in both children, with leaves unchanged. A pass survives
+preparation of its operator, operand and each stack item. Its output
+stack is prepared pointwise, so its length is unchanged. Indeed,
+determinism lets a pending head step either disappear in the preparation
+or synchronize with one step on the prepared side. All remaining pass
+cases transport the defining walks recursively. The induction is on
+the old cost, with a subsidiary induction on the walk's row. Thus the
+first pass too would have nonpositive gain. This contradicts the sum.
+Separately, in `prepared`, transport both passes under a common
+preparation of the underlying term t, carrying the
+first output into the second input. Apply the result just proved. ∎
+
+Lean [SingleLinked1215](SingleLinked1215.lean) gives `advance`,
+`stored`, `sync`, `transport`, `returns`, `square`, `linked`, `prepared`
+and the necessary condition `necessary`. No claim of unchanged cost,
+activation, or spine under preparation is required.
+
+## A positional obstruction
+
+**Proposition 2.** In a first event at least one of the following
+two searches must fail to find a certificate, even with unlimited time.
+
+- A head reduct of Q(t) with upper bound zero for routes to t.
+- A head reduct of R(t) with upper bound zero for routes to Q(t).
+
+Here a certificate for target x in p with bound d is the following
+inductive test `Cap x p d`. An absent target permits any bound.
+If x has no proper occurrence, zero suffices. For an application v w,
+also allow a hit at the root if it equals x, which requires d ≥ 0.
+Check v at d+1 and w at d−1. When v is U a, check w at d+1 instead.
+When v is K a, omit w altogether.
+
+**Proof.** For the individual pass of strictly positive gain, the route
+from the root through its right child persists along the proposed head
+path. Each new right-edge pass costs at most the initial individual
+cost. The remaining route followed by the given activation (including
+the second pass if needed) gives activation of the operand of that edge.
+By [C085's trace theorem](../../formal/FrontierResearch/SingleRightEvent.lean)
+each such edge gains at most one, or there is an event strictly cheaper
+than i+j. A left edge loses one. Passing through U a loses one, and
+K a cannot pass its argument. Summing along the route proves the bound,
+including zero for a root hit. Thus the certificate for the positive
+pass contradicts minimality. ∎
+
+For example, the test gives bound one on U x, and zero on
+R(U x) = U x ((U x) (U x)). Hence the endpoints Q(t) →* R(U t)
+and R(t) →* R(U Q(t)) together preclude a first event at t.
+The proof allows a cheaper event at a different term. These two
+paths are hypotheses of `paired`. The concrete paths below are
+computational checks.
+
+Lean [SingleLinked1215Score](SingleLinked1215Score.lean) gives
+`score`, `shorter`, `descend`, `paired` and `reduction`. The latter is
+**conditional**. Finding both certificates for every live unguarded t
+satisfying Proposition 1 would exclude all events by descent, and hence
+exclude this basis by [C085's filter](../../formal/FrontierResearch/SingleRightFilter.lean).
+We have no such universal certificate. Head evaluation can diverge.
+These results concern the one fixed rule above. The
+[closed β convention](../../research/problem.md) excludes η.
+An open event alone would not prove closed completeness.
+
+## Controls and limits
+
+[controls.py](controls.py) independently walks the unlabelled head
+paths as syntax DAGs and checks the origins against the existing
+[tagged evaluator](../2026-12-14-single-event.py). It tests the seed,
+mixed, middle of width 11 and both loss examples at width 18.
+Each head path is limited to 2,000 steps and each activation run to
+500,000. A timeout is unknown. These are measured examples.
+In particular the seed returns t, mixed and middle lose strict
+containment in Q(t), and both loss examples reach the displayed
+R(U x) endpoints. The last two keep the subtrees in Proposition 1.
+The external K example gains twice but gets X from its stack.
+The failed origin condition is also proved by `external`.
+
+Next question: can the same active t avoid both the return obstruction
+and the positional obstruction by using the final block of the rule?
+
+## Scoped verification
+
+From the repository root with Python 3.12 and the pinned Lean 4.33.1
+available through elan, run
+
+```sh
+python3.12 -B notes/2026-12-15-linked/verify.py
+```
+
+This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
+builds only the import closure in a new temporary directory using one
+Lean thread, compares [all 40 axiom lists](../../results/linked-axioms.txt)
+and calls `leanchecker --fresh SingleLinked1215Score`.
+On the base above with these standalone files, 180 modules built,
+15 theorems used no axioms, and 25 used only `propext` and `Quot.sound`.
+Fresh replay passed. The first version of the script missed the bare
+`import FrontierResearch` and failed building `Parallel`. The repaired
+import scan includes it. The endpoint labels were then clarified and
+the controls rechecked. See the [independent reading](../../reviews/2026-12-15-linked-position.md).
+
+These are scoped checks. The files live here pending integration.
+They do not change the shared formal audit or represent a replay of
+the entire repository. The integrator should assign registry IDs,
+update the shared records and audit, and rerun the combined checks.

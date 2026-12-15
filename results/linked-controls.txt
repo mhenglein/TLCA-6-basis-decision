@@ -1,0 +1,7 @@
+name Q and R (head calls, first missing strict subtree or None, endpoint), origin and calls
+seed (65, 65, 't') (195, 195, 't') !R/1/1 227
+mixed (710, 710, 'other') (833, None, 'other') !M/1/2 6031
+middle (93, 93, 'other') (170, None, 'other') !M/1/2 6320
+loss-0 (102, None, 'R(U t)') (255, None, 'R(U Q(t))') !R/2/3 259085
+loss-1 (176, None, 'R(U t)') (398, None, 'R(U Q(t))') !R/3/3 260486
+K gains 1+1 but X is external

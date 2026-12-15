@@ -1,0 +1,40 @@
+'FrontierResearch.SingleLinked1215.enter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.split' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.more' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.first' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.add' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.advance' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.location' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.stored' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.larger' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.in_pass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.no_gain' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.linked' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.same' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.sameList' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.length' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.pack' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.row' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.oneU' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.twoU' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.sync' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.walk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.transport' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.returns' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.equal_or_stored' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.square' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.necessary' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.prepared' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.refute' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.external' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.continueTo' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.retain' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.score' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.plain' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.half' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.squareU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.tripleU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.shorter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.descend' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.paired' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.reduction' depends on axioms: [propext, Quot.sound]
