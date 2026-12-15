@@ -12,7 +12,7 @@ import census
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FORMAL = ROOT / "formal"
-TARGET = "SingleLinked1215Tally"
+TARGET = "SingleLinked1215Net"
 
 
 def run(*cmd, out):
@@ -88,10 +88,11 @@ def check(out):
 
 
 if __name__ == "__main__":
-    controls = subprocess.check_output(
-        [sys.executable, "-B", HERE / "controls.py"], cwd=ROOT, text=True)
-    if controls != (ROOT / "results/linked-controls.txt").read_text():
-        raise RuntimeError("control results differ")
-    print("Controls matched", flush=True)
+    for name in ("controls", "net"):
+        actual = subprocess.check_output(
+            [sys.executable, "-B", HERE / f"{name}.py"], cwd=ROOT, text=True)
+        if actual != (ROOT / f"results/linked-{name}.txt").read_text():
+            raise RuntimeError(f"{name} results differ")
+        print(f"{name} results matched", flush=True)
     with TemporaryDirectory(prefix="TLCA-6-linked-1215-") as d:
         check(Path(d))

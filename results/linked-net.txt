@@ -1,0 +1,3 @@
+identity on four heads, partial K and F with a residual X passed
+0 <= m <= 16, 0 <= n <= m+1, full residual stacks matched 170
+maximum grouped steps 101 cap 128

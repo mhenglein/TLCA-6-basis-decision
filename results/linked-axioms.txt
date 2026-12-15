@@ -685,3 +685,18 @@
 'FrontierResearch.SingleLinked1215.positiveRows' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.negativeRows' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.fourCounts' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noSurplus' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.netBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.idRowPath' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.raisedClosed' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.raisedPath' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.residualHead' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.withFillers' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.countFillers' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.exactNet' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.betaProbeIff' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.exactBetaNet' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.exactTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.exactBetaProgram' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.exactDepth' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.allRightTriples' depends on axioms: [propext, Quot.sound]
