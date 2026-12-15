@@ -36,7 +36,7 @@ theorem lastAlong (u : Fold y p e s i) (v : LastZero y p e s) (w : Fold z y s l 
   · exact pursue v d
   exact carry u ⟨_,_,_,_,g,w,d⟩
 
-theorem forceUniform (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem forceUniform (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (h : Pivot a b x s r k m) (clock : ahead x x) (live : Live rule (R x))
     (le : k<N) (liveA : Live rule a) : UniformEnd a := by
   obtain ⟨_,_,_,_,_,cost,pos,bound,_,_,g,len,_,w⟩ := h.parts
@@ -58,8 +58,9 @@ theorem forceUniform (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N
   have last' := pursue last (.more fire .done)
   have clear := fun b => safe (foldFence loss.descent b)
   have peak := (peaks no free).1 (by omega) loss.finish h.active loss.top
-  rcases neutralBand no free quiet (l:=[]) (by omega) loss.receiver loss.length.symm
-      (.one peak (lossShape loss)) h.active (Wall.core (.feed .root)) clear with
+  rcases neutralBand no free (pivotCalm quiet le h clock live) (l:=[]) (by omega) loss.receiver loss.length.symm
+      (.one peak (lossShape loss)) h.active (Wall.core (.feed .root)) clear
+      (quickFold (weaken h.before) loss.descent) with
       y|⟨_,_,_,_,eq,paths,y,act⟩
   · exact (noBack h clock (.join loss.descent y) .done).elim
   have comb := Fold.join loss.descent y

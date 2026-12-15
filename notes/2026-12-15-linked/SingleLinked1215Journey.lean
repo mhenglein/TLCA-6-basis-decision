@@ -6,6 +6,7 @@ open SingleTrace SingleStack SingleExtract SingleFollow SingleFollowHead
 open SingleTimeBase SingleRightForm SingleRightTrack
 
 variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
+variable {B : Raw} {D : List Raw}
 
 
 open SingleRightFilter (Guard)
@@ -51,16 +52,16 @@ theorem journeyStrip (no : ¬Earn N) (free : ¬Encounter N) (le : n≤N)
       (moveSource move cut)
     exact ⟨.step fire (.join cut h),stripInner d cut price⟩
 
-inductive Exceptional : Raw → List Raw → Nat → Prop
+inductive Exceptional (B : Raw) (D : List Raw) : Raw → List Raw → Nat → Prop
   | stop {p : Raw} {e : List Raw} {i : Nat} :
-      Remainder p e i → Exceptional p e i
+      Remainder B D p e i → Exceptional B D p e i
   | step {p q : Raw} {e : List Raw} {i : Nat} :
-      Step rule p q → Exceptional q e i → Exceptional p e (i+1)
+      Step rule p q → Exceptional B D q e i → Exceptional B D p e (i+1)
   | inner {a b z : Raw} {e s : List Raw} {i j : Nat} :
       Pass rule b (a ⋄ z) (R z::e) s i → e.length=s.length →
-      Exceptional a (z::s) j → Exceptional (.u ⋄ a ⋄ b) (z::e) (i+j+1)
+      Exceptional B D a (z::s) j → Exceptional B D (.u ⋄ a ⋄ b) (z::e) (i+j+1)
 
-theorem separatePulse (h : Pulse p e n) : Tier p e n ∨ Exceptional p e n := by
+theorem separatePulse (h : Pulse B D p e n) : Tier p e n ∨ Exceptional B D p e n := by
   induction h with
   | regular v => exact .inl v
   | special v => exact .inr (.stop v)
@@ -73,8 +74,8 @@ theorem separatePulse (h : Pulse p e n) : Tier p e n ∨ Exceptional p e n := by
     · exact .inl ⟨_,_,_,_,by omega,.pair f len.symm v,a⟩
     exact .inr (.inner f len u)
 
-theorem finalPosition (u : Exceptional p (t::e) n) :
-    ∃ q l i j, i+j=n ∧ Journey t q l p e i ∧ Remainder q (t::l) j := by
+theorem finalPosition (u : Exceptional B D p (t::e) n) :
+    ∃ q l i j, i+j=n ∧ Journey t q l p e i ∧ Remainder B D q (t::l) j := by
   generalize eq : t::e=s at u
   induction u generalizing e with
   | stop v =>
@@ -96,7 +97,7 @@ theorem underPath (d : Path rule p q) : Under q p := by
   | done => exact .here
   | more h _ ih => exact .step h ih
 
-theorem finalGuard (h : Exceptional p e i) : EndGuard p := by
+theorem finalGuard (h : Exceptional B D p e i) : EndGuard p := by
   induction h with
   | stop u =>
     cases u with

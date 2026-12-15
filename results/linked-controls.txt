@@ -5,3 +5,4 @@ middle (93, 93, 'other') (170, None, 'other') !M/1/2 6320
 loss-0 (102, None, 'R(U t)') (255, None, 'R(U Q(t))') !R/2/3 259085
 loss-1 (176, None, 'R(U t)') (398, None, 'R(U Q(t))') !R/3/3 260486
 K gains 1+1 but X is external
+K contact 5568 406 339 !M/1/2 6348

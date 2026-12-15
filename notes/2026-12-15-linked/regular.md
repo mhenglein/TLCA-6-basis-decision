@@ -3,6 +3,11 @@
 15 December 2026 · [C085](../../research/claims/C085.md) · [the three alternatives](contact.md)
 · [formal conclusion](SingleLinked1215Regular.lean).
 
+This is the argument at
+[6d7401f](https://github.com/mhenglein/TLCA-6-basis-decision/commit/6d7401fcdff2699f0dd96ad767b9fa2df9d48a25).
+The current proof [weakens the third hypothesis](constant.md).
+The old hypothesis implies the new one by `quietShield`.
+
 For K x y → x and U a b z → b (a z) (z (z z)), write
 Q(x)=x x, R(x)=x Q(x) and A(x)=R(U x). A pass stops on a
 selected copy of its argument before inspecting it. We count grouped

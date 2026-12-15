@@ -52,17 +52,17 @@ theorem seriesBand (h : Band t r v l s j) (tail : Series k t r n) :
     rw [Nat.add_assoc _ _ n,List.length_cons,Nat.add_succ k]
     exact .next g ih
 
-theorem noLiveBefore (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
-    (le : i+j<N) (h : Pass rule p y e s i) (hi : e.length=s.length+1)
-    (v : Pending l y s j) : ¬Live rule p := by
+theorem noLiveBefore (no : ¬Earn N) (free : ¬Encounter N)
+    (le : i+j+k<N) (h : Pass rule p y e s i) (hi : e.length=s.length+1)
+    (v : Pending t r l y s j) (tail : Tier t r k) : ¬Live rule p := by
   obtain ⟨_,act⟩ := pendingOn v
   intro live
   apply level no free h (by omega) live hi act
   rintro ⟨_,_,_,lt,w⟩
-  exact quiet ⟨_,_,_,_,_,_,by omega,w,v⟩
+  exact noExtended no free ⟨_,_,_,_,_,_,_,_,_,by omega,w,v,tail⟩
 
 
-theorem stretch (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem stretch (no : ¬Earn N) (free : ¬Encounter N)
     (le : i+j+k<N) (u : Pass rule p v e s i) (len : e.length=s.length)
     (g : Band t r v l s j) (tail : Series 1 t r k) (live : Live rule p) :
     Series (l.length+2) (p ⋄ v) e (i+j+k) := by
@@ -97,7 +97,7 @@ theorem stretch (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
         exact y
       have perm := Pending.neutral h (by omega) g d
       have hi' : (R v::e).length=mid.length+1 := by rw [List.length_cons];omega
-      have dead := noLiveBefore no free quiet (by omega) f hi' perm
+      have dead := noLiveBefore no free (by omega) f hi' perm (seriesTier tail)
       have peak := (peaks no free).1 (by omega) f (.right h act) hi'
       have y := ih _ (by omega) (by omega) h (by omega) g ((livePair live).resolve_right dead)
       rw [Nat.add_assoc n' k' j,Nat.add_assoc n' _ k]

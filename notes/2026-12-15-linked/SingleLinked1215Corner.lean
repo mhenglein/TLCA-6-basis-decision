@@ -6,11 +6,12 @@ open SingleTrace SingleStack SingleExtract SingleFollow SingleFollowHead
 open SingleTimeBase SingleRightForm SingleRightTrack
 
 variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
+variable {B : Raw} {D : List Raw}
 
 
 open SingleRightFilter (Guard)
 
-theorem meetingFresh (h : Meeting t e s l i j k n) : Clear t t := by
+theorem meetingFresh (h : Meeting B D t e s l i j k n) : Clear t t := by
   obtain ⟨_,act⟩ := pendingOn h.pending
   have u := exitActive h.move.exit act
   intro _ v
@@ -29,21 +30,21 @@ theorem journeyClear (no : ¬Earn N) (le : i≤N)
 
 /-- The last two applications have a prescribed form. Keep the
 maximal primitive passage by U as well as the actual certificate. -/
-structure Corner (t y v x : Raw) (l : List Raw) (j : Nat) : Prop where
+structure Corner (t y v x : Raw) (l : List Raw) (j : Nat) (D : List Raw) : Prop where
   first : Path rule v (.u ⋄ y)
   base : Path rule y (.k ⋄ x) ∨ Path rule y (.u ⋄ x)
-  data : ∃ e s r o d u c b f m, d+(u+1+(c+b))=j ∧
+  data : ∃ e s o d u c b f m, d+(u+1+(c+b))=j ∧
     Journey t (.u ⋄ v ⋄ R y) e t l d ∧
     Pass rule (R y) (v ⋄ t) (R t::e) s u ∧ (R t::e).length=s.length ∧
     Peak y v (t::s) o c ∧ Pass rule .u y (t::s) o f ∧ f≤c ∧
-    Peak x y o r b ∧ On rule x r m
+    Peak x y o D b ∧ On rule x D m
 
-theorem lastContact (h : Meeting t e s l i j k n) :
-    ∃ y v x, Corner t y v x l j := by
+theorem lastContact (h : Meeting B D t e s l i j k n) :
+    ∃ y v, Corner t y v B l j D := by
   obtain ⟨eq,rfl⟩ := onlyPush h
   subst s
   obtain ⟨_,_,_,_,cost,path,last⟩ := finalPosition h.pulse
-  have fresh : Clear t t := @meetingFresh _ _ _ _ _ _ _ _ h
+  have fresh : Clear t t := meetingFresh h
   have pos := stepsCost h.move.pass
   have price := h.move.price
   obtain ⟨_,act⟩ := pendingOn h.pending
@@ -53,7 +54,7 @@ theorem lastContact (h : Meeting t e s l i j k n) :
     obtain ⟨_,_,_,_,_,u,_⟩ := bandPeak g a
     have := stepsCost f
     exact (obstructLast h (by omega) path (.left (.right f (bandOn g a))) (peakGuard u)).elim
-  | @one v y x e' s' r' _ _ m f len g a =>
+  | @one v y e' s' _ _ m f len g a =>
     have on := Active.left (Active.left (Active.right f (bandOn g a)))
     have clear : Clear t (.u ⋄ v ⋄ R y) := by
       intro _ k
@@ -69,18 +70,18 @@ theorem lastContact (h : Meeting t e s l i j k n) :
           head prim lower a clear u).elim
       cases lower with
       | one w top =>
-        exact ⟨_,_,_,head,top,_,_,_,_,_,_,_,_,_,_,cost,path,recv,b,cert,prim,le,w,a⟩
+        exact ⟨_,_,head,top,_,_,_,_,_,_,_,_,_,cost,path,recv,b,cert,prim,le,w,a⟩
 
-theorem cornerTest (h : Corner t y v x l j) :
-    ∃ z e s r i k m, i+k<j ∧ Pass rule t (y ⋄ z) (R z::e) s i ∧
-      e.length=s.length ∧ Peak x y (z::s) r k ∧ On rule x r m := by
-  obtain ⟨_,_,_,_,_,_,_,_,_,_,cost,_,_,_,p,w,le,g,a⟩ := h.data
+theorem cornerTest (h : Corner t y v x l j D) :
+    ∃ z e s i k m, i+k<j ∧ Pass rule t (y ⋄ z) (R z::e) s i ∧
+      e.length=s.length ∧ Peak x y (z::s) D k ∧ On rule x D m := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,cost,_,_,_,p,w,le,g,a⟩ := h.data
   have hi := peakGain p
   cases casesPass w with
   | step d => cases d
   | u f =>
     simp only [List.length_cons] at hi
-    exact ⟨_,_,_,_,_,_,_,by omega,f,by omega,g,a⟩
+    exact ⟨_,_,_,_,_,_,by omega,f,by omega,g,a⟩
 
 
 /-- This is a list of three outstanding exclusions. In particular
@@ -91,8 +92,8 @@ structure ThreeTests : Prop where
     (∀ d, Under (.u ⋄ d) t → Live rule d → ¬Turning d t (.u ⋄ d ⋄ t) (i+j))
   flat : ∀ {t e s r i j m k}, Flat t e s r i j m k → ¬Contact (i+j) →
     ¬Turning t (Q (.u ⋄ t)) (R (.u ⋄ t)) (i+j)
-  special : ∀ {t e l i j k}, Meeting t e (t::l) l i j k 0 →
-    (∀ y v x, ¬Corner t y v x l j)
+  special : ∀ {B D t e l i j k}, Meeting B D t e (t::l) l i j k 0 →
+    (∀ y v, ¬Corner t y v B l j D)
 
 theorem noRegular (test : ThreeTests) (no : ¬Earn (i+j))
     (free : ¬Encounter (i+j)) (quiet : ¬Contact (i+j))
@@ -118,19 +119,28 @@ theorem noEarlier (test : ThreeTests) (no : ¬Earn N) : ¬Encounter N ∧ ¬Cont
       have small : ¬Earn (i+j) := fun q => no (grow q (by omega))
       obtain ⟨free,quiet⟩ := ih _ lt small
       exact noRegular test small free quiet w ⟨_,_,_,_,Nat.le_refl _,p,a⟩
-    rintro ⟨l,t,e,s,i,d,lt,w,v⟩
-    obtain ⟨j,le,b⟩ := shortenPending v (xs:=[]) (ys:=l) rfl
+    rintro ⟨l,t,e,s,i,j,B,D,lt,w,b⟩
     have small : ¬Earn (i+j) := fun q => no (grow q (by omega))
     obtain ⟨free,quiet⟩ := ih _ (by omega) small
-    have pulse : Pulse t s j := pulsePending small free quiet (by omega) b (e:=s) rfl
+    have empty : l=[] := by
+      cases l with
+      | nil => rfl
+      | cons =>
+        obtain ⟨_,_,_,_,le,h,d⟩ := cutPending b (xs:=[]) rfl (by simp)
+        obtain ⟨_,_,_,_,le',p,_⟩ := d
+        have := peakCost p
+        exact (quiet ⟨_,_,_,_,_,_,_,_,by omega,w,h⟩).elim
+    subst l
+    have pulse : Pulse B D t s j := pulsePending small free (noExtra quiet) (by omega) b (e:=s) rfl
     obtain ⟨_,a⟩ := pendingOn b
     obtain ⟨l,k,n,u⟩ := shift small (by omega) (stemGuard (pulseStem pulse)) w a
     rcases separatePulse pulse with h|h
     · exact noRegular test small free quiet w h
-    have meet : Meeting t e s l i j k n := ⟨small,free,quiet,w,b,h,u⟩
+    have meet : Meeting B D t e s l i j k n := ⟨small,free,noExtra quiet,
+      fun _ y => quiet ⟨_,_,_,_,_,_,_,_,by omega,y,b⟩,w,b,h,u⟩
     obtain ⟨rfl,rfl⟩ := onlyPush meet
-    obtain ⟨_,_,_,c⟩ := lastContact meet
-    exact test.special meet _ _ _ c
+    obtain ⟨_,_,c⟩ := lastContact meet
+    exact test.special meet _ _ c
 
 theorem threeExclude (test : ThreeTests) : ∀ N, ¬Earn N := by
   apply noEvent
@@ -148,11 +158,58 @@ theorem threeExclude (test : ThreeTests) : ∀ N, ¬Earn N := by
     intro d
     have f := (peaks h.least free).1 (by omega) h.outer a maxi
     have flat : Flat _ _ _ _ _ _ _ _ := ⟨h,free,maxi,same,d,f⟩
-    exact test.flat flat quiet (turnFlat flat quiet)
+    exact test.flat flat quiet (turnFlat flat (quietShield quiet))
   exact level h.least free h.inner (by omega) live (by omega) h.act
     (faster h.clock ⟨_,_,a⟩)
 
 theorem byThree (test : ThreeTests) :
     ¬ Complete (LastBlock.basis rule) := SingleRightFilter.fourth (threeExclude test)
+
+
+theorem restrictFree (no : ¬Encounter N) (le : n≤N) : ¬Encounter n := by
+  rintro ⟨_,_,_,_,_,_,_,_,lt,w,g,a⟩
+  exact no ⟨_,_,_,_,_,_,_,_,by omega,w,g,a⟩
+
+theorem restrictExtra (no : ¬Extra N) (le : n≤N) : ¬Extra n := by
+  rintro ⟨_,_,_,_,_,_,_,_,_,lt,w,g,a⟩
+  exact no ⟨_,_,_,_,_,_,_,_,_,by omega,w,g,a⟩
+
+theorem cornerOf (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Extra N)
+    (lt : i+j<N) (w : EvenWalk t e s i) (b : Pending B D l t s j)
+    (early : Before t s i) :
+    ∃ o y v, s=t::o ∧ Corner t y v B o j D ∧ SingleRightFilter.Guard t := by
+  obtain rfl := emptyTail quiet lt w b
+  have pulse : Pulse B D t s j := pulsePending no free quiet (by omega) b (e:=s) rfl
+  obtain ⟨_,a⟩ := pendingOn b
+  have g := stemGuard (pulseStem pulse)
+  obtain ⟨_,_,_,u⟩ := shift no (by omega) g w a
+  rcases separatePulse pulse with h|h
+  · exact (noEarlyWalk free lt w h).elim
+  have meet : Meeting B D _ _ _ _ i j _ _ :=
+    ⟨fun q => no (grow q (by omega)),restrictFree free (by omega),
+      restrictExtra quiet (by omega),early,w,b,h,u⟩
+  obtain ⟨rfl,rfl⟩ := onlyPush meet
+  obtain ⟨_,_,c⟩ := lastContact meet
+  exact ⟨_,_,_,rfl,c,g⟩
+
+/-- Retain the extra peak on the exact output of the bottom certificate.
+Even if this peak itself has no unary head, it composes on z. -/
+theorem noExtended (no : ¬Earn N) (free : ¬Encounter N) : ¬Extra N := by
+  induction N using Nat.strongRecOn with
+  | ind N ih =>
+    rintro ⟨l,t,e,s,i,j,B,D,k,lt,w,b,h⟩
+    have quiet := ih _ lt (fun q => no (grow q (by omega))) (restrictFree free (by omega))
+    have early : Before t s i := fun _ y => quiet ⟨_,_,_,_,_,_,_,_,_,by omega,y,b,h⟩
+    obtain ⟨_,_,_,_,d,p,a⟩ := h
+    have := peakCost p
+    obtain ⟨_,_,_,_,corner,_⟩ :=
+      cornerOf (fun q => no (grow q (Nat.le_of_lt lt))) (restrictFree free (by omega))
+        quiet (by omega) w b early
+    obtain ⟨_,_,_,_,_,_,le,f,len,v,_⟩ := cornerTest corner
+    have joined := (peaks no free).2 (by omega) v p a
+    have dead := plainDead (plainOnPeak no free (by omega) f
+      (by rw [List.length_cons,len]) joined a)
+    obtain ⟨_,act⟩ := pendingOn b
+    exact dead ⟨_,_,act⟩
 
 end FrontierResearch.SingleLinked1215

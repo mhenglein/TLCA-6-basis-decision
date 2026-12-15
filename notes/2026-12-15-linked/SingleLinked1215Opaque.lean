@@ -6,6 +6,7 @@ open SingleTrace SingleStack SingleExtract SingleFollow SingleFollowHead
 open SingleTimeBase SingleRightForm SingleRightTrack
 
 variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
+variable {B : Raw} {D : List Raw}
 
 
 variable {p' : Raw}
@@ -13,10 +14,10 @@ variable {p' : Raw}
 /-- The erasure test extends to the exceptional shapes. A blocked
 first operand is required. The resulting expression must escape
 the grade-zero test, including the extra application rule. -/
-theorem erasePulse (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
-    (le : i≤N) (u : Pulse p (z::e) i) (h : Wall t z)
+theorem erasePulse (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Extra N)
+    (le : i≤N) (u : Pulse B D p (z::e) i) (h : Wall t z)
     (clear : ¬Fence t (p ⋄ z) 0) (v : Change t p p') : Erases p' := by
-  induction i using Nat.strongRecOn generalizing p p' z e with
+  induction i using Nat.strongRecOn generalizing p p' z e B D with
   | ind i ih =>
     cases u with
     | regular x =>
@@ -49,7 +50,7 @@ theorem erasePulse (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
     | special x =>
       cases x with
       | bare => exact (clear (.base (.u h))).elim
-      | @one p y target _ _ _ _ _ _ f len b a =>
+      | @one p y _ _ _ _ _ f len b a =>
         rcases atU2 v with bad|⟨d',c',rfl,first,last⟩
         · exact (clear (.base (.arg bad))).elim
         obtain ⟨_,_,rfl,rfl,recv,eq⟩ := bareNeutral f len
@@ -117,7 +118,7 @@ theorem retainConstant (no : ¬Earn N) (free : ¬Encounter N)
         (.pair (.same b) (constantChain (journeyUnder v last))) g).elim
 
 theorem noBareConstant {o b' : List Raw} {a' : Nat}
-    (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+    (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Extra N)
     (le : i+j+k≤N)
     (u : Pass rule .u v (R y::t::e) s i) (eq : (R y::t::e).length=s.length)
     (v' : Peak y v s o j) (path : Path rule v (.k ⋄ y))

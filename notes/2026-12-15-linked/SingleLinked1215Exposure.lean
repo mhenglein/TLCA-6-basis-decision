@@ -6,12 +6,13 @@ open SingleTrace SingleStack SingleExtract SingleFollow SingleFollowHead
 open SingleTimeBase SingleRightForm SingleRightTrack
 
 variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
+variable {B : Raw} {D : List Raw}
 
 
 theorem paidTerminal {l' : List Raw} (no : ¬Earn N) (free : ¬Encounter N) (le : i+k≤N)
     (u : TakesEnd v (l++e) s p i) (eq : (l++e).length=s.length)
     (g : Band t r v l' s k) (rel : SameTail l l') (d : On rule t r m) :
-    Pulse (stack (p ⋄ v) l) e (i+k) := by
+    Pulse B D (stack (p ⋄ v) l) e (i+k) := by
   induction u with
   | step d' _ ih =>
     rw [Nat.add_right_comm]
@@ -42,7 +43,7 @@ theorem pulseThree {o b' : List Raw} {a' : Nat}
     (v' : Peak y v s o j) (model : Model v y s o j)
     (head : Peak x y o b' k) (outer : Model y x o b' k)
     (g : Band t r x l b' a') (d : On rule t r m) :
-    Pulse (stack (.u ⋄ v ⋄ R y ⋄ R x) l) e (i+j+(k+a')) := by
+    Pulse t r (stack (.u ⋄ v ⋄ R y ⋄ R x) l) e (i+j+(k+a')) := by
   obtain ⟨_,_,rfl,rfl,f,len⟩ := bareNeutral u eq
   obtain ⟨_,_,op,path,c,h⟩ := model
   rcases op with rfl|rfl
@@ -50,7 +51,7 @@ theorem pulseThree {o b' : List Raw} {a' : Nat}
     have lower := preBand no free (by omega) v' (pathStem path) (.add head outer g) d
     obtain ⟨_,un,_⟩ := bandUnary g
     have term := stackedEnd no (by omega) (modelHead outer) un f len (bandOn lower d)
-    have pulse := paidTerminal no free (l:=R (R x)::l) (by omega) term len lower .cons d
+    have pulse := paidTerminal (B:=t) (D:=r) no free (l:=R (R x)::l) (by omega) term len lower .cons d
     rw [Nat.add_right_comm _ 1,Nat.add_right_comm _ 1,Nat.add_assoc _ j]
     exact .step (stack_step fire l) pulse
   have hi := peakGain v'
@@ -60,7 +61,7 @@ theorem pulseThree {o b' : List Raw} {a' : Nat}
 theorem pulseBare (no : ¬Earn N) (free : ¬Encounter N) (le : i+j≤N)
     (u : Pass rule .u v (l++e) s i) (eq : (l++e).length=s.length)
     (g : Band t r v l s j) (d : On rule t r m) :
-    Pulse (stack (.u ⋄ v) l) e (i+j) := by
+    Pulse t r (stack (.u ⋄ v) l) e (i+j) := by
   have orig := g
   cases g with
   | one => exact .special (.bare u eq orig d)
@@ -72,10 +73,10 @@ theorem pulseBare (no : ¬Earn N) (free : ¬Encounter N) (le : i+j≤N)
       exact pulseThree no free (by omega) u eq v' model head m' g d
 
 
-theorem pulseNeutral (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem pulseNeutral (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Extra N)
     (le : i+j≤N) (u : Pass rule p v (l++e) s i) (eq : (l++e).length=s.length)
     (g : Band t r v l s j) (d : On rule t r m) :
-    Pulse (stack (p ⋄ v) l) e (i+j) := by
+    Pulse t r (stack (p ⋄ v) l) e (i+j) := by
   induction i using Nat.strongRecOn generalizing p v e s l j with
   | ind i ih =>
     have orig := u
@@ -115,8 +116,8 @@ theorem pulseNeutral (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N
       subst ls
       exact paidTerminal no free (by omega) (.endBlock (a:=c) (b:=b) f h) eq g (tailItself l) d
 
-theorem pulsePending (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
-    (le : i≤N) (h : Pending l p s i) (eq : s=l++e) : Pulse (stack p l) e i := by
+theorem pulsePending (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Extra N)
+    (le : i≤N) (h : Pending B D l p s i) (eq : s=l++e) : Pulse B D (stack p l) e i := by
   induction h generalizing e with
   | neutral f len b act =>
     subst_vars
@@ -128,40 +129,5 @@ theorem pulsePending (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N
     subst_vars
     obtain ⟨_,eq',k⟩ := paidPrefix no free quiet le f h
     exact k (ih (by omega) eq')
-
-theorem partialBand {xs ys : List Raw} (g : Band t r p l s n) (d : On rule t r m)
-    (eq : l=xs++ys) :
-    ∃ x e i j, i≤n ∧ Band x e p xs s i ∧ On rule x e j := by
-  induction g generalizing xs with
-  | one u c =>
-    cases xs with
-    | nil => exact ⟨_,_,_,_,Nat.le_refl _,.one u c,d⟩
-    | cons => cases eq
-  | add u c v ih =>
-    cases xs with
-    | nil => exact ⟨_,_,_,_,by omega,.one u (modelHead c),bandOn v d⟩
-    | cons =>
-      injection eq with h eq'
-      obtain ⟨_,_,_,_,b,g,a⟩ := ih eq'
-      subst_vars
-      exact ⟨_,_,_,_,by omega,.add u c g,a⟩
-
-theorem shortenPending {xs ys : List Raw} (g : Pending l p s n) (eq : l=xs++ys) :
-    ∃ i, i≤n ∧ Pending xs p s i := by
-  induction g generalizing xs with
-  | neutral u a b h =>
-    obtain ⟨_,_,_,_,le,g,d⟩ := partialBand b h eq
-    exact ⟨_,by omega,.neutral u a g d⟩
-  | @applied q z e l i v ih =>
-    obtain ⟨_,le,k⟩ := ih (xs:=z::xs) (congrArg (List.cons z) eq)
-    exact ⟨_,le,.applied k⟩
-  | prepaid u _ ih =>
-    obtain ⟨_,le,k⟩ := ih eq
-    exact ⟨_,by omega,.prepaid u k⟩
-
-theorem pendingPulse (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
-    (le : i≤N) (h : Pending l p e i) : ∃ j, j≤i ∧ Pulse p e j := by
-  obtain ⟨_,lt,w⟩ := shortenPending h (xs:=[]) (ys:=l) rfl
-  exact ⟨_,lt,pulsePending no free quiet (by omega) w (e:=e) rfl⟩
 
 end FrontierResearch.SingleLinked1215

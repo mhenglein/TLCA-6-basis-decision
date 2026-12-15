@@ -6,6 +6,7 @@ open SingleTrace SingleStack SingleExtract SingleFollow SingleFollowHead
 open SingleTimeBase SingleRightForm SingleRightTrack
 
 variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
+variable {B : Raw} {D : List Raw}
 
 
 open SingleRightFilter (Guard avoid)
@@ -54,19 +55,20 @@ theorem rightJourney (no : ¬Earn N) (le : i<N)
 
 /-- The cutoff includes the earlier walk and following activation
 certificate. A later activation of the final payload is free. -/
-structure Meeting (t : Raw) (e s l : List Raw) (i j k n : Nat) : Prop where
+structure Meeting B D (t : Raw) (e s l : List Raw) (i j k n : Nat) : Prop where
   ordinary : ¬Earn (i+j)
   earlier : ¬Encounter (i+j)
-  quiet : ¬Contact (i+j)
+  quiet : ¬Extra (i+j)
+  earlyWalk : Before t s i
   walk : EvenWalk t e s i
-  pending : Pending [] t s j
-  pulse : Exceptional t s j
+  pending : Pending B D [] t s j
+  pulse : Exceptional B D t s j
   move : Shift t e s l i k n
 
-theorem meetingStem (h : Meeting t e s l i j k n) : Stem t :=
+theorem meetingStem (h : Meeting B D t e s l i j k n) : Stem t :=
   pulseStem (pulsePending h.ordinary h.earlier h.quiet (by omega) h.pending (e:=s) rfl)
 
-theorem meetingStrip (h : Meeting t e s l i j k n) (le : m<n+j)
+theorem meetingStrip (h : Meeting B D t e s l i j k n) (le : m<n+j)
     (v : Journey t q r t l m) (u : On rule (q ⋄ t) r N) :
     (SameAction q t ∧ l=r) ∨
     (LastZero (q ⋄ t) (Q t) l r ∧ ¬Guard (q ⋄ t)) := by
@@ -82,13 +84,13 @@ theorem meetingStrip (h : Meeting t e s l i j k n) (le : m<n+j)
   have eq := zerosOf h.ordinary h.earlier (by omega) w z p u
   exact .inr ⟨z,zeroUnguarded h.ordinary (by omega) eq⟩
 
-theorem pendingPositive (u : Pending l p e n) : 0<n := by
+theorem pendingPositive (u : Pending B D l p e n) : 0<n := by
   induction u with
   | neutral f => have := stepsCost f;omega
   | applied _ ih => exact ih
   | prepaid _ _ ih => omega
 
-theorem obstructLast (h : Meeting t e s l i j k n) (le : m<n+j)
+theorem obstructLast (h : Meeting B D t e s l i j k n) (le : m<n+j)
     (v : Journey t (.u ⋄ q) r t l m) (u : On rule (.u ⋄ q ⋄ t) r N)
     (g : Guard q) : False := by
   rcases meetingStrip h le v u with ⟨a,_⟩|⟨_,f⟩
@@ -100,14 +102,14 @@ theorem obstructLast (h : Meeting t e s l i j k n) (le : m<n+j)
     omega
   exact f (.left g)
 
-theorem onlyPush (h : Meeting t e s l i j k n) : s=t::l ∧ n=0 := by
+theorem onlyPush (h : Meeting B D t e s l i j k n) : s=t::l ∧ n=0 := by
   obtain ⟨_,a⟩ := pendingOn h.pending
   have b := h.move.price
   have := stepsCost h.move.pass
   have pos := pendingPositive h.pending
   have live := walkLive h.walk a
   have sh : Before t s n :=
-    fun _ w => h.quiet ⟨_,_,_,_,_,_,by omega,w,h.pending⟩
+    fun _ w => h.earlyWalk (by omega) w
   have toEnd : ∀ {q}, Under q t → Pass rule t t l s n → s.length=l.length+1 →
       ∃ o d c, d+c=n ∧ Journey t q o t l d ∧ Pass rule q t o s c :=
     fun path u len => rightJourney h.ordinary (by omega) (meetingStem h) h.move.clock live

@@ -15,17 +15,18 @@ theorem bandCanon (no : ¬Earn N) (free : ¬Encounter N) (le : i+j<N)
   obtain ⟨_,_,_,_,lt,k,a⟩ := bandPeak g d
   exact uniform no free (by omega) u eq k a (notPlainR h (live d))
 
-theorem neutralBand (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem neutralBand (no : ¬Earn N) (free : ¬Encounter N) (quiet : Calm t N)
     (le : i+j<N) (u : Pass rule p v (l++w::e) s i) (eq : (l++w::e).length=s.length)
     (g : Band t r v l s j) (d : On rule t r m)
     (wall : Wall t w) (clear : ¬Fence t (stack (p ⋄ v) l ⋄ w) 0) :
-    Landing t (stack (p ⋄ v) l ⋄ w) e r (i+j) m := by
+    After rule (R t) (stack (p ⋄ v) l ⋄ w) → Landing t (stack (p ⋄ v) l ⋄ w) e r (i+j) m := by
+  intro fast
   generalize cost : i+j=n
-  induction n using Nat.strongRecOn generalizing p t v w e r s l i j m with
+  induction n using Nat.strongRecOn generalizing p v w e r s l i j m with
   | ind n ih =>
-    have next : BandInduction n := by
-      intro t p v w l e s r i j m b f a z y h c
-      exact ih _ b (by omega) f a z y h c rfl
+    have next : BandInduction t n := by
+      intro p v w l e s r i j m b f a z y h c fast
+      exact ih _ b (by omega) f a z y h c fast rfl
     subst n
     have orig := u
     generalize shape : l++w::e=ls at u
@@ -33,7 +34,7 @@ theorem neutralBand (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
     | step a f =>
       subst ls
       have st := Step.left (stack_step (.left a (r:=v)) l) (r:=w)
-      have land := next (by omega) f eq g d wall (fun bad => clear (.pre st bad))
+      have land := next (by omega) f eq g d wall (fun bad => clear (.pre st bad)) (quickStep fast st)
       rw [Nat.add_right_comm]
       exact oneLanding st land
     | k | one =>
@@ -41,7 +42,7 @@ theorem neutralBand (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
       rw [shape] at eq
       simp only [List.length_cons] at eq
       omega
-    | u => exact bareBand no free le next orig eq g d wall clear
+    | u => exact bareBand no free le next orig eq g d wall clear fast
     | @inner c b _ _ mid _ n' k' f h =>
       subst ls
       have act := bandOn g d
@@ -56,16 +57,16 @@ theorem neutralBand (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
         have model := bandCanon no free (by omega) h hi g d
         exact next (l:=R v::l) (by omega) f
           (by simp only [List.cons_append,List.length_cons];omega)
-          (.add b' (modeled model) g) d wall (fun bad => clear (.pre st bad))
+          (.add b' (modeled model) g) d wall (fun bad => clear (.pre st bad)) (quickStep fast st)
       have perm := Pending.neutral h (by omega) g d
       have peak := (peaks no free).1 (by omega) f (.right h act)
         (by rw [List.length_cons];omega)
-      obtain ⟨_,eq',fold⟩ := cancelPrefix no free quiet (by omega) peak perm wall
+      obtain ⟨_,eq',fold⟩ := cancelPrefix no free quiet (by omega) peak perm wall (quickStep fast st)
         (fun bad => clear (.pre st (.base bad)))
       rw [eq'] at h
       apply extendLanding fold
       exact next (by omega) h (eq' ▸ show mid.length=s.length by omega) g d wall
-        (fun bad => clear (.pre st (foldFence fold bad)))
+        (fun bad => clear (.pre st (foldFence fold bad))) (quickFold (quickStep fast st) fold)
     | @endBlock c b _ _ _ _ _ _ f h =>
       subst ls
       have st := Step.left (stack_step (fire (a:=c) (b:=b) (t:=v)) l) (r:=w)
@@ -94,10 +95,11 @@ theorem clearDescent (live : Live rule (Q t)) (g : Fold x p e s n)
   | join _ _ a b => exact b (a start)
 
 theorem bandFromLoss {f : Raw} {o : List Raw} {d u c : Nat}
-    (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+    (no : ¬Earn N) (free : ¬Encounter N) (quiet : Calm t N)
     (le : n<N) (live : Live rule (Q t)) (h : AtLoss t p a b f e l o r n d u c)
     (clear : p ⋄ t=Q t ∨ ¬Fence t (p ⋄ t) 0) (act : On rule t r m) :
-    Landing t (p ⋄ t) e r n m := by
+    ahead p t → Landing t (p ⋄ t) e r n m := by
+  intro fast
   have safe := clearDescent live h.descent clear
   have ne : b ⋄ (a ⋄ t) ⋄ R t ≠ Q t := by
     intro eq
@@ -110,23 +112,24 @@ theorem bandFromLoss {f : Raw} {o : List Raw} {d u c : Nat}
   rw [cost]
   exact extendLanding h.descent
     (neutralBand no free quiet (l:=[]) l' h.receiver (Eq.symm h.length)
-      (.one peak (lossShape h)) act (Wall.core (.feed .root)) (safe.resolve_left ne))
+      (.one peak (lossShape h)) act (Wall.core (.feed .root)) (safe.resolve_left ne) (quickFold fast h.descent))
 
 
-theorem landFlat (h : Flat t e s r i j m k) (quiet : ¬Contact (i+j)) :
+theorem landFlat (h : Flat t e s r i j m k) (quiet : Shield (i+j)) :
     ∃ x o n c, n+c=j ∧ Path rule x (.u ⋄ t) ∧ Fold (R x) (Q t) s o n ∧
       On rule (R x) o (c+m) := by
   obtain ⟨_,_,_,_,_,_,_,_,g⟩ := balanceFlat h
   have live : Live rule (Q t) := ⟨_,_,.right h.inner h.act⟩
   have := stepsCost h.outer
-  rcases bandFromLoss h.least h.earlier quiet (by omega) live g (.inl rfl) h.act with
+  have calm : Calm t (i+j) := quiet (by omega) h.inner h.equal h.act h.clock ⟨_,_,.right h.outer (.right h.inner h.act)⟩
+  rcases bandFromLoss h.least h.earlier calm (by omega) live g (.inl rfl) h.act h.clock with
     v|⟨_,_,_,_,cost,path,u,a⟩
   · exact (noFoldReturn h v .done).elim
   rcases path with p|p
   · exact (backK h u p).elim
   exact ⟨_,_,_,_,cost,p,u,a⟩
 
-theorem turnFlat (h : Flat t e s r i j m k) (quiet : ¬Contact (i+j)) :
+theorem turnFlat (h : Flat t e s r i j m k) (quiet : Shield (i+j)) :
     Turning t (Q (.u ⋄ t)) (R (.u ⋄ t)) (i+j) := by
   obtain ⟨_,_,_,_,le,path,g,act⟩ := landFlat h quiet
   have missing := fun p => noLane h (pathLane p (liftLane h.least .root path))
@@ -147,6 +150,6 @@ theorem byTurning (test : TurningTest) : ∀ N, ¬Earn N := by
   apply noPaidPair
   refine ⟨test.1,?_⟩
   intro _ _ _ _ _ _ _ _ h _
-  exact (test.2 h).2 (turnFlat h (test.2 h).1)
+  exact (test.2 h).2 (turnFlat h (quietShield (test.2 h).1))
 
 end FrontierResearch.SingleLinked1215

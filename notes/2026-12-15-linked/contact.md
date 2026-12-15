@@ -3,6 +3,14 @@
 15 December 2026 · [C085](../../research/claims/C085.md) · [statement and controls](README.md)
 · [maximal receiver test](cancel.md) · [formal reduction](SingleLinked1215Corner.lean).
 
+This checkpoint gives the original three alternatives at
+[f463547](https://github.com/mhenglein/TLCA-6-basis-decision/commit/f4635473ec06be777d310f83c743993db3714ec2).
+For the subsequent weakening of the contact hypothesis and the
+corresponding changes to the Lean statements, see
+[the comparison at a lift](constant.md). In particular, the
+revised Meeting explicitly requires a shortest walk to its output
+and excludes cheaper contacts that carry an extra peak.
+
 Let K x y → x and U a b z → b (a z) (z (z z)). Put Q(t)=t t,
 R(t)=t Q(t) and A(t)=R(U t). We use the original untyped,
 origin-sensitive passes and grouped costs. Activation must reach
@@ -38,8 +46,8 @@ of the definition. A contact is defined in section 1.
    alone. The maximal passage by t and the subsequent peak on y
    together cost strictly less than j. See section 4.
 
-These are necessary cases. None has been proved impossible in
-general. An example of one alone would not imply positive gain.
+These are necessary cases. The subsequent [ordinary exclusion](regular.md)
+settles the first two under the stated minimality assumptions. An example of one alone would not imply positive gain.
 [ThreeTests](SingleLinked1215Corner.lean) states the missing exclusions.
 The implication to closed β without η uses [C085's filter](../../formal/FrontierResearch/SingleRightFilter.lean).
 

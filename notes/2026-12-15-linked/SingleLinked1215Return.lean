@@ -8,7 +8,7 @@ open SingleTimeBase SingleRightForm SingleRightTrack
 variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
 
 
-theorem noPreparedZeros (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem noPreparedZeros (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (lt : i+j<N) (f : Pass rule y (Q y) e s i) (g : Pass rule y y s r j)
     (l₁ : e.length=s.length) (l₂ : s.length=r.length) (act : On rule y r m)
     (live : Live rule x) (prep : Shrink rule y (R (.u ⋄ x))) : False := by
@@ -20,7 +20,7 @@ theorem noPreparedZeros (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contac
   exact noSelfA no free quiet live (by omega) self ((length u).symm.trans (l₂.trans (length v)))
     a clock ⟨_,_,.right front q⟩
 
-theorem forcedFirst (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem forcedFirst (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (lt : i<N) (u : EvenWalk y e s i) (act : On rule y s m)
     (live : Live rule x) (prep : Shrink rule y (R (.u ⋄ x))) :
     ∃ l j k, j+k=i ∧ Pass rule y (Q y) e l j ∧ e.length=l.length+1 ∧
@@ -38,11 +38,11 @@ structure Reversal (a x : Raw) (s : List Raw) (k : Nat) : Prop where
   path : Path rule (Q x) (R (a ⋄ x))
   high : ∃ l j m, j≤k ∧ Peak (Q (a ⋄ x)) (Q x) s l j ∧ On rule (Q (a ⋄ x)) l m
 
-theorem reversal (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem reversal (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (h : Pivot a b x s r k m) (clock : ahead x x) (live : Live rule (R x))
     (le : k<N) : Reversal a x s k := by
   obtain ⟨_,_,_,_,_,cost,pos,bound,_,_,g,len,f,w⟩ := h.parts
-  obtain ⟨_,_,_,_,price,path,u,act⟩ := pivotLanding no free quiet h clock live (by omega) g len w
+  obtain ⟨_,_,_,_,price,path,u,act⟩ := pivotLanding no free quiet h clock live le (by omega) g len w
   have step := prepareR (pack path)
   have active : Live rule x := ⟨_,_,h.active⟩
   rcases liftDouble no free (by omega) w u act step with
@@ -89,7 +89,7 @@ theorem crossingInner (no : ¬Earn N) (free : ¬Encounter N)
     have top := (peaks no free).1 (by omega) f (along h a₀) (by omega)
     exact (free ⟨_,_,_,_,_,_,_,_,by omega,w,.step fire top,along h a₀⟩).elim
 
-theorem crossSelf (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem crossSelf (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (le : i+(j+k)<N) (h : DoubleZero x e l s r i j k m) (p : Pivot a b x s r k m)
     (live : Live rule a) :
     Reversal a x s k ∧ Crossing x (Q x) N ∧ Crossing a (Q x) N := by

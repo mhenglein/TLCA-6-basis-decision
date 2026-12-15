@@ -49,27 +49,28 @@ theorem noModelU {qList : List Raw} (no : ¬Earn N) (free : ¬Encounter N) (le :
   obtain ⟨_,_,_,_,cost,h,d⟩ := bandPeak lower a
   exact noUpperU no free (by omega) pass len head h d (notPlainR un (live a))
 
-def BandInduction (N : Nat) :=
-  ∀ {t p v w : Raw} {l e s r : List Raw} {i j m : Nat}, i+j<N →
+def BandInduction (t : Raw) (N : Nat) :=
+  ∀ {p v w : Raw} {l e s r : List Raw} {i j m : Nat}, i+j<N →
     Pass rule p v (l++w::e) s i → (l++w::e).length=s.length →
     Band t r v l s j → On rule t r m → Wall t w →
-    ¬Fence t (stack (p ⋄ v) l ⋄ w) 0 →
+    ¬Fence t (stack (p ⋄ v) l ⋄ w) 0 → After rule (R t) (stack (p ⋄ v) l ⋄ w) →
     Landing t (stack (p ⋄ v) l ⋄ w) e r (i+j) m
 
 theorem atTwo {o : List Raw} (no : ¬Earn N) (free : ¬Encounter N) (le : i+j+k≤N)
-    (next : BandInduction (i+j+k))
+    (next : BandInduction t (i+j+k))
     (u : Pass rule .u v (R y::w::e) s i) (eq : (R y::w::e).length=s.length)
     (v' : Peak y v s o j) (model : Model v y s o j) (g : Band t r y [] o k)
     (d : On rule t r m) (wall : Wall t w)
     (clear : ¬Fence t (.u ⋄ v ⋄ R y ⋄ w) 0) :
-    Landing t (.u ⋄ v ⋄ R y ⋄ w) e r (i+j+k) m := by
+    After rule (R t) (.u ⋄ v ⋄ R y ⋄ w) → Landing t (.u ⋄ v ⋄ R y ⋄ w) e r (i+j+k) m := by
+  intro fast
   obtain ⟨_,_,rfl,rfl,f,len⟩ := bareNeutral u eq
   obtain ⟨_,_,op,path,c,h⟩ := model
   rcases op with rfl|rfl
   · cases passesK h
     have lower := preBand no free (by omega) v' (pathStem path) g d
     have ans := next (l:=[]) (by omega) f len lower d (Wall.arg wall)
-      (fun bad => clear (.pre fire bad))
+      (fun bad => clear (.pre fire bad)) (quickStep fast fire)
     rw [Nat.add_right_comm _ 1,Nat.add_right_comm _ 1,Nat.add_assoc _ j]
     exact oneLanding fire ans
   have block : Wall t (v ⋄ w) := pathWall (SingleSuffix.left path w) (.u wall)
@@ -104,18 +105,19 @@ theorem atThree {o b' : List Raw} {a' : Nat}
   exact (noModelU no free (by omega) h (by omega) head g d).elim
 
 theorem bareBand (no : ¬Earn N) (free : ¬Encounter N) (le : i+j<N)
-    (next : BandInduction (i+j))
+    (next : BandInduction t (i+j))
     (u : Pass rule .u v (l++w::e) s i) (eq : (l++w::e).length=s.length)
     (g : Band t r v l s j) (d : On rule t r m)
     (wall : Wall t w) (clear : ¬Fence t (stack (.u ⋄ v) l ⋄ w) 0) :
-    Landing t (stack (.u ⋄ v) l ⋄ w) e r (i+j) m := by
+    After rule (R t) (stack (.u ⋄ v) l ⋄ w) → Landing t (stack (.u ⋄ v) l ⋄ w) e r (i+j) m := by
+  intro fast
   cases g with
   | one => exact (clear (.base (.u wall))).elim
   | add v' model upper =>
     rw [← Nat.add_assoc] at le next ⊢
     cases upper with
     | one h d' =>
-      exact atTwo no free (by omega) next u eq v' model (.one h d') d wall clear
+      exact atTwo no free (by omega) next u eq v' model (.one h d') d wall clear fast
     | add head m' g =>
       exact atThree no free (by omega) u eq v' model head m' g d wall clear
 

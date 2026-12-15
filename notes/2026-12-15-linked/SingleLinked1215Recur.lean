@@ -31,9 +31,19 @@ theorem noBack (h : Pivot a b x s r k m) (clock : ahead x x)
 
 /-- In both types of pivot the neutral pass must land at R(v), with
 v reducing to U x. The end of the fold can still depend on the list. -/
-theorem pivotLanding (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem pivotCalm (quiet : Shield N) (le : k<N) (h : Pivot a b x s r k m)
+    (clock : ahead x x) (live : Live rule (R x)) : Calm x N := by
+  obtain ⟨_,_,i,j,_,cost,_,_,f,top,g,len,_⟩ := h.parts
+  have head := h.head
+  have self : Pass rule x x s r (i+(j+0)+1) := by
+    rw [head] at f g ⊢
+    exact .two (.left (.right f (.right g .here)))
+  intro _ _ _ _ _ _ _ lt w v
+  exact quiet (by omega) self (top.trans len) h.active clock live lt w v
+
+theorem pivotLanding (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (h : Pivot a b x s r k m) (clock : ahead x x) (live : Live rule (R x))
-    (le : n<N) (u : Pass rule a x l r n) (len : l.length=r.length)
+    (price : k<N) (le : n<N) (u : Pass rule a x l r n) (len : l.length=r.length)
     (w : EvenWalk (a ⋄ x) e l i) :
     ∃ v o d c, d+c=n ∧ Path rule v (.u ⋄ x) ∧ Fold (R v) (a ⋄ x) l o d ∧
       On rule (R v) o (c+m) := by
@@ -47,7 +57,8 @@ theorem pivotLanding (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N
   · obtain ⟨_,_,_,_,p,q⟩ := downstream g w
     obtain ⟨_,_,a'⟩ := shortAct (same _ _) act q
     exact (unaryNoWalk p a' (.inr .done)).elim
-  rcases bandFromLoss no free quiet le lv loss (.inr safe) h.active with
+  rcases bandFromLoss no free (pivotCalm quiet price h clock live) le lv loss
+      (.inr safe) h.active (weaken h.before) with
     v|⟨_,_,_,_,cost,path,g,z⟩
   · exact (noBack h clock v .done).elim
   rcases path with d|d

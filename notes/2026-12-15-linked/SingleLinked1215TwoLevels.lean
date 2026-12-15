@@ -56,7 +56,7 @@ theorem pivotClock (no : ¬Earn N) (le : j≤N)
 
 /-- Only the cost k of the neutral self pass has to decrease.
 Its incoming comparison and the liveness of the triple are kept. -/
-theorem noSelfA (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem noSelfA (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (live : Live rule a) (le : k<N)
     (self : Pass rule (R (.u ⋄ a)) (R (.u ⋄ a)) s r k)
     (right : s.length=r.length) (actX : On rule (R (.u ⋄ a)) r m)
@@ -69,7 +69,7 @@ theorem noSelfA (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
     apply twoLevels no free (by omega) f (by rw [List.length_cons,top]) (.right g actX) live
     intro _ _ _ _ cheap outer inner
     obtain ⟨_,_,_,_,price,path,u,act⟩ :=
-      pivotLanding no free quiet p clk lv (by omega) g len inner
+      pivotLanding no free quiet p clk lv le (by omega) g len inner
     have step := prepareR (pack path)
     rcases liftDouble no free (by omega) inner u act step with
       head|⟨_,_,_,_,_,_,_,_,bound,_,dbl⟩
@@ -80,13 +80,13 @@ theorem noSelfA (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
     obtain ⟨c,v⟩ := pivotClock no (by omega) dbl
     exact ih _ (by omega) ⟨_,_,actX⟩ (by omega) dbl.second dbl.right dbl.act c v
 
-theorem noUnarySquare (no : ¬Earn N) (free : ¬Encounter N) (quiet : ¬Contact N)
+theorem noUnarySquare (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (live : Live rule a) (le : i+(j+k)<N)
     (h : DoubleZero (R (.u ⋄ a)) e l s r i j k m) : False := by
   obtain ⟨clk,lv⟩ := pivotClock no (by omega) h
   exact noSelfA no free quiet live (by omega) h.second h.right h.act clk lv
 
-theorem notFlat (h : Flat t e s r i j m k) (quiet : ¬Contact (i+j)) : False := by
+theorem notFlat (h : Flat t e s r i j m k) (quiet : Shield (i+j)) : False := by
   obtain ⟨_,_,_,_,_,_,_,_,lt,d,_⟩ := turnFlat h quiet
   exact noUnarySquare h.least h.earlier quiet ⟨_,_,h.act⟩ lt d
 
