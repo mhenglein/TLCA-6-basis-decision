@@ -1071,7 +1071,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Can the linked passes for one trailing right triple have positive total gain? Decide the general gain test and the earlier repeats beyond literal words.",
+      "next_step": "Decide the general gain test and the earlier repeats beyond literal words.",
       "depends_on": [
         "C035",
         "C036",
@@ -1129,7 +1129,8 @@
         "C091",
         "C092",
         "C093",
-        "C094"
+        "C094",
+        "C095"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -2485,7 +2486,7 @@
       "status": "established",
       "path": "research/claims/C076.md",
       "owner": "",
-      "next_step": "Decide the other three-leaf association and test the limits of a uniform return.",
+      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
       "depends_on": [
         "C049",
         "C052",
@@ -2610,7 +2611,7 @@
       "status": "established",
       "path": "research/claims/C080.md",
       "owner": "",
-      "next_step": "Decide the right triple by constructing or excluding one depth-two projection.",
+      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
       "depends_on": [
         "C041",
         "C042",
@@ -2641,7 +2642,7 @@
       "status": "established",
       "path": "research/claims/C081.md",
       "owner": "",
-      "next_step": "Can a single right triple ever give a gain of two?",
+      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
       "depends_on": [
         "C049",
         "C078",
@@ -2697,7 +2698,7 @@
       "status": "established",
       "path": "research/claims/C083.md",
       "owner": "",
-      "next_step": "Test one right triple with the linked passes in C085.",
+      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
       "depends_on": [
         "C078",
         "C079"
@@ -2756,7 +2757,7 @@
       "status": "established",
       "path": "research/claims/C085.md",
       "owner": "",
-      "next_step": "Can the linked passes have strictly positive total gain?",
+      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
       "depends_on": [
         "C079",
         "C080",
@@ -3027,6 +3028,37 @@
       ],
       "reviews": [
         "reviews/2026-12-14-single.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "One right triple has exact net gain one and completes the four-copy classification",
+      "status": "established",
+      "path": "research/claims/C095.md",
+      "owner": "",
+      "next_step": "Decide the general gain test and the earlier repeats beyond literal words.",
+      "depends_on": [
+        "C054",
+        "C076",
+        "C080",
+        "C083",
+        "C085"
+      ],
+      "evidence": [
+        "notes/2026-12-15-linked/answer.md",
+        "notes/2026-12-15-linked/net.md",
+        "notes/2026-12-15-linked/census.md",
+        "notes/2026-12-15-linked/verify.py",
+        "results/linked-axioms.txt",
+        "results/linked-census.tsv",
+        "formal/FrontierResearch/SingleLinked1215Conclusion.lean",
+        "formal/FrontierResearch/SingleLinked1215Tally.lean",
+        "formal/FrontierResearch/SingleLinked1215Net.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-linked-soft.md",
+        "reviews/2026-12-15-linked-census.md",
+        "reviews/2026-12-15-linked-net.md"
       ]
     }
   ]

@@ -19,7 +19,9 @@ With Lean 4.33.1 and Python 3.12 available, run from the repository root
 python3.12 scripts/check_formal.py
 ```
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs `leanchecker --fresh AxiomAudit` on the combined imports. The [3,915 audited declarations](../results/single-axioms.txt) across 477 modules use subsets of `propext` and `Quot.sound`.
+The [linked-pass import](FrontierResearch/SingleLinked1215.lean) covers the [four-copy classification](FrontierResearch/SingleLinked1215Tally.lean) and [exact probe bound](FrontierResearch/SingleLinked1215Net.lean). Its [702 audited theorems](../results/linked-axioms.txt) extend the [earlier 3,915](../results/single-axioms.txt).
+
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs `leanchecker --fresh AxiomAudit` on the combined imports. The [4,617 audited declarations](audit.json) across 478 audit roots use subsets of `propext` and `Quot.sound`.
 
 For the strongest statements start with [Packed.with_K](FrontierResearch/Packed.lean#L80) and [Halting.iff_halts](FrontierResearch/Halting.lean#L51). See the [paper](../output/pdf/ternary.pdf) and [module guide](#why-three-arguments-suffice).
 

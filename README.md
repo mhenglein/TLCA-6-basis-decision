@@ -28,7 +28,7 @@ For **any** ternary rule with K, [one test suffices](notes/2026-12-14-single-uni
 
 With three copies of `x`, [six of 280 bodies work](notes/2026-12-14-single-arity.md). The last exclusion, `b (t x) (x x)`, can remove at most one net operand on the way to a fresh head. Changing that last block to `S[x] x` for **any** nonleaf tree S on x [gives a basis](notes/2026-12-14-single-reuse.md). For example `b (t x) ((x x) x)` works.
 
-With four copies of `x`, [22 bodies work and 1,237 fail](notes/2026-12-14-single-fourth.md). Only `b (t x) (x (x x))` remains **open** among the 1,260.
+With four copies of `x` and one each of `t` and `b`, [22 bodies work and 1,238 fail](notes/2026-12-15-linked/census.md). The grouping matters. The [last case](notes/2026-12-15-linked/answer.md), `b (t x) (x (x x))`, cannot express `λf x y.f` with K. The [Lean proof](formal/FrontierResearch/SingleLinked1215Net.lean) gives an exact bound on how many inputs a program can discard.
 
 For arbitrarily many copies of `x`, [one criterion covers every shape](notes/2026-12-14-single-threshold.md). After the syntactic checks, a rule with `r` trailing blocks works exactly when some closed program reaches its marked input with more than `r` net operands removed. Whether that search can be bounded is open.
 
@@ -60,7 +60,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 3,915 declarations](results/single-axioms.txt) and replays 477 modules through Lean’s kernel. It uses no external Lean packages.
+This builds the proof, checks the [axioms of 4,617 declarations](formal/audit.json) and replays the combined proof through Lean’s kernel. It uses no external Lean packages. To cross-check the [1,260 verdicts](results/linked-census.tsv), run `python3.12 -B notes/2026-12-15-linked/verify.py`.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 

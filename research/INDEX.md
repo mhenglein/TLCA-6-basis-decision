@@ -314,7 +314,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C076: All nonempty equal-weight chains work, including every nonleaf factor with a final leaf](../research/claims/C076.md) (established)
   - Owner: unassigned
-  - Next: Decide the other three-leaf association and test the limits of a uniform return.
+  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
 
 - [C077: An exact inner-list threshold for square chains and right combs](../research/claims/C077.md) (established)
   - Owner: unassigned
@@ -330,11 +330,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C080: Four copies of the last slot reduce to the right triple](../research/claims/C080.md) (established)
   - Owner: unassigned
-  - Next: Decide the right triple by constructing or excluding one depth-two projection.
+  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
 
 - [C081: A single perfect tree after b (a z) always fails](../research/claims/C081.md) (established)
   - Owner: unassigned
-  - Next: Can a single right triple ever give a gain of two?
+  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
 
 - [C082: Two return equations give three families of bases with arbitrary terminal trees](../research/claims/C082.md) (established)
   - Owner: unassigned
@@ -342,7 +342,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C083: A clock exclusion for repeated terminal right triples](../research/claims/C083.md) (established)
   - Owner: unassigned
-  - Next: Test one right triple with the linked passes in C085.
+  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
 
 - [C084: Exclude a nonleaf first block under the perfect-tree cost bound](../research/claims/C084.md) (established)
   - Owner: unassigned
@@ -350,7 +350,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C085: A basis with one trailing right triple forces two linked passes](../research/claims/C085.md) (established)
   - Owner: unassigned
-  - Next: Can the linked passes have strictly positive total gain?
+  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
 
 - [C086: A leading leaf and a tall perfect or irregular block give a basis](../research/claims/C086.md) (established)
   - Owner: unassigned
@@ -387,6 +387,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C094: An active open pass gains two but its next return loses a layer](../research/claims/C094.md) (established)
   - Owner: unassigned
   - Next: Can a pure program realize the gain on a fresh variable with only inert extra operands?
+
+- [C095: One right triple has exact net gain one and completes the four-copy classification](../research/claims/C095.md) (established)
+  - Owner: unassigned
+  - Next: Decide the general gain test and the earlier repeats beyond literal words.
 
 ## Experiments
 
@@ -438,7 +442,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Can the linked passes for one trailing right triple have positive total gain? Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: Decide the general gain test and the earlier repeats beyond literal words.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
