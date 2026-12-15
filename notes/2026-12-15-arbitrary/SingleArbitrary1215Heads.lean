@@ -37,7 +37,7 @@ theorem cycle (shape : Shape c) (u : Path c p .u)
     obtain ⟨j,le,o⟩ := shorten (onStack u (v::p::b::a::l::e)) g
     exact ih j (Nat.lt_succ_of_le le) (a := v) (z := b) (e := a::l::e) o
 
-/-- Below the minimum, the only possible receiver of a bare input is
+/-- At or below the minimum, the only possible receiver of a bare input is
 K with one further argument, or U with at least two further arguments. -/
 theorem receiver (shape : Shape c) (zX : Path c z X)
     (low : ∀ j, j < m → ¬ Entry c j)
@@ -62,22 +62,34 @@ theorem receiver (shape : Shape c) (zX : Path c z X)
       contradiction
     | two a => exact (low n le ⟨_,_,_,_,zX,a⟩).elim
 
+/-- The full receiver lemma. In the U case the next argument cannot
+itself return bare U, even with an arbitrary remaining suffix. -/
+theorem receiverStrong (shape : Shape c) (zX : Path c z X)
+    (low : ∀ j, j < m → ¬ Entry c j)
+    (pass : Pass c p z e [] n) (le : n ≤ m) :
+    (Path c p .k ∧ e.length = 1) ∨
+    (Path c p .u ∧ ∃ b x r, e = b::x::r ∧ ¬ Path c b .u) := by
+  rcases receiver shape zX low pass le with h | ⟨u,b,x,r,rfl⟩
+  · exact .inl h
+  refine .inr ⟨u,b,x,r,rfl,?_⟩
+  intro bu
+  obtain ⟨_,t⟩ := count (chain (passPath pass) zX)
+  obtain ⟨_,_,y⟩ := shorten (onStack u (z::b::x::r)) t
+  exact cycle (a := z) (z := x) (e := r) shape bu y
+
 theorem oneTest (shape : Shape c) (zX : Path c z X)
     (low : ∀ j, j < m → ¬ Entry c j)
     (pass : Pass c p z (q::e) [] n) (loop : Path c p .u → Path c q .u)
     (le : n ≤ m) : Path c p .k := by
-  rcases receiver shape zX low pass le with a|⟨u,b,x,r,l⟩
-  · exact a.1
+  rcases receiverStrong shape zX low pass le with h | ⟨u,b,x,r,l,stop⟩
+  · exact h.1
   cases l
-  have h := chain (passPath pass) zX
-  obtain ⟨_,t⟩ := count h
-  obtain ⟨_,_,y⟩ := shorten (onStack u (z::q::x::r)) t
-  exact (cycle (a := z) (z := x) (e := r) shape (loop u) y).elim
+  exact (stop (loop u)).elim
 
 theorem twoTest (shape : Shape c) (zX : Path c z X)
     (low : ∀ j, j < m → ¬ Entry c j)
     (pass : Pass c p z (a::b::e) [] n) (le : n ≤ m) : Path c p .u := by
-  rcases receiver shape zX low pass le with ⟨_,l⟩ | h
+  rcases receiverStrong shape zX low pass le with ⟨_,l⟩ | h
   · simp at l
   exact h.1
 

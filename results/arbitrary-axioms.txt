@@ -10,6 +10,7 @@
 'FrontierResearch.SingleArbitrary1215.shorten' does not depend on any axioms
 'FrontierResearch.SingleArbitrary1215.cycle' does not depend on any axioms
 'FrontierResearch.SingleArbitrary1215.receiver' depends on axioms: [propext]
+'FrontierResearch.SingleArbitrary1215.receiverStrong' depends on axioms: [propext]
 'FrontierResearch.SingleArbitrary1215.oneTest' depends on axioms: [propext]
 'FrontierResearch.SingleArbitrary1215.twoTest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrontierResearch.SingleArbitrary1215.noEntry' depends on axioms: [propext]
