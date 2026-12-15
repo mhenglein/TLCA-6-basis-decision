@@ -1,7 +1,7 @@
 import SingleArbitrary1215Walk
 
-/-! The second child is t again. Giving a bare U to the test p z p
-therefore prevents any terminating head computation. -/
+/-! The second child is t again. When p and q both reach bare U,
+the saturated head calls arising from p z q can never return X. -/
 namespace FrontierResearch.SingleArbitrary1215
 open SingleTrace SingleExtract SingleFollow
 open TriadRows (Row kr gr hole)

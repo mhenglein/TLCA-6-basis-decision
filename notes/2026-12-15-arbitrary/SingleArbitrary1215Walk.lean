@@ -75,8 +75,11 @@ theorem entryFromLast (h : Pass c p X [] [] n) : ∃ i, Entry c i := by
     | step _ v => exact ih v
     | two a => exact ⟨n,_,_,X,[],.done,a⟩
 
-theorem entryExists (h : Complete (basis c)) : ∃ i, Entry c i := by
-  obtain ⟨p,oldp,v⟩ := identity h
+/-- Even an arbitrary pre-existing name may occur in the test tree. -/
+def Returns (c : Row) := ∃ p, old p ∧ Path c (p ⋄ X) X
+
+theorem entryExists (h : Returns c) : ∃ i, Entry c i := by
+  obtain ⟨p,oldp,v⟩ := h
   obtain ⟨l,n,g,u⟩ := SingleFollowHead.extract (p := p) (e := []) (r := []) v oldp (nil _)
   cases List.length_eq_zero_iff.mp u
   exact entryFromLast g

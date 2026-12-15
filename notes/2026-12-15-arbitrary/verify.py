@@ -13,7 +13,7 @@ import samples
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FORMAL = ROOT / "formal"
-TARGET = "SingleArbitrary1215Examples"
+TARGET = "SingleArbitrary1215OneTarget"
 
 
 def run(*cmd, out):

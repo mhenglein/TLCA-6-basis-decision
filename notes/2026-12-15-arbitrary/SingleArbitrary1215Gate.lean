@@ -73,7 +73,7 @@ theorem exitEmpty (hz : Path c z X) (v : Walk c a b z f thd e [] n)
 theorem forceAll {k g h y : Row} (shape : Shape c)
     (hk : SingleStack.absent k) (hg : SingleStack.absent g)
     (hh : SingleStack.absent h) (hy : SingleStack.absent y)
-    (inside : Covers (protect k g h y) c) (ok : Complete (basis c)) :
+    (inside : Covers (protect k g h y) c) (ok : Returns c) :
     ∃ a t z, Path c (run a t z k) .k ∧ Path c (run a t z g) .u ∧ Path c (run a t z y) .k := by
   apply leastEntry (entryExists ok)
   rintro N low ⟨a,t,z,e,zX,view⟩

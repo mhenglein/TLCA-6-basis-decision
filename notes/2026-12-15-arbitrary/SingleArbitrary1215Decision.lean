@@ -12,8 +12,8 @@ open Turing (TM Correct)
 open SinglePayload (hits)
 open SingleFollow (fst snd thd)
 
-/-- Any two distinct slots are singletons. The other may also occur
-zero or one time. -/
+/-- Two distinct slots occur once each. The third slot may occur
+any number of times, including zero and one. -/
 def twoSingletons (d : Body 3) : Prop :=
   ∃ i j, i ≠ j ∧ hits i d = 1 ∧ hits j d = 1
 

@@ -86,7 +86,7 @@ theorem lockCovers (m : CL) : Covers (lock m) (body m) := by
     (coverFree (r := instruction Body.fork gr) _ rfl)) (.prev _))
     (coverFree (r := field Body.fork gr) _ rfl)
 
-theorem readback {m : CL} (h : Complete (input m)) :
+theorem readback {m : CL} (h : Returns (body m)) :
     ∃ a t z : Raw, Path (body m) (run a t z kRow) .k ∧
       Path (body m) (run a t z gRow) .u ∧ Path (body m) (run a t z (pRow m)) .k := by
   have hp : absent (pRow m) :=

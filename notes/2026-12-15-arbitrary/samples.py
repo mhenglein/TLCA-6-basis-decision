@@ -114,3 +114,7 @@ def check(report):
     require(head(c.ap(first, "f", "x", "y")) == ("x", []), "K K behavior")
     require(head(c.ap(last, "f", "x")) == ("x", []), "zero behavior")
     print("indices 0 and 42 pass the SK observations")
+    outside = c.ap("a", "x", ("t", "t"))
+    require(leaves(outside) == {"a": 1, "t": 2, "x": 1}, "outside shape")
+    c.Evaluator(outside).check(c.ap("U", "K", "K", "X"), "X", "outside identity")
+    print("outside pair passes the identity observation")

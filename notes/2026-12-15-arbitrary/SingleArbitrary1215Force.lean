@@ -11,7 +11,7 @@ open T Parallel Head
 open HaltCost (Strict)
 variable {n : Nat} {m : CL} {g a b d p q s t x y : T n}
 
-theorem forced (h : Complete (input m)) :
+theorem forcedByReturn (h : Returns (body m)) :
     Conv (test T.ap k (ruleTerm m 2) m) k := by
   obtain ⟨a,t,z,v,w,p⟩ := readback h
   have a₀ := rawMap (body m) a t z
@@ -20,5 +20,9 @@ theorem forced (h : Complete (input m)) :
     a₀.program (k := kRow) (g := gRow) (rawPath v) (rawPath w) m
   have q := e.trans (pickU (acts m 2) _ _)
   exact (Cancel.steps_conv q).symm.trans (Cancel.steps_conv (rawPath p))
+
+theorem forced (h : Complete (input m)) :
+    Conv (test T.ap k (ruleTerm m 2) m) k :=
+  forcedByReturn (SingleTrace.identity h)
 
 end FrontierResearch.SingleArbitrary1215
