@@ -111,13 +111,15 @@ def check(out):
     sources = {}
     shared = shared_sources(out)
     collect(TARGET, sources, shared)
+
     def relative(path):
         if shared == path.parent:
             return SHARED + "/" + path.name
         return str(path.relative_to(ROOT))
+
     digests = "".join(
         f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {relative(path)}\n"
-        for _, path in sorted(sources.values()))
+        for _, path in sorted(sources.values(), key=lambda item: relative(item[1])))
     print("Lean manifest SHA256:", hashlib.sha256(digests.encode()).hexdigest(), flush=True)
     expected = (ROOT / "results/slot-first-manifest.txt").read_text()
     if digests != expected:
