@@ -49,7 +49,7 @@ Given a proper combinator $U$ of arity six, it is undecidable whether $\{K,U\}$ 
 
 Statman's problem sheet~\cite{tlca} asks about an arbitrary finite set of proper combinators and leaves equality implicit. We use the closed $\beta$ convention in its cited text, Barendregt~\cite[\S8.1 and Exercise~8.5.15]{bar}. Broda and Damas~\cite[Corollaries~3.8 and~4.5, pp.~601 and~603]{bd}
 decide the linear and affine cases with their corresponding restricted targets.
-See the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/main/sources/README.md}{source notes}.
+See the \href{https://github.com/mhenglein/TLCA-6-basis-decision/blob/646f323255eb6c4f600c89e67f40d0a44353dc18/sources/README.md}{source notes}.
 
 A proper rule is $\lambda x_1\ldots x_n.M$ with $M$ a finite nonempty binary application tree over the bound names. A single variable leaf is allowed. Names may repeat or be absent. Applications associate to the left. A basis represents every closed pure lambda term by an application tree on its rules, up to $\beta$-conversion. This includes terms without normal forms. We identify bound names up to renaming and use no $\eta$ rule. As usual it suffices to represent $K\,x\,y=x$ and $S\,a\,b\,x=a\,x\,(b\,x)$ by bracket abstraction.
 
