@@ -1,0 +1,1186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Basis undecidability when only the last argument repeats},pdfauthor={Marcus Henglein}}
+\newcommand{\be}{=_{\beta}}
+\newcommand{\red}{\longrightarrow_\beta^*}
+\newcommand{\wh}{\longrightarrow_{\mathrm h}^*}
+\newcommand{\strict}{\mathrel{\rightsquigarrow}}
+\newcommand{\cl}{\mathrm{CL}}
+\newcommand{\code}[1]{[\![#1]\!]}
+\newcommand{\step}{\operatorname{step}}
+\newcommand{\test}{\operatorname{test}}
+\newcommand{\sel}{\operatorname{sel}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-6-basis-decision}
+\newcommand{\prior}{3b14b307e956203768a62b7fb1761f28ea984400}
+\newcommand{\rev}{6abaae5d372d95dd5a60f8e6d36f4a558253648d}
+\newcommand{\prooflink}[3]{\href{\repo/blob/\rev/notes/2026-12-15-last/Last1215#1.lean\#L#3}{\texttt{#2}}}
+\title{Basis undecidability when only the last argument repeats}
+\author{Marcus Henglein}
+\date{15 December 2026}
+\newcommand{\sq}[1]{\sigma(#1)}
+\newcommand{\job}{\operatorname{job}}
+\newcommand{\dep}{\operatorname{depth}}
+\newcommand{\call}{\operatorname{call}}
+\newcommand{\len}[1]{\lvert#1\rvert}
+\newcommand{\pref}[2]{#1\langle#2\rangle}
+\newcommand{\tar}{\lambda a b c.a}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a proper rule $U=\lambda a b z.M$ in which $a,b$ occur
+once each, it is undecidable whether $K=\lambda a b.a$ and $U$
+represent all closed untyped lambda terms up to $\beta$-conversion.
+In the reduction every pair represents the identity. Representing
+the single closed projection $\tar$ already detects halting.
+To prove the negative direction we trace a selected input through
+head reduction. If the closed test fails, the path to that input
+can remove at most one pending argument. In the other
+direction a successful execution supplies a closed abstraction
+construction. The proof also gives a fixed family for which a
+unary repetition count is enough for undecidability.
+\end{abstract}
+
+\section{The question}
+
+A \emph{proper rule} binds distinct variables in front of a
+nonempty finite binary application tree over those variables.
+Parameters may be absent or repeated. A set \emph{represents}
+a lambda term if some nonempty application tree over its rules
+is $\beta$-convertible to that term. A \emph{basis} represents
+every closed pure untyped lambda term, with or without a normal
+form. Conversion allows renaming of bound variables, capture-free
+substitution and reduction under binders. We do not use $\eta$.
+Application associates to the left.
+
+\begin{theorem}\label{t:main}
+There is an effective sequence $U_i=\lambda a b z.M_i$, $i\in\N$,
+of proper rules with multiplicities
+\[
+                   (1,\ 1,\ 14\,990\,649+35\,033i).
+\]
+For every $i$ the pair $\{K,U_i\}$ represents $\lambda x.x$.
+It represents $\tar$ exactly when it is a basis. From a
+deterministic Turing machine and a binary input one can compute
+an index for which these equivalent properties hold exactly when
+the machine halts. Neither property is decidable from the pair,
+the unary index or the unary number of occurrences of $z$.
+\end{theorem}
+
+This answers the last-position restriction even if a decider is
+required to be correct only when $z$ occurs at least twice. It
+also applies when counts zero and one are permitted.
+For every fixed $d\ge2$, the same undecidability holds for
+representing $\lambda f x_1\ldots x_d.f$. For every fixed integer
+$j\ge1$ it is undecidable whether a closed probe can gain more
+than $j$ operands in the sense of \cref{s:net}. These
+conclusions follow from \cref{t:net} and the same reduction.
+The unary question specifies a member of this sequence. It makes no assertion
+that all bodies of the same size give the same answer.
+
+For zero or one occurrence the answer to the basis question is
+always no. In this case each binder in either rule binds at most
+one occurrence. Applications preserve this property, as does a
+$\beta$-contraction since substitution copies its argument at most
+once. A representative of the normal form $\lambda x.x\,x$ would
+reduce to it by confluence, which is impossible.
+
+Statman's basis problem~\cite{tlca} asks about arbitrary finite
+sets of proper rules. The sheet leaves equality implicit.
+We follow the convention in the text it cites
+\cite[Prop.~3.2.1, Def.~8.1.1 and Ex.~8.5.15]{bar}.
+There a basis generates the closed terms under application and
+the equation theory is ordinary $\beta$-conversion. Thus an
+equation valid only after supplying fresh arguments would leave
+a proof obligation. We discharge it by exposing a lambda wherever
+we need to abstract.
+The sheet attributes undecidability for normal
+rules allowing inner abstractions to Statman \cite[Thm.~4]{stat}. Broda and Damas \cite[Cors.~3.8 and 4.5]{bd}
+treat the corresponding linear and affine calculi. Our input
+contains both erasure and copying. The middle-position construction
+\cite{middle} uses failure to represent the identity. Here that
+test would accept every input.
+
+\subsection{Why a different target works}
+
+Our rule has the form
+\begin{equation}\label{eq:shell}
+ U\,a\,b\,z\red b\,(a\,z)\,R[z]\,\sq z,\qquad \sq z=z\,z ,
+\end{equation}
+where $R$ contains only $z$ and applications. The term $U\,K\,K$
+exposes a lambda and its body reduces to its bound variable.
+For a representative $r$ of $\tar$, however, the computation
+$r\,X\,F\,F$ must return bare $X$ for distinct inert names $X,F$.
+It must therefore consume two pending operands on the way to the
+selected $X$. Our choice of $R$ prevents this unless an embedded
+program succeeds. We prove this restriction for all trees $r$,
+then construct a basis in the successful case. In particular
+nothing in the proof infers a closed projection just from a
+favorable count of operands.
+
+\section{The body and its test}\label{s:gate}
+
+The following syntax uses finite macros. For an operator $r$
+write $r^0(y)=y$ and $r^{j+1}(y)=r(r^j(y))$. Put $[j]y=k^j(y)$,
+$\tau_j=[j]k$. Within $R$ define
+\[
+ k=z\,z,\qquad V(x)=x\,\tau_2,\qquad g=V(V(z))\,k .
+\]
+We will give a switch $J=J(k,g,z)$ and a test $p=\test_m(k,g)$
+for a closed $S,K$ program $m$ in \cref{s:records,s:program}.
+The symbols $k,g$ in those expressions are formal parameters,
+so no rule constant appears in $R$. Let $H$ be even and at least
+the depths of the expanded $J,p$, with leaves of depth zero.
+Set $Y_0=z$. In each of five successive stages put
+\begin{equation}\label{eq:layer}
+ v=[6]Y_j,\qquad A=g\,v\,\tau_3\,k,\qquad
+ B=g\,v\,k\,k,\qquad Y_{j+1}=A\,(A\,B).
+\end{equation}
+Define
+\begin{equation}\label{eq:gate}
+ R[z]=J\,\bigl(p^5([H]Y_5)\bigr)
+        \underbrace{k\cdots k}_{H+32}.
+\end{equation}
+The right-hand sides of \eqref{eq:shell} and \eqref{eq:gate}
+are literal syntax. In particular the five copies of $p$ are
+separate subtrees. At the actual $K,U$ define the closed test
+to be $\test_m(K,U)$. The proof has three steps.
+\begin{enumerate}
+\item A representative of $\tar$ forces $\test_m(K,U)\be K$.
+\item A reduction $\test_m(K,U)\red K$ yields a basis.
+\item An interpreter identifies conversion and reduction to $K$
+with acceptance of the source program.
+\end{enumerate}
+
+\section{How many arguments can a computation remove?}\label{s:bound}
+
+\subsection{Following one occurrence}
+
+Work on raw trees over $K,U,X,F$. Write $\wh$ for zero or more
+whole head steps, contracting the first saturated rule and keeping
+its suffix. A stack $e$ is a list of operands, next first. Write
+$r\,e$ for iterated application and $a:e$ for cons. Whole paths
+lift under addition of a suffix and are deterministic. If a tree
+is $\beta$-convertible to $X$ it reaches bare $X$ by whole steps.
+By confluence and standardization \cite[Chs.~3 and 13]{bar} its
+weak head reduction reaches $X$. Rule bodies contain no abstractions
+and an incomplete group of contractions cannot yield a name.
+
+We use the tracing convention of \cite[Sec.~2]{middle}.
+Fix the entire body $M$. If $D$ is a fragment and
+$\rho=(a,b,z)$ a triple of raw inputs, write $D^\rho$ for the
+tree obtained by filling its three slots simultaneously.
+No distinctness, closure or termination of these inputs is assumed.
+
+\begin{definition}\label{d:traces}
+The following are the least relations given by the rules below.
+Their superscript $n$ is a natural number counting whole steps.
+\begin{itemize}
+\item A \emph{pass} $P^n(f,t;e,r)$ follows the displayed operand
+in $f\,t\,e$ to $t\,r$. If $f$ takes one whole step to $f'$
+and $P^n(f',t;e,r)$ holds, infer $P^{n+1}(f,t;e,r)$.
+The remaining rules are the rows below. The $K$ row has cost
+one. Each $U$ row adds one to the cost of a walk in $M$ with
+the indicated triple, slot and stacks.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$f$ & $e$ & Input triple & Continuation\\
+\midrule
+$K$ & $d:r$ & --- & return $t\,r$\\
+$U$ & $b:z:s$ & $t,b,z$ & walk to slot 1 from $s$ to $r$\\
+$U\,a$ & $z:s$ & $a,t,z$ & walk to slot 2 from $s$ to $r$\\
+$U\,a\,b$ & $s$ & $a,b,t$ & walk to slot 3 from $s$ to $r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item A \emph{walk} $W^n_\rho(D,i;e,r)$ follows a leaf labelled
+$i$ in $D$. Write $x_i$ for the leaf of slot $i$. Its rules are
+\[
+ \frac{}{W^0_\rho(x_i,i;e,e)}\qquad
+ \frac{W^n_\rho(L,i;D^\rho:e,r)}{W^n_\rho(L\,D,i;e,r)}
+ \qquad
+ \frac{P^j(L^\rho,D^\rho;e,s)\quad W^n_\rho(D,i;s,r)}
+      {W^{j+n}_\rho(L\,D,i;e,r)} .
+\]
+Slot labels are read before substitution, even for equal inputs.
+\item An \emph{active trace} $T^n(a;e)$ follows an occurrence of
+$X$ inside the raw tree $a$ to the empty stack. Its rules are
+\[
+ \frac{}{T^0(X;[])}\qquad
+ \frac{T^n(a;b:e)}{T^n(a\,b;e)}\qquad
+ \frac{P^j(a,b;e,s)\quad T^n(b;s)}{T^{j+n}(a\,b;e)} .
+\]
+\end{itemize}
+A tree is \emph{live} if it has an active trace for some stack.
+Reaching $X$ from an operand of the stack does not suffice.
+\end{definition}
+
+Induction on these rules gives actual paths $f\,t\,e\wh t\,r$,
+$D^\rho\,e\wh \rho_i\,r$ and $a\,e\wh X$, respectively.
+The right rule first takes the path of the pass, then the path
+in its operand. The left rule only rewrites the list of operands.
+
+\begin{lemma}\label{l:trace}
+A tree $a$ reaches bare $X$ in $n$ whole head steps if and only
+if $T^n(a;[])$ holds. For a substituted tree, an active trace
+is exactly a walk followed by an active trace in the selected
+input, with costs adding. A head step in an active tree preserves
+activity with the same stack and lowers its cost by one.
+\end{lemma}
+\begin{proof}
+For every fragment there is a decomposition
+\[
+ T^n(D^\rho;e)\quad\Longleftrightarrow\quad
+ \exists\,i,r,j,l\quad
+    n=j+l,\quad W^j_\rho(D,i;e,r),\quad T^l(\rho_i;r).
+\]
+At a leaf take $j=0$. At an application the left trace rule
+amounts to the left walk rule on the same augmented stack. On
+the right, decompose the trace in the operand and attach the
+same pass to its walk. Both operations reverse and costs add.
+Thus a whole $U$ step can be prepended to
+an active trace by pushing the inputs after the selected one
+and using its pass row. For $K$ push the discarded operand
+and use the first row. For a step in an operator recurse there
+on a left choice, or prepend it to the pass on a right choice.
+Working backwards from bare $X$ adds one to the cost per step.
+The converse follows from the paths realized by the trace rules.
+
+For the final assertion reverse these decompositions. In a
+saturated call the rule symbol cannot itself be active. The trace
+must pass to an input using the corresponding row, since the
+shorter partial calls admit no head step. Remove the contraction
+and join the body walk to the trace in that input. For a step in
+an operator, a left choice uses induction and a right choice must
+start its pass with that same step by determinism. In every case
+exactly one step is removed.
+\end{proof}
+
+If $r$ represents $\tar$, the trace in $r\,X\,F\,F$ must use
+the only occurrence of $X$. It contains a pass through $r$ to
+$X$ from $[F,F]$ to the empty stack. Call the difference
+$\len e-\len r$ of initial and final stack lengths the
+\emph{gain} of a pass or walk. Here the required gain is two.
+
+\subsection{The induction on pass cost}
+
+Suppose that $\test_m(K,U)\not\be K$. Call an assignment
+\emph{ready} if $k\wh K$ and $g\wh U$ on it. At a ready assignment
+$p$ cannot reach bare $K$. Indeed interpreting the paths as ordinary
+reductions and reducing the copies of $k,g$ within $p$ would
+give $\test_m(K,U)\be K$. Only this conditional exclusion is used.
+
+\begin{lemma}\label{l:gain}
+Under this assumption every pass through $f$ to $t$ whose final
+$t$ is active with its final stack has gain at most one.
+Gain one implies $f\wh K$. At gain zero one of the following holds.
+\begin{enumerate}
+\item $f\wh U$.
+\item $f$ is not live and $f\,t\wh t$.
+\item $f\,t\wh K\,(t\,t)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use strong induction on the cost $N$ of the pass, simultaneously
+for all $f,t,e,r$ and all costs of the terminal active trace.
+Call a pass or walk \emph{qualifying} here if its own cost is
+strictly below $N$ and its selected input has an active trace
+at the final stack. This puts no bound on the cost of that trace.
+In the right walk rule, $j+n<N$ gives $j,n<N$. The subwalk and
+terminal trace concatenate to activate $D^\rho$ at $s$.
+Hence the pass of cost $j$ qualifies for induction. In the left
+rule the subwalk qualifies with unchanged cost.
+
+First a shorter pass through $t$ to $t$ must have negative gain.
+The operand $t$ is live. Thus gain one and the first two zero
+cases are impossible by \cref{l:trace} and the inactivity of the
+bare symbols. The remaining case gives $t\,t\wh K\,(t\,t)$.
+The tree $t\,t$ is live by the pass itself. Take its least
+activation cost over all stacks. The displayed path is nonempty,
+so \cref{l:trace} gives a cheaper activation of $K\,(t\,t)$.
+The left trace rule there would require a trace in bare $K$,
+which has no such rule. The right rule includes a trace in
+$t\,t$ at some stack, of cost no greater than that of the
+trace in $K\,(t\,t)$. This contradicts the minimum, even if the
+stack has changed.
+
+For the fixed assignment say that a fragment has bound $i$ if
+all its qualifying walks to $z$ have gain at most $i$.
+A leaf $z$ has bound zero. For bounds $i,j$ of $L,D$ respectively,
+\begin{equation}\label{eq:bound}
+ L\,D\quad\text{has bound}\quad \max(i-1,j+c)
+\end{equation}
+where $c$ bounds all qualifying passes through $L^\rho$ to $D^\rho$.
+In the left rule the subwalk starts with one extra operand,
+so $\len e+1-\len r\le i$. On the right,
+$\len e-\len s\le c$ and $\len s-\len r\le j$. By induction one
+may use $c=1$, or $c=0$ when $L^\rho$ cannot reach $K$.
+Every leaf has bound zero, vacuously for the first two slots.
+Since $\max(i-1,j+1)\le 1+\max(i,j)$, structural induction
+therefore gives depth as a bound for every fragment.
+For $k=z\,z$ take $c=-1$ by the self-pass argument to obtain
+bound $-1$. For $Y$ of bound $i\ge0$, one application of $k$
+therefore gives bound $\max(-2,i+c)$. Iteration with $c=1$
+gives bound $i+d$ on $[d]Y$, or $i$ using $c=0$ if $k$ cannot
+reach $K$. We suppress $\rho$ when describing these paths.
+
+We now check one stage of \eqref{eq:layer}. If $Y_j$ has bound
+$i\ge0$, the next bound is $i+6$ at a ready assignment and
+$i+5$ otherwise. Let $j'\le i+6$ be a nonnegative bound on $v$.
+Using depths $6,4$ for $g,\tau_3$ and bound $-1$ for $k$ gives
+the following bounds, including exits into the other subtrees.
+\begin{align*}
+ g\,v &: \max(5,j'+c)\le i+7, &
+ g\,v\,\tau_3 &: \max(i+6,5)=i+6,\\
+ A &: \max(i+5,0)=i+5, &
+ B &: \max(3,j'+c-2).
+\end{align*}
+Here $c$ is used at $g\,v$ only. The two applications of
+$k$ in $B$ change a bound $u$ twice to $\max(u-1,0)$.
+If $B$ has bound $b'$, then $A\,B$ has bound
+$\max(i+4,b'+1)$ and $A\,(A\,B)$ has bound
+$\max(i+5,b'+2)$.
+\begin{itemize}
+\item At a ready assignment, $g$ cannot reach $K$. Use $c=0$
+at $g\,v$, giving $B$ bound $i+4$ and the result $i+6$.
+\item If $k$ cannot reach $K$, take $j'=i$. This gives $B$
+bound at most $i+3$.
+\item Otherwise $k\wh K$ and, in the remaining nonready case,
+$g$ cannot reach $U$. If $A$ cannot reach $K$, take $c=0$
+in both applications headed by $A$. The general bound $i+5$
+on $B$ then gives $\max(i+4,i+5)=i+5$ at each fork.
+\item Finally suppose $A\wh K$ as well. Every relevant pass
+through $g$ to $v$ must have negative gain. Indeed gain one
+forces $g\wh K$ by induction. At gain zero we have already
+excluded $g\wh U$. Write $v_l=[l]Y_j$. For any operand $w$,
+$v_{l+1}\,w\wh v_l$ and $v_{l+1}\wh K\,v_l$.
+The remaining cases give the following incompatible paths.
+\begin{align*}
+ g\wh K &\quad\Longrightarrow\quad
+    A\wh v\,k\wh v_5\wh K\,v_4,\\
+ g\,v\wh v &\quad\Longrightarrow\quad
+    A\wh v\,\tau_3\,k\wh v_4\wh K\,v_3,\\
+ g\,v\wh K\,(v\,v) &\quad\Longrightarrow\quad
+    A\wh v\,v\,k\wh v_4\wh K\,v_3 .
+\end{align*}
+Each endpoint is stuck with one operand and differs from bare
+$K$. Determinism contradicts $A\wh K$. Hence we may take $c=-1$
+at $g\,v$, giving $B$ bound $i+3$.
+\end{itemize}
+This proves the stage bounds. Thus $Y_5$ has bound $30$ when
+ready and $25$ otherwise. At a ready assignment no pass through
+$p$ gains one. In the other case all five together gain at most
+five. Since $p,J$ have depths at most $H$, \eqref{eq:bound}
+gives bound $H+30$ for $p^5([H]Y_5)$ and $H+31$ after applying
+$J$. Each of the first $H+31$ trailing squares changes a bound
+$i$ to $\max(i-1,0)$. The last application therefore gives
+\begin{equation}\label{eq:safe}
+ R[z]\text{ has bound }0,\qquad
+ \text{equality implies }R[z]\wh K\,(z\,z).
+\end{equation}
+Indeed write $R[z]=L\,k$ where $L$ includes the first $H+31$
+trailing squares. The left rule at this final fork has gain at
+most $0-1=-1$, even when the walk in $L$ enters an earlier square.
+On the right, equality in $1+(-1)=0$ requires a pass through $L$
+of gain one. Induction gives $L\wh K$, hence $L\,k\wh K\,k$.
+This last conclusion concerns the tree without its external stack.
+
+It remains to check the outer pass of cost $N$. If it starts
+with a step $f\to f'$, the remaining pass has the same gain and
+cost $N-1$. Prepend this step to the path for $f'$ or, under
+application to $t$, to the path for $f'\,t$. If $f'$ is not
+live, neither is $f$ by \cref{l:trace}. The $K$ row gains one.
+Each $U$ row has a qualifying walk of cost $N-1$.
+Write $l=b\,(a\,z)$ and $h=l\,R[z]$. Since $R$ and $k$ contain
+only slot three, the following list exhausts the selected leaves.
+\begin{itemize}
+\item Bare $U$ selects $a$. It consumes two supplied operands,
+pushes the two trailing operands, passes through $b$ and pushes
+$z$. The gain is at most $2-2+1-1=0$, with the first zero case.
+\item $U\,a$ selects $b$, consuming one operand and pushing
+$k,R[z],a\,z$ in that order. Its gain is $1-3=-2$.
+\item $U\,a\,b$ selects $z$. Entering $a\,z$ gains at most
+$-2+1+1=0$ by two pushes and passes through $b,a$ in
+that order. Equality forces $b,a\wh K$. Thus
+$h\,k\wh (a\,z)\,k\wh z$. Entering $R[z]$ pushes $k$, passes
+through $l$ and walks in $R[z]$. This gains at most
+$-1+1+0=0$. Equality implies $l\wh K$ and equality in
+\eqref{eq:safe}, so $h\,k\wh R[z]\wh K\,(z\,z)$.
+Entering the last square passes through $h$ and gains at most
+$1-1=0$. Equality implies $h\wh K$, so $h\,k\wh K\,(z\,z)$.
+\end{itemize}
+In the first equality for the third slot, inactivity follows
+because a trace through the partial call would have to activate
+one of $U,a,b$, all inactive. This closes the induction.
+\end{proof}
+
+\begin{corollary}\label{c:need}
+Representation of $\tar$ implies $\test_m(K,U)\be K$.
+\end{corollary}
+\begin{proof}
+Otherwise \cref{l:gain} excludes the required pass of gain two.
+\end{proof}
+
+\section{Using a successful test}\label{s:records}
+
+\subsection{Records and the switch}
+
+Define the following macros in $k,g$. The equations describing
+their action use $k=K,g=U$. In particular $[j]$ in those
+equations uses the actual $K$. Set
+\begin{align*}
+ W(a,b)&=g\,a\,b,& G&=W(k,k\,k),\\
+ L(A,c)&=W(g\,(k\,A),g\,(k\,c)),&
+ P(a,b)&=L([4]a,[3]b),\\
+ D(d,q)&=P(d,P(g,q)),&
+ L_{d,q}&=L(\tau_{19},[7]D(d,q)),\\
+ M(d,q,y)&=W(L_{d,q},g\,y),&
+ T(y)&=M(k,k,y),\qquad C(q)=M(\tau_1,q,k).
+\end{align*}
+Write $\Delta(x)$ for the three successive operands
+$R[R[x]],\sq{R[x]},\sq x$. A direct use of \eqref{eq:shell} gives
+\begin{equation}\label{eq:receive}
+ G\,x\red R[x],\qquad
+ W(a,U\,b)\,x\red a\,x\,(b\,R[x])\,\Delta(x).
+\end{equation}
+Here and below expanding $R$ uses its own internal $k,g$ at
+the indicated input.
+
+\begin{lemma}\label{l:fields}
+Write $Z=M(d,q,y)$. The following reductions hold.
+\begin{align*}
+ P(a,b)\,K&\red a,& V(P(a,b))&\red b,\\
+ Z\,Z&\red K,& V(Z)&\red D(d,q),\\
+ Z\,\tau_6&\red y\,R[\tau_6]\,\sq{R[\tau_6]}\,\sq{\tau_6}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:receive} with $a=U\,(K\,A)$ and $b=K\,c$.
+The first operand after $a\,x$ reduces to $c$. Another use of
+\eqref{eq:shell} gives
+\[
+             L(A,c)\,x\red x\,A\,R[c]\,\sq c\,\Delta(x).
+\]
+For $P$ the reader $K$ takes $[4]a$, drops $R[c]$ and applies
+the four remaining fields. The reader $\tau_2$ takes $c\,c$,
+drops the next field and supplies two more operands. Since
+$c=[3]b$ the result is $b$.
+
+With $c=[7]D(d,q)$ the same expansion gives ten fields
+\begin{equation}\label{eq:ten}
+ Z\,x\red x\,\tau_{19}\,R[c]\,\sq c\,\Delta(x)\,
+                 (y\,R[x])\,\Delta(x).
+\end{equation}
+The reader $\tau_2$ selects $c\,c$ and leaves six further
+operands after dropping one. Thus it returns $D(d,q)$. The
+reader $\tau_6$ selects the seventh field and drops the eighth,
+proving the payload formula. At $x=Z$ expand twice. The second
+expansion consumes the first operand of the outer one. The tag
+therefore receives one tag and two tails of nine operands.
+Exactly nineteen erasures leave $K$.
+\end{proof}
+
+Let $\sel(s,A,B)=s\,(s\,A)\,B\,s$. This reduces to $A$ at $s=K$
+and to $B$ at $s=K K$. In the second case $s\,A\red K$ and
+$s\,K\,B\,s\red K\,B\,s\red B$. Define the switch by
+\begin{equation}\label{eq:switch}
+ J(k,g,z)=\sel\bigl(V(z)\,k,\ k,\ k\,(\step_{k,g}(V(V(V(z)))) )\bigr).
+\end{equation}
+The finite instruction $\step$ is given in \cref{s:program}.
+For $z=Z$ the internal $k=z\,z$ reduces to $K$ by
+\cref{l:fields}. Thus $V(z)$ gives $D(d,q)$, the internal
+$g=V(V(z))\,k$ gives $U$, and the third projection in
+\eqref{eq:switch} gives $q$. The selector's first operand gives $d$.
+
+\begin{lemma}\label{l:modes}
+Write $A\strict B$ for a head $\beta$-step followed by zero or
+more forward $\beta$-steps. For an arbitrary term $q$, in
+particular the code of a configuration, we have
+\[
+ \call(q)=G\,C(q)\strict
+ \step_{K,U}(q)\,\underbrace{K\cdots K}_{H+32}.
+\]
+If $\test_m(K,U)\red K$, then $R[T(y)]\red [4]T(y)$.
+\end{lemma}
+\begin{proof}
+In the first case \eqref{eq:receive} starts with a head step,
+and the switch returns $K\,(\step_{K,U}(q))$. It discards
+the entire argument containing the test. In the second case the
+switch returns $K$ and the five copies of $p$ reduce to $K$.
+In each layer $A\red K$ since $\tau_3$ discards three operands.
+Also $B\red v\,K\,(K K)\red[4]Y_j$, so $A\,(A\,B)\red[6]Y_j$.
+This gives $30+H+5+1$ wrappers. The $H+32$ trailing operands
+remove all but four.
+\end{proof}
+
+\subsection{A closed term that puts three wrappers on its input}
+
+Assume for this subsection that $\test_m(K,U)\red K$. Put
+\begin{align*}
+ Q(a,b)&=W(a,W(b,G)),&
+ P_0&=Q(U,U\,L_{K,K}),\\
+ P_{j+1}&=Q(K,P_j),&
+ D_3'&=W(P_9,U\,(K\,\tau_6)).
+\end{align*}
+Then $Q(a,b)\,x$ reduces to $G\,(b\,(a\,x))$ with four
+operands, namely $R[a\,x],\sq{a\,x},R[x],\sq x$.
+If $b\,(a\,x)\red T(y)$, \cref{l:modes} removes exactly
+these four operands. Hence
+\[
+ P_0\,x\red T(x),\qquad P_j\,x\red T([j]x)
+\]
+by induction using $P_j\,(K\,x)$ in the successor case.
+By \eqref{eq:receive},
+$D_3'\,x\red T([9]x)\,\tau_6\,\Delta(x)$.
+The last law of \cref{l:fields} places three operands on $[9]x$,
+and $\Delta(x)$ adds three. Therefore $D_3'\,x\red[3]x$.
+
+\begin{proposition}\label{p:positive}
+If $\test_m(K,U)\red K$, then the pair is a basis.
+\end{proposition}
+\begin{proof}
+Here is a direct abstraction argument for \eqref{eq:shell}.
+Let $D_1'=K$ and obtain $D_{j+1}'=W(D_j',D_3')$ whenever another
+wrapper is needed, using the given $D_3'$ at three. Indeed
+$W(D_j',D_3')\,x\red [3]([j]x)\,R[x]\,\sq x\red[j+1]x$.
+Composition is now
+\[
+       \mathcal B(f,r)=W(r,W(f,D_4')),\qquad
+       \mathcal B(f,r)\,x\red f\,(r\,x).
+\]
+The four operands from the two calls are precisely erased by
+$D_4'$. Write $d$ for the number of applications on the left
+spine of $R$, from the root to its leftmost $z$ leaf. Then
+$R[[d]a]\red a$ since each of the $d$ operands is discarded.
+
+For exchange put $y=[d]a$ and
+\[
+       E_a=W(U,\mathcal B(U\,(K\,y),U\,(K\,D_6'))).
+\]
+To check the operand count, let $l=R[x]$. Expansion gives
+\begin{align*}
+ E_a\,x
+ &\red U\,(K\,y)\,(U\,(K\,D_6')\,(U\,x))\,l\,\sq x\\
+ &\red U\,(K\,D_6')\,(U\,x)\,y\,R[l]\,\sq l\,\sq x\\
+ &\red U\,x\,D_6'\,a\,\sq y\,R[l]\,\sq l\,\sq x\\
+ &\red D_6'\,(x\,a)\,R[a]\,\sq a\,\sq y\,R[l]\,\sq l\,\sq x
+ \red x\,a .
+\end{align*}
+Thus $\mathcal B,E$ are trees using each of their input names
+once. Each exposes a lambda by the first two contractions of
+$U$. If $A\red\lambda u.N$ and $x$ is fresh for $A$, then
+$A\,x\be B$ implies $A\be\lambda x.B$ by substitution and
+congruence. This is the reason these open calculations suffice.
+
+Abstract one occurrence of a variable in a tree inductively.
+Use $U K K$ for the variable. If $D$ abstracts the smaller
+subtree, use $\mathcal B(b,D)$ to multiply by $b$ on the left
+and $\mathcal B(E_b,D)$ to multiply on the right. For an absent
+variable apply $K$ to the body. These operations preserve the
+counts of the other names. In particular we can construct
+$A_{f,r}=\lambda u v h.f\,u\,(r\,v)$ leaving $f,r$ single.
+Then $W(G,A_{f,r})\,x\be f\,R[x]\,(r\,R[x])$.
+Since $d\ge1$ by \eqref{eq:gate}, define
+$T_{f,r}=\mathcal B(W(G,A_{f,r}),D_d')$. Then
+\[
+ T_{f,r}\,x\red W(G,A_{f,r})\,(D_d'\,x)
+ \be f\,R[[d]x]\,(r\,R[[d]x])\be f\,x\,(r\,x).
+\]
+In the tree on the left, $f,r$ occur once in $A_{f,r}$, the
+surrounding $W$ and $\mathcal B$ use that input once, and
+$G,D_d'$ are closed. The final application adds a single $x$.
+Abstract $x,r,f$ in that order to get the closed
+$S=\lambda f r x.f\,x\,(r\,x)$. The usual $S,K$ abstraction
+eliminates any remaining lambdas. At a variable use $S K K$,
+at another leaf $b$ use $K\,b$, and at a fork apply $S$ to the
+two recursive results. Each exposes a lambda and has the required
+action by induction. No normalization of the target is needed.
+\end{proof}
+
+\section{An interpreter for the closed test}\label{s:program}
+
+\subsection{Programs and stacks}
+
+Use closed programs over $S,K$ with the two combinatory equations
+$K\,a\,b=a$ and $S\,a\,b\,c=a\,c\,(b\,c)$. Write $=_{\cl}$
+for the generated congruence. A computation has a current tree
+and a stack. Permit the two additional leaves $X,F$ and start at
+$(m,[F,X])$. The transitions are
+\begin{align*}
+ (a\,b,s)&\longmapsto(a,b:s),\\
+ (K,a:b:s)&\longmapsto(a,s),\\
+ (S,f:r:x:s)&\longmapsto(f,x:(r\,x):s).
+\end{align*}
+Only $(X,[])$ accepts. Other stuck configurations reject.
+A computation may also continue forever. Interpreting $S,K$ as
+their lambda terms and $X,F$ as distinct free names gives
+\begin{equation}\label{eq:obs}
+             m\text{ accepts}\quad\Longleftrightarrow\quad
+             m\,F\,X\be X .
+\end{equation}
+Indeed a push merely decomposes an application. Each other
+transition is one whole head step and every such step is reached
+after finitely many pushes along a left spine. Standardization to
+bare $X$ gives the converse exactly as in \cref{s:bound}.
+In particular combinatory equality preserves acceptance.
+
+\subsection{The instruction as a finite expression}
+
+Here are the literal macros in $k,g$ completing the definition
+of $R$. Use projections $\ell(x)=x\,k$ and $V(x)=x\,\tau_2$
+on $P$. Set $\alpha_j=P(\tau_j,k)$,
+$\operatorname{node}(a,b)=P(\tau_2,P(a,b))$.
+Encode $K,S,X,F$ as $\alpha_0,\alpha_1,\alpha_3,\alpha_4$,
+respectively, and an application by $\operatorname{node}$ on
+the two codes. Write $\code t$ for a tree code. Define
+\begin{align*}
+ \epsilon&=P(k\,k,k),&
+ \operatorname{push}(x,s)&=P(k,P(x,s)),\\
+ \operatorname{hd}(s)&=\ell(V(s)),&
+ \operatorname{tl}(s)&=V(V(s)),\\
+ \call(q)&=G\,C(q),&
+ \job(t,s)&=\call(P(t,s)),\\
+ s_*&=\operatorname{push}(\alpha_4,\operatorname{push}(\alpha_3,\epsilon)),&
+ \test_m(k,g)&=\job(\code m,s_*).
+\end{align*}
+For a tag $t$ let $e_j$ be the left-associated application of
+$j+1$ copies of $t$. Use the five-way selection
+\[
+ \operatorname{choose}(t,Y_0,\ldots,Y_4)=
+ t\,(e_0^4(Y_0))\,(e_1^3(Y_1))\,(e_2^2(Y_2))\,(e_3\,Y_3)\,Y_4\,t .
+\]
+At $t=\tau_j$ and $k=K$, the result reduces to $Y_j$ since
+$e_j\red K$ and $4-j$ operands remain after selection.
+
+To form $\step_{k,g}(q)$ let $a=\ell(q)$, $b=V(a)$,
+$s_0=V(q)$, $s_{j+1}=\operatorname{tl}(s_j)$,
+$x_j=\operatorname{hd}(s_j)$ and
+$\gamma_j(y)=\sel(\ell(s_j),y,k\,k)$. Use $\operatorname{choose}$
+at $\ell(a)$ with the following alternatives.
+\begin{align*}
+ Y_0&=\gamma_0(\gamma_1(\job(x_0,s_2))),\\
+ Y_1&=\gamma_0(\gamma_1(\gamma_2(\job(x_0,
+   \operatorname{push}(x_2,\operatorname{push}(\operatorname{node}(x_1,x_2),s_3)))))),\\
+ Y_2&=\job(\ell(b),\operatorname{push}(V(b),s_0)),\\
+ Y_3&=\sel(\ell(s_0),k\,k,k),\\
+ Y_4&=k\,k.
+\end{align*}
+Here $Y_j$ are local alternatives, separate from the stages in
+\eqref{eq:layer}. All expressions in this instruction expand
+without invoking $\step$ again. In particular $\call$ uses the
+formal parameter $g$. This verifies that $M_i$ is a finite
+application tree over the three parameters. Its first two parameters
+occur once each, and all other leaves are $z$.
+
+\subsection{Why an infinite run cannot imitate success}
+
+\begin{lemma}\label{l:cost}
+A weak head step contracts the redex at the left end of an
+application spine, without descending under a lambda. Suppose
+that a term reaches a bare name in $n$ such steps. Any term
+obtained by finitely many forward $\beta$-contractions in
+arbitrary contexts reaches that name in at most $n$ weak head
+steps. For $\strict$ the bound is strict.
+\end{lemma}
+\begin{proof}
+Let $\Rightarrow$ fix variables, be closed under application
+and abstraction, and allow the additional rule
+\[
+ \frac{b\Rightarrow b'\qquad t\Rightarrow t'}
+      {(\lambda x.b)\,t\Rightarrow b'[t'/x]} .
+\]
+Take the least such relation. It is reflexive by induction and
+includes any single contraction in context. From the two premises
+also follows $b[t/x]\Rightarrow b'[t'/x]$. Induct on the first
+premise, using the second at $x$ and renaming inner binders fresh.
+In the contraction case the two substitutions commute in the form
+$(u[v/y])[t/x]=u[t/x][v[t/x]/y]$ for fresh $y$.
+
+Given a weak head step $a\to b$ and $a\Rightarrow c$, either
+$b\Rightarrow c$ or there is a weak head step $c\to d$ with
+$b\Rightarrow d$. If the head step is at the root, the extra
+rule gives the first possibility by substitution. The application
+rule leaves the lambda in place, giving the second by substitution.
+Otherwise $a$ is an application whose operator itself takes a
+head step. Only the application rule applies to $a$. Use induction
+in the operator, carrying the reduced operand along in either case.
+
+Now induct on $n$ for a single parallel step. At zero a bare name
+is fixed. Otherwise let $b$ be the first head successor. The
+two cases just proved bound the length from $c$ by $n-1$ or
+$1+(n-1)$, respectively. Iterate for arbitrary forward contractions.
+For $\strict$, take the required head step first and apply the
+nonstrict bound to the remainder.
+\end{proof}
+
+\begin{proposition}\label{p:equiv}
+For the indicated even $H$ the following conditions are equivalent.
+\begin{enumerate}
+\item The pair is a basis.
+\item It represents $\tar$.
+\item $\test_m(K,U)\be K$.
+\item The program $m$ accepts.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first implication is immediate and the second is
+\cref{c:need}. For the rest work at $K,U$. On the code of a
+configuration, \cref{l:modes} starts the reduction of a job
+with a head contraction. By \cref{l:fields} and the selection
+laws, the instruction then reduces to the next job, to $K$ at
+acceptance, or to $K K$ at rejection. Indeed $\ell(s)$ is $K$
+on a nonempty stack and $K K$ on an empty stack. Each $\gamma_j$
+checks one required operand. The first two alternatives therefore
+give precisely the two rule transitions or reject on underflow.
+The third performs a push and the fourth checks that no operand
+remains at $X$. The last rejects unconditionally.
+Each reduction appends $H+32$ copies of $K$.
+
+An even number of appended copies of $K$ leaves either of
+$K,K K$ unchanged up to reduction. Induction backwards along an
+accepting run gives $\test_m(K,U)\red K$ and \cref{p:positive}
+applies. Conversely suppose $\test_m(K,U)\be K$. Apply the
+initial job to a fresh name $Z$ and $K$. This term reaches
+bare $Z$ at the head. At any later configuration put all
+accumulated copies of $K$ between its job and $Z,K$. The
+displayed reductions remain strict after appending these operands.
+Thus \cref{l:cost} strictly decreases the head length at each
+move. Rejection is impossible since $K K$ with the even suffix
+and then $Z,K$ reduces to $K K$, incompatible with bare $Z$.
+The run must therefore accept.
+\end{proof}
+
+\subsection{A sharp bound even with residual operands}\label{s:net}
+
+A closed \emph{probe} is a tree $P$ over the two rules with a
+whole path
+\begin{equation}\label{eq:probe}
+       P\,F\,\underbrace{X\cdots X}_{n}\wh F\,u_1\cdots u_r .
+\end{equation}
+Here $F,X$ are distinct inert names. The $u_i$ are arbitrary,
+with no requirement of closure or normalization. The gain of
+this probe is $n-r$. The earlier criterion
+\href{\repo/blob/\prior/research/claims/C056.md}{C056} uses the
+existence of such a probe with gain greater than the number of
+trailing blocks, after two syntactic tests. Our family has two
+trailing blocks, $R[z]$ and $z\,z$. Both tests hold independently
+of the program. The outer head is the second parameter $b$, and
+its depth in the body is three, of opposite parity to its depth
+two in $U\,a\,b\,z$. Thus the remaining test is precisely
+$n>r+2$ for some path \eqref{eq:probe}.
+
+\begin{theorem}\label{t:net}
+For the above construction with even $H$ satisfying the depth
+bounds of \cref{s:gate}, exactly one of the following holds.
+\begin{enumerate}
+\item The pair is a basis and the gains of closed probes are unbounded.
+\item The pair is incomplete and the maximum gain is one. Any
+probe of gain one has $P\wh K$.
+\end{enumerate}
+Consequently for each fixed integer $d\ge2$ the pair represents
+$\lambda f x_1\ldots x_d.f$ exactly when it is a basis.
+\end{theorem}
+\begin{proof}
+A basis represents every such projection. Applying a representative
+to $F$ and then $d$ copies of $X$ gives a whole path to bare $F$,
+of gain $d$. Conversely suppose the pair is incomplete. By
+\cref{p:equiv} the closed test fails. In \eqref{eq:probe} substitute
+$F\mapsto [r]X$ and $X\mapsto F$ simultaneously, with the wrappers
+built from the literal $K$. Every step remains a whole head step:
+substitution commutes with application and with filling a rule body,
+and neither inert name is the head of a contracted redex. Since $P$
+is closed it is unchanged. The final $[r]X$ discards the $r$
+substituted operands, leaving bare $X$.
+
+The only occurrence of $X$ in the new starting tree is in $[r]X$.
+By \cref{l:trace} its active trace contains a pass through $P$ to
+this argument, starting with $n$ copies of $F$. The exit stack of
+that pass has length exactly $r$. A shorter one would leave a
+partial $K$ and a longer one would leave operands on $X$.
+Thus \cref{l:gain} gives $n-r\le1$ with equality only for $P\wh K$.
+The path $K\,F\,X\wh F$ attains the bound. This argument derives
+a restriction on a given closed path. It never turns a path on an
+arbitrary open control into a closed witness.
+\end{proof}
+
+\section{From halting to a repetition count}
+
+\subsection{Source programs}
+
+We give the directed source construction of \cite[Sec.~6]{middle}
+in detail. A deterministic machine has finite states and symbols,
+a two-way tape with a blank, and instructions to halt with a bit
+or to write, move one cell and change state. For halting, change
+both stop results to $\mathbf 0=K I$, where $I=S K K$.
+
+Lambdas in this construction are compiled to combinatory logic.
+Use
+\[
+ [x]x=I,\qquad [x]b=K\,b\quad(b\ne x\text{ a leaf}),\qquad
+ [x](u\,v)=S\,([x]u)\,([x]v).
+\]
+These brackets have a variable index, unlike the numerical
+wrappers. Process binders inside out and every fork, even one
+independent of $x$. Treat every named closed program and each
+inserted $I$ as a single leaf during later abstractions. Expand
+those leaves to get the final $S,K$ tree. Then $([x]u)\,v$
+reduces by the combinatory rules to $u[v/x]$. The two leaf
+cases follow from the laws for $I,K$. At a fork the first
+$S$ step supplies $v$ to both recursive abstractions, so induction
+applies in each branch.
+
+For a closed program $\Phi$ set
+\[
+ A=S(K \Phi)(S I I),\qquad \operatorname{fix}(\Phi)=A\,A .
+\]
+Unfolding starts with a head $S$ contraction to
+$(K\,\Phi\,A)\,(S\,I\,I\,A)$ and continues to $\Phi\,(A\,A)$.
+Use Scott numerals $N_0=K$, $N_{i+1}=\nu\,N_i$ with
+$\nu=\lambda p a b.b\,p$ to index states and symbols. A table
+with head $h$ and tail $T$ is $\lambda z.z\,h\,T$, with $K$
+for the empty table. At $N_0$ a nonempty table returns $h$ and
+at $N_{i+1}$ it returns $T\,N_i$. Induction gives literal entries
+for all valid indices.
+
+The two stacks list the nearest cells first. Use $K$ for an empty
+stack, let $\sqcup$ denote the numeral of the blank and set
+\[
+   a::u=(\lambda a u e c.c\,a\,u)\,a\,u,\qquad
+   \operatorname{pop}(u,h)=u\,(h\,\sqcup\,K)\,h .
+\]
+Thus popping $a::u$ gives $h\,a\,u$ and popping an empty stack
+gives $h\,\sqcup\,K$. The right stack includes the scanned cell.
+Use the following entries in a table $T$ of tables, indexed first
+by state and then by scanned symbol. Here $q'$ is the next state,
+$a$ the symbol written and $::$ associates to the right.
+\begin{align*}
+ \operatorname{stop}&=\lambda p l u.\mathbf 0,\\
+ \operatorname{right}_{q',a}&=\lambda p l u.p\,q'\,(a::l)\,u,\\
+ Y_{q',a}&=\lambda p u y v.p\,q'\,v\,(y::a::u),\\
+ \operatorname{left}_{q',a}
+   &=\lambda p l u.\operatorname{pop}(l,Y_{q',a}\,p\,u).
+\end{align*}
+Define
+\begin{align*}
+ H_*&=\lambda p q l x u.T\,q\,x\,p\,l\,u,\\
+ \Phi&=\lambda p q l r.\operatorname{pop}(r,H_*\,p\,q\,l),&
+ L_*&=\operatorname{fix}(\Phi).
+\end{align*}
+For $c=(q,l,r)$ use $m_c=L_*\,q\,l\,r$. The start has an empty
+left stack and the input on the right. Write $x,u$ for the top
+and tail of $r$, using $\sqcup,K$ beyond the end.
+With $\to_{\cl}^*$ denoting forward combinatory reduction, we get
+\begin{align*}
+ m_c&\to_{\cl}^* \Phi\,L_*\,q\,l\,r
+ \to_{\cl}^* \operatorname{pop}(r,H_*\,L_*\,q\,l)\\
+ &\to_{\cl}^* H_*\,L_*\,q\,l\,x\,u
+ \to_{\cl}^* T\,q\,x\,L_*\,l\,u .
+\end{align*}
+A stop now gives $\mathbf 0$. A right move yields
+$L_*\,q'\,(a::l)\,u$. For a left move, popping $l$ to $y,v$
+gives $Y_{q',a}\,L_*\,u\,y\,v$ and then
+$L_*\,q'\,v\,(y::a::u)$. These are the literal successor programs.
+Every nonhalting transition thus begins with a head $S$ contraction
+and continues by forward steps to $m_{c'}$.
+
+For any $m=_{\cl}m_{c_0}$
+at the starting configuration,
+halting now gives $m=_{\cl}\mathbf 0$ and hence acceptance by
+\eqref{eq:obs}.
+Conversely if $m$ accepts, $m_{c_0}\,F\,X\be X$. Each machine
+move gives $m_c\,F\,X\strict m_{c'}\,F\,X$ in ordinary lambda
+terms, because the initial head $S$ step starts with a head
+$\beta$-step and subsequent combinatory steps are forward.
+By \cref{l:cost} the head length to $X$ strictly decreases.
+This is a second use of the length argument, now for source
+steps instead of interpreter steps. It proves that the machine
+halts. For the direct reduction choose $m=m_{c_0}$ and
+$H=2(\dep J+\dep p)$.
+
+\subsection{A family indexed by one integer}
+
+Use the fixed $S,K$ program $W_0$ of \cite[Sec.~7.1]{middle}.
+We recall its definition so that the exact syntax is determined.
+Encode trees by
+\[
+ \enc K=0,\quad \enc S=1,\quad
+ \enc(a\,b)=2+\pi(\enc a,\enc b),\quad
+ \pi(i,j)=2^i(2j+1)-1 .
+\]
+The following equations specify separate compiled definitions, each
+with arguments abstracted from right to left. In a recursive
+definition apply $\operatorname{fix}$ to the abstraction including
+the displayed recursion variable $r$. Let $B_0=S(K S)K$.
+\begin{align*}
+ H_2\,r\,e\,o\,x &=r\,x\,(B_0\,e\,\nu)\,(B_0\,o\,\nu),\\
+ H_1\,r\,e\,o\,x &=x\,(o\,K)\,(H_2\,r\,e\,o),\\
+ H_0 &=\operatorname{fix}(\lambda r x e o.x\,(e\,K)\,(H_1\,r\,e\,o)),\\
+ G_1\,c\,a\,b&=c\,(\nu\,a)\,b,&
+ G_2\,r\,c\,x&=r\,x\,(G_1\,c),\\
+ G_0&=\operatorname{fix}(\lambda r x c.H_0\,x\,(c\,K)\,(G_2\,r\,c)),\\
+ D_3\,r\,a\,b&=r\,a\,(r\,b),&
+ D_2\,r\,x&=G_0\,x\,(D_3\,r),\\
+ D_1\,r\,x&=x\,S\,(D_2\,r),&
+ D_0&=\operatorname{fix}(\lambda r x.x\,K\,(D_1\,r)),\\
+ W_0&=\lambda x.D_0\,x\,x,&
+ m(i)&=W_0\,N_i .
+\end{align*}
+Here function equations specify the body before compilation.
+In combinatory equality $H_0\,N_n\,e\,o$ applies $e$ or $o$ to
+$N_{\lfloor n/2\rfloor}$ according as $n$ is even or odd.
+Indeed the cases $0,1$ give $e\,K,o\,K$, respectively.
+Removing two successors gives
+\[
+ H_0\,N_{n+2}\,e\,o=_{\cl}
+ H_0\,N_n\,(B_0\,e\,\nu)\,(B_0\,o\,\nu).
+\]
+Since $B_0\,e\,\nu\,x=_{\cl}e\,(\nu\,x)$, induction proves
+the assertion. Next $G_0\,N_{\pi(i,j)}\,c=_{\cl}c\,N_i\,N_j$.
+For $i=0$, $\pi(0,j)=2j$ selects $c\,K$ at $N_j$.
+For the successor, $\pi(i+1,j)=2\pi(i,j)+1$, so the other
+alternative gives
+\[
+ G_0\,N_{\pi(i+1,j)}\,c
+ =_{\cl}G_0\,N_{\pi(i,j)}\,(G_1\,c)
+ =_{\cl}G_1\,c\,N_i\,N_j
+ =_{\cl}c\,N_{i+1}\,N_j .
+\]
+Finally $D_0$ at $N_0,N_1$ gives $K,S$ respectively. At the
+code of $a\,b$, put $i=\enc a$, $j=\enc b$. Two successor
+branches and the previous identity give
+\[
+ D_0\,N_{2+\pi(i,j)}
+ =_{\cl}G_0\,N_{\pi(i,j)}\,(D_3\,D_0)
+ =_{\cl}(D_0\,N_i)\,(D_0\,N_j)
+ =_{\cl}a\,b
+\]
+by structural induction. Unfolding $W_0$ now yields
+\begin{equation}\label{eq:self}
+ \begin{aligned}
+ m(\enc d)&=_{\cl}(D_0\,N_{\enc d})\,N_{\enc d}
+ =_{\cl}d\,N_{\enc d},\\
+ m(\enc(K\,a))&=_{\cl}K\,a\,N_{\enc(K\,a)}=_{\cl}a .
+ \end{aligned}
+\end{equation}
+
+Use $m=m(i)$ and $H=1\,528+12i$. We verify the size condition.
+Let $\delta(a)$ and $s(a)$ be depth and number of $z$ leaves
+of $\code a$ with the internal $k,g$ substituted. On expanding
+the definitions, a pair increases the two depths by $8,6$
+with a minimum result of $9$, and adds $3\cdot15+9\cdot2=63$ leaves.
+More explicitly the relevant recurrences are
+\begin{align*}
+ \delta(K)&=9,& \delta(S)&=10,&
+ \delta(a\,b)&=\max(15,\delta(a)+14,\delta(b)+12),\\
+ s(K)&=67,&s(S)&=69,&s(a\,b)&=s(a)+s(b)+132 .
+\end{align*}
+For instance $k,g$ have depths $1,6$ and sizes $2,15$.
+The program subtree has depth $\max(69,\delta(m)+33)$ after
+adding the initial stack and job, and $J$ has depth $105$.
+The following values follow by the recurrences on the compiled
+closed expressions.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Program & Depth & Leaves\\
+\midrule
+$\nu$ & $125$ & $6\,865$\\
+$H_0$ & $879$ & $653\,026$\\
+$G_0$ & $1\,117$ & $1\,457\,356$\\
+$D_0$ & $1\,417$ & $2\,990\,824$\\
+$W_0$ & $1\,481$ & $2\,992\,623$\\
+$N_i$ & $\le 139+12i$ & $67+6\,997i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $N_{i+1}$ has depth
+$\max(139,12+\delta(N_i))$ and adds $6\,865+132$ leaves.
+The depth of $m(i)$ is at most $\max(1\,495,151+12i)$.
+Thus $H$ is even and covers the two depths. To check the total
+size, $J$ contributes $3\,227$, the five layers together give
+$12\,948$ and each test has $s(m)+837$ leaves. The two padding
+lengths contribute $2H+2(H+32)$ and \eqref{eq:shell} adds
+three occurrences outside $R$. Hence
+\[
+  \len{M_i}_z=5s(m(i))+4H+20\,427
+              =14\,990\,649+35\,033i .
+\]
+
+\begin{example}
+We have $m(0)=_{\cl}K K$. Applied to $F,X$ this gives $K\,X$,
+which cannot convert to $X$. Thus $i=0$ fails to give a basis
+although $U_0 K K$ represents the identity. The codes of
+$S K,I,K I,K(K I)$ are $3,9,20,42$. By \eqref{eq:self}
+$m(42)=_{\cl}K I$, which returns $X$ on $F,X$. Hence $i=42$
+gives a basis with $16\,462\,035$ copies of $z$. Both answers
+occur arbitrarily far out. Take $d=K\,(K\,a\,v)$ in
+\eqref{eq:self} with $v$ of arbitrarily large code. Choose
+$a=\mathbf 0$ for acceptance or $a=\mathbf 1=S B_0\mathbf 0$
+for rejection, since $\mathbf 1\,F\,X=_{\cl}F\,X$ by the
+combinatory laws.
+\end{example}
+
+\begin{proof}[Conclusion of the proof of \cref{t:main}]
+Take $i=\enc(K\,m_{c_0})$.
+This is effective by recursion on the machine and input descriptions.
+The equivalence follows from \eqref{eq:self}, \eqref{eq:obs}
+and \cref{p:equiv}. Computing any of the three inputs in the
+theorem from $i$ is effective. A decider on them would decide
+halting. Applying such a halting test to a machine that loops
+precisely when its input machine halts on its own description
+gives a contradiction on that machine's own description.
+\end{proof}
+
+\subsection{The actual tape}
+
+For precision the binary input is the list $[U_i,K]$. An integer
+$j$ is $1^j0$. A leaf is $0$ followed by its index counting from
+the innermost binder at zero. A fork is $1$ followed by the two
+subtrees in order. A rule is its arity followed by its body.
+Use $0$ for the empty list and $1$ followed by the head and tail
+for a nonempty list. No behavior is required outside the promise.
+
+Here is the extra diagonal argument used in the formal proof.
+If a decider existed, a fixed $S,K$ program $d$ on $N_i$ would
+print the input for $i$, simulate that decider and return
+$\mathbf 1$ for yes and $\mathbf 0$ for no. The simulator uses
+the two distinct stop instructions. A unary tape of length
+$b+hi$ starts at $b$ ones and prepends $h$ at each Scott successor.
+For the binary tape one can represent a word by the operation
+of prefixing it to a stack. Concatenation is composition.
+Consequently any fixed application template has a writer by
+induction, putting a prefix bit $1$ before the two child words.
+For this construction the subtree $\code{N_i}$ starts at
+$\alpha_0$ and iterates $\operatorname{node}(\code\nu,-)$
+exactly $i$ times. A Scott recursion iterating its template
+writer therefore supplies the required tree word. Use this
+word in the five test sites. For each of the two padding lengths,
+start with the constant part and iterate a fixed template
+adding twelve copies of $k$ on the appropriate side at each
+successor. This construction also works on an already varying
+seed by threading its word into the iteration. Finally add the
+fixed parts of the two rules and list. At $i=\enc d$,
+\eqref{eq:self} gives $m(i)=_{\cl}d\,N_i$. The two output
+numerals above give the opposite answer in both cases.
+This is a direct impossibility proof for machines on the
+promised inputs.
+
+
+\begin{remark}\label{r:limits}
+These are complete problems for the computably enumerable sets
+under many-one reductions. Hardness follows by taking a machine
+halting exactly on members of a given enumerable set. For the
+upper bound enumerate finite trees and finite conversion proofs.
+For the basis problem it suffices to search for $S$, since $K$
+is already present and $S,K$ abstraction was proved above.
+For the single target search for its own conversion proof.
+This classification is an ordinary computability corollary.
+
+Counts alone cannot classify arbitrary inputs. For any positive
+count take instead $U\,a\,b\,z=a\,b\,T[z]$ with $T$
+an arbitrary application tree on $z$ of that size.
+On applying a closed tree over this pair to distinct fresh
+$f,r,x$, every operand of its head spine initially contains
+at most one of these names. This persists at whole head steps.
+The exposed input contributes only subtrees, and each new operand
+uses a single old input. A representative of $\lambda f r x.f\,(r\,x)$
+would by standardization reach a head $f\,v$ with $v\red r\,x$.
+Reduction cannot introduce a missing free name, a contradiction.
+Thus even the multiplicities of a successful example admit a
+different tree that fails.
+\end{remark}
+
+\section{Verification and limits}
+
+The following links point to the
+\href{\repo/tree/\rev}{checked Lean revision}. Here $H=2h$ and
+\texttt{Enough} gives the two depth inequalities. The formal
+no-decider theorems for gains and higher projections use only
+the indexed inputs. Any decider for the full promise would be
+correct on these inputs. The two syntactic checks above explain
+the link to C056. The bound itself does not assume that criterion.
+In the formal proof, sufficiency uses the two-trailing-operand case of
+\href{\repo/blob/\rev/formal/FrontierResearch/SingleCriterion.lean}{\texttt{SingleCriterion.trace}}
+with the three-wrapper term above. The direct abstraction in
+\cref{p:positive} specializes the argument to this rule.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Multiplicity promise and bound & \prooflink{Base}{promised}{42}, \prooflink{Guard}{safe}{66}\\
+Necessary and sufficient tests & \prooflink{Base}{necessary}{79}, \prooflink{Project}{sufficient}{114}\\
+Interpreter and machine & \prooflink{Interpreter}{exactTest}{110}, \prooflink{Halt}{iffHalts}{94}\\
+Single index & \prooflink{Family}{seriesHalts}{109}, \prooflink{Count}{multiplicities}{75}\\
+Binary input & \prooflink{Writer}{familyTape}{114}, \prooflink{Decision}{undecidable}{40}\\
+Unary inputs & \prooflink{Decision}{unaryUndecidable}{46}, \prooflink{Decision}{countUndecidable}{50}\\
+Sharp probe bound & \prooflink{Net}{onlyK}{141}, \prooflink{Net}{netUndecidable}{179}, \prooflink{Net}{twoTrailing}{188}\\
+Higher projections & \prooflink{Net}{projectionUndecidable}{199}\\
+Closed targets & \prooflink{OneTarget}{identity}{24}, \prooflink{OneTarget}{targetIff}{67}, \prooflink{OneTarget}{targetUndecidable}{85}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In a full Git clone at \texttt{6abaae5} including the
+\href{\repo/tree/1b7f567be2a2888453b7895c284a915205bdf98e}{shared source revision},
+run the following at the repository root with Python~3.12 and
+Lean~4.33.1.
+\begin{center}
+\texttt{python3.12 -B notes/2026-12-15-last/verify.py}
+\end{center}
+It builds 222 modules in isolation, checks the
+\href{\repo/blob/\rev/results/slot-last-axioms.txt}{exact axiom lists}
+of 263 theorems and replays the final import closure with
+\texttt{leanchecker --fresh}. The only reported axioms are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Small literal evaluations are separate checks of the construction.
+
+The sequence uses five synchronized test sites and two padding
+lengths. This proof does not concentrate the variation into a
+single subtree as in the middle-position construction
+\cite{middle}. It leaves open how small a last-position
+construction can be and does not decide the identity problem
+for arbitrary last-position rules.
+
+\paragraph{Contributions and review.}
+Marcus Henglein directed the project. OpenAI Codex developed the argument,
+wrote the Lean proofs and drafted this manuscript. Separate AI readers
+performed internal checks. There has been no external peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{bar} H.~P. Barendregt.
+\emph{The Lambda Calculus. Its Syntax and Semantics}.
+Revised edition, North-Holland, 1984.
+\bibitem{bd} S. Broda and L. Damas.
+\href{https://doi.org/10.1017/S0956796897002888}{On combinatory complete sets of proper combinators}.
+\emph{Journal of Functional Programming} 7 (1997), 593--612.
+\bibitem{middle} M. Henglein.
+\href{\repo/blob/\prior/output/pdf/one-repeat.pdf}{Undecidability of the basis problem with one repeated parameter}.
+Companion manuscript, 15 December 2026.
+\bibitem{stat} R. Statman.
+\href{https://lics.siglog.org/1986/Statman-OnTranslatingLambda.html}{On translating lambda terms into combinators. The basis problem}.
+\emph{LICS}, 1986, 378--382.
+\bibitem{tlca} R. Statman.
+\href{https://tlca.di.unito.it/opltlca/problem6.pdf}{Basis decision problem}.
+\emph{TLCA List of Open Problems}, no.~6, submitted 1993, updated 4 February 2014.
+\end{thebibliography}
+\end{document}

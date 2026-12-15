@@ -1071,7 +1071,7 @@
       "status": "resolved",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
+      "next_step": "All three positions are settled for unbounded counts. The height-three instance remains open.",
       "depends_on": [
         "C035",
         "C036",
@@ -1134,7 +1134,9 @@
         "C096",
         "C097",
         "C098",
-        "C099"
+        "C099",
+        "C100",
+        "C101"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1188,13 +1190,17 @@
         "notes/2026-12-15-arbitrary/README.md",
         "output/pdf/one-repeat.pdf",
         "notes/2026-12-15-first/README.md",
-        "output/pdf/slot-first.pdf"
+        "output/pdf/slot-first.pdf",
+        "notes/2026-12-15-last/README.md",
+        "output/pdf/slot-last.pdf"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
         "reviews/2026-12-14-single.md",
         "reviews/2026-12-15-arbitrary.md",
-        "reviews/2026-12-15-first.md"
+        "reviews/2026-12-15-first.md",
+        "reviews/2026-12-15-last.md",
+        "reviews/2026-12-15-positions.md"
       ]
     },
     {
@@ -1435,7 +1441,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "",
-      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
+      "next_step": "C101 settles the unrestricted gain test. The height-three instance remains open.",
       "depends_on": [
         "C041",
         "C042",
@@ -1640,7 +1646,7 @@
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "",
-      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
+      "next_step": "C101 settles the unrestricted gain test. The height-three instance remains open.",
       "depends_on": [
         "C045"
       ],
@@ -1692,7 +1698,7 @@
       "status": "established",
       "path": "research/claims/C054.md",
       "owner": "",
-      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
+      "next_step": "C101 settles the unrestricted gain test. The height-three instance remains open.",
       "depends_on": [
         "C044",
         "C045",
@@ -1750,7 +1756,7 @@
       "status": "established",
       "path": "research/claims/C056.md",
       "owner": "",
-      "next_step": "Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].",
+      "next_step": "C101 settles the unrestricted gain test. The height-three instance remains open.",
       "depends_on": [
         "C041",
         "C045",
@@ -2496,7 +2502,7 @@
       "status": "established",
       "path": "research/claims/C076.md",
       "owner": "",
-      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
+      "next_step": "See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.",
       "depends_on": [
         "C049",
         "C052",
@@ -2621,7 +2627,7 @@
       "status": "established",
       "path": "research/claims/C080.md",
       "owner": "",
-      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
+      "next_step": "See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.",
       "depends_on": [
         "C041",
         "C042",
@@ -2652,7 +2658,7 @@
       "status": "established",
       "path": "research/claims/C081.md",
       "owner": "",
-      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
+      "next_step": "See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.",
       "depends_on": [
         "C049",
         "C078",
@@ -2708,7 +2714,7 @@
       "status": "established",
       "path": "research/claims/C083.md",
       "owner": "",
-      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
+      "next_step": "See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.",
       "depends_on": [
         "C078",
         "C079"
@@ -2767,7 +2773,7 @@
       "status": "established",
       "path": "research/claims/C085.md",
       "owner": "",
-      "next_step": "See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.",
+      "next_step": "See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.",
       "depends_on": [
         "C079",
         "C080",
@@ -3046,7 +3052,7 @@
       "status": "established",
       "path": "research/claims/C095.md",
       "owner": "",
-      "next_step": "Decide the general gain test and the earlier repeats beyond literal words.",
+      "next_step": "C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.",
       "depends_on": [
         "C054",
         "C076",
@@ -3077,7 +3083,7 @@
       "status": "established",
       "path": "research/claims/C096.md",
       "owner": "",
-      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
+      "next_step": "All three positions are settled for unbounded counts. The height-three instance remains open.",
       "depends_on": [
         "C033"
       ],
@@ -3100,7 +3106,7 @@
       "status": "established",
       "path": "research/claims/C097.md",
       "owner": "",
-      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
+      "next_step": "All three positions are settled for unbounded counts. The height-three instance remains open.",
       "depends_on": [
         "C096"
       ],
@@ -3122,7 +3128,7 @@
       "status": "established",
       "path": "research/claims/C098.md",
       "owner": "",
-      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
+      "next_step": "All three positions are settled for unbounded counts. The height-three instance remains open.",
       "depends_on": [
         "C097"
       ],
@@ -3143,7 +3149,7 @@
       "status": "established",
       "path": "research/claims/C099.md",
       "owner": "",
-      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
+      "next_step": "All three positions are settled for unbounded counts. The height-three instance remains open.",
       "depends_on": [
         "C047"
       ],
@@ -3159,6 +3165,63 @@
       ],
       "reviews": [
         "reviews/2026-12-15-first.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "Basis testing and the first of three are undecidable when only the last argument repeats",
+      "status": "established",
+      "path": "research/claims/C100.md",
+      "owner": "",
+      "next_step": "Can one fixed block at a single site suffice for the last position?",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Last1215Base.lean",
+        "formal/FrontierResearch/Last1215Tree.lean",
+        "formal/FrontierResearch/Last1215Halt.lean",
+        "formal/FrontierResearch/Last1215Family.lean",
+        "formal/FrontierResearch/Last1215Decision.lean",
+        "formal/FrontierResearch/Last1215OneTarget.lean",
+        "formal/FrontierResearch/Last1215Writer.lean",
+        "formal/FrontierResearch/Last1215Count.lean",
+        "formal/FrontierResearch/Last1215Project.lean",
+        "notes/2026-12-15-last/README.md",
+        "output/pdf/slot-last.pdf",
+        "results/slot-last-axioms.txt",
+        "results/slot-last-manifest.txt",
+        "results/slot-last-verification.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-last.md",
+        "reviews/2026-12-15-positions.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "The closed gain search is undecidable even with two trailing blocks",
+      "status": "established",
+      "path": "research/claims/C101.md",
+      "owner": "",
+      "next_step": "Which smaller families admit a decision procedure for the gain test?",
+      "depends_on": [
+        "C100",
+        "C056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Last1215Guard.lean",
+        "formal/FrontierResearch/Last1215Exclusion.lean",
+        "formal/FrontierResearch/Last1215Net.lean",
+        "notes/2026-12-15-last/README.md",
+        "output/pdf/slot-last.pdf",
+        "results/slot-last-axioms.txt",
+        "results/slot-last-manifest.txt",
+        "results/slot-last-verification.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-last.md",
+        "reviews/2026-12-15-positions.md"
       ]
     }
   ]

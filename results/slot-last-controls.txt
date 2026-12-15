@@ -1,0 +1,3 @@
+zero: (t,b,x)=(1,1,24269), 24 checks, 51347 cached-evaluator contractions
+one: (t,b,x)=(1,1,29274), 21 checks, 5513 cached-evaluator contractions
+PASS: literal controls only. No inference from search exhaustion.

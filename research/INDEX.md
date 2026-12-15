@@ -190,7 +190,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C045: Exact projection traces for the remaining last-repeat shapes](../research/claims/C045.md) (established)
   - Owner: unassigned
-  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
+  - Next: C101 settles the unrestricted gain test. The height-three instance remains open.
 
 - [C046: Iterated diagonals and the four-leaf reduction](../research/claims/C046.md) (established)
   - Owner: unassigned
@@ -218,7 +218,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C052: A conditional leaf test for one trailing tree](../research/claims/C052.md) (established)
   - Owner: unassigned
-  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
+  - Next: C101 settles the unrestricted gain test. The height-three instance remains open.
 
 - [C053: Chains of factors with equal weight give bases](../research/claims/C053.md) (established)
   - Owner: unassigned
@@ -226,7 +226,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C054: Net gain above a threshold gives unbounded projections](../research/claims/C054.md) (established)
   - Owner: unassigned
-  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
+  - Next: C101 settles the unrestricted gain test. The height-three instance remains open.
 
 - [C055: All leading counts at J = R = 1](../research/claims/C055.md) (established)
   - Owner: unassigned
@@ -234,7 +234,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C056: Net arity criterion for all last-repeat forms](../research/claims/C056.md) (established)
   - Owner: unassigned
-  - Next: Decide the gain test for unrestricted trailing blocks, starting with b (t x) R[x].
+  - Next: C101 settles the unrestricted gain test. The height-three instance remains open.
 
 - [C057: Exact decision for all repeated-first powers](../research/claims/C057.md) (established)
   - Owner: unassigned
@@ -314,7 +314,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C076: All nonempty equal-weight chains work, including every nonleaf factor with a final leaf](../research/claims/C076.md) (established)
   - Owner: unassigned
-  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.
 
 - [C077: An exact inner-list threshold for square chains and right combs](../research/claims/C077.md) (established)
   - Owner: unassigned
@@ -330,11 +330,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C080: Four copies of the last slot reduce to the right triple](../research/claims/C080.md) (established)
   - Owner: unassigned
-  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.
 
 - [C081: A single perfect tree after b (a z) always fails](../research/claims/C081.md) (established)
   - Owner: unassigned
-  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.
 
 - [C082: Two return equations give three families of bases with arbitrary terminal trees](../research/claims/C082.md) (established)
   - Owner: unassigned
@@ -342,7 +342,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C083: A clock exclusion for repeated terminal right triples](../research/claims/C083.md) (established)
   - Owner: unassigned
-  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.
 
 - [C084: Exclude a nonleaf first block under the perfect-tree cost bound](../research/claims/C084.md) (established)
   - Owner: unassigned
@@ -350,7 +350,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C085: A basis with one trailing right triple forces two linked passes](../research/claims/C085.md) (established)
   - Owner: unassigned
-  - Next: See C095 for the right triple. Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: See C095 for the right triple. C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.
 
 - [C086: A leading leaf and a tall perfect or irregular block give a basis](../research/claims/C086.md) (established)
   - Owner: unassigned
@@ -390,23 +390,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C095: One right triple has exact net gain one and completes the four-copy classification](../research/claims/C095.md) (established)
   - Owner: unassigned
-  - Next: Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: C099–C101 settle the remaining positions and general gain test. The height-three instance remains open.
 
 - [C096: Repeating only the middle argument makes basis testing undecidable](../research/claims/C096.md) (established)
   - Owner: unassigned
-  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
+  - Next: All three positions are settled for unbounded counts. The height-three instance remains open.
 
 - [C097: One fixed iterated block suffices for the halting reduction](../research/claims/C097.md) (established)
   - Owner: unassigned
-  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
+  - Next: All three positions are settled for unbounded counts. The height-three instance remains open.
 
 - [C098: Representing the identity alone is undecidable with one repeated argument](../research/claims/C098.md) (established)
   - Owner: unassigned
-  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
+  - Next: All three positions are settled for unbounded counts. The height-three instance remains open.
 
 - [C099: Basis testing and the identity are undecidable with just the first argument repeated](../research/claims/C099.md) (established)
   - Owner: unassigned
-  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
+  - Next: All three positions are settled for unbounded counts. The height-three instance remains open.
+
+- [C100: Basis testing and the first of three are undecidable when only the last argument repeats](../research/claims/C100.md) (established)
+  - Owner: unassigned
+  - Next: Can one fixed block at a single site suffice for the last position?
+
+- [C101: The closed gain search is undecidable even with two trailing blocks](../research/claims/C101.md) (established)
+  - Owner: unassigned
+  - Next: Which smaller families admit a decision procedure for the gain test?
 
 ## Experiments
 
@@ -458,7 +466,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
-  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
+  - Next: All three positions are settled for unbounded counts. The height-three instance remains open.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned

@@ -4,10 +4,13 @@
 
 13 December 2026. The [paper](../output/pdf/ternary.pdf) proves undecidability for K and one ternary proper rule under closed β. The [proof guide](../formal/README.md) and [review](../reviews/2026-12-13-sharp.md) state the formal scope. No mathematical step remains for the decision problem under this convention. Further bibliographic work concerns Statman’s texts unavailable in full. No priority claim relies on absence of a search result.
 
+15 December 2026. The [three-position comparison](../README.md#what-if-only-one-argument-repeats) and [integrated checks](../reviews/2026-12-15-positions.md) extend the result to each prescribed position. Maintain the [editable sources](../paper/README.md), matching PDFs, shared proof inventory and source package together.
+
 ## Current tasks
 
 - [Review manuscript](https://github.com/mhenglein/TLCA-6-basis-decision/issues/70). Keep the direct halting proof and both bounds self-contained. Retain [separate proof and definition reviews](../reviews/2026-12-13-manuscript.md), reproducible checks and the original scoreboard link. External submission and preprint publication are separate decisions.
-- [One repeated parameter](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69). Start with K and a ternary body using two parameters exactly once. Test the last-parameter case explicitly. [C038](claims/C038.md) narrows the individually simply typable intersection. [C039](claims/C039.md) separates β from βη. [C040](claims/C040.md) settles the simply typable case with only the last parameter repeated. For [Q004](questions/Q004.md) test A (B x) (x x). For [Q005](questions/Q005.md) take an earlier repeated parameter. For [Q006](questions/Q006.md) test whether fresh extra operands preserve the decreasing measure. Do not extend C033 or C034 to these restrictions without proof.
+- [One repeated parameter](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69). [Q004](questions/Q004.md) is settled separately for the [first](claims/C099.md), [middle](claims/C096.md) and [last](claims/C100.md) arguments. [C101](claims/C101.md) settles the general gain search. The identity on arbitrary last-position rules and smaller constructions remain separate questions.
+- [Q005](questions/Q005.md) concerns individual simple types without the two-singleton restriction. [C038](claims/C038.md) and [C040](claims/C040.md) cover restrictions on that intersection. [Q006](questions/Q006.md) concerns βη. [C039](claims/C039.md) explains why the conclusions for β alone cannot simply be transferred.
 
 ## Results in research order
 
