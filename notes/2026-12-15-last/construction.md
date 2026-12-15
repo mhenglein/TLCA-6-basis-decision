@@ -66,3 +66,12 @@ Interpret the same machine in ordinary λ-calculus, assigning distinct free name
 ## Readback correction
 
 The first draft used 21 instead of 19 at self-application. The first operand of a ten-field call is consumed by the second expansion. The remaining path has one operand and two tails of nine. The Lean reduction to K exposed the discrepancy. The record and the return stage now use τ19.
+
+## Checked version
+
+The outline above is historical. The [proof](../../paper/slot-last.tex) and [replay](README.md) use the following precise bounds.
+
+- The [neutral case](Last1215Bounds.lean) only needs that the operator f cannot be active on any stack and that f u reaches u. The proof of that alternative for a partial U uses the two copies of K as described above. The classification also permits the bare U and K (u u) alternatives.
+- The [layer calculation](Last1215Layers.lean) uses the depth bound 6 for g. The earlier 4 is unnecessary. In fact the square has bound −1, wrapping by k three times gives a bound of 1 for τ2, and applying the fork bound twice gives at most 2 for V(V(z)). Its application to k has bound at most 1.
+- In a [qualifying pass](Last1215Exclusion.lean), the active trace selects an occurrence inside the operand itself. The minimum over all stacks is essential. The final bound concerns the entire closed term with its actual exit stack.
+- A separate [marker substitution](Last1215Net.lean) handles arbitrary residual operands and the exact threshold in C056. The successful construction supplies the three-wrapper projection independently.

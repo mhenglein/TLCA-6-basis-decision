@@ -13,3 +13,7 @@ For fixed K and varying U a b z with a,b each used once and z arbitrary, decide 
 Test a reduction using linked copies of z under an actual head computation. Try forcing a useful z to supply both a record and a computation. Independently investigate finite types and inner blocks. Check any proposed invariant on the [four-copy classification](../research/claims/C095.md), the [variable-state returns](../research/claims/C092.md) and the [open gain](../research/claims/C094.md). In particular a selected occurrence entering an active open control need not arise at a closed marker. Bounded search, an arbitrary extra name, or an assumption that controls stay fixed cannot establish a negative answer.
 
 Keep direct controls separate from proof. Check new results with one Lean thread, named evidence and independent review. First identify which resources a gain must spend at a third-slot call.
+
+## Outcome
+
+The [closed search](2026-12-15-last/Last1215Net.lean) is undecidable even with two trailing blocks. The proof goes through a failed-test bound and a separate successful construction. The [paper](../output/pdf/slot-last.pdf), [declarations and checks](2026-12-15-last/README.md) and [review](../reviews/2026-12-15-last.md) give the final statements.
