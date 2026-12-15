@@ -291,7 +291,13 @@
 'FrontierResearch.SingleLinked1215.carry' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.pursue' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.priceLast' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.layersBefore' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.layersReturn' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.pathsKK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.incompatibleHeads' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.noLayersAfter' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.kPair' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.payThree' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.pay' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.ending' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.underSlot' does not depend on any axioms
@@ -526,3 +532,18 @@
 'FrontierResearch.SingleLinked1215.bySole' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.fullBySole' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.closedBySole' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noBackTwo' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.insideLast' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.lastPeak' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.firstPeak' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.layersOrK' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.forcedLayers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.layerWall' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.intoDouble' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deadTop' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.doublePattern' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.neutralBeforeDead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.patternOfLoss' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.onlyLayers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fullByLayers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.closedByLayers' depends on axioms: [propext, Quot.sound]
