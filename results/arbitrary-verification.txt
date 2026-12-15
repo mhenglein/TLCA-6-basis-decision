@@ -1,0 +1,16 @@
+zero: (a,t,x)=(1,8935,1), 17 checks, 178226 cached-evaluator contractions
+one: (a,t,x)=(1,11773,1), 14 checks, 43037 cached-evaluator contractions
+PASS: literal controls only. No inference from search exhaustion.
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean manifest SHA256: 67b98d06ae2e7bc2aba6542f000f133801b8f5526c6a3ec514926a28ecbaed9b
+Built 186 modules
+Matched the exact axiom lists for 242 theorems
+numeral 0: all 35760 input bits match
+numeral 1: all 47112 input bits match
+parity and Scott half match on 0 through 43
+index 0: exact source and leaf counts (1,8491657,1)
+index 42: exact source and leaf counts (1,9324769,1)
+indices 0 and 42 pass the SK observations
+outside pair passes the identity observation
+replaying SingleArbitrary1215OneTarget with --fresh
+Kernel replay passed for SingleArbitrary1215OneTarget

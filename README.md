@@ -4,7 +4,7 @@
 
 [Read the review manuscript (PDF)](output/pdf/ternary.pdf) · [LaTeX](paper/ternary.tex) · [All sources (ZIP)](output/TLCA-6-LaTeX.zip) · [Lean theorem](formal/FrontierResearch/Packed.lean#L80) · [Halting reduction](formal/FrontierResearch/Halting.lean#L51) · [Proof guide](formal/README.md) · [Review record](reviews/2026-12-13-journal.md) · [Release v1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.1.0)
 
-When only one argument repeats, [a word test](research/claims/C075.md) decides an infinite class with no bound on multiplicity. The [general case](research/questions/Q004.md) remains open.
+**Only the middle argument needs to repeat.** In `U a t x = M`, use a and x once each. Even [asking whether K and U can express the identity](formal/FrontierResearch/SingleArbitrary1215OneTarget.lean) is undecidable. In the [new construction](notes/2026-12-15-arbitrary/README.md), the only input is how often to repeat one fixed block. [Read the paper](output/pdf/one-repeat.pdf) · [LaTeX](paper/one-repeat.tex) · [Lean](formal/FrontierResearch/SingleArbitrary1215.lean)
 
 **Both bounds are sharp.** [Craig’s theorem](formal/FrontierResearch/Minimum.lean#L51) rules out a single proper combinator. [Legrand’s bound](formal/FrontierResearch/BinaryBridge.lean#L188) rules out any number of rules if each takes at most two arguments. We prove undecidability at both limits together. The [first release](https://github.com/mhenglein/TLCA-6-basis-decision/releases/tag/v1.0.0) used thirteen rules.
 
@@ -22,7 +22,7 @@ Positive instances are recognizable. Search for expressions representing S and K
 
 ## What if only one argument repeats?
 
-The [general question](research/questions/Q004.md) remains **open**. When `t,b` occur once each and `x` occurs twice, [Lean proves](formal/FrontierResearch/SingleDecision.lean) that exactly two of the 60 bodies work with K, namely `t x (b x)` and `b x (t x)`. Allowing any one binder to occur twice gives [180 bodies](notes/2026-12-14-single-four.md). A [third basis](notes/2026-12-14-single-loop.md) appears, `b (t x) b`. The other 177 fail.
+[Q004](research/questions/Q004.md) is undecidable by restriction to the middle argument. The cases where only the first or only the last argument repeats remain separate. A [word test](research/claims/C075.md) decides an infinite class with unbounded multiplicity. When `t,b` occur once each and `x` occurs twice, [Lean proves](formal/FrontierResearch/SingleDecision.lean) that exactly two of the 60 bodies work with K, namely `t x (b x)` and `b x (t x)`. Allowing any one binder to occur twice gives [180 bodies](notes/2026-12-14-single-four.md). A [third basis](notes/2026-12-14-single-loop.md) appears, `b (t x) b`. The other 177 fail.
 
 For **any** ternary rule with K, [one test suffices](notes/2026-12-14-single-uniform.md). Can the pair express `λa b y x.a x (b y)`? Each argument occurs just once in this target. The search for a witness is unbounded.
 
@@ -60,7 +60,7 @@ With Git, Python 3.12 and Lean 4.33.1 including Lake installed, run from this ch
 python3.12 scripts/check_formal.py
 ```
 
-This builds the proof, checks the [axioms of 4,617 declarations](formal/audit.json) and replays the combined proof through Lean’s kernel. It uses no external Lean packages. To cross-check the [1,260 verdicts](results/linked-census.tsv), run `python3.12 -B notes/2026-12-15-linked/verify.py`.
+This builds the proof, checks the [axioms of 4,859 declarations](formal/audit.json) and replays the combined proof through Lean’s kernel. It uses no external Lean packages. To cross-check the [1,260 verdicts](results/linked-census.tsv), run `python3.12 -B notes/2026-12-15-linked/verify.py`.
 
 For a clean checkout, all eight experiments and the same formal check, run the following from the repository root. Choose an output directory that does not yet exist.
 
@@ -68,19 +68,22 @@ For a clean checkout, all eight experiments and the same formal check, run the f
 python3.12 scripts/reproduce.py --formal --output ../TLCA-6-replay
 ```
 
-See the [source-pinned replay](results/single.json), [kernel log](results/single-formal.txt), [single-repeat review](reviews/2026-12-14-single.md) and [manuscript checks](reviews/2026-12-13-manuscript.md). The current paper gives the direct proof in one place. [Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.1.0/output/pdf/ternary.pdf) retains the earlier presentation, including the three-rule variant.
+For the new result, run `python3.12 -B notes/2026-12-15-arbitrary/verify.py` to check the 242 theorem dependencies, literal inputs and kernel replay. See the [verification guide](notes/2026-12-15-arbitrary/verification.md) and [review](reviews/2026-12-15-arbitrary.md).
+
+For the earlier results, see the [source-pinned replay](results/single.json), [kernel log](results/single-formal.txt), [single-repeat review](reviews/2026-12-14-single.md) and [manuscript checks](reviews/2026-12-13-manuscript.md). The current paper gives the direct proof in one place. [Version 1.1.0](https://github.com/mhenglein/TLCA-6-basis-decision/blob/v1.1.0/output/pdf/ternary.pdf) retains the earlier presentation, including the three-rule variant.
 
 ## Papers and editable sources
 
 | Result | Paper | Source |
 | --- | --- | --- |
+| Only the middle argument repeats | [PDF](output/pdf/one-repeat.pdf) | [LaTeX](paper/one-repeat.tex) |
 | K and one ternary rule, with the halting proof | [PDF](output/pdf/ternary.pdf) | [LaTeX](paper/ternary.tex) |
 | K and one six-argument rule | [PDF](output/pdf/two-rules.pdf) | [LaTeX](paper/two-rules.tex) |
 | Original undecidability proof | [PDF](output/pdf/undecidability.pdf) | [LaTeX](paper/undecidability.tex) |
 | Earlier lower bound | [PDF](output/pdf/lower-bound.pdf) | [LaTeX](paper/lower-bound.tex) |
 | Two-target criterion | [PDF](output/pdf/two-targets.pdf) | [LaTeX](paper/two-targets.tex) |
 
-Build all five PDFs and the [standalone source ZIP](output/TLCA-6-LaTeX.zip) with Python 3.12 and Tectonic 0.17.0.
+Build all six PDFs and the [standalone source ZIP](output/TLCA-6-LaTeX.zip) with Python 3.12 and Tectonic 0.17.0.
 
 ```sh
 python3.12 paper/build.py

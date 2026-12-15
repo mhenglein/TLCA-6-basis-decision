@@ -392,6 +392,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Decide the general gain test and the earlier repeats beyond literal words.
 
+- [C096: Repeating only the middle argument makes basis testing undecidable](../research/claims/C096.md) (established)
+  - Owner: unassigned
+  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
+
+- [C097: One fixed iterated block suffices for the halting reduction](../research/claims/C097.md) (established)
+  - Owner: unassigned
+  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
+
+- [C098: Representing the identity alone is undecidable with one repeated argument](../research/claims/C098.md) (established)
+  - Owner: unassigned
+  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
+
 ## Experiments
 
 - [E001: Two repeated blocks and a missing flip](../experiments/records/E001.md) (completed)
@@ -440,9 +452,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: See C025 for the general decision question.
 
-- [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (open)
+- [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
-  - Next: Decide the general gain test and the earlier repeats beyond literal words.
+  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
