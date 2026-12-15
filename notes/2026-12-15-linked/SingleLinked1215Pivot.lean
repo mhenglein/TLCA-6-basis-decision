@@ -9,47 +9,98 @@ variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
 
 open SingleRightFilter (Guard)
 
+/-- Either hypothesis forces the first slot to pay again on the
+inner route. There the receiver is dead, since it precedes a peak. -/
+def Pays (p : Raw) := Guard p ∨ Live rule p
+
+theorem paysStep (g : Pays p) (d : Step rule p q) : Pays q := by
+  rcases g with g|⟨_,_,a⟩
+  · left
+    cases g with
+    | k => exact (stuckK d).elim
+    | u => exact (nu d).elim
+    | name => cases d
+    | left | right => exact (stuckU d).elim
+    | step k y => cases SingleSuffix.unique k d;exact y
+  obtain ⟨_,_,b⟩ := take d a
+  exact .inr ⟨_,_,b⟩
+
+theorem paysFirst (no : ¬Earn N) (free : ¬Encounter N) (lt : i+j<N)
+    (g : Pays (.u ⋄ a ⋄ b)) (f : Pass rule b y e s i)
+    (len : e.length=s.length+1) (u : Peak x y s r j) (act : On rule x r m) : Pays a := by
+  rcases g with g|l
+  · cases g with
+    | step d => exact (stuckU d).elim
+    | left v => exact .inl v
+    | right h => have := h f;exact False.elim (by omega)
+  exact .inr ((livePair l).resolve_right (plainDead (plainOnPeak no free lt f len u act)))
+
+theorem paysK : ¬Pays .k := by
+  rintro (g|l)
+  · cases g with | step d => cases d
+  exact noK l
+
+theorem paysU : ¬Pays .u := by
+  rintro (g|l)
+  · cases g with | step d => cases d
+  exact noU l
+
+theorem paysWalk (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
+    (g : Pays p) (u : Pass rule p x e s i) (a : On rule x s m)
+    (len : e.length=s.length+1) : ∃ l j, j<i ∧ EvenWalk x l s j := by
+  induction i using Nat.strongRecOn generalizing p e with
+  | ind i ih =>
+    cases casesPass u with
+    | step d f =>
+      obtain ⟨_,_,lt,w⟩ := ih _ (by omega) (by omega) (paysStep g d) f len
+      exact ⟨_,_,by omega,w⟩
+    | k => exact (paysK g).elim
+    | u => exact (paysU g).elim
+    | one => apply False.elim;simp only [List.length_cons] at len;omega
+    | inner f h =>
+      have high := (upper no (by omega) f (.right h a)).1
+      rw [List.length_cons] at high
+      have low := (upper no (by omega) h a).1
+      have bot := (peaks no free).1 (by omega) h a (by omega)
+      have first := paysFirst no free (by omega) g f (by rw [List.length_cons];omega) bot a
+      obtain ⟨_,_,lt,w⟩ := ih _ (by omega) (by omega) first h (by omega)
+      exact ⟨_,_,by omega,w⟩
+    | endBlock f w =>
+      have high := (upper no (by omega) f (along w a)).1
+      have low := walkUpper no (by omega) w a
+      exact ⟨_,_,by omega,_,_,w,by omega⟩
+
 /-- The new operand is the entire triple, not an unspecified
 term reducing to it. The walk ends on the original output list. -/
 theorem lockedFold (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
-    (g : Guard p) (u : Pass rule p x (w::e) s i) (a : On rule x s m)
+    (g : Pays p) (u : Pass rule p x (w::e) s i) (a : On rule x s m)
     (len : e.length=s.length) (wall : Wall t w) (clear : ¬Wall t (p ⋄ x ⋄ w)) :
     ∃ l j k, 0<j ∧ j+k=i ∧ Fold (R x) (p ⋄ x ⋄ w) e l j ∧ EvenWalk x l s k := by
   induction i using Nat.strongRecOn generalizing p e with
   | ind i ih =>
     cases casesPass u with
     | @step _ q _ _ _ _ d f =>
-      have h : Guard q := by
-        cases g with
-        | k => exact (stuckK d).elim
-        | u => exact (nu d).elim
-        | name => cases d
-        | left | right => exact (stuckU d).elim
-        | step k y => cases SingleSuffix.unique k d;exact y
+      have h := paysStep g d
       obtain ⟨_,_,_,_,cost,v,y⟩ := ih _ (by omega) (by omega) h f len
         (fun bad => clear (.step (.left (.left d)) bad))
       exact ⟨_,_,_,by omega,by omega,.step (.left (.left d)) v,y⟩
-    | k | u => cases g with | step d => cases d
+    | k => exact (paysK g).elim
+    | u => exact (paysU g).elim
     | one => apply False.elim;simp only [List.length_cons] at len;omega
     | inner f h =>
       have high := (upper no (by omega) f (.right h a)).1
       simp only [List.length_cons] at high
       have l := (upper no (by omega) h a).1
-      cases g with
-      | step d => exact (stuckU d).elim
-      | right k =>
-        have low := k f
-        simp only [List.length_cons] at low;exact False.elim (by omega)
-      | left v =>
-        have top := (peaks no free).1 (by omega) f (.right h a)
-          (by simp only [List.length_cons];omega)
-        have bot := (peaks no free).1 (by omega) h a (by omega)
-        obtain ⟨_,rfl,cut⟩ := cancel no free (by omega) top bot a wall
-          (fun bad => clear (.step (.left fire) bad))
-        rw [List.length_cons] at l high
-        obtain ⟨_,_,_,_,cost,sub,follow⟩ := ih _ (by omega) (by omega)
-          v h (by omega) (fun bad => clear (.step (.left fire) (foldWall cut bad)))
-        exact ⟨_,_,_,by omega,by omega,.step (.left fire) (.join cut sub),follow⟩
+      have top := (peaks no free).1 (by omega) f (.right h a)
+        (by simp only [List.length_cons];omega)
+      have bot := (peaks no free).1 (by omega) h a (by omega)
+      have v := paysFirst no free (by omega) g f (by simp only [List.length_cons];omega) bot a
+      obtain ⟨_,rfl,cut⟩ := cancel no free (by omega) top bot a wall
+        (fun bad => clear (.step (.left fire) bad))
+      rw [List.length_cons] at l high
+      obtain ⟨_,_,_,_,cost,sub,follow⟩ := ih _ (by omega) (by omega)
+        v h (by omega) (fun bad => clear (.step (.left fire) (foldWall cut bad)))
+      exact ⟨_,_,_,by omega,by omega,.step (.left fire) (.join cut sub),follow⟩
     | endBlock f y =>
       have high := (upper no (by omega) f (along y a)).1
       rw [List.length_cons] at high
@@ -64,7 +115,7 @@ theorem lockedFold (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
 structure Pivot (d b x : Raw) (s r : List Raw) (k m : Nat) : Prop where
   head : x=.u ⋄ d ⋄ b
   openFirst : ¬Guard d
-  second : Guard b
+  second : Pays b
   delay : Later rule (Q x) (R (d ⋄ x))
   before : Later rule (R x) (d ⋄ x)
   active : On rule x r m
@@ -77,7 +128,7 @@ theorem pivotSelf (no : ¬Earn N) (free : ¬Encounter N) (le : k≤N)
     (self : Pass rule (.u ⋄ a ⋄ b) (.u ⋄ a ⋄ b) s r k)
     (right : s.length=r.length) (act : On rule (.u ⋄ a ⋄ b) r m)
     (c : ahead (.u ⋄ a ⋄ b) (.u ⋄ a ⋄ b)) (z : Live rule (R (.u ⋄ a ⋄ b)))
-    (live : Live rule a) (guard : Guard b) : Pivot a b (.u ⋄ a ⋄ b) s r k m := by
+    (live : Live rule a) (guard : Pays b) : Pivot a b (.u ⋄ a ⋄ b) s r k m := by
   have q := Active.right self act
   obtain ⟨_,sp,eq⟩ := ((upper no (by omega) self act).2
     (Nat.le_of_eq right.symm)).2 c z
@@ -109,7 +160,7 @@ theorem pivot (no : ¬Earn N) (free : ¬Encounter N)
   have u := Active.right h.first q
   have c : ahead (.u ⋄ a ⋄ b) (.u ⋄ a ⋄ b) := ((upper no (by omega) h.first q).2 (Nat.le_of_eq h.left.symm)).1
   have z : Live rule (R (.u ⋄ a ⋄ b)) := ⟨_,_,u⟩
-  exact pivotSelf no free (by omega) h.second h.right h.act c z live guard
+  exact pivotSelf no free (by omega) h.second h.right h.act c z live (.inl guard)
 
 theorem noPivotReturn (h : Pivot a b x s r k m) (w : ahead x x)
     (d : Shrink rule (a ⋄ x) x) : False := by

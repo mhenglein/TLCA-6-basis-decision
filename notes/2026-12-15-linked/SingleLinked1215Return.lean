@@ -63,7 +63,7 @@ def Crossing (p v : Raw) (N : Nat) :=
     Pass rule p v l s j ∧ l.length=s.length ∧ Tier v s k
 
 theorem crossingInner (no : ¬Earn N) (free : ¬Encounter N)
-    (live : Live rule a) (guard : SingleRightFilter.Guard b)
+    (live : Live rule a) (guard : Pays b)
     (cost : i+j+k<N) (w : EvenWalk (.u ⋄ a ⋄ b ⋄ v) e s i)
     (p : Pass rule (.u ⋄ a ⋄ b) v s r j) (len : s.length=r.length)
     (t : Tier v r k) :
@@ -78,8 +78,8 @@ theorem crossingInner (no : ¬Earn N) (free : ¬Encounter N)
     rw [List.length_cons] at t₁
     have t₂ := (upper no (by omega) h a₀).1
     have ne : mid.length ≠ r.length+1 := fun hi => plainDead (plainOnPeak no free (by omega) h hi g act) live
-    obtain ⟨_,_,_,le,v'⟩ :=
-      locked no (by omega) guard f (.right h a₀) (by rw [List.length_cons];omega)
+    obtain ⟨_,_,le,v'⟩ :=
+      paysWalk no free (by omega) guard f (.right h a₀) (by rw [List.length_cons];omega)
     exact ⟨_,_,_,rfl,f,by omega,h,_,_,le,v'⟩
   | @endBlock _ _ _ _ mid _ _ _ f h =>
     have t₁ := (upper no (by omega) f (along h a₀)).1

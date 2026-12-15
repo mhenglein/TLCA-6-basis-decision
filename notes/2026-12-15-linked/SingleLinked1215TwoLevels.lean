@@ -64,7 +64,7 @@ theorem noSelfA (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     False := by
   induction k using Nat.strongRecOn generalizing a s r m with
   | ind k ih =>
-    have p := pivotSelf no free (by omega) self right actX clk lv live (guardReceiver _)
+    have p := pivotSelf no free (by omega) self right actX clk lv live (.inl (guardReceiver _))
     obtain ⟨_,_,_,_,_,cost,_,_,f,top,g,len,_⟩ := p.parts
     apply twoLevels no free (by omega) f (by rw [List.length_cons,top]) (.right g actX) live
     intro _ _ _ _ cheap outer inner

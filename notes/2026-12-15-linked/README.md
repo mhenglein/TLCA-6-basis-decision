@@ -3,6 +3,12 @@
 15 December 2026 · [route](../2026-12-15-linked-route.md) · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050) · [C085](../../research/claims/C085.md)
 · base `646f323255eb6c4f600c89e67f40d0a44353dc18`.
 
+The [choice of occurrence](variable.md) leaves two possibilities.
+The inner choice requires two more neutral passes on a specific
+application. The trailing choice requires a dead, unguarded
+square that cannot act like K on all inputs. Neither has been
+shown possible or excluded.
+
 The [activation comparison at a lift](constant.md) excludes the
 constant ending. A positive linked pair now requires a precise
 contact ending at **U x**, with R(x) activating no earlier than
@@ -165,10 +171,10 @@ python3.12 -B notes/2026-12-15-linked/verify.py
 
 This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
 builds only the import closure in a new temporary directory using one
-Lean thread, compares [all 452 axiom lists](../../results/linked-axioms.txt)
-and calls `leanchecker --fresh SingleLinked1215Constant`.
-On the base above with these standalone files, 223 modules built,
-117 theorems used no axioms, 18 used only `propext`, and 317 used only
+Lean thread, compares [all 502 axiom lists](../../results/linked-axioms.txt)
+and calls `leanchecker --fresh SingleLinked1215Dead`.
+On the base above with these standalone files, 230 modules built,
+128 theorems used no axioms, 19 used only `propext`, and 355 used only
 `propext` and `Quot.sound`.
 Fresh replay passed. The first version of the script missed the bare
 `import FrontierResearch` and failed building `Parallel`. The repaired
@@ -181,8 +187,9 @@ the controls rechecked. See the independent readings of the
 [square and receiver tests](../../reviews/2026-12-15-linked-balance.md),
 [cancellation and the two cases](../../reviews/2026-12-15-linked-cancel.md),
 [the exceptional contact](../../reviews/2026-12-15-linked-contact.md),
-[the pivot exclusion](../../reviews/2026-12-15-linked-regular.md) and
-[the constant ending](../../reviews/2026-12-15-linked-constant.md).
+[the pivot exclusion](../../reviews/2026-12-15-linked-regular.md),
+[the constant ending](../../reviews/2026-12-15-linked-constant.md) and
+[the choice of occurrence](../../reviews/2026-12-15-linked-variable.md).
 
 The comparison work followed these short proof plans.
 

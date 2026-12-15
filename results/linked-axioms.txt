@@ -320,6 +320,11 @@
 'FrontierResearch.SingleLinked1215.front' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.priced' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.secondFlat' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.paysStep' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.paysFirst' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.paysK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.paysU' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.paysWalk' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.lockedFold' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.pivotSelf' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.pivot' depends on axioms: [propext, Quot.sound]
@@ -450,3 +455,48 @@
 'FrontierResearch.SingleLinked1215.getShield' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.byFastU' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.closedByFastU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.tierPre' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.tierBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.appliedBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.appliedJoin' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.sourceExcludes' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.bothSmaller' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.zerosUnder' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.twoVariable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deepCross' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deepNotUniform' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.divided' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.beforeDrop' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fromVariable' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noPaidBoth' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fromApplied' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.appliedAfter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.tierPath' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.stepGuard' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.beforeZeros' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.priorGuard' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.dropCount' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.guardOnTier' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.neverLoss' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.neverPush' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.neutralSlot' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noFinalRight' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.onlyLeft' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.static' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.renStep' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.renPass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.renAct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.hideNames' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.hideStack' depends on axioms: [propext]
+'FrontierResearch.SingleLinked1215.hideExternal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.hold' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.shorterStep' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.shorterOn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.shorterStack' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.shorterAfter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.shorterTriple' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.downDead' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deadFromLoss' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.shielding' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.byRemaining' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.closedByRemaining' depends on axioms: [propext, Quot.sound]
