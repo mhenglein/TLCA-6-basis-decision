@@ -69,8 +69,8 @@ The refactored build loop reproduced the base and final modules
 byte for byte from the same dependencies. The corrected census
 comparison and its three rejection tests passed.
 
-At this checkpoint the SHA-256 digest of the following 84-file
-manifest is `3ac8246f62686585eb5bca59034b8ef76e25ecb5a286e0e7116d414d6662c4ee`.
+At [df625ae](https://github.com/mhenglein/TLCA-6-basis-decision/commit/df625aefce07a63caf027b0f9edae8db3ef51be4)
+the SHA-256 digest of the following 84-file manifest is `3ac8246f62686585eb5bca59034b8ef76e25ecb5a286e0e7116d414d6662c4ee`.
 The formal inputs are identified by the separate tree above.
 
 ```sh

@@ -7,7 +7,9 @@
 
 **K and U a b z → b (a z) (z (z z)) are incomplete for closed
 β-conversion.** No program using just these two rules represents
-λf x y.f. Together with [C080](../../research/claims/C080.md)
+λf x y.f. For distinct inert names F and X, a closed program
+can send F followed by n copies of X to F with m operands
+exactly when n ≤ m+1. Together with [C080](../../research/claims/C080.md)
 this settles all bodies with a and b once each and z four times.
 Exactly 22 give bases and 1,238 do not. [Q004](../../research/questions/Q004.md)
 at arbitrary multiplicity stays open.
@@ -16,6 +18,8 @@ at arbitrary multiplicity stays open.
 * [Last exclusion for every chain length](soft.md)
 * [Lean statements](SingleLinked1215Conclusion.lean) and
   [literal β statements](SingleLinked1215Sharp.lean)
+* [Which input and output counts occur](net.md) and
+  [Lean proof](SingleLinked1215Net.lean)
 * [Exact census](census.md), [decision test](SingleLinked1215Catalogue.lean)
   and [all 1,260 verdicts](../../results/linked-census.tsv)
 * [Reproduction](#scoped-verification)
@@ -31,7 +35,7 @@ snapshots are resolved by the proof above.
 | Last contact | [Corner](contact.md), [pivot](regular.md) and [constant ending](constant.md) |
 | Remaining receiver | [Occurrence](variable.md), [two inputs](inner.md) and [layers](layers.md) |
 | Exclusion | [Three phases of K, two neutral walks and the final descent](soft.md) |
-| Consequences | [Sharpness, the missing projection and checked counts](census.md) |
+| Consequences | [Sharpness and checked counts](census.md), [closed tests](net.md) |
 
 ## Problem
 
@@ -179,15 +183,14 @@ available through elan, run
 python3.12 -B notes/2026-12-15-linked/verify.py
 ```
 
-This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
+This [check](verify.py) compares the [control output](../../results/linked-controls.txt)
+and [closed witnesses](../../results/linked-net.txt),
 builds only the import closure in a new temporary directory using one
-Lean thread, compares [all 687 axiom lists](../../results/linked-axioms.txt),
+Lean thread, compares [all 702 axiom lists](../../results/linked-axioms.txt),
 checks every verdict against an independent preorder enumeration
-and calls `leanchecker --fresh SingleLinked1215Tally`.
-A clean combined build covered 257 modules. Fresh replay passed.
-The [corrected audit](../../reviews/2026-12-15-linked-census.md)
-found 162 theorems using no axioms, 25 using only `propext`, and
-500 using only `propext` and `Quot.sound`.
+and calls `leanchecker --fresh SingleLinked1215Net`.
+See the [final verification record](../../reviews/2026-12-15-linked-net.md)
+for revisions, source hashes, the exact audit and remaining integration steps.
 
 The first version of the script missed the bare
 `import FrontierResearch` and failed building `Parallel`. The repaired
@@ -205,8 +208,9 @@ the controls rechecked. See the independent readings of the
 [the choice of occurrence](../../reviews/2026-12-15-linked-variable.md),
 [the two-input argument](../../reviews/2026-12-15-linked-inner.md),
 [the receiver actions](../../reviews/2026-12-15-linked-layers.md),
-[the final exclusion](../../reviews/2026-12-15-linked-soft.md) and
-[the census](../../reviews/2026-12-15-linked-census.md).
+[the final exclusion](../../reviews/2026-12-15-linked-soft.md),
+[the census and audit correction](../../reviews/2026-12-15-linked-census.md)
+and [the net bound](../../reviews/2026-12-15-linked-net.md).
 
 The comparison work followed these short proof plans.
 

@@ -15,6 +15,14 @@ In fact they cannot represent λf x y.f. Replacing the last
 argument of b by (z z) z gives a basis by [C076](../../research/claims/C076.md).
 The order of association matters even though the leaf word is the same.
 
+The [exact closed test](net.md) gives a stronger statement. Let F
+and X be distinct inert names. Apply a closed K,U
+program D to F and then to n copies of X. Some D gives F with
+m residual arguments if and only if n ≤ m+1. This holds both for grouped head steps
+and for β-conversion. In particular only n = 0 and n = 1 allow
+bare F. The [proof](SingleLinked1215Net.lean) gives a program
+for every allowed pair.
+
 ## Why the last case fails
 
 Write Q(t) = t t and R(t) = t Q(t). A pass by p on x from
@@ -77,8 +85,9 @@ the two walks and the contradiction.
    and [two-input guard](inner.md) leave only its first copy.
 3. The [receiver analysis](layers.md) gives a nonempty
    chain over K. [The last exclusion](soft.md) rules out all
-   lengths at once. Thus no event exists. Applying C085 once
-   more removes the auxiliary gain and clock conditions.
+   lengths at once. Thus no event exists. The [final comparison](SingleLinked1215TwoInputs.lean)
+   uses the C085 bound on each pass to remove the auxiliary
+   gain and clock conditions.
 
 ## From passes to closed β
 
@@ -114,8 +123,9 @@ K with U a b z → b (a z) R₁ … Rₖ, where each Rᵢ = R, is incomplete.
 The case k = 1 is the result above. The cases k ≥ 2 were proved
 in [C083](../../research/claims/C083.md). In its
 [Lean statement](../../formal/FrontierResearch/SingleCycleLists.lean)
-take n = k − 2. This is a combination of those two results.
-It does not concern arbitrary trees substituted for R.
+take n = k − 2. [allRightTriples](SingleLinked1215Net.lean)
+combines the results. The argument does not concern arbitrary
+trees substituted for R.
 
 ## Four copies of the last argument
 
