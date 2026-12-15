@@ -21,7 +21,9 @@ python3.12 scripts/check_formal.py
 
 The [linked-pass import](FrontierResearch/SingleLinked1215.lean) covers the [four-copy classification](FrontierResearch/SingleLinked1215Tally.lean) and [exact probe bound](FrontierResearch/SingleLinked1215Net.lean). Its [702 audited theorems](../results/linked-axioms.txt) extend the [earlier 3,915](../results/single-axioms.txt).
 
-The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs `leanchecker --fresh AxiomAudit` on the combined imports. The [4,859 audited declarations](audit.json) across 479 audit roots use subsets of `propext`, `Classical.choice` and `Quot.sound`.
+The project uses no Mathlib or external Lake packages. The command builds the modules, compares [printed axioms](AxiomAudit.lean) with the [exact inventory](audit.json), then runs `leanchecker --fresh AxiomAudit` on the combined imports. The [5,058 audited declarations](audit.json) across 480 audit roots use subsets of `propext`, `Classical.choice` and `Quot.sound`.
+
+[First1215](FrontierResearch/First1215.lean) covers the [first-argument decision problem](FrontierResearch/First1215Decision.lean) and [identity](FrontierResearch/First1215OneTarget.lean). The [scoped audit](../results/slot-first-axioms.txt) covers 199 theorems.
 
 [SingleArbitrary1215](FrontierResearch/SingleArbitrary1215.lean) imports the [one-repeat decision theorem](FrontierResearch/SingleArbitrary1215Decision.lean), [indexed construction](FrontierResearch/SingleArbitrary1215Index.lean) and [identity test](FrontierResearch/SingleArbitrary1215OneTarget.lean). The [scoped audit](../results/arbitrary-axioms.txt) covers 242 theorems.
 

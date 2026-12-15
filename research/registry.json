@@ -1071,7 +1071,7 @@
       "status": "resolved",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Decide first-only and last-only repetition separately. The height-three instance remains open.",
+      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
       "depends_on": [
         "C035",
         "C036",
@@ -1133,7 +1133,8 @@
         "C095",
         "C096",
         "C097",
-        "C098"
+        "C098",
+        "C099"
       ],
       "evidence": [
         "notes/2026-12-13-onevar.md",
@@ -1185,12 +1186,15 @@
         "notes/2026-12-14-single-height-mixed.md",
         "notes/2026-12-14-single-open.md",
         "notes/2026-12-15-arbitrary/README.md",
-        "output/pdf/one-repeat.pdf"
+        "output/pdf/one-repeat.pdf",
+        "notes/2026-12-15-first/README.md",
+        "output/pdf/slot-first.pdf"
       ],
       "reviews": [
         "reviews/2026-12-13-single.md",
         "reviews/2026-12-14-single.md",
-        "reviews/2026-12-15-arbitrary.md"
+        "reviews/2026-12-15-arbitrary.md",
+        "reviews/2026-12-15-first.md"
       ]
     },
     {
@@ -3073,7 +3077,7 @@
       "status": "established",
       "path": "research/claims/C096.md",
       "owner": "",
-      "next_step": "Decide first-only and last-only repetition separately. The height-three instance remains open.",
+      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
       "depends_on": [
         "C033"
       ],
@@ -3096,7 +3100,7 @@
       "status": "established",
       "path": "research/claims/C097.md",
       "owner": "",
-      "next_step": "Decide first-only and last-only repetition separately. The height-three instance remains open.",
+      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
       "depends_on": [
         "C096"
       ],
@@ -3118,7 +3122,7 @@
       "status": "established",
       "path": "research/claims/C098.md",
       "owner": "",
-      "next_step": "Decide first-only and last-only repetition separately. The height-three instance remains open.",
+      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
       "depends_on": [
         "C097"
       ],
@@ -3131,6 +3135,30 @@
       ],
       "reviews": [
         "reviews/2026-12-15-arbitrary.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "Basis testing and the identity are undecidable with just the first argument repeated",
+      "status": "established",
+      "path": "research/claims/C099.md",
+      "owner": "",
+      "next_step": "Review the last-argument construction in issue 92. The height-three instance remains open.",
+      "depends_on": [
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/First1215Decision.lean",
+        "formal/FrontierResearch/First1215Halt.lean",
+        "formal/FrontierResearch/First1215Index.lean",
+        "formal/FrontierResearch/First1215Unary.lean",
+        "formal/FrontierResearch/First1215OneTarget.lean",
+        "notes/2026-12-15-first/README.md",
+        "results/slot-first-axioms.txt",
+        "results/slot-first-verification.txt"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-first.md"
       ]
     }
   ]

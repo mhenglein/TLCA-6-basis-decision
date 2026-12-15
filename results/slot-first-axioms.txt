@@ -1,0 +1,199 @@
+'FrontierResearch.First1215.out' does not depend on any axioms
+'FrontierResearch.First1215.stopPair' does not depend on any axioms
+'FrontierResearch.First1215.receiver' depends on axioms: [propext]
+'FrontierResearch.First1215.receiverStrong' depends on axioms: [propext]
+'FrontierResearch.First1215.oneTest' depends on axioms: [propext]
+'FrontierResearch.First1215.twoTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.fifthRaw' does not depend on any axioms
+'FrontierResearch.First1215.forceAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.literal' does not depend on any axioms
+'FrontierResearch.First1215.distinct' depends on axioms: [propext]
+'FrontierResearch.First1215.Compatible.pad' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.tag' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.choice' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.make' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.single' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.pair' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.first' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.second' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.star' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.state' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.cases5' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.dispatch' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.execute' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.code' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.test' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.select' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.key' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.get' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.use' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.pick' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.program' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.inner' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.repeatUse' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.middle' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.front' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.field' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.instruction' does not depend on any axioms
+'FrontierResearch.First1215.Compatible.expand' does not depend on any axioms
+'FrontierResearch.First1215.countMap' depends on axioms: [propext]
+'FrontierResearch.First1215.emptyCode' does not depend on any axioms
+'FrontierResearch.First1215.emptyProgram' does not depend on any axioms
+'FrontierResearch.First1215.countOuter' does not depend on any axioms
+'FrontierResearch.First1215.promised' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.absentMap' depends on axioms: [propext]
+'FrontierResearch.First1215.coverMap' does not depend on any axioms
+'FrontierResearch.First1215.coverFree' depends on axioms: [propext]
+'FrontierResearch.First1215.lockCovers' depends on axioms: [propext]
+'FrontierResearch.First1215.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.betaMap' does not depend on any axioms
+'FrontierResearch.First1215.convMap' does not depend on any axioms
+'FrontierResearch.First1215.rawMap' does not depend on any axioms
+'FrontierResearch.First1215.rawPath' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.toSteps' does not depend on any axioms
+'FrontierResearch.First1215.startLeft' does not depend on any axioms
+'FrontierResearch.First1215.dropK' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.fill' does not depend on any axioms
+'FrontierResearch.First1215.removePad' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.reduceTag' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.selectFirst' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.selectLast' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.bodyAction' does not depend on any axioms
+'FrontierResearch.First1215.acts' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.useU' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.pickU' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.pickK' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.peelK' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.frontReduce' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.keyK' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.getK' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.makeAction' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.singleAction' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.keyOf' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.fieldPad' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.leftOf' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.nextOf' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.keyR' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.getR' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.fieldR' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.pairAction' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.readA' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.lastField' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.readB' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.keyP' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.runField' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.optionEq' does not depend on any axioms
+'FrontierResearch.First1215.branch0' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.branch1' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.branch2' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.branch3' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.branch4' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.openStar' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.chooseStrict' does not depend on any axioms
+'FrontierResearch.First1215.casesStrict' does not depend on any axioms
+'FrontierResearch.First1215.actionLeft' does not depend on any axioms
+'FrontierResearch.First1215.switchState' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.run0' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.run1' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.run2' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.run3' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.run4' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.lawK' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.lawS' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.forcedByReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.translated' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.observed' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.congrAct' does not depend on any axioms
+'FrontierResearch.First1215.advanceLeft' does not depend on any axioms
+'FrontierResearch.First1215.respect' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.ident' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.comp' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.num0' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.num1' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.success' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.getPacket' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.useKeep' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.testKeep' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.midKeep' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.frontKeep' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.composeLaw' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.tagDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.stateDistinct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.oldPad' does not depend on any axioms
+'FrontierResearch.First1215.oldMake' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.oldPair' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.oldCompose' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.precompose' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.sufficesTest' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.zero' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.positive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.testSub' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.testIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.completeOfReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.returnsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.identityIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.combineEq' depends on axioms: [propext]
+'FrontierResearch.First1215.emitFold' depends on axioms: [propext]
+'FrontierResearch.First1215.writePart' depends on axioms: [propext]
+'FrontierResearch.First1215.writeMap' depends on axioms: [propext]
+'FrontierResearch.First1215.writeBody' depends on axioms: [propext]
+'FrontierResearch.First1215.writer' depends on axioms: [propext]
+'FrontierResearch.First1215.noFamilyDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.seriesTape' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.impossibleIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.seriesUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.onlyMap' does not depend on any axioms
+'FrontierResearch.First1215.kOnly' does not depend on any axioms
+'FrontierResearch.First1215.gOnly' does not depend on any axioms
+'FrontierResearch.First1215.tPart' does not depend on any axioms
+'FrontierResearch.First1215.addArg' does not depend on any axioms
+'FrontierResearch.First1215.blockOnce' depends on axioms: [propext]
+'FrontierResearch.First1215.seedOnly' does not depend on any axioms
+'FrontierResearch.First1215.addOp' does not depend on any axioms
+'FrontierResearch.First1215.addPick' does not depend on any axioms
+'FrontierResearch.First1215.addPad' does not depend on any axioms
+'FrontierResearch.First1215.addUses' does not depend on any axioms
+'FrontierResearch.First1215.envelopeOnce' depends on axioms: [propext]
+'FrontierResearch.First1215.copiesAreData' depends on axioms: [propext]
+'FrontierResearch.First1215.exactFamily' depends on axioms: [propext]
+'FrontierResearch.First1215.oneBlockUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.addCalc' does not depend on any axioms
+'FrontierResearch.First1215.countStep' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.countUniversal' depends on axioms: [propext]
+'FrontierResearch.First1215.sizeData' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.countExpand' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.sizeFamily' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.multiplicities' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.unaryUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.multiplicityUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.interpretRed' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.interpretBegin' depends on axioms: [Quot.sound]
+'FrontierResearch.First1215.shorter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.terminates' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.mustHaltFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.mustHalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.acceptsFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.acceptsZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.machinePromise' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.iffHalts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.runsForever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.atSeries' depends on axioms: [propext]
+'FrontierResearch.First1215.seriesHalts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.bothUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.fixedContexts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.emptyIncomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.exampleComplete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.First1215.identityAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.identityHalts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.identityExamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.identityFamilyUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.identityUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.First1215.identityCountUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]

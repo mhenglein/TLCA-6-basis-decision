@@ -1,6 +1,8 @@
 # TLCA 6 manuscript sources
 
-Start with **Undecidability of the basis problem with one repeated parameter** ([one-repeat.tex](one-repeat.tex)). With K fixed, a ternary rule can encode halting even when the first and last parameters occur once each. Only the number of copies of one fixed block varies. Deciding whether the two rules represent the identity alone is also impossible. The restriction to repetition in the last slot remains separate.
+**Basis undecidability when only the first argument repeats** ([slot-first.tex](slot-first.tex)) varies a single block in one fixed position. It proves undecidability of both the basis test and representation of the identity under closed β-conversion.
+
+**Undecidability of the basis problem with one repeated parameter** ([one-repeat.tex](one-repeat.tex)). With K fixed, a ternary rule can encode halting even when the first and last parameters occur once each. Only the number of copies of one fixed block varies. Deciding whether the two rules represent the identity alone is also impossible. The restriction to repetition in the last slot remains separate.
 
 **Undecidability for K and one ternary proper combinator** ([ternary.tex](ternary.tex)) gives the original two-rule construction and the matching lower bounds. The other articles preserve the six-argument construction ([two-rules.tex](two-rules.tex)), the thirteen-rule proof ([undecidability.tex](undecidability.tex)), the NP-hardness reduction ([lower-bound.tex](lower-bound.tex)) and the two-target criterion ([two-targets.tex](two-targets.tex)).
 

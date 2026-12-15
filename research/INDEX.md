@@ -394,15 +394,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C096: Repeating only the middle argument makes basis testing undecidable](../research/claims/C096.md) (established)
   - Owner: unassigned
-  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
+  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
 
 - [C097: One fixed iterated block suffices for the halting reduction](../research/claims/C097.md) (established)
   - Owner: unassigned
-  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
+  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
 
 - [C098: Representing the identity alone is undecidable with one repeated argument](../research/claims/C098.md) (established)
   - Owner: unassigned
-  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
+  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
+
+- [C099: Basis testing and the identity are undecidable with just the first argument repeated](../research/claims/C099.md) (established)
+  - Owner: unassigned
+  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
 
 ## Experiments
 
@@ -454,7 +458,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Is completeness decidable when only one parameter repeats?](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
-  - Next: Decide first-only and last-only repetition separately. The height-three instance remains open.
+  - Next: Review the last-argument construction in issue 92. The height-three instance remains open.
 
 - [Q005: Does individual simple typing of the primitives change decidability?](../research/questions/Q005.md) (open)
   - Owner: unassigned
