@@ -1,0 +1,36 @@
+One repeated parameter — typesetting and links, 15 December 2026
+
+Proof commit e940030b9412366972104ab448f3c306c49c0cf6
+Git tree of paper/ 1117a546d75e2a4ddfe4c94b5c72d52717a89d4e
+
+0a7339a342fdd16adf771682316de24079bdd1c002b984fc629e3846ddf3e9f7  paper/README.md
+5c3b16da2a3c5e5c7a7ef9a178b6ccfc75fbe0dcc34cb386ff5da45cba4b22de  paper/build.py
+279caf5812ade4665732120d857199ff46de1f22e80023b96d40d2ae23395950  paper/lower-bound.tex
+c564bacc7942049fec34344a823ef5db40b5a8ee52540dd53a96b8c4e4e9f0dd  paper/one-repeat.tex
+81ed93d544c07f721f6adba16302467fd2981ae362f95e84f8d6a1eb9d9fd39a  paper/ternary.tex
+39ae0d384f6c12c62708ea6d3500f6a811e8631f6138c169d5235e4840caf72f  paper/two-rules.tex
+363db0d0540b8d0c69c1c6d80deeb4f8c9b14835f9cb46faf91aa6a3dfaf7af0  paper/two-targets.tex
+956b48a76b7f6d912af8f393032b75bb0fc090b0016a76be7faa28b1280751d4  paper/undecidability.tex
+e5a3227687702ba6663c777f548c1e0f81cd2205e545cd5b1797d70e6bf15be0  output/pdf/one-repeat.pdf
+5298a18267fcb8106e407328d6d8329ab2b0c62be8ec5efc9ea0ea27b690107e  output/TLCA-6-LaTeX.zip
+Pages:           17
+Page size:       595.28 x 841.89 pts (A4)
+Python 3.12.5
+Tectonic 0.17.0
+
+Clean export of the paper tree, from the checkout root
+python3.12 -B paper/build.py --cached
+
+Extracted source package, from its TLCA-6-LaTeX directory
+python3.12 -B build.py --cached --out ../rebuild
+
+PASS  Both runs used UTC and SOURCE_DATE_EPOCH=1797120000.
+PASS  No warnings or errors reported.
+PASS  All eight source files match the ZIP extraction.
+PASS  Both builds produced identical bytes for all six PDFs and the ZIP.
+PASS  Five earlier PDFs match the base revision 405667948b412eff2b47aa932121d13c85cb9853.
+PASS  All new pages rendered and inspected.
+PASS  PDF destinations checked against named destinations, the public Git tree and source lines.
+17 A4 pages, 87 internal links, 41 distinct remote GitHub destinations, 37 named Lean declarations
+Outside GitHub: ['https://doi.org/10.1017/S0956796897002888', 'https://lics.siglog.org/1986/Statman-OnTranslatingLambda.html', 'https://tlca.di.unito.it/opltlca/problem6.pdf']
+PASS  All three external bibliography URLs returned HTTP 200 after redirects.

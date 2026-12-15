@@ -1,0 +1,6 @@
+nu SK leaves 35 weight 19836
+Half SK leaves 3266 weight 1851696
+G SK leaves 7288 weight 4131960
+D0 SK leaves 14956 weight 8479320
+W0 SK leaves 14965 weight 8484420
+Five prefix trees SHA-256 e837bc0baebc4aa67b638c15504a1001138e74bf2d36b646d49a84625ddc1d9b

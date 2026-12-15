@@ -1,4 +1,4 @@
-"""Typeset all five articles in sequence, using the same inputs in a checkout or ZIP."""
+"""Typeset all articles in sequence, using the same inputs in a checkout or ZIP."""
 import argparse
 import os
 from pathlib import Path
