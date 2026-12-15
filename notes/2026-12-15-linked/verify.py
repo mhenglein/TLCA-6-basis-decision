@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FORMAL = ROOT / "formal"
-TARGET = "SingleLinked1215Probe"
+TARGET = "SingleLinked1215Flat"
 
 
 def run(*cmd, out):

@@ -63,12 +63,12 @@ at least one link. At a link with term a z it enters the right child
 z by a pass through a of gain exactly one. Require a to be dead, meaning
 no stack can activate an X from inside a. All intermediate stacks match
 as lists. The chain is therefore a sequence of visits to right children.
-Its cost is the sum of the pass costs. Let μ(v) be the least cost of
-activation inside v over any operand list, or infinity if none exists.
-This is notation for the ordinary argument. The formal `Later p q`
-sends **each** activation of p to an activation of q of strictly lower
-cost on some stack. `After` allows equal cost. We suppress the fixed
-rule in this notation. When using the strict inequality below,
+Its cost is the sum of the pass costs. We use minimum costs as
+a mnemonic. In the argument below μ(p) > μ(q) denotes `Later p q`,
+which sends **each** activation of p to an activation of q of strictly
+lower cost on some stack. The sign ≥ denotes `After`, allowing equal
+cost. Both comparisons hold vacuously when p is dead. We suppress
+the fixed rule in this notation. When using the strict inequality below,
 the left side is live. The `Later` comparison in `Direct` is a separate
 hypothesis from the exhibited walk. It need not use that walk's stacks.
 
@@ -107,13 +107,16 @@ that p is dead by induction on n.
   comparison. Bare K and U are dead. A one-argument U loses one.
 - For p = U a b, a terminal route goes through b (a x) on R(x).
   The prefix must gain one and the walk in R(x) must be neutral.
-  The prefix clock and the initial U contraction give μ(p x) > μ(R(x)),
+  Strip the initial U contraction from any activation. Apply the
+  prefix clock to get a cheaper activation of R(x). This is μ(p x) > μ(R(x)),
   the excluded direct case.
 - On an inner route b passes a x with R(x) pushed, then a passes x.
   Since pushing costs one, both passes must gain one. First apply
   induction to a. A shorter chain there would already work. A direct
   walk there would give μ(a x) > μ(R(x)), so μ(b (a x)) ≥ μ(a x)
-  and the initial contraction give μ(p x) > μ(R(x)). Thus a is dead.
+  transfers that bound. After the initial contraction the activation
+  comes from b (a x) or R(x). Either gives μ(p x) > μ(R(x)). Thus
+  a is dead.
   Now apply induction to b. Either of its two alternatives can be
   extended by the actual pass through the now dead a on x. The
   resulting chain is nonempty and its cost, including the walk, is
