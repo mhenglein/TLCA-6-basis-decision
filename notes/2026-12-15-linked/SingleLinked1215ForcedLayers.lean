@@ -14,7 +14,7 @@ theorem layersOrK (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield N)
     (live : Live rule x) (u : BothZero (.u ⋄ x ⋄ z) r N)
     (act : On rule (.u ⋄ x ⋄ z) r m) :
     Acts z .k ∨ (Layers z ∧ Acts (R (x ⋄ (.u ⋄ x ⋄ z))) .k ∧
-      ¬Live rule (R (x ⋄ (.u ⋄ x ⋄ z)))) := by
+      ¬Live rule (R (x ⋄ (.u ⋄ x ⋄ z))) ∧ KForm (R (x ⋄ (.u ⋄ x ⋄ z)))) := by
   obtain ⟨e,s,i,j,cost,front,l₁,self,l₂,stop⟩ := u
   have q := Active.right self act
   have clock : ahead (.u ⋄ x ⋄ z) (.u ⋄ x ⋄ z) :=
@@ -42,14 +42,15 @@ structure Pattern (x z : Raw) (N : Nat) extends DeadEnd x z N where
   shape : Layers z
   uniform : Acts (R (x ⋄ (.u ⋄ x ⋄ z))) .k
   blocked : ¬Live rule (R (x ⋄ (.u ⋄ x ⋄ z)))
+  strictK : KForm (R (x ⋄ (.u ⋄ x ⋄ z)))
   returned : Path rule (Q (.u ⋄ x ⋄ z)) (x ⋄ (.u ⋄ x ⋄ z))
 
 theorem forcedLayers (no : ¬Earn N) (free : ¬Encounter N) (quiet : Shield (N-1))
     (h : DeadEnd x z N) : Pattern x z N := by
   obtain ⟨_,_,u,act⟩ := h.data
-  obtain ⟨shape,model,dead⟩ := (layersOrK (fun w => no (grow w (by omega)))
+  obtain ⟨shape,model,dead,form⟩ := (layersOrK (fun w => no (grow w (by omega)))
     (restrictFree free (by omega)) quiet h.first u act).resolve_left h.different
-  exact ⟨h,shape,model,dead,.more fire (layersReturn shape model _)⟩
+  exact ⟨h,shape,model,dead,form,.more fire (layersReturn shape model _)⟩
 
 
 /-- The square z z reaches a term with R(z) as the active

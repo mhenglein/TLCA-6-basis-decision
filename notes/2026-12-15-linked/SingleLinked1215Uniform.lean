@@ -111,17 +111,58 @@ theorem noUpperU (no : ¬Earn N) (free : ¬Encounter N)
     rw [List.length_cons,List.length_cons] at len
     exact stop (plainOnPeak no free (by omega) v (by rw [List.length_cons];omega) z act)
 
-theorem uniform (no : ¬Earn N) (free : ¬Encounter N)
+/-- A K action built entirely from head steps and pairs of K actions.
+This stronger invariant will also determine the lists of every pass. -/
+inductive KForm : Raw → Prop
+  | k : KForm .k
+  | step {p q : Raw} : Step rule p q → KForm q → KForm p
+  | pair {a b : Raw} : KForm a → KForm b → KForm (.u ⋄ a ⋄ b)
+
+theorem formActs (u : KForm p) : Acts p .k := by
+  induction u with
+  | k => exact fun _ => .done
+  | step d _ ih => exact fun t => .more (.left d) (ih t)
+  | pair _ _ left right =>
+    exact fun t => .more fire (chase (SingleSuffix.left (right _) _) (.more .k (left t)))
+
+theorem formPeel (f : KForm p) (w : Pass rule p x e s i) : ∃ z, e=z::s := by
+  induction f generalizing e s i x with
+  | k =>
+    cases casesPass w with
+    | step d => cases d
+    | k => exact ⟨_,rfl⟩
+  | step d _ ih =>
+    obtain ⟨_,_,w'⟩ := needed d w
+    exact ih w'
+  | pair _ d left right =>
+    cases casesPass w with
+    | step st => exact (stuckU st).elim
+    | inner u v =>
+      obtain ⟨_,eq⟩ := right u
+      cases eq
+      exact left v
+    | endBlock u _ => exact (excludes ⟨_,formActs d _⟩ u).elim
+
+def StrongCanon (p y : Raw) (e s : List Raw) (n : Nat) :=
+  ∃ f k, (f=.k ∨ f=.u) ∧ Acts p f ∧ k≤n ∧ Pass rule f y e s k ∧ (f=.k → KForm p)
+
+theorem forgetCanon (h : StrongCanon p y e s i) : Canon p y e s i := by
+  obtain ⟨_,_,op,c,le,u,_⟩ := h
+  exact ⟨_,_,op,c,le,u⟩
+
+theorem strongUniform (no : ¬Earn N) (free : ¬Encounter N)
     (lt : i+j<N) (f : Pass rule p y e s i) (hi : e.length=s.length+1)
     (g : Peak x y s r j) (a : On rule x r m) (stop : ¬Plain (R y)) :
-    Canon p y e s i := by
+    StrongCanon p y e s i := by
   induction i using Nat.strongRecOn generalizing p y x e s r j m with
   | ind i ih =>
     have act := summit g a
     cases casesPass f with
-    | step d v => exact canonStep d (ih _ (by omega) (by omega) v hi g a stop)
-    | k => exact ⟨_,_,.inl rfl,fun _ => .done,Nat.le_refl _,f⟩
-    | u => exact ⟨_,_,.inr rfl,fun _ => .done,Nat.le_refl _,f⟩
+    | step d v =>
+      obtain ⟨_,_,op,c,le,u,z⟩ := ih _ (by omega) (by omega) v hi g a stop
+      exact ⟨_,_,op,fun t => .more (.left d) (c t),by omega,u,fun eq => .step d (z eq)⟩
+    | k => exact ⟨_,_,.inl rfl,fun _ => .done,Nat.le_refl _,f,fun _ => .k⟩
+    | u => exact ⟨_,_,.inr rfl,fun _ => .done,Nat.le_refl _,f,fun eq => nomatch eq⟩
     | one => apply False.elim; simp only [List.length_cons] at hi;omega
     | inner v u =>
       have h := (upper no (by omega) v (.right u act)).1
@@ -129,18 +170,26 @@ theorem uniform (no : ¬Earn N) (free : ¬Encounter N)
       have k := (upper no (by omega) u act).1
       have z := (peaks no free).1 (by omega) u act (by omega)
       have first := ih _ (by omega) (by omega) u (by omega) g a stop
-      have safe := notPlainR (canonUnary first) ⟨_,_,act⟩
-      obtain ⟨_,_,op,d,c,b⟩ := ih _ (by omega) (by omega) v
+      have safe := notPlainR (canonUnary (forgetCanon first)) ⟨_,_,act⟩
+      obtain ⟨_,_,op,d,c,b,kform⟩ := ih _ (by omega) (by omega) v
         (by rw [List.length_cons];omega) z act safe
       rcases op with rfl|rfl
       · cases passesK b
-        exact canonPair first d _
+        obtain ⟨_,_,op',acts,le',v',form⟩ := first
+        exact ⟨_,_,op',fun t => .more fire (chase (SingleSuffix.left (d _) _)
+          (.more .k (acts t))),by omega,v',fun eq => .pair (form eq) (kform rfl)⟩
       exact (noUpperU no free (by omega) b (by omega) z g a stop).elim
     | endBlock v w =>
       have h := (upper no (by omega) v (along w act)).1
       have k := walkUpper no (by omega) w act
       exact (free ⟨_,_,_,_,_,_,_,_,by omega,⟨_,_,w,by omega⟩,g,a⟩).elim
 
+
+theorem uniform (no : ¬Earn N) (free : ¬Encounter N)
+    (lt : i+j<N) (f : Pass rule p y e s i) (hi : e.length=s.length+1)
+    (g : Peak x y s r j) (a : On rule x r m) (stop : ¬Plain (R y)) :
+    Canon p y e s i :=
+  forgetCanon (strongUniform no free lt f hi g a stop)
 
 theorem pathWall (p : Path rule v w) (u : Wall t w) : Wall t v := by
   induction p with

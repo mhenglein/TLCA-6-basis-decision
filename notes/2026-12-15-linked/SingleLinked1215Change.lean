@@ -14,10 +14,11 @@ structure AlwaysK (p : Raw) (e s : List Raw) : Prop where
   same : e=s
   acts : Acts p .k
   dead : ¬ Live rule p
+  form : KForm p
 
-theorem kPair (p : AlwaysK a e s) (d : Acts b .k) (h : ¬Live rule b) :
+theorem kPair (p : AlwaysK a e s) (d : Acts b .k) (h : ¬Live rule b) (form : KForm b) :
     AlwaysK (.u ⋄ a ⋄ b) e s := by
-  refine ⟨p.same,fun x => ?_,no_ap (no_ap noU p.dead) h⟩
+  refine ⟨p.same,fun x => ?_,no_ap (no_ap noU p.dead) h,.pair p.form form⟩
   exact .more fire (chase (SingleSuffix.left (d _) _) (.more .k (p.acts _)))
 
 /-- The blocked maximal pass without a source. In the new
@@ -26,17 +27,17 @@ theorem payThree (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
     (u : Pass rule p x (w::e) s i) (a : On rule x s m)
     (len : e.length=s.length) (wall : Wall t w) (clear : ¬Wall t (p ⋄ x ⋄ w)) :
     AlwaysK p e s ∨ LastZero x (p ⋄ x ⋄ w) e s ∨
-      (Layers p ∧ Acts (R x) .k ∧ ¬Live rule (R x)) := by
+      (Layers p ∧ Acts (R x) .k ∧ ¬Live rule (R x) ∧ KForm (R x)) := by
   induction i using Nat.strongRecOn generalizing p x w e s m with
   | ind i ih =>
     cases casesPass u with
     | step d g =>
       have f : Fold _ ( _ ⋄ x ⋄ w) e e 1 := .step (.left (.left d)) .here
       rcases ih _ (by omega) (by omega) g a len wall (fun bad => clear (foldWall f bad)) with h|h|⟨h,t⟩
-      · exact .inl ⟨h.same,fun z => .more (.left d) (h.acts z),no_move d h.dead⟩
+      · exact .inl ⟨h.same,fun z => .more (.left d) (h.acts z),no_move d h.dead,.step d h.form⟩
       · exact .inr (.inl (carry f h))
       exact .inr (.inr ⟨layersBefore (fun _ => .more (.left d) .done) h,t⟩)
-    | k => exact .inl ⟨rfl,fun _ => .done,noK⟩
+    | k => exact .inl ⟨rfl,fun _ => .done,noK,.k⟩
     | u => exact (clear (.u wall)).elim
     | one => apply False.elim;simp only [List.length_cons] at len;omega
     | @inner c d _ _ mid _ f j r g =>
@@ -57,12 +58,12 @@ theorem payThree (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
       · have plainD := plainOnPeak no free (by omega) r
           (by simp only [List.length_cons];omega) bot a
         have forbid := notPlainR (p:=c ⋄ x) (.inl (ck.acts x)) ⟨_,_,a⟩
-        obtain ⟨_,_,op,acts,lc,prim⟩ := uniform no free (by omega) r
+        obtain ⟨_,_,op,acts,lc,prim,form⟩ := strongUniform no free (by omega) r
           (by simp only [List.length_cons];omega) bot a forbid
         rcases op with rfl|rfl
         · have eq := passesK prim
           cases eq
-          exact .inl (kPair ck acts (plainDead plainD))
+          exact .inl (kPair ck acts (plainDead plainD) (form rfl))
         cases casesPass prim with
         | step d => cases d
         | u test =>
@@ -74,7 +75,7 @@ theorem payThree (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
           rcases ih _ (by omega) (by omega) test (.left (.right g a)) (by omega)
               (Wall.arg wall) open' with k|late|⟨layers,test,_⟩
           · exact .inr (.inr ⟨.base ck.acts (fun _ => .more fire
-              (SingleSuffix.left (acts _) _)),k.acts,k.dead⟩)
+              (SingleSuffix.left (acts _) _)),k.acts,k.dead,k.form⟩)
           · cases tail
             exact .inr (.inl (carry way (pursue late (chase (SingleSuffix.left (ck.acts x) _) (.more .k .done)))))
           exact (noLayersAfter (prepareR (pack (chase (SingleSuffix.left (ck.acts x) _) (.more .k .done)))) test layers).elim
@@ -106,7 +107,7 @@ theorem pay (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
     (len : e.length=s.length) (wall : Wall t w) (clear : ¬Wall t (p ⋄ x ⋄ w))
     (source : Source (p ⋄ x ⋄ w) e n) :
     AlwaysK p e s ∨ LastZero x (p ⋄ x ⋄ w) e s := by
-  rcases payThree no free le u a len wall clear with k|late|⟨_,_,dead⟩
+  rcases payThree no free le u a len wall clear with k|late|⟨_,_,dead,_⟩
   · exact .inl k
   · exact .inr late
   have top := (peaks no free).1 (by omega) u a (by rw [List.length_cons,len])

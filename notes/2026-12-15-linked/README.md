@@ -1,29 +1,33 @@
-# What a first gain must preserve
+# The linked passes cannot have positive total gain
 
-15 December 2026 · [route](../2026-12-15-linked-route.md) · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050) · [C085](../../research/claims/C085.md)
+15 December 2026 · [Scope](../2026-12-15-linked-route.md)
+· [Issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050)
+· [C085](../../research/claims/C085.md)
 · base `646f323255eb6c4f600c89e67f40d0a44353dc18`.
 
-Only the first V in V (V V) remains. Its square must act
-through a [nonempty chain](layers.md) built over K with the
-operation c ↦ U c U. The chain length is unbounded.
-The [two-input argument](inner.md) excludes the inner branch of
-the [choice of occurrence](variable.md). The remaining case
-is open.
+**K and U a b z → b (a z) (z (z z)) are incomplete for closed
+β-conversion.** No program using just these two rules represents
+λf x y.f. Together with [C080](../../research/claims/C080.md)
+this settles the four-copy classification for this fixed order of
+binders, with 22 bases and 1,238 nonbases. [Q004](../../research/questions/Q004.md)
+at arbitrary multiplicity stays open.
 
-The [activation comparison at a lift](constant.md) excludes the
-constant ending. A positive linked pair now requires a precise
-contact ending at **U x**, with R(x) activating no earlier than
-the contact square. The constant ending itself occurs in a
-zero-gain [test case](constant.md#4-a-zero-gain-example).
-The [pivot exclusion](regular.md) rules out both ordinary cases
-in the [three-way reduction](contact.md). A positive linked pair
-would require the exceptional contact ending in a specific U
-application. The [maximal receiver test](cancel.md),
-[square test](balance.md) and [receiver comparison](comparison.md)
-give the preceding reductions.
-The linked-pass question remains open. See also the [clock test](clock.md),
-[loop and neutral-walk reductions](second.md) and
-[rank bound and live gain-one example](rank.md).
+* [Result, example and proof guide](answer.md)
+* [Last exclusion for every chain length](soft.md)
+* [Lean statements](SingleLinked1215Conclusion.lean) and
+  [reproduction](#scoped-verification)
+
+The earlier notes describe intermediate results in the order
+they were obtained. Questions about this last body in those
+snapshots are resolved by the proof above.
+
+| Stage | Argument |
+| --- | --- |
+| First-event tests | [Clock](clock.md), [loops](second.md) and [rank](rank.md) |
+| Maximal passages | [Comparison](comparison.md), [square](balance.md) and [cancellation](cancel.md) |
+| Last contact | [Corner](contact.md), [pivot](regular.md) and [constant ending](constant.md) |
+| Remaining receiver | [Occurrence](variable.md), [two inputs](inner.md) and [layers](layers.md) |
+| Exclusion | [Three phases of K, two neutral walks and the final descent](soft.md) |
 
 ## Problem
 
@@ -158,8 +162,9 @@ R(U x) endpoints. The last two keep the subtrees in Proposition 1.
 The external K example gains twice but gets X from its stack.
 The failed origin condition is also proved by `external`.
 
-Next question: can the same active t avoid both the return obstruction
-and the positional obstruction by using the final block of the rule?
+The later argument does not require a universal certificate
+for the two positional obstructions above. It follows the actual
+passages through the last triple.
 
 ## Scoped verification
 
@@ -172,10 +177,10 @@ python3.12 -B notes/2026-12-15-linked/verify.py
 
 This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
 builds only the import closure in a new temporary directory using one
-Lean thread, compares [all 549 axiom lists](../../results/linked-axioms.txt)
-and calls `leanchecker --fresh SingleLinked1215ForcedLayers`.
-On the base above with these standalone files, 238 modules built,
-134 theorems used no axioms, 19 used only `propext`, and 396 used only
+Lean thread, compares [all 643 axiom lists](../../results/linked-axioms.txt)
+and calls `leanchecker --fresh SingleLinked1215Conclusion`.
+On the base above with these standalone files, 253 modules built,
+160 theorems used no axioms, 19 used only `propext`, and 464 used only
 `propext` and `Quot.sound`.
 Fresh replay passed. The first version of the script missed the bare
 `import FrontierResearch` and failed building `Parallel`. The repaired
@@ -191,8 +196,9 @@ the controls rechecked. See the independent readings of the
 [the pivot exclusion](../../reviews/2026-12-15-linked-regular.md),
 [the constant ending](../../reviews/2026-12-15-linked-constant.md),
 [the choice of occurrence](../../reviews/2026-12-15-linked-variable.md),
-[the two-input argument](../../reviews/2026-12-15-linked-inner.md) and
-[the receiver actions](../../reviews/2026-12-15-linked-layers.md).
+[the two-input argument](../../reviews/2026-12-15-linked-inner.md),
+[the receiver actions](../../reviews/2026-12-15-linked-layers.md) and
+[the final exclusion](../../reviews/2026-12-15-linked-soft.md).
 
 The comparison work followed these short proof plans.
 

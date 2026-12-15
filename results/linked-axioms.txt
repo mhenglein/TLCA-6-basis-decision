@@ -243,6 +243,10 @@
 'FrontierResearch.SingleLinked1215.canonPair' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.canonUnary' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.noUpperU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.formActs' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.formPeel' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.forgetCanon' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.strongUniform' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.uniform' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.pathWall' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.uniformSquare' depends on axioms: [propext, Quot.sound]
@@ -547,3 +551,93 @@
 'FrontierResearch.SingleLinked1215.onlyLayers' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.fullByLayers' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.closedByLayers' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.formDead' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.formPath' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.shrinkK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.strictTop' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.kiteR' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.kitePass' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.threeK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.skipK' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softRefl' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softId' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softLen' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softPack' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softPath' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softRow' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softU' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softTwo' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softSync' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softWalk' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softPass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softAct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softAfter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softR' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softEven' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softPeak' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.reviseLen' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.reviseAct' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.revisePass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.reviseEven' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedOne' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedLive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedSoft' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedSoft2' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedLift' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedGrow' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedGrow2' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deliver' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deliver2' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softPress' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softCancel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softLocked' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.forcedFeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.layeredFeed' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedDoubles' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noFeedGuard' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.secondCase' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.layersBySecond' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.nextArrival' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.arrive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.keepForm' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.noFormBack' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noFormUnary' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fromTriple' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.arriveForm' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.alternative' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.readyPath' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.exactHead' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.guardedSquare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noFastTriple' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noOuterTriple' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noDeepTriple' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.shieldDown' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deadOuter' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deadCorner' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deadContact' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.reviseTier' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noMeetNext' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.quietSecond' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softPrefix' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.feedStep2' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noFedUnary' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softEnd' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softTerminal' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.peelModel' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.softAtTwo' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softAtThree' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softBare' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.softNeutral' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.deadCanon' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noFedPass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noSecond' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noLayer' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.neverEarn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.linkedBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noPositive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.singleBound' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noProjectionPass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.incomplete' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noDepthTwo' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noClosedProgram' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.four' depends on axioms: [propext, Quot.sound]
