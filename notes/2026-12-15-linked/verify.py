@@ -6,11 +6,13 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+import census
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FORMAL = ROOT / "formal"
-TARGET = "SingleLinked1215Conclusion"
+TARGET = "SingleLinked1215Tally"
 
 
 def run(*cmd, out):
@@ -56,6 +58,11 @@ def check(out):
         sys.stderr.write(actual)
         raise RuntimeError("axiom report differs")
     print(f"Matched the exact axiom lists for {len(audit)} theorems", flush=True)
+    census_file = out / "Census.lean"
+    census_file.write_text(f"import {TARGET}\n" + census.LEAN_CHECK)
+    census.cross_check(run("lean", "-j1", census_file, out=out),
+                       (ROOT / "results/linked-census.tsv").read_text())
+    print("Matched all 1260 verdicts, C080 and the five guard controls", flush=True)
     prefix = Path(run("lean", "--print-prefix", out=out).strip())
     print(run(prefix / "bin/leanchecker", "--fresh", TARGET, out=out), end="")
     print(f"Kernel replay passed for {TARGET}")
