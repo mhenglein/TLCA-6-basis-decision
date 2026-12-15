@@ -13,7 +13,7 @@ import samples
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FORMAL = ROOT / "formal"
-TARGET = "Last1215OneTarget"
+TARGET = "Last1215Net"
 
 
 def run(*cmd, out):

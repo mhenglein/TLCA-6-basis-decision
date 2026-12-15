@@ -239,3 +239,25 @@
 'FrontierResearch.Last1215.targetHalts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrontierResearch.Last1215.targetUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrontierResearch.Last1215.targetCountUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.markClosed' depends on axioms: [propext]
+'FrontierResearch.Last1215.markRun' depends on axioms: [propext]
+'FrontierResearch.Last1215.markStep' depends on axioms: [propext]
+'FrontierResearch.Last1215.delayOn' does not depend on any axioms
+'FrontierResearch.Last1215.delayLength' does not depend on any axioms
+'FrontierResearch.Last1215.markEnd' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Last1215.markPath' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Last1215.markAdd' does not depend on any axioms
+'FrontierResearch.Last1215.probePass' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.Last1215.failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.onlyK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.netBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.sharp' does not depend on any axioms
+'FrontierResearch.Last1215.netIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.netAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.netHalts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.netUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.twoTrailing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.projectionAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.projectionUndecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Last1215.atFortyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
