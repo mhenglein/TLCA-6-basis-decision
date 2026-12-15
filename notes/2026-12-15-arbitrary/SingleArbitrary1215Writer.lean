@@ -1,8 +1,8 @@
 import SingleArbitrary1215Separate
 import FrontierResearch.TriadWriter
 
-/-! A binary writer in SK for this very family, including both copies
-of the test in the protecting context. -/
+/-! A binary writer in SK for this family, with one program occurrence
+in the protecting context. -/
 namespace FrontierResearch.SingleArbitrary1215
 open Diagonal (CL)
 open TriadRows (Row kr gr hole)

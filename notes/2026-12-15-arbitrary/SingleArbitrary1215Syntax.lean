@@ -63,7 +63,7 @@ def pick (k g a b : α) := select op (use op k g k k) a b
 def program (k g : α) (m : CL) := pick op k g (test op k g m) k
 
 def inner (k g d p x : α) :=
-  op (op p (use op k g (op (op k x) k) d)) p
+  op (op p (use op k g (op (op k x) k) d)) g
 
 def repeatUse (k g : α) : Nat → α → α
   | 0, y => y

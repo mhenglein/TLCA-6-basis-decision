@@ -94,7 +94,7 @@ def construct(m):
     p = pick(s, test(k, g, m), k)
     w = ap(k, x, k)
     v = ap(g, w, t3, d)
-    u = ap(p, v, p)
+    u = ap(p, v, g)
     first = power(k, 13, (f0, (f1, u)))
     for _ in range(15):
         first = ap(g, first, t3, k)

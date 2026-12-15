@@ -43,7 +43,7 @@ theorem Compatible.program (h : Compatible o u r)
 theorem Compatible.inner (h : Compatible o u r)
     (v : r k K) (w : r g G) (i : r d D) (j : r a A) (l : r x X) :
     r (inner o k g d a x) (inner u K G D A X) :=
-  h.ap (h.ap j (h.use v w (h.ap (h.ap v l) v) i)) j
+  h.ap (h.ap j (h.use v w (h.ap (h.ap v l) v) i)) w
 
 theorem Compatible.repeatUse (h : Compatible o u r)
     (v : r k K) (w : r g G) (m : Nat) (j : r a A) :

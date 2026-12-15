@@ -62,16 +62,17 @@ theorem receiver (shape : Shape c) (zX : Path c z X)
       contradiction
     | two a => exact (low n le ⟨_,_,_,_,zX,a⟩).elim
 
-theorem sameTest (shape : Shape c) (zX : Path c z X)
+theorem oneTest (shape : Shape c) (zX : Path c z X)
     (low : ∀ j, j < m → ¬ Entry c j)
-    (pass : Pass c p z (p::e) [] n) (le : n ≤ m) : Path c p .k := by
+    (pass : Pass c p z (q::e) [] n) (loop : Path c p .u → Path c q .u)
+    (le : n ≤ m) : Path c p .k := by
   rcases receiver shape zX low pass le with a|⟨u,b,x,r,l⟩
   · exact a.1
   cases l
   have h := chain (passPath pass) zX
   obtain ⟨_,t⟩ := count h
-  obtain ⟨_,_,y⟩ := shorten (onStack u (z::p::x::r)) t
-  exact (cycle (a := z) (z := x) (e := r) shape u y).elim
+  obtain ⟨_,_,y⟩ := shorten (onStack u (z::q::x::r)) t
+  exact (cycle (a := z) (z := x) (e := r) shape (loop u) y).elim
 
 theorem twoTest (shape : Shape c) (zX : Path c z X)
     (low : ∀ j, j < m → ¬ Entry c j)

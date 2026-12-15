@@ -40,7 +40,7 @@ theorem testKeep (h : Acts m g) (e : Conv (test T.ap k g m) k) (x d : T n) :
     Conv (inner T.ap k g d (program T.ap k g m) x) x := by
   have p := (steps_conv (pickU h (test T.ap k g m) k)).trans e
   have v := (convMap n).inner (.refl k) (.refl g) (.refl d) p (.refl x)
-  exact v.trans ((k_two _ k).trans ((steps_conv (useU h _ d)).trans (k_two x k)))
+  exact v.trans ((k_two _ g).trans ((steps_conv (useU h _ d)).trans (k_two x k)))
 
 theorem midKeep (h : Acts m g) (a b x : T n) :
     Steps (middle T.ap k g (packet g a b) x) (pad T.ap k 13 (a ⬝ (b ⬝ x))) := by

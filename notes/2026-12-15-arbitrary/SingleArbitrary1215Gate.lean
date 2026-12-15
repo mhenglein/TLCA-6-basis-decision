@@ -64,7 +64,7 @@ def protect (k g h p : Row) : Row :=
   let w := Body.fork (Body.fork k hole) k
   let tag := Body.fork k (Body.fork k (Body.fork k k))
   let v := Body.fork (Body.fork (Body.fork g w) tag) h
-  .fork (.fork p v) p
+  .fork (.fork p v) g
 
 theorem exitEmpty (hz : Path c z X) (v : Walk c a b z f thd e [] n)
     (h : Path c (run a b z f) X) : e = [] :=
@@ -78,19 +78,19 @@ theorem forceAll {k g h y : Row} (shape : Shape c)
   apply leastEntry (entryExists ok)
   rintro N low ⟨a,t,z,e,zX,view⟩
   obtain ⟨l,j,le,u⟩ := selectWalk inside view
-  obtain ⟨l₁,m₁,n₁,rfl,yPass,v⟩ := takeRight hy (takeLeft hy u)
+  obtain ⟨l₁,m₁,n₁,rfl,yPass,v⟩ := takeRight hy (takeLeft hg u)
   have tag : SingleStack.absent (.fork k (.fork k (.fork k k))) := by
     simp only [SingleStack.absent,hk,Bool.and_self]
   obtain ⟨l₂,m₂,n₂,rfl,gPass,w⟩ := takeRight hg (takeLeft tag (takeLeft hh v))
   obtain ⟨l₃,m₃,n₃,rfl,kPass,x⟩ := takeRight hk (takeLeft hk w)
   cases x
-  have kPath := sameTest shape zX low kPass (by omega)
+  have kPath := oneTest shape zX low kPass id (by omega)
   have wPath := chain (dropRaw kPath z (run a t z k)) zX
   cases exitEmpty zX w wPath
   have gPath := twoTest shape wPath low gPass (by omega)
   have vPath := chain (fourthRaw shape kPath gPath
     (run a t z (.fork (.fork k hole) k)) (run a t z h)) wPath
   cases exitEmpty zX v vPath
-  exact ⟨a,t,z,kPath,gPath,sameTest shape vPath low yPass (by omega)⟩
+  exact ⟨a,t,z,kPath,gPath,oneTest shape vPath low yPass (fun _ => gPath) (by omega)⟩
 
 end FrontierResearch.SingleArbitrary1215

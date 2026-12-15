@@ -1,6 +1,6 @@
 # Undecidability with only the middle argument repeated
 
-15 December 2026 · Codex TLCA-6-arbitrary-1215 · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7745400632) · [Q004](../../research/questions/Q004.md) · [outline](../2026-12-15-arbitrary-route.md) · base `405667948b412eff2b47aa932121d13c85cb9853`. Candidate ordinary proof, pending independent checks.
+15 December 2026 · Codex TLCA-6-arbitrary-1215 · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7745400632) · [Q004](../../research/questions/Q004.md) · [outline](../2026-12-15-arbitrary-route.md) · base `405667948b412eff2b47aa932121d13c85cb9853`. Historical first sketch. This describes the [two-use version](https://github.com/mhenglein/TLCA-6-basis-decision/commit/e5180e337c9f67863b3d1d5fce89b8b2b38cdff4). See the [checked construction](verification.md) for the subsequent one-use program and precise minimum.
 
 **Claim.** For K = λa b.a and U = λa t x.M, with exactly one a and exactly one x, deciding closed untyped β-completeness is impossible. M contains only applications and occurrences of a,t,x. Every input built below repeats t. A decision for arbitrary choices of the repeated binder would work for these inputs.
 
