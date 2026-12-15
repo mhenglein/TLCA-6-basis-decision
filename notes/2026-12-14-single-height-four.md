@@ -258,5 +258,6 @@ An initial 46,312-leaf program exceeded 220,000 terms during a combined
 run, leaving the full trace unknown in that run. Its projection alone
 passed at a 420,000-term limit. The smaller tables above brought all
 tests under the original limits. No failure of a bounded run is used
-as an exclusion. The height-three case and the [general test](../research/questions/Q004.md)
-remain open here.
+as an exclusion. A [selector change](2026-12-14-single-height-mixed.md)
+allows an arbitrary subtree. The [height-three case](2026-12-14-single-height-three.md)
+and the [general test](../research/questions/Q004.md) remain open.

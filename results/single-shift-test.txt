@@ -1,0 +1,13 @@
+leaves blocks shift new-vs-fixed joint-positive
+1 1 0 0 0
+2 1 0 0 0
+3 2 0 0 1
+4 5 0 0 2
+5 14 1 1 9
+6 42 4 1 24
+7 132 15 5 90
+8 429 56 13 293
+9 1430 195 48 1037
+10 4862 685 136 3603
+outer copies 0..100 PASS
+other five-leaf residual (1, 2) 1

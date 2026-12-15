@@ -38,7 +38,9 @@ An [ordinary proof](notes/2026-12-14-single-table.md) also allows different perf
 
 For a perfect tree F of any height, `b (t x) F` [always fails](notes/2026-12-14-single-returns.md). With one more x, `b x (t x) F`, `t x (b x) F` and `b (t x x) F` work at every odd height.
 
-For two perfect trees P and R, `b P R (t x) x` [fails when P is a nonleaf or R has height at most two](research/claims/C088.md). When P is x, the rule works for R of height [four](research/claims/C090.md), [five or six by direct construction](research/claims/C089.md) and [seven or more in Lean](research/claims/C086.md). Height three with P equal to x remains **open**.
+A [mixed pair of trees](research/claims/C093.md) gives a basis at every multiplicity from 28. A [different construction](research/claims/C092.md) permits a change of state between returns. A [gain on an open input](research/claims/C094.md) still leaves the closed case unresolved. These are written arguments with finite checks.
+
+For two perfect trees P and R, `b P R (t x) x` [fails when P is a nonleaf or R has height at most two](research/claims/C088.md). When P is x, the rule works for R of height [four](research/claims/C090.md), [five or six by direct construction](research/claims/C089.md) and [seven or more in Lean](research/claims/C086.md). Height three with P equal to x remains [open](notes/2026-12-14-single-height-three.md).
 
 If each primitive also has a finite simple type, [a syntactic test decides every case](notes/2026-12-14-single-direct.md). With the first argument repeated, the positive bodies are `b {t}ᵐ (tᴶ x) {t}ʳ` with J,r positive and m+J+r ≥ 3. Braces mean separate arguments. None work with the middle argument repeated. Programs and targets remain untyped. [Lean checks both directions](formal/FrontierResearch/SinglePowers.lean), including a [larger class defined by syntax](research/claims/C060.md).
 

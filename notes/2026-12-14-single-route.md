@@ -1174,3 +1174,34 @@ bypasses the dangerous duplicated c9=U y. Use m=8 split 2,2,2,2,1,3 and
 program q' c4, q' c2 with an appender T distinguishing w1 from R[c4],R[c2]
 to make the safe overlaps compatible. Target three erasures as at h5.
 Try the small table entries first then a bounded literal projection.
+
+## Beyond the fixed-marker table
+
+At one inner block Q=(z z) (z (z z)), C091 is stuck at depth zero.
+Use a sequence S₀=t, Sᵢ₊₁=W(Sᵢ,Sᵢ) with W(f,g) z → g (f z) z.
+Aim for Q[Sᵢ] → [2]Sᵢ₊₁ at every needed i. Establish the table
+on S₀ using different prefix lengths to detect each Sᵢ. Check the
+mixed trigger independently from the layer count, then explicitly
+compose a certificate for a pure depth-two program. Try a smaller
+slot allocation by choosing disjoint response positions first and
+packing the pairs of tests next. Generalize to arbitrary Q by a
+bottom-up test, compare with C091, and explain all remaining gaps.
+Treat the proof as ordinary, with computational checks.
+
+## An open pass on the other five-leaf block
+
+Set Q=z ((z z) (z z)) in the one-block rule. Test whether
+a stored open t with t t → Y, Y Y → K Y, t (K Y) → [2]Y can
+pass on to the rightmost t while removing two operands. Label the
+five copies separately, retain the full stack at the last encounter
+and verify the projection endpoint by an independent stack replay.
+Check Q[Y] separately. An open test cannot by itself certify a closed
+basis. Identify which closed input or which invariant is still missing.
+
+## Even perfect heights in the open counterexample
+
+Replace Q=z F₂ by z F_h, h positive even. Keep Y Y=K Y and
+use the alternation of successive squares. Retune the trigger
+using e_w=w+h−1. Check the selector spacing, the ordinary return
+equations including failure of reuse, and several literal head
+runs. Only claim exact pass costs for the checked instances.

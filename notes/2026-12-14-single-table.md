@@ -259,6 +259,6 @@ each earlier link must also give a name. Otherwise F_d alternates
 between depths zero and one. An odd factor resets the suffix to
 depth zero, while an even one can raise its depth by at most one.
 Always returning when possible attains the bound. This is a limit
-of the table. Does z ((z z) (z z)) admit a gain of two? The general
+of the table. A [changing state](2026-12-14-single-shift-test.md) settles (z z) (z (z z)) positively. Does z ((z z) (z z)) admit a closed projection of depth two? A [gain on a supplied term](2026-12-14-single-open.md) needs further work. The general
 [one-repeat decision question](../research/questions/Q004.md)
 remains **open**.

@@ -1,0 +1,21 @@
+--- single-height-four.py
++++ single-height-mixed.py
+@@ -1 +1 @@
+-"""Literal K,U controls for U a b z -> b z F_4[z] (a z) z, with stack replay."""
++"""Literal K,U controls for U a b z -> b z (F_3[z] (F_4[z] z)) (a z) z, with stack replay."""
+@@ -113 +113 @@
+-            for _ in range(4):
++            for _ in range(3):
+@@ -114,0 +115 @@
++            square = ap(square, ap(square, square, z))
+@@ -146,2 +147,2 @@
+-                # Construct the literal 16-leaf block bottom-up.
+-                level = [z]*16
++                # Construct the literal 25-leaf block bottom-up.
++                level = [z]*8
+@@ -150 +151 @@
+-                t = ap(b, z, level[0], ap(a, z), z)
++                t = ap(b, z, ap(level[0], ap(level[0],level[0],z)), ap(a, z), z)
+@@ -220 +221 @@
+-        46: pad(4), 51: pad(1), 59: pad(4), 66: pad(7), 78: pad(6),
++        46: pad(4), 51: pad(1), 31: pad(4), 66: pad(7), 78: pad(6),
