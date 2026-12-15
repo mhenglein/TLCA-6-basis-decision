@@ -1,0 +1,94 @@
+import SingleLinked1215Cancel
+
+/-! A blocked maximal pass that changes its action needs a neutral lift. -/
+namespace FrontierResearch.SingleLinked1215
+open SingleTrace SingleStack SingleExtract SingleFollow SingleFollowHead
+open SingleTimeBase SingleRightForm SingleRightTrack
+
+variable {t a b p q v w x y z : Raw} {e r s l : List Raw} {i j m n k N : Nat}
+
+open SingleArity renaming trans → chase
+
+/-- The uniform alternative consumes exactly the blocked first operand. -/
+structure AlwaysK (p : Raw) (e s : List Raw) : Prop where
+  same : e=s
+  acts : Acts p .k
+  dead : ¬ Live rule p
+
+theorem kPair (p : AlwaysK a e s) (d : Acts b .k) (h : ¬Live rule b) :
+    AlwaysK (.u ⋄ a ⋄ b) e s := by
+  refine ⟨p.same,fun x => ?_,no_ap (no_ap noU p.dead) h⟩
+  exact .more fire (chase (SingleSuffix.left (d _) _) (.more .k (p.acts _)))
+
+/-- A maximal pass with a blocked operand either acts as K everywhere
+or leaves an actual walk through a terminal triple. -/
+theorem pay (no : ¬Earn N) (free : ¬Encounter N) (le : i≤N)
+    (u : Pass rule p x (w::e) s i) (a : On rule x s m)
+    (len : e.length=s.length) (wall : Wall t w) (clear : ¬Wall t (p ⋄ x ⋄ w))
+    (source : Source (p ⋄ x ⋄ w) e n) :
+    AlwaysK p e s ∨ LastZero x (p ⋄ x ⋄ w) e s := by
+  induction i using Nat.strongRecOn generalizing p x w e s n m with
+  | ind i ih =>
+    cases casesPass u with
+    | step d g =>
+      have f : Fold _ ( _ ⋄ x ⋄ w) e e 1 := .step (.left (.left d)) .here
+      rcases ih _ (by omega) (by omega) g a len wall (fun bad => clear (foldWall f bad))
+          (moveSource source f) with h|h
+      · exact .inl ⟨h.same,fun z => .more (.left d) (h.acts z),no_move d h.dead⟩
+      exact .inr (carry f h)
+    | k => exact .inl ⟨rfl,fun _ => .done,noK⟩
+    | u => exact (clear (.u wall)).elim
+    | one => apply False.elim;simp only [List.length_cons] at len;omega
+    | @inner c d _ _ mid _ f j r g =>
+      have h := (upper no (by omega) r (.right g a)).1
+      simp only [List.length_cons] at h
+      have l := (upper no (by omega) g a).1
+      have top := (peaks no free).1 (by omega) r (.right g a)
+        (by simp only [List.length_cons];omega)
+      have bot := (peaks no free).1 (by omega) g a (by omega)
+      have first : Fold (d ⋄ (c ⋄ x) ⋄ R x ⋄ w) (.u ⋄ c ⋄ d ⋄ x ⋄ w) e e 1 :=
+        .step (.left fire) .here
+      obtain ⟨l',rfl,firstPart⟩ := cancel no free (by omega) top bot a wall
+        (fun bad => clear (foldWall first bad))
+      have before := Fold.join first firstPart
+      have safe : ¬Wall t (c ⋄ x ⋄ w) := fun bad => clear (foldWall before bad)
+      rw [List.length_cons] at l h
+      rcases ih _ (by omega) (by omega) g a (by omega) wall safe
+          (moveSource source before) with ck|late
+      · have plainD := plainOnPeak no free (by omega) r
+          (by simp only [List.length_cons];omega) bot a
+        have forbid := notPlainR (p:=c ⋄ x) (.inl (ck.acts x)) ⟨_,_,a⟩
+        obtain ⟨_,_,op,acts,lc,prim⟩ := uniform no free (by omega) r
+          (by simp only [List.length_cons];omega) bot a forbid
+        rcases op with rfl|rfl
+        · have eq := passesK prim
+          cases eq
+          exact .inl (kPair ck acts (plainDead plainD))
+        have live := sourceLive (moveSource (moveSource source before)
+          ((press no free (by omega) bot a wall).resolve_left safe)) a
+        cases casesPass prim with
+        | step d => cases d
+        | u test =>
+          have ds := SingleSuffix.left (SingleSuffix.left (acts (c ⋄ x)) (R x)) w
+          obtain ⟨_,shift⟩ := countPath (chase ds (.more fire .done)) e
+          have way := Fold.join first shift
+          have open' := fun bad => clear (foldWall way bad)
+          have tail := ck.same
+          rcases ih _ (by omega) (by omega) test (.left (.right g a)) (by omega)
+              (Wall.arg wall) open' (moveSource source way) with k|late
+          · exact (k.dead live).elim
+          cases tail
+          exact .inr (carry way (pursue late
+            (chase (SingleSuffix.left (ck.acts x) _) (.more .k .done))))
+      exact .inr (carry before late)
+    | endBlock f g =>
+      have b := (upper no (by omega) f (along g a)).1
+      rw [List.length_cons] at b
+      have c := walkUpper no (by omega) g a
+      have top := (peaks no free).1 (by omega) f (along g a)
+        (by rw [List.length_cons];omega)
+      have d := (press no free (by omega) top (along g a) wall).resolve_left
+        (fun bad => clear (.step (.left fire) bad))
+      exact .inr ⟨_,_,_,_,.step (.left fire) d,⟨_,_,g,by omega⟩,.done⟩
+
+end FrontierResearch.SingleLinked1215

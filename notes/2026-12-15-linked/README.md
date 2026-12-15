@@ -3,9 +3,10 @@
 15 December 2026 · [route](../2026-12-15-linked-route.md) · [issue 69](https://github.com/mhenglein/TLCA-6-basis-decision/issues/69#issuecomment-7728838050) · [C085](../../research/claims/C085.md)
 · base `646f323255eb6c4f600c89e67f40d0a44353dc18`.
 
-The [square and receiver tests](balance.md) strengthen the
-[receiver comparison](comparison.md). In its Flat alternative even
-the square alone cannot reach R(U t) or any iterate of that form.
+The [maximal receiver test](cancel.md) forces two further zero
+passes in every Junction and sharpens the alternative at the
+neutral receiver in Flat. The [square test](balance.md) and
+[receiver comparison](comparison.md) give the preceding reductions.
 The linked-pass question remains open. See also the [clock test](clock.md),
 [loop and neutral-walk reductions](second.md) and
 [rank bound and live gain-one example](rank.md).
@@ -157,10 +158,10 @@ python3.12 -B notes/2026-12-15-linked/verify.py
 
 This [check](verify.py) compares the [control output](../../results/linked-controls.txt),
 builds only the import closure in a new temporary directory using one
-Lean thread, compares [all 291 axiom lists](../../results/linked-axioms.txt)
-and calls `leanchecker --fresh SingleLinked1215Balance`.
-On the base above with these standalone files, 200 modules built,
-89 theorems used no axioms, 17 used only `propext`, and 185 used only
+Lean thread, compares [all 331 axiom lists](../../results/linked-axioms.txt)
+and calls `leanchecker --fresh SingleLinked1215Pivot`.
+On the base above with these standalone files, 206 modules built,
+103 theorems used no axioms, 17 used only `propext`, and 211 used only
 `propext` and `Quot.sound`.
 Fresh replay passed. The first version of the script missed the bare
 `import FrontierResearch` and failed building `Parallel`. The repaired
@@ -169,8 +170,9 @@ the controls rechecked. See the independent readings of the
 [containment tests](../../reviews/2026-12-15-linked-position.md),
 [loop and chain tests](../../reviews/2026-12-15-linked-tower.md),
 [rank test](../../reviews/2026-12-15-linked-rank.md),
-[comparison](../../reviews/2026-12-15-linked-comparison.md) and
-[square and receiver tests](../../reviews/2026-12-15-linked-balance.md).
+[comparison](../../reviews/2026-12-15-linked-comparison.md),
+[square and receiver tests](../../reviews/2026-12-15-linked-balance.md) and
+[cancellation and the two cases](../../reviews/2026-12-15-linked-cancel.md).
 
 The comparison work followed these short proof plans.
 

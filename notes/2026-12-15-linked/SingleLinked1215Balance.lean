@@ -1,4 +1,4 @@
-import SingleLinked1215Prepare
+import SingleLinked1215Ending
 
 /-! Follow the whole neutral passage to its actual loss of a unit.
 This can be below the earlier comparison at the first disagreement. -/
@@ -14,7 +14,11 @@ structure AtLoss (t p a b f : Raw) (e l s r : List Raw) (n d i j : Nat) : Prop w
   cost : n=d+(i+j)
   choice : f=.k ∨ f=.u
   uniform : Acts a f
+  dead : ¬Live rule a
+  fast : Later rule (R t) (a ⋄ t)
+  clearHead : ¬Fence t (a ⋄ t) 0
   chain : LeftChain p a b
+  stripped : Strip t p (.u ⋄ a ⋄ b) e l
   descent : Fold (b ⋄ (a ⋄ t) ⋄ R t) (p ⋄ t) e l d
   receiver : Pass rule b (a ⋄ t) (R t::l) s i
   finish : Pass rule a t s r j
@@ -29,15 +33,16 @@ def Balance (t p : Raw) (e r : List Raw) (n : Nat) :=
 theorem locate (no : ¬Earn N) (free : ¬Encounter N)
     (lt : n≤N) (v : Pass rule p t e r n) (act : On rule t r m)
     (len : e.length=r.length) (c : ahead p t)
-    (z : Live rule (R t)) (h : Clear t p) : Balance t p e r n := by
-  induction n using Nat.strongRecOn generalizing p e with
+    (z : Live rule (R t)) (h : Clear t p) (src : Source (p ⋄ t) e k) : Balance t p e r n := by
+  induction n using Nat.strongRecOn generalizing p e k with
   | ind n ih =>
     cases casesPass v with
     | step d w =>
-      rcases ih _ (by omega) (by omega) w len (hasty c d) (clearNext h d) with
-        ⟨_,_,le,u,act'⟩|⟨_,_,_,_,_,_,_,_,⟨cost,op,a,path,u,recP,g,l,k,b⟩⟩
+      rcases ih _ (by omega) (by omega) w len (hasty c d) (clearNext h d)
+          (moveSource src (.step (.left d) .here)) with
+        ⟨_,_,le,u,act'⟩|⟨_,_,_,_,_,_,_,_,⟨cost,op,a,dead,delay,head,path,strip,u,recP,g,l,k,b⟩⟩
       · exact .inl ⟨_,_,by omega,.step (.left d) u,act'⟩
-      exact .inr ⟨_,_,_,_,_,_,_,_,by omega,op,a,.step d path,
+      exact .inr ⟨_,_,_,_,_,_,_,_,by omega,op,a,dead,delay,head,.step d path,stripStep strip d,
         .step (.left d) u,recP,g,l,k,b⟩
     | k | one =>
       apply False.elim
@@ -59,13 +64,18 @@ theorem locate (no : ¬Earn N) (free : ¬Encounter N)
           (by rw [List.length_cons];omega)
         have u := (press no free (by omega) peak (.right g act)
           (t:=t) (.core (.feed .root))).resolve_left active
-        rcases ih _ (by omega) (by omega) g (by omega) fast clear with
-          ⟨_,_,le,sl,act'⟩|⟨_,_,_,_,_,_,_,_,⟨cost,op,d,path,sl,y,w,f,t',b'⟩⟩
+        have atTop := moveSource src (.step fire .here)
+        have price := pay no free (by omega) recP (.right g act) eq.symm
+          (t:=t) (.core (.feed .root)) active atTop
+        rcases ih _ (by omega) (by omega) g (by omega) fast clear (moveSource atTop u) with
+          ⟨_,_,le,sl,act'⟩|⟨_,_,_,_,_,_,_,_,⟨cost,op,d,dead,delay,head,path,strip,sl,y,w,f,t',b'⟩⟩
         · exact .inl ⟨_,_,by omega,.step fire (.join u sl),act'⟩
-        exact .inr ⟨_,_,_,_,_,_,_,_,by omega,op,d,.inner path,
+        exact .inr ⟨_,_,_,_,_,_,_,_,by omega,op,d,dead,delay,head,.inner path,stripInner strip u price,
           .step fire (.join u sl),y,w,f,t',b'⟩
       obtain ⟨_,_,op,d,_⟩ := uniformSquare no free (by omega) g act (by omega) fast z clear
-      exact .inr ⟨_,_,_,_,_,_,_,_,by omega,op,d,.root,.step fire .here,
+      have dead := maxDead no free (by omega) g act (by omega) fast z
+      have delay : Later rule (R t) (a ⋄ t) := below c (coef.2 (by rw [List.length_cons];omega)).1
+      exact .inr ⟨_,_,_,_,_,_,_,_,by omega,op,d,dead,delay,un,.root,.inl ⟨.here,rfl⟩,.step fire .here,
         recP,g,by omega,by omega,active⟩
     | endBlock f w =>
       have l := walkUpper no (by omega) w act
@@ -89,10 +99,10 @@ theorem balanceFlat (h : Flat t e s r i j m k) :
     ∃ a b f l o d u v, AtLoss t t a b f s l o r j d u v := by
   have w := Active.right h.outer (.right h.inner h.act)
   have clear : Clear t t := fun d => mayEscape ⟨_,_,.right h.inner h.act⟩ d
+  obtain ⟨_,_,_,_,p⟩ := h.direct
   rcases locate h.least h.earlier (by omega) h.inner h.act h.equal h.clock
-      ⟨_,_,w⟩ clear with ⟨_,_,_,g,_,act⟩|u
-  · obtain ⟨_,_,_,_,p⟩ := h.direct
-    obtain ⟨_,_,_,_,v,q⟩ := downstream g p
+      ⟨_,_,w⟩ clear (fromWalk p) with ⟨_,_,_,g,_,act⟩|u
+  · obtain ⟨_,_,_,_,v,q⟩ := downstream g p
     obtain ⟨_,_,y⟩ := shortAct (same _ _) act q
     exact (unaryNoWalk v y (.inr .done)).elim
   exact u

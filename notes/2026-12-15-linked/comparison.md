@@ -182,7 +182,8 @@ as in section 2. Then either p z is a wall, or both of these hold.
    of the certificate. If x is a wall then p z is a wall.
 2. No variant p′ obtained by replacing any wall subterms by arbitrary
    terms, or by changing discarded arguments in K redexes, can pass
-   its next operand. No budget or activation is required of this
+   its next operand. Also close the relation under application and
+   under taking one head predecessor on each side. No budget or activation is required of this
    hypothetical pass.
 
 For the fold, induct on certificate cost. A head step is immediate.
@@ -196,7 +197,8 @@ than zero. See [Press](SingleLinked1215Press.lean).
 
 For erasure use the same induction. A head step on p has a matching
 one on p′ unless the original head was already blocked. At a replaced
-K redex both sides discard their second slot. At a primitive head
+K redex both sides discard their second slot. At paired
+predecessors the two given steps match by determinism. At a primitive head
 preserve its literal constructor or propagate the wall from the
 operator. In rule 4 we know b d R(z) and d are outside the wall by
 the first assertion. Write p′ = U a′ b′. An inner passage on any

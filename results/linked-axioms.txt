@@ -174,6 +174,7 @@
 'FrontierResearch.SingleLinked1215.foldOn' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.walkPositive' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.press' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.Change' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.atPair' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.atU2' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.atK1' does not depend on any axioms
@@ -280,6 +281,29 @@
 'FrontierResearch.SingleLinked1215.extraLift' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.walkLive' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.twoWalks' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.cancel' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.countPath' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.onCost' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.foldCost' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.fromWalk' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.moveSource' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.sourceLive' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.carry' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.pursue' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.priceLast' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.kPair' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.pay' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.ending' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.underSlot' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.constantChain' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.endU' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.liveEnd' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.actsInner' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.actsSame' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.keepMax' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.stripStep' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.stripInner' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.lastSide' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.locate' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.unaryNoWalk' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.balanceFlat' depends on axioms: [propext, Quot.sound]
@@ -289,3 +313,19 @@
 'FrontierResearch.SingleLinked1215.preparePath' does not depend on any axioms
 'FrontierResearch.SingleLinked1215.foldPrice' depends on axioms: [propext, Quot.sound]
 'FrontierResearch.SingleLinked1215.lossPrice' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.zerosOf' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.zeroUnguarded' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.secondJunction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.sameLive' does not depend on any axioms
+'FrontierResearch.SingleLinked1215.front' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.priced' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.secondFlat' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.lockedFold' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.pivot' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noPivotReturn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.turn' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.turnJunction' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.guardReceiver' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.turnLoss' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.noPaidPair' depends on axioms: [propext, Quot.sound]
+'FrontierResearch.SingleLinked1215.bySplit' depends on axioms: [propext, Quot.sound]

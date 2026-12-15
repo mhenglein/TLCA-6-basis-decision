@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FORMAL = ROOT / "formal"
-TARGET = "SingleLinked1215Balance"
+TARGET = "SingleLinked1215Pivot"
 
 
 def run(*cmd, out):

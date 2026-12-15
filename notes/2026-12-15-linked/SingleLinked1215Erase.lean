@@ -16,60 +16,63 @@ inductive Change (t : Raw) : Raw → Raw → Prop
   | wall {p q : Raw} : Wall t p → Change t p q
   | pair {a a' b b' : Raw} :
       Change t a a' → Change t b b' → Change t (a ⋄ b) (a' ⋄ b')
-  | erased {a a' b b' : Raw} :
-      Change t a a' → Change t (.k ⋄ a ⋄ b) (.k ⋄ a' ⋄ b')
+  | sync {p q a b : Raw} :
+      Step rule p a → Step rule q b → Change t a b → Change t p q
 
-theorem atPair (u : Change t (p ⋄ x) q) (ne : ∀ a, p≠.k ⋄ a) :
+theorem Change.erased {b' : Raw} (h : Change t a a') :
+    Change t (.k ⋄ a ⋄ b) (.k ⋄ a' ⋄ b') := .sync .k .k h
+
+theorem atPair (u : Change t (p ⋄ x) q) (ne : ∀ {r}, Step rule (p ⋄ x) r → False) :
     Wall t (p ⋄ x) ∨ ∃ p' x', q=p' ⋄ x' ∧ Change t p p' ∧ Change t x x' := by
   cases u with
   | same => exact .inr ⟨_,_,rfl,.same _,.same _⟩
   | pair f g => exact .inr ⟨_,_,rfl,f,g⟩
   | wall h => exact .inl h
-  | erased => exact (ne _ rfl).elim
+  | sync d => exact (ne d).elim
 
 theorem atU2 (u : Change t (.u ⋄ a ⋄ b) q) :
     Wall t (.u ⋄ a ⋄ b) ∨
       ∃ a' b', q=.u ⋄ a' ⋄ b' ∧ Change t a a' ∧ Change t b b' := by
-  rcases atPair u (by intro x h;cases h) with h|⟨_,_,rfl,l,r⟩
+  rcases atPair u stuckU with h|⟨_,_,rfl,l,r⟩
   · exact .inl h
-  rcases atPair l (by intro x h;cases h) with h|⟨_,_,rfl,f,g⟩
+  rcases atPair l nu with h|⟨_,_,rfl,f,g⟩
   · exact .inl (.arg h)
   cases f with
   | same => exact .inr ⟨_,_,rfl,g,r⟩
   | wall h => exact .inl (.arg (.arg h))
+  | sync d => cases d
 
 theorem atK1 (u : Change t (.k ⋄ a) q) :
     Wall t (.k ⋄ a) ∨ ∃ a', q=.k ⋄ a' ∧ Change t a a' := by
-  rcases atPair u (by intro x h;cases h) with h|⟨_,_,rfl,l,r⟩
+  rcases atPair u stuckK with h|⟨_,_,rfl,l,r⟩
   · exact .inl h
   cases l with
   | same => exact .inr ⟨_,rfl,r⟩
   | wall h => exact .inl (.arg h)
+  | sync d => cases d
 
 theorem changeStep (s : Step rule p q) (u : Change t p p') :
     Wall t p ∨ ∃ q', Step rule p' q' ∧ Change t q q' := by
-  induction s generalizing p' with
-  | left d ih =>
-    rcases atPair u (fun _ eq => by rw [eq] at d;exact stuckK d) with h|⟨_,_,rfl,l,r⟩
-    · exact .inl h
-    rcases ih l with h|⟨_,v,f⟩
-    · exact .inl (.arg h)
-    exact .inr ⟨_,.left v,.pair f r⟩
-  | k =>
-    cases u with
-    | same => exact .inr ⟨_,.k,.same _⟩
-    | wall h => exact .inl h
-    | erased h => exact .inr ⟨_,.k,h⟩
-    | pair f _ =>
-      rcases atK1 f with h|⟨_,rfl,g⟩
+  induction u generalizing q with
+  | same => exact .inr ⟨_,s,.same _⟩
+  | wall h => exact .inl h
+  | sync d f g =>
+    cases SingleSuffix.unique d s
+    exact .inr ⟨_,f,g⟩
+  | pair l r left _ =>
+    cases s with
+    | left d =>
+      rcases left d with h|⟨_,v,f⟩
+      · exact .inl (.arg h)
+      exact .inr ⟨_,.left v,.pair f r⟩
+    | k =>
+      rcases atK1 l with h|⟨_,rfl,g⟩
       · exact .inl (.arg h)
       exact .inr ⟨_,.k,g⟩
-  | u =>
-    rcases atPair u (by intro x h;cases h) with h|⟨_,_,rfl,l,r⟩
-    · exact .inl h
-    rcases atU2 l with h|⟨_,_,rfl,f,g⟩
-    · exact .inl (.arg h)
-    exact .inr ⟨_,fire,.pair (.pair g (.pair f r)) (.pair r (.pair r r))⟩
+    | u =>
+      rcases atU2 l with h|⟨_,_,rfl,f,g⟩
+      · exact .inl (.arg h)
+      exact .inr ⟨_,fire,.pair (.pair g (.pair f r)) (.pair r (.pair r r))⟩
 
 def Erases (p : Raw) := ∀ {x e r i}, Pass rule p x e r i → False
 

@@ -50,12 +50,12 @@ theorem stemPair (g : Stem (.u ⋄ a ⋄ b)) : Stem a := by
   | step d => exact (stuckU d).elim
   | pair g => exact g
 
-theorem tierStep (st : Step rule p q) (u : Tier p e n) : Tier q e n := by
+theorem tierStep (st : Step rule p q) (u : Tier p e n) : ∃ j, j<n ∧ Tier q e j := by
   obtain ⟨x,r,i,m,b,v,a⟩ := u
   induction v generalizing m with
   | step d y =>
     cases SingleSuffix.unique d st
-    exact ⟨_,_,_,_,by omega,y,a⟩
+    exact ⟨_,by omega,_,_,_,_,Nat.le_refl _,y,a⟩
   | k => exact (stuckK st).elim
   | u => exact (nu st).elim
   | pair => exact (stuckU st).elim
@@ -103,9 +103,11 @@ theorem sideGuard (v : Side t p e n) : Guard p := by
     exact peakGuard g
   | right h => exact stemGuard h
 
-theorem sideStep (v : Side t p e n) (st : Step rule p q) : ∃ k, k≤n ∧ Side t q e k := by
+theorem sideStep (v : Side t p e n) (st : Step rule p q) : ∃ k, k<n ∧ Side t q e k := by
   cases v with
-  | left h => exact ⟨_,Nat.le_refl _,.left (tierStep st h)⟩
+  | left h =>
+    obtain ⟨_,lt,v⟩ := tierStep st h
+    exact ⟨_,lt,.left v⟩
   | right g clk z u eq h =>
     obtain ⟨_,rfl,f⟩ := needed st u
     have c : ahead q t := by
